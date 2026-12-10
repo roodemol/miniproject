@@ -28,8 +28,20 @@
   var submitBtn = document.getElementById("submit-btn");
   var nextBtn = document.getElementById("next-btn");
   var retryBtn = document.getElementById("retry-btn");
+  var sidebarEl = document.getElementById("question-sidebar");
+
+  // The chosen topic categories (REQ-006): from the page URL, or remembered across a reload
+  // (e.g. a FR/DE language switch, which drops the query string) via sessionStorage.
+  var catKey = "training-categories:" + level;
+  var categories = (app.dataset.categories || "").split(",").filter(Boolean);
+  if (!categories.length) {
+    try { categories = JSON.parse(window.sessionStorage.getItem(catKey) || "[]"); } catch (error) { categories = []; }
+  } else {
+    try { window.sessionStorage.setItem(catKey, JSON.stringify(categories)); } catch (error) { /* ignore */ }
+  }
 
   var questions = [];
+  var statuses = []; // per-question status: "neutral" | "correct" | "wrong" (REQ-006)
   var index = 0;
   var selection = null; // the selected radio input
   var submitted = false;
@@ -80,6 +92,55 @@
     }
     index = 0;
     return session.shuffle(fetched);
+  }
+
+  /**
+   * Build the question sidebar (REQ-006): one numbered button per session question. The
+   * buttons carry their status as text in the aria-label, never colour alone (REQ-103).
+   */
+  function renderSidebar() {
+    if (!sidebarEl) return;
+    sidebarEl.textContent = "";
+    questions.forEach(function (question, i) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "sidebar-item";
+      button.dataset.index = String(i);
+      button.textContent = String(i + 1);
+      button.addEventListener("click", function () { jump(i); });
+      sidebarEl.appendChild(button);
+    });
+    updateSidebar();
+  }
+
+  /** The accessible label of a sidebar button: "Frage 3, richtig" (status in words, not colour). */
+  function sidebarLabel(i) {
+    var word = statuses[i] === "correct" ? labels.status_correct
+      : statuses[i] === "wrong" ? labels.status_wrong
+        : labels.status_neutral;
+    return labels.question_word + " " + (i + 1) + ", " + word;
+  }
+
+  /** Repaint the sidebar: each button shows its status; the current question is marked. */
+  function updateSidebar() {
+    if (!sidebarEl) return;
+    sidebarEl.querySelectorAll(".sidebar-item").forEach(function (button) {
+      var i = Number(button.dataset.index);
+      button.classList.toggle("is-correct", statuses[i] === "correct");
+      button.classList.toggle("is-wrong", statuses[i] === "wrong");
+      button.classList.toggle("is-current", i === index);
+      if (i === index) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+      button.setAttribute("aria-label", sidebarLabel(i));
+    });
+  }
+
+  /** Jump to a question from the sidebar (REQ-006); the statuses are left untouched. */
+  function jump(target) {
+    var next = session.jumpTo({ questions: questions, index: index, statuses: statuses }, target);
+    if (next.index === index) return;
+    index = next.index;
+    renderQuestion();
   }
 
   /**
@@ -140,6 +201,7 @@
 
     heading.focus();
     saveSession();
+    updateSidebar();
   }
 
   /**
@@ -196,6 +258,11 @@
       feedbackEl.classList.add("is-wrong");
     }
 
+    statuses = session.recordAnswer(
+      { questions: questions, index: index, statuses: statuses }, index, result.isCorrect
+    ).statuses;
+    updateSidebar();
+
     submitBtn.hidden = true;
     nextBtn.hidden = false;
     nextBtn.focus();
@@ -218,6 +285,7 @@
     progressEl.textContent = "";
     answersEl.textContent = "";
     questionEl.textContent = "";
+    if (sidebarEl) sidebarEl.textContent = "";
     submitBtn.hidden = true;
     nextBtn.hidden = true;
     feedbackEl.className = "feedback";
@@ -248,6 +316,7 @@
     statusEl.textContent = labels.loading;
     if (retryBtn) retryBtn.hidden = true;
     var url = api + "?level=" + encodeURIComponent(level) + "&type=mcsa";
+    categories.forEach(function (c) { url += "&category=" + encodeURIComponent(c); });
     fetch(url, { headers: { Accept: "application/json" } })
       .then(function (resp) {
         if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -264,6 +333,8 @@
           showEmpty();
           return;
         }
+        statuses = questions.map(function () { return "neutral"; });
+        renderSidebar();
         renderQuestion();
       })
       .catch(function (error) {

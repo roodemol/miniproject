@@ -106,6 +106,40 @@ body {
 }
 .training-actions button[disabled] { opacity: 0.6; cursor: default; }
 
+/* Question sidebar (REQ-006) — one numbered button per session question. */
+.training-layout { display: flex; gap: 1.25rem; align-items: flex-start; }
+.training-main { flex: 1 1 auto; min-width: 0; }
+.question-sidebar {
+  display: flex; flex-wrap: wrap; gap: 0.35rem;
+  flex: 0 0 auto; max-width: 12rem;
+  padding: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+}
+.sidebar-item {
+  min-width: 2rem; min-height: 2rem; padding: 0 0.4rem;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+}
+.sidebar-item.is-correct { background: #d8f0d8; border-color: #2f7d32; }
+.sidebar-item.is-wrong { background: #f8d7da; border-color: #a12622; }
+.sidebar-item.is-current { outline: 3px solid var(--accent-ink); outline-offset: 1px; font-weight: 700; }
+
+@media (max-width: 600px) {
+  .training-layout { flex-direction: column; }
+  .question-sidebar { max-width: none; }
+}
+
+/* Topic selection (REQ-006). */
+.topic-list { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.5rem; }
+.topic label {
+  display: flex; align-items: center; gap: 0.6rem;
+  border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.75rem;
+  background: var(--surface); cursor: pointer;
+}
+.topic .topic-id { font-weight: 600; color: var(--accent-ink); }
+.topic .topic-name { flex: 1 1 auto; }
+.topic .count { color: var(--muted); }
+.level-topics { display: inline-block; margin-top: 0.25rem; font-size: 0.9rem; }
+
 /* Focus ring uses a colour distinct from the page background (RVW-009). */
 :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 

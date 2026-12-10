@@ -45,5 +45,6 @@
   "topics.intro": "Choisissez un ou plusieurs thèmes pour l'exercice.",
   "topics.start": "Démarrer l'exercice",
   "topics.all": "Tous les thèmes",
-  "topics.empty": "Aucun thème disponible."
+  "topics.empty": "Aucun thème disponible.",
+"nav.menu": "Menu principal"
 }

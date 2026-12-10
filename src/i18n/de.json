@@ -45,5 +45,6 @@
   "topics.intro": "Wählen Sie ein oder mehrere Themen für die Übung.",
   "topics.start": "Übung starten",
   "topics.all": "Alle Themen üben",
-  "topics.empty": "Keine Themen verfügbar."
+  "topics.empty": "Keine Themen verfügbar.",
+"nav.menu": "Hauptmenü"
 }

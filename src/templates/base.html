@@ -12,14 +12,14 @@
       {% if logo %}<img class="brand-logo" src="/area/amateurfunk/rl/img/{{ logo }}" alt="RL" height="34">{% endif %}
       <span class="brand-name">{{ t('app.name', lang) }}</span>
     </a>
-    <nav>
+    <nav class="main-menu" aria-label="{{ t('nav.menu', lang) }}">
       <a href="/?lang={{ lang }}" {% if request.url.path == '/' %}aria-current="page"{% endif %}>{{ t('nav.home', lang) }}</a>
       <a href="/about?lang={{ lang }}" {% if request.url.path == '/about' %}aria-current="page"{% endif %}>{{ t('about.title', lang) }}</a>
-      <span class="lang-switch" role="group" aria-label="{{ t('nav.language', lang) }}">
-        <a href="{{ request.url.path }}?lang=fr" {% if lang == 'fr' %}class="active" aria-current="true"{% endif %}>FR</a>
-        <a href="{{ request.url.path }}?lang=de" {% if lang == 'de' %}class="active" aria-current="true"{% endif %}>DE</a>
-      </span>
     </nav>
+    <span class="lang-switch" role="group" aria-label="{{ t('nav.language', lang) }}">
+      <a href="{{ request.url.path }}?lang=fr" {% if lang == 'fr' %}class="active" aria-current="true"{% endif %}>FR</a>
+      <a href="{{ request.url.path }}?lang=de" {% if lang == 'de' %}class="active" aria-current="true"{% endif %}>DE</a>
+    </span>
   </header>
   <main class="site-main">
     {% block content %}{% endblock %}

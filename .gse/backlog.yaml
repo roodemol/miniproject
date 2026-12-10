@@ -20,7 +20,7 @@ items:
     acceptance_criteria: >-
       mcsa question shows four shuffled answers with one correct; match-text "LX1RTGY" accepts
       the normalised form; open-text offers correct/partial/wrong self-assessment.
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -28,14 +28,14 @@ items:
     origin_ref: GAP-04
     git:
       branch: "gse/sprint-04/feat/match-open-text"
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: "61cc7c7"
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-10T09:44:17Z"
-    updated: "2026-12-10T21:50:38Z"
+    updated: "2026-12-10T22:40:00Z"
 
   - id: TASK-006
     title: "R4 — Progress persistence and multilingual UI"

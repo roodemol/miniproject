@@ -188,8 +188,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:tests"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T18:30:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:produce"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T19:30:00Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:plan
@@ -216,6 +216,18 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T18:30:00Z"
     sprint: 3
     notes: "Test strategy approved: TST-023..027"
+  - activity: /gse:task
+    completed_at: "2026-12-10T18:45:00Z"
+    sprint: 3
+    notes: "TASK-017 (question focus ring) fixed"
+  - activity: /gse:task
+    completed_at: "2026-12-10T19:10:00Z"
+    sprint: 3
+    notes: "TASK-018 (header menu + language toggle) done"
+  - activity: /gse:produce
+    completed_at: "2026-12-10T19:30:00Z"
+    sprint: 3
+    notes: "Produced TASK-005 (topic sidebar), TASK-015 (picture answers); all sprint tasks produced"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open
@@ -227,7 +239,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-010: open
   TASK-011: open
   TASK-013: open
-  TASK-015: planned
+  TASK-015: review
   TASK-016: done
   TASK-017: done
   TASK-018: done

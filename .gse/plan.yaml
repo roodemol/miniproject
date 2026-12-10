@@ -36,8 +36,8 @@ tasks:
 
 budget:
   total: 8                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
-  consumed: 6                             # sum of completed task complexity (TASK-005, TASK-016..018 done)
-  remaining: 2                            # total - consumed
+  consumed: 8                             # sum of completed task complexity (all sprint-3 tasks produced)
+  remaining: 0                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -66,8 +66,11 @@ workflow:
     - activity: tests
       completed_at: "2026-12-10T18:30:00Z"
       notes: "Test strategy approved: TST-023..027 (picture answers, session model, categories API, policy, About)"
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-10T19:30:00Z"
+      notes: "Produced TASK-005 (topic sidebar, TCP-006), TASK-015 (picture answers), TASK-016/017/018 (quick fixes); all on the integration line"
+  active: review
+  pending: [deliver]
   skipped: []
 
 coherence:

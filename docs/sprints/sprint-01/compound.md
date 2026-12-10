@@ -85,7 +85,9 @@ _Reusable patterns, techniques, or approaches worth remembering._
 _What worked and what did not in the GSE-One methodology itself this sprint.
 Aligned with compound.md activity §2.1–§2.6 — Axe 2 (Methodology Capitalization) steps._
 
-> **Routing: pending user Gate.** The closure Gate (Step 2.3) has not been run — the orchestrator will present it. Consequently `methodology-feedback.md` and `compound-tickets-draft.yaml` are **not produced** (options 1/2/3 undecided).
+> **Routing: local export (user choice at the Step 2.3 Gate).** The 10 observations → 6 themes were
+> exported to `docs/sprints/sprint-01/methodology-feedback.md`; ticket proposals were declined by the user.
+> Consequently `compound-tickets-draft.yaml` is **not produced**.
 
 ### Observations Gathered
 
@@ -118,9 +120,9 @@ Aligned with compound.md activity §2.1–§2.6 — Axe 2 (Methodology Capitaliz
 
 - **Observations collected:** 10
 - **Themes identified:** 6 (+ 1 calibration note, skipped — below threshold)
-- **Route chosen:** **pending user Gate** (Step 2.3 not yet run by this sub-agent)
+- **Route chosen:** **local export** (option 1) — `docs/sprints/sprint-01/methodology-feedback.md`; GitHub ticket proposals declined by the user.
 - **References:**
-  - `methodology-feedback.md`: not produced (pending user Gate)
+  - `methodology-feedback.md`: produced (10 observations → 6 themes)
   - `compound-tickets-draft.yaml`: not produced (pending user Gate)
 
 **Workflow ledger:** 11 raw observations from 3 axes condensed into 3 summary entries for cross-sprint trend analysis (Step 2.7).

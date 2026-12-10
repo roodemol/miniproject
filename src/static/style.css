@@ -5,6 +5,8 @@
   --accent-ink: #2f5e91;      /* darker shade — text/links on white (~6.7:1, DEC-002) */
   --ink: #1c1c1c;
   --muted: #6b6b6b;
+  --muted-ink: #565656;       /* darkened muted text — >= 4.5:1 on white and on muted tiles (RVW-119/121) */
+  --tile-muted-bg: #f2f2f2;   /* inactive mode-tile background — muted via background only (RVW-119) */
   --line: #e2e2e2;
   --surface: #ffffff;
   --ring: #14304f;            /* focus ring — distinct from the page background (RVW-009) */
@@ -86,6 +88,29 @@ body {
 .level { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; background: #f7fafd; }
 .level a { display: flex; justify-content: space-between; align-items: baseline; color: var(--accent-ink); text-decoration: none; font-weight: 600; }
 .level .count { color: var(--muted); font-weight: 400; }
+
+/* Study-mode selection tiles (REQ-008, DES-007) — reusing the licence-level tile look. The five
+   inactive tiles are muted via background/border only; their text keeps >= 4.5:1 contrast
+   (RVW-119) and the always-visible "coming soon" label is the non-colour cue (never colour alone). */
+.mode-list { list-style: none; padding: 0; display: grid; gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.mode { margin: 0; }
+.mode-tile {
+  display: flex; flex-direction: column; gap: 0.3rem;
+  min-height: 44px; padding: 1rem;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+}
+.mode-tile.is-active { border-left: 4px solid var(--accent); background: #f7fafd; color: var(--accent-ink); text-decoration: none; }
+.mode-tile.is-disabled { background: var(--tile-muted-bg); border-color: #d0d0d0; color: var(--muted-ink); cursor: not-allowed; }
+.mode-tile .mode-name { font-weight: 600; }
+.mode-tile .mode-sub, .mode-tile .mode-open { font-size: 0.9rem; color: var(--muted-ink); }
+.mode-tile.is-active .mode-name, .mode-tile.is-active .mode-open { color: var(--accent-ink); }
+.mode-tile .mode-soon {
+  align-self: flex-start;
+  padding: 0.1rem 0.5rem; border: 1px solid #b0b0b0; border-radius: 999px;
+  background: var(--surface); color: var(--muted-ink); font-size: 0.8rem;
+}
 
 .about-intro { display: flex; gap: 1rem; align-items: flex-start; margin: 1rem 0; }
 .about-intro .about-logo { height: 120px; width: auto; flex: 0 0 auto; }

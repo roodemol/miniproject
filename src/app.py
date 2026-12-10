@@ -89,6 +89,19 @@ EXAM_AREAS = [
     {"id": "fuehrerschein", "enabled": False},
 ]
 
+# Study modes listed on the mode-selection screen (REQ-008, DES-007). The first is active and
+# links to the existing topic flow; the other five are inert placeholders (no href) until their
+# sprints ship (DEC-020). The visible labels come from the i18n resources at render time
+# (key `modes.label.<id>`), never hard-coded in the template.
+STUDY_MODES = (
+    {"id": "thementraining", "enabled": True},
+    {"id": "zufaellige_fragen", "enabled": False},
+    {"id": "wiederholung", "enabled": False},
+    {"id": "einzelne_frage", "enabled": False},
+    {"id": "pruefungssimulation", "enabled": False},
+    {"id": "merkblaetter", "enabled": False},
+)
+
 
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request, lang: str = DEFAULT_LANG):
@@ -125,6 +138,44 @@ async def about(request: Request, lang: str = DEFAULT_LANG):
         "about.html",
         {"version": app.version, "lang": lang, "author": AUTHOR, "logo": None,
          "area_logo": RL_LOGO_LARGE},
+    )
+
+
+@app.get("/amateurfunk/{level}/modes", response_class=HTMLResponse)
+async def modes(request: Request, level: str, lang: str = DEFAULT_LANG):
+    """Study-mode selection screen — the entry point after the licence level (REQ-008, DES-007).
+
+    Six mode tiles styled like the licence-level page: Thementraining links to the existing
+    topic-selection flow, the other five are inert placeholders until their sprints ship
+    (DEC-020). An unknown level is rejected with 404, mirroring the topics/training routes
+    (RVW-115); every tile href is built from the validated upper-case code, never the raw
+    path segment. The labels come from :data:`STUDY_MODES` + the i18n resources.
+    """
+    lang = _lang(lang)
+    level_code = level.upper()
+    if level_code not in AMATEURFUNK_LEVELS:
+        raise HTTPException(status_code=404, detail="Unknown licence level")
+    return templates.TemplateResponse(
+        request,
+        "modes.html",
+        {
+            "level": level_code,
+            "lang": lang,
+            "logo": RL_LOGO_SMALL,
+            "modes": [
+                {
+                    "id": mode["id"],
+                    "enabled": mode["enabled"],
+                    "label": t(f"modes.label.{mode['id']}", lang),
+                }
+                for mode in STUDY_MODES
+            ],
+            "labels": {
+                "coming_soon": t("modes.coming_soon", lang),
+                "open": t("modes.open", lang),
+                "topics_subtitle": t("modes.subtitle.thementraining", lang),
+            },
+        },
     )
 
 

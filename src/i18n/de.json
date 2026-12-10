@@ -58,5 +58,15 @@
   "training.assess_partial": "Teilweise",
   "training.assess_wrong": "Falsch",
   "training.assess_recorded": "Deine Bewertung:",
-  "training.status_partial": "teilweise"
+  "training.status_partial": "teilweise",
+  "modes.title": "Modus wählen",
+  "modes.label.thementraining": "Thementraining",
+  "modes.label.zufaellige_fragen": "Zufällige Fragen",
+  "modes.label.wiederholung": "Wiederholung falscher Fragen",
+  "modes.label.einzelne_frage": "Einzelne Frage per Nummer",
+  "modes.label.pruefungssimulation": "Prüfungssimulation",
+  "modes.label.merkblaetter": "Merkblätter",
+  "modes.subtitle.thementraining": "Themen wählen",
+  "modes.open": "Öffnen",
+  "modes.coming_soon": "bald verfügbar"
 }

@@ -2,6 +2,8 @@
 # FastAPI app served by uvicorn on port 8000 (ARM64-friendly, small footprint).
 FROM python:3.13-slim
 
+ARG SOURCE_COMMIT=unknown
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=8000

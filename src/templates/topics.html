@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t('topics.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
+{% block content %}
+<!-- Topic selection page (REQ-006, DES-006). Lists the level's topic categories as checkboxes;
+     submitting starts a training session restricted to the chosen categories. -->
+<h1>{{ t('topics.title', lang) }} · {{ level }}</h1>
+<p class="muted">{{ t('topics.intro', lang) }}</p>
+
+{% if categories %}
+<form method="get" action="/amateurfunk/{{ level|lower }}/training">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <ul class="topic-list" role="list">
+    {% for category in categories %}
+      <li class="topic">
+        <label>
+          <input type="checkbox" name="category" value="{{ category.catid }}">
+          <span class="topic-id">{{ category.catid }}</span>
+          <span class="topic-name">{{ category.text_fr if lang == 'fr' else category.text_de }}</span>
+          <span class="count">{{ category.count }} {{ t('levels.questions', lang) }}</span>
+        </label>
+      </li>
+    {% endfor %}
+  </ul>
+  <div class="training-actions">
+    <button type="submit">{{ t('topics.start', lang) }}</button>
+  </div>
+  <p><a href="/amateurfunk/{{ level|lower }}/training?lang={{ lang }}">{{ t('topics.all', lang) }}</a></p>
+</form>
+{% else %}
+<p class="muted">{{ t('topics.empty', lang) }}</p>
+{% endif %}
+
+<p><a href="/amateurfunk?lang={{ lang }}">{{ t('training.back', lang) }}</a></p>
+{% endblock %}

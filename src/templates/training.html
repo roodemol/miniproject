@@ -1,25 +1,32 @@
 {% extends "base.html" %}
 {% block title %}{{ t('training.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
 {% block content %}
-<!-- Training page — mcsa session (REQ-005, DES-005). The client script fetches the level's
-     mcsa questions, shuffles them once, and drives select → submit → feedback → next.
-     The page keeps the existing shell (DEC-006); only the card's content changes. -->
+<!-- Training page — mcsa session (REQ-005, DES-005) with the question sidebar (REQ-006, DES-006).
+     The client script fetches the level's mcsa questions (optionally restricted to the chosen
+     topic categories), shuffles them once, and drives select → submit → feedback → next.
+     The page keeps the existing shell (DEC-006); the sidebar lists every session question. -->
 <h1>{{ t('training.title', lang) }} · {{ level }}</h1>
 <p class="muted" id="training-status" role="status">{{ t('training.loading', lang) }}</p>
 
 <section id="training-app"
          data-level="{{ level }}"
          data-lang="{{ lang }}"
-         data-api="/api/questions">
-  <p id="progress" class="muted" aria-live="polite"></p>
-  <div id="question-container"></div>
-  <div id="answers" role="radiogroup" aria-label="{{ t('training.answers', lang) }}"></div>
-  <p id="feedback" class="feedback" role="status"></p>
-  <noscript><p class="muted">{{ t('training.noscript', lang) }}</p></noscript>
-  <div class="training-actions">
-    <button id="submit-btn" type="button" disabled>{{ t('training.submit', lang) }}</button>
-    <button id="next-btn" type="button" hidden>{{ t('training.next', lang) }}</button>
-    <button id="retry-btn" type="button" hidden>{{ t('training.retry', lang) }}</button>
+         data-api="/api/questions"
+         data-categories="{{ categories|join(',') }}">
+  <div class="training-layout">
+    <nav id="question-sidebar" class="question-sidebar" aria-label="{{ t('training.sidebar', lang) }}"></nav>
+    <div class="training-main">
+      <p id="progress" class="muted" aria-live="polite"></p>
+      <div id="question-container"></div>
+      <div id="answers" role="radiogroup" aria-label="{{ t('training.answers', lang) }}"></div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <noscript><p class="muted">{{ t('training.noscript', lang) }}</p></noscript>
+      <div class="training-actions">
+        <button id="submit-btn" type="button" disabled>{{ t('training.submit', lang) }}</button>
+        <button id="next-btn" type="button" hidden>{{ t('training.next', lang) }}</button>
+        <button id="retry-btn" type="button" hidden>{{ t('training.retry', lang) }}</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -27,5 +34,8 @@
 <script src="/static/session.js" defer></script>
 <script src="/static/training.js" defer></script>
 
-<p><a href="/amateurfunk?lang={{ lang }}">{{ t('training.back', lang) }}</a></p>
+<p>
+  <a href="/amateurfunk/{{ level|lower }}/topics?lang={{ lang }}">{{ t('topics.title', lang) }}</a> ·
+  <a href="/amateurfunk?lang={{ lang }}">{{ t('training.back', lang) }}</a>
+</p>
 {% endblock %}

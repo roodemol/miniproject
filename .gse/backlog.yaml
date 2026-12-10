@@ -337,3 +337,27 @@ items:
     github_issue: null
     created: "2026-12-10T18:40:00Z"
     updated: "2026-12-10T18:45:00Z"
+
+  - id: TASK-018
+    title: "Left-aligned header menu and a language switch that reads as a toggle"
+    description: >-
+      The header showed Home/About pushed to the right; they now sit next to the brand like an
+      app menu bar, and the FR/DE control is a segmented pill with the active side highlighted.
+    artefact_type: code
+    sprint: 3
+    priority: could
+    complexity: 1
+    traces:
+      implements: [REQ-003, REQ-103]
+      derives_from: []
+    acceptance_criteria: "Home/About appear left next to the brand; the FR/DE control is a highlighted segmented toggle; every header control keeps a >= 44px hit area."
+    status: done
+    requires_review: false
+    delivered_at: null
+    completed_at: "2026-12-10T19:10:00Z"
+    origin: user
+    origin_ref: null
+    git: {branch: "gse/sprint-03/feat/header-menu", branch_status: committed, worktree: null, worktree_status: null, last_commit: "a86390e", uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T19:00:00Z"
+    updated: "2026-12-10T19:10:00Z"

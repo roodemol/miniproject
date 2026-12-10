@@ -230,6 +230,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-015: planned
   TASK-016: done
   TASK-017: done
+  TASK-018: done
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

@@ -29,10 +29,14 @@ tasks:
     order: 4
     complexity: 1
     branch: "gse/sprint-03/fix/focus-ring"
+  - id: TASK-018
+    order: 5
+    complexity: 1
+    branch: "gse/sprint-03/feat/header-menu"
 
 budget:
-  total: 7                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
-  consumed: 5                             # sum of completed task complexity (TASK-005, TASK-016, TASK-017 done)
+  total: 8                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
+  consumed: 6                             # sum of completed task complexity (TASK-005, TASK-016..018 done)
   remaining: 2                            # total - consumed
 
 workflow:

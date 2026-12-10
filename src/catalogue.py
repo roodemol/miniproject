@@ -194,6 +194,25 @@ def figure_url(question_number: int) -> str | None:
     return _FIGURE_URLS[question_number]
 
 
+def answer_image_url(question_number: int, image: str | None) -> str | None:
+    """Return the serving URL for one answer's picture (REQ-005, TASK-015).
+
+    The picture lives in the question's own folder; the URL is relative to the application
+    mount (:data:`AREA_URL_PREFIX`). Returns ``None`` when the answer has no picture or when
+    the referenced file is missing on disk.
+
+    :param question_number: the question number (``qn``).
+    :param image: the catalogue answer's ``image`` file name (e.g. ``a.png``), or ``None``.
+    :returns: a URL such as ``/area/amateurfunk/questions/q065/a.png``, or ``None``.
+    """
+    if not image:
+        return None
+    candidate = QUESTION_DIR / f"q{question_number:03d}" / image
+    if not candidate.exists():
+        return None
+    return f"{AREA_URL_PREFIX}/q{question_number:03d}/{image}"
+
+
 def questions_for(level: str, question_type: str, categories: list[str] | None = None) -> list[dict]:
     """Return a level's questions of one type, in catalogue order (the domain rule, S2-008).
 

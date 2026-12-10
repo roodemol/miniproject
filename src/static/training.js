@@ -192,7 +192,17 @@
 
       var span = document.createElement("span");
       span.className = "answer-text";
-      span.textContent = pick(answer.text_fr, answer.text_de);
+      if (answer.image_url) {
+        // Picture answer (REQ-005, TASK-015): show the image with a lettered alternative text
+        // ("Antwort A".."D"), so a screen reader announces it.
+        var image = document.createElement("img");
+        image.className = "answer-figure";
+        image.src = answer.image_url;
+        image.alt = labels.answer_word + " " + String.fromCharCode(65 + i);
+        span.appendChild(image);
+      } else {
+        span.textContent = pick(answer.text_fr, answer.text_de);
+      }
 
       row.appendChild(input);
       row.appendChild(span);
@@ -249,10 +259,10 @@
       feedbackEl.textContent = "\u2705 " + labels.correct;
       feedbackEl.classList.add("is-correct");
     } else {
-      var correctText = pick(
-        question.answers[result.correctIndex].text_fr,
-        question.answers[result.correctIndex].text_de
-      );
+      var correct = question.answers[result.correctIndex];
+      var correctText = correct.image_url
+        ? labels.answer_word + " " + String.fromCharCode(65 + result.correctIndex)
+        : pick(correct.text_fr, correct.text_de);
       feedbackEl.textContent =
         "\u274C " + labels.wrong + " — " + labels.correct_answer + ": " + correctText;
       feedbackEl.classList.add("is-wrong");

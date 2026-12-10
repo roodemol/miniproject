@@ -67,6 +67,7 @@ TRAINING_LABELS = (
     "training.status_neutral",
     "training.status_correct",
     "training.status_wrong",
+    "training.answer_word",
 )
 
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible
@@ -217,10 +218,11 @@ async def questions_api(
 
 
 def _question_payload(question: dict) -> dict:
-    """Shape one catalogue question for the JSON questions API (REQ-005, DES-005, S2-003).
+    """Shape one catalogue question for the JSON questions API (REQ-005, DES-005, S2-003, TASK-015).
 
-    mcsa questions expose their ``answers`` (each with a ``correct`` flag); the match-text and
-    open-text questions expose their answer in ``solution`` instead.
+    mcsa questions expose their ``answers`` (each with a ``correct`` flag and, when the answer
+    is a picture rather than text, an ``image_url``); the match-text and open-text questions
+    expose their answer in ``solution`` instead.
     """
     payload = {
         "number": question["qn"],
@@ -231,6 +233,7 @@ def _question_payload(question: dict) -> dict:
             {
                 "text_fr": answer.get("fr"),
                 "text_de": answer.get("de"),
+                "image_url": catalogue.answer_image_url(question["qn"], answer.get("image")),
                 "correct": bool(answer.get("correct")),
             }
             for answer in question.get("answers", [])

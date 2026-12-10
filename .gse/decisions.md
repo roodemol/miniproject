@@ -473,3 +473,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-020 — Study modes delivered in phases: the mode screen activates Thementraining only (R3)
+
+- **Sprint:** 4
+- **Type:** scope
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:reqs
+- **Branch:** gse/sprint-04/integration
+- **Decision:** the study-mode selection screen (REQ-008) shows six tiles but activates only **Thementraining** in this increment; Zufällige Fragen, Wiederholung falscher Fragen and Einzelne Frage per Nummer are deferred (pool: TASK-023, TASK-013), and Prüfungssimulation and Merkblätter stay out of scope. Project card R3 is delivered in phases.
+- **Context:** the requirements quality pass (RVW-101, HIGH) flagged that the draft REQ-008 contradicts project card R3 (four in-scope modes) and the demo (step 5 runs "repeat wrong answers"). The user's explicit request was six tiles with the not-yet-implemented options greyed out and not selectable.
+- **Options considered:** (1) activate all four R3 modes this increment; (2) deliver R3 in phases, greyed tiles, recorded decision (chosen).
+- **Chosen:** Option 2.
+- **Excluded alternative:** activating all four modes now — excluded because the user deliberately scoped this increment to the mode screen plus the two question types, and the two remaining modes are already captured as pool tasks (TASK-013, TASK-023) for a later sprint (P8).
+- **Rationale:** honours the user's scope while keeping the card honest; greyed tiles keep the not-yet-built modes visible without implying they work.
+- **Consequence horizon:**
+  - **Now:** only Thementraining opens; five tiles are greyed and non-clickable.
+  - **3 months:** Zufällige Fragen and the R3 slices are implemented; the tiles light up without re-layout.
+  - **1 year:** exam simulation and fact sheets remain out of scope (project card "Out of scope"); the demo reaches its full six steps only after the remaining R3 modes ship.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [REQ-008]
+  - impacts: [TASK-022, TASK-023, TASK-013]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

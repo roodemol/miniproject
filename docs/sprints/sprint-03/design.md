@@ -65,7 +65,7 @@ Browser (HTML / CSS / small JS)
 WebApp (FastAPI)
    ├── PageRoutes          (Jinja2: home, licence levels, training, about)
    ├── CatalogueAPI        (GET /api/catalogue)
-   ├── QuestionsAPI        (GET /api/questions?level=<code>&type=<type>&category=<catid> — default type mcsa)
+   ├── QuestionsAPI        (GET /api/questions?level=<code>&type=<type>&category=<catid> — type default mcsa, category repeatable)
    ├── CategoriesAPI       (GET /api/categories?level=<code> — the level's topic categories)
    ├── CatalogueReader  ──▶ data/amateurfunk-ilr/ilr-questions.data.json
    ├── I18n             ──▶ src/i18n/fr.json, src/i18n/de.json
@@ -81,7 +81,7 @@ Component responsibilities:
 | WebApp | route requests, render pages, expose the API | CatalogueReader, I18n |
 | PageRoutes | render home / licence levels / training / about from templates + data | CatalogueReader, I18n |
 | CatalogueAPI | serve the catalogue counts as JSON | CatalogueReader |
-| QuestionsAPI | serve a level's mcsa questions as JSON for the client session | CatalogueReader |
+| QuestionsAPI | serve a level's questions of a type as JSON for the client session (mcsa answers may carry a picture instead of text) | CatalogueReader |
 | CatalogueReader | parse + validate the catalogue; derive counts; resolve figures | — (stable) |
 | I18n | load FR/DE resource files; lookup with fallback | — (stable) |
 
@@ -99,8 +99,11 @@ _Carried over sprint to sprint._
   - `counts() -> dict` — per-licence question counts, **derived** from each question's `L` map.
   - `figure_path(question_number: int) -> str | None` — on-disk path of a question's figure (implementation detail), or `None` when the question has no figure or the file is absent.
   - `figure_url(question_number: int) -> str | None` — the serving URL (`/area/amateurfunk/questions/qNNN/<file>`), or `None`.
-  - Errors: `CatalogueNotFound`, `CatalogueMalformed` (missing file, invalid JSON, schema violation, duplicate number).
-  - Invariants: every question in the file is loaded; question numbers are unique.
+  - `answer_image_url(question_number: int, image: str | None) -> str | None` — the serving URL of one answer's picture, or `None` when the answer has no picture, the file is missing, or `image` is not a plain file name (RVW-053).
+  - `questions_for(level: str, question_type: str, categories: list[str] | None = None) -> list[dict]` — a level's questions of one type, in catalogue order, optionally restricted to a set of `catid` values (REQ-006).
+  - `categories_for(level: str, question_type: str = "mcsa") -> list[dict]` — the level's topic categories that hold questions of that type, each with `catid`, `text_fr`, `text_de` and `count` (REQ-006).
+  - Errors: `CatalogueNotFound`, `CatalogueMalformed` (missing file, invalid JSON, schema violation including a question whose `cat` does not match its enclosing `catid` (RVW-045), duplicate number).
+  - Invariants: every question in the file is loaded; question numbers are unique; a question belongs to the category named by its `cat` field.
   - Side effects: none (read-only).
 - **Note (RVW-022, future):** the data directory is currently fixed to `amateurfunk-ilr`; multi-area support (DEC-003) is a later enhancement.
 
@@ -121,8 +124,8 @@ _Carried over sprint to sprint._
 - **Provider:** WebApp (PageRoutes / JSON API)
 - **Consumer:** the training page's client-side JavaScript
 - **Contract:**
-  - Input: query `level` (BASE / NOVICE / HAREC), an optional `type` (default `mcsa`) and an optional `category` (a catalogue `catid`, e.g. `1.1`); an unknown level/type is rejected with 404. When `category` is given, only that category's questions are returned (REQ-006).
-  - Output: JSON — the level's questions of the requested type, each with its number, type and FR/DE text, its figure URL when present (`figure_url`), and its answer model: `answers` (each with FR/DE text and a `correct` flag) for `mcsa`, or `solution` (FR/DE text) for `match-text` / `open-text` (S2-003).
+  - Input: query `level` (BASE / NOVICE / HAREC), an optional `type` (default `mcsa`) and an optional **repeatable** `category` (a catalogue `catid`, e.g. `?category=1.1&category=1.2`); an unknown level/type is rejected with 404, an unknown `category` simply yields an empty session. When one or more `category` values are given, the session is their union (REQ-006, RVW-049).
+  - Output: JSON — the level's questions of the requested type, each with its number, type and FR/DE text, its figure URL when present (`figure_url`), and its answer model: for `mcsa`, `answers` where each answer carries FR/DE text **or**, when it is a picture answer with empty text, an `image_url` (and always a `correct` flag); for `match-text` / `open-text`, a `solution` (FR/DE text) (S2-003, TASK-015, RVW-048).
   - Errors: 404 for an unknown level; the catalogue error types surface as 500 if the data is unreadable.
   - Invariants: only questions of the requested type (default `mcsa`); the `correct` flag is present; answers keep their catalogue order (the client shuffles). Additional types (match-text, open-text) reuse the same endpoint with their own `type` value — TST-019 stays valid.
   - Side effects: none (read-only).
@@ -174,8 +177,8 @@ _Carried over sprint to sprint._
 | `session_questions` | training page, client JS | in-page JavaScript: the level's mcsa questions, shuffled **once** at session start | the session order must be fixed once and stay stable | REQ-005 |
 | `session_index` | training page, client JS | in-page JavaScript: the current question index and the feedback state | the current question + its result drive what is displayed | REQ-005 |
 | `session_selection` | training page, client JS | in-page JavaScript: the answer the candidate selected and whether it has been submitted | the submit step reveals the feedback before the next question | REQ-005 |
-| `session_categories` | home→training flow, client JS | the chosen topic categories (from `GET /api/categories`), passed to the session | the session is built from the chosen categories | REQ-006 |
-| `session_statuses` | training page, client JS + sidebar | in-page JavaScript: per-question status (neutral / correct / wrong) | the sidebar colours must reflect each question's result | REQ-006 |
+| `session_categories` | home→training flow, client JS | the chosen topic categories, carried in the training-page URL (`?category=` repeated) and preserved by the language switch | the session is built from the chosen categories; an entry with no category is deliberately unrestricted | REQ-006 |
+| `session_statuses` | training page, client JS + sidebar | in-page JavaScript: per-question status (neutral / correct / wrong), persisted in `sessionStorage` together with the question order and the answer order so a reload keeps them | the sidebar colours and marks must reflect each question's result, and must survive a reload / language switch | REQ-006 |
 
 ## Technology Choices
 

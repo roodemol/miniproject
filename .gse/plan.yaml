@@ -94,7 +94,7 @@ coherence:
     - timestamp: "2026-12-10T19:10:00Z"
       trigger: user-request
       description: "Header menu on the left + language switch as a toggle → TASK-018 added (1 pt)"
-      budget_impact: "+1 pt (now 8/3, over budget; see RVW-051)"
+      budget_impact: "+1 pt (now 8/3, over budget; retrospective Gate DEC-018 — see RVW-051)"
     - timestamp: "2026-12-10T19:50:00Z"
       trigger: review
       description: "25 review findings (1 HIGH, 14 MEDIUM, 10 LOW) → fix inserted before deliver"
@@ -103,7 +103,7 @@ coherence:
     - budget_pressure   # accepted over budget (8/3; DEC-016 gated 5/3, later additions see RVW-051)
 
 risks:
-  - description: "Sprint 3 exceeds the advised 3-point budget (8 pts) — budget pressure, accepted at DEC-016 for 5/3; the TASK-016/017/018 additions (see RVW-051) were not separately gated"
+  - description: "Sprint 3 exceeds the advised 3-point budget (8 pts) — budget pressure; DEC-016 gated 5/3 and DEC-018 retrospectively gated the TASK-016/017/018 additions (RVW-051)"
     likelihood: medium
     mitigation: "Keep each task small and showable; the review flags the over-budget effect (RVW-051); return to the 3-point shape next sprint"
 

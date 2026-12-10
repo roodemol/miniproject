@@ -127,7 +127,7 @@ gse:
 - **Feature:** study-modes
 - **Status:** approved
 - **Since:** sprint 3
-- **Changed:** —
+- **Changed:** sprint 3 (post-review: AC3/AC4 clarified, AC5 multi-select added — RVW-055)
 - **Type:** functional
 - **Actor:** course participant (candidate)
 - **Capability:** start a topic-training session by choosing one or more topic categories within a licence level; every question of the session is listed in a sidebar as a numbered button showing its status — neutral (not answered), green (correct), red (wrong) and highlighted (the current question); clicking a button jumps to that question
@@ -136,8 +136,9 @@ gse:
 - **Acceptance Criteria:**
   1. Given a licence level, when I pick a topic category (e.g. 1.1), then a session is built from that category's questions (21 for BASE, 69 for NOVICE, 108 for HAREC).
   2. Given a session is running, when I look at the sidebar, then every question of the session appears as a numbered button.
-  3. Given I have answered a question, when I look at the sidebar, then its button is green when correct and red when wrong; the current question's button is highlighted.
-  4. Given the sidebar, when I click a question's button, then that question is displayed.
+  3. Given I have answered a question, when I look at the sidebar, then its button is green when correct and red when wrong, and it carries a visible ✓/✗ mark (never colour alone); the current question's button is highlighted.
+  4. Given the sidebar, when I click a question's button, then that question is displayed, and a question already answered shows its recorded result rather than a blank reset.
+  5. Given several topic categories are selected, when the session starts, then it contains the union of their questions, in catalogue order (RVW-055).
 - **Traces:** derives_from (TASK-005) | tested_by (TST-024, TST-025) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements

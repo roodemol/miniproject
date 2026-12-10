@@ -60,8 +60,8 @@ gse:
   1. `GET /api/questions?level=harec&type=mcsa`
   2. find a question whose answers have no text (e.g. number 65)
   3. inspect its answers
-- **Expected:** 200; for each answer with empty FR/DE text, the JSON carries that answer's picture URL so the page can render it; the `correct` flag is still present.
-- **Edge cases:** a question whose text answer also has a picture keeps the text as the primary label; the shuffle stays a client concern.
+- **Expected:** 200; each answer that has a picture carries its `image_url` so the page can render it (picture answers with empty FR/DE text rely on it); the `correct` flag is still present.
+- **Edge cases:** a question whose text answer also has a picture shows the text together with the picture (the text stays the primary label); the shuffle stays a client concern.
 - **Level:** integration
 
 ### TST-024 — The session model tracks each question's status and the current index

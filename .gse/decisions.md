@@ -421,3 +421,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-018 — Post-DEC-016 ad-hoc additions covered by one budget decision (8/3)
+
+- **Sprint:** 3
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-03/fix/rvw-037-061
+- **Decision:** accept, under a single retrospective budget decision, the three ad-hoc additions made after DEC-016 — TASK-016 +1, TASK-017 +1, TASK-018 +1 — taking sprint 3 to **8 points** against the 3-point cap (TASK-005 3 + TASK-015 2 + TASK-016/017/018 1 each).
+- **Context:** RVW-051 — after DEC-016 gated 5/3, three small user-requested tasks were added without a fresh budget Gate, and the plan ledger / risks / alerts still read 5/3.
+- **Options considered:** (1) defer the cosmetic TASK-018 to the pool; (2) accept all three additions and record one covering Gate decision (chosen).
+- **Chosen:** Option 2.
+- **Excluded alternative:** deferring TASK-018 — excluded because it is already produced and merged on the sprint line and its cost is 1 point, so deferring it now would cost more than it saves (P8).
+- **Rationale:** the additions are small, individually requested by the user, and already implemented; recording them keeps the sprint ledger honest and the over-budget state visible.
+- **Consequence horizon:**
+  - **Now:** sprint 3 stands at 8/3 (over cap), visible in the ledger and the health dashboard.
+  - **3 months:** a one-off increment; the sprint shape returns to the 3-point budget next sprint.
+  - **1 year:** the item to watch is the ad-hoc pattern, not the total; PLAN should gate additions earlier.
+- **Reversibility:** Low cost (defer TASK-018)
+- **Traces:**
+  - derives_from: [DEC-016]
+  - impacts: [TASK-016, TASK-017, TASK-018]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

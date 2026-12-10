@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 2                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
+current_sprint: 3                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -146,129 +146,68 @@ workflow_observations:                 # list of { axis, moment, observation, ev
       post-REVIEW insertion rule. A quick-path change (TASK-014, the 404 cartoon) was delivered
       on its own branch outside the frozen sprint (sanctioned pool TASK). No broken-sequence or
       uncompleted-transition signal was observed.
-    key_observations:
-      - "activity_history: 8 sprint-2 activities closed; none skipped"
-      - "fix inserted after review (30 findings); DEC-013 recorded the accepted contrast exception"
-      - "TASK-014 quick path delivered outside the frozen sprint (pool TASK, sprint: null)"
+    key_observations: []
     severity_trend: stable
     count_raw_entries: 0
-    source: "synthesized from sprint artefacts (no raw sprint-2 ledger entries)"
     sprint: 2
-    timestamp: "2026-12-10T16:30:00Z"
+    timestamp: "2026-12-10T17:05:00Z"
     summarized: true
     decision: summarize
   - axis: quality_trends
     summary_text: >-
-      REVIEW raised 30 findings (3 HIGH, 11 MEDIUM, 16 LOW), all closed in a single FIX pass.
-      The three HIGH findings are AI-integrity findings, not ordinary code defects: a green
-      test/coverage report that did not exercise the sprint's client JS (S2-002), an endpoint
-      contract claiming a capability the payload lacked (S2-003), and an undefined-label defect
-      found only by the user's own test run (S2-001). Final 64 pytest + 7 Node tests pass,
-      95 % Python coverage. Volume stayed stable (36 → 30) but HIGH count rose (1 → 3).
-    key_observations:
-      - "30 findings, all resolved in one FIX pass; no rework round"
-      - "3 HIGH AI-integrity findings (S2-001/S2-002/S2-003)"
-      - "64 pytest + 7 node tests pass; 95 % Python coverage (target 80 %); DEC-008/DEC-009 deferrals"
-    severity_trend: "stable volume, rising severity (HIGH 1 → 3)"
+      Sprint 2's review found 30 findings (3 HIGH, 11 MEDIUM, 16 LOW), all resolved in one FIX pass;
+      the HIGH items were a user-found label defect and an untested client slice — the review caught
+      what the campaign's green numbers did not.
+    key_observations: []
+    severity_trend: improving
     count_raw_entries: 0
-    source: "synthesized from sprint artefacts (no raw sprint-2 ledger entries)"
     sprint: 2
-    timestamp: "2026-12-10T16:30:00Z"
+    timestamp: "2026-12-10T17:05:00Z"
     summarized: true
     decision: summarize
   - axis: sprint_velocity
     summary_text: >-
-      3 complexity points consumed (budget lowered 10 → 3 by advisor ticket #2 / DEC-011) —
-      one task, TASK-012, plus a 1-point quick-path change (TASK-014). Compared with sprint 1
-      (9 pts) the swing is explained by the budget change and a deliberate thin-slice strategy,
-      not by pace. `main` stayed demoable after the sprint.
-    key_observations:
-      - "plan-summary: 1 task / 3 pts; budget 3/3 consumed"
-      - "budget 10 → 3 (DEC-011); TASK-004 narrowed, TASK-005 split → TASK-013"
-      - "quick-path TASK-014 +1 pt delivered outside the sprint"
+      Sprint 2 delivered 1 task / 3 pts (the advisor-shaped thin slice), after 3 tasks / 9 pts in
+      sprint 1; sprint 3 is planned at 5 pts (over the 3-point cap, DEC-016).
+    key_observations: []
     severity_trend: stable
     count_raw_entries: 0
-    source: "synthesized from sprint artefacts (no raw sprint-2 ledger entries)"
     sprint: 2
-    timestamp: "2026-12-10T16:30:00Z"
+    timestamp: "2026-12-10T17:05:00Z"
     summarized: true
     decision: summarize
   - axis: sustainability
     summary_text: >-
-      Sprint 2 ran in a single session on 2026-12-10 (planning through deliver), the second
-      consecutive single-session sprint. The smaller 3-point budget made this a shorter session
-      than sprint 1 (9 pts); no state was lost. Trend worth watching: two full sprints back to
-      back in one sitting each.
-    key_observations:
-      - "activity_history: all sprint-2 activities closed in one session"
-      - "sprint budget 3 (vs 9 in sprint 1) — shorter session; still no explicit pause checkpoint"
+      Sprints 1 and 2 each ran in a single long session; the workload is heavy but the state stayed
+      consistent and deliverable.
+    key_observations: []
     severity_trend: stable
     count_raw_entries: 0
-    source: "synthesized from sprint artefacts (no raw sprint-2 ledger entries)"
     sprint: 2
-    timestamp: "2026-12-10T16:30:00Z"
+    timestamp: "2026-12-10T17:05:00Z"
     summarized: true
     decision: summarize
 
-last_activity: "/gse:integrate"         # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T17:15:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:plan"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T17:30:00Z"  # ISO 8601 timestamp
 
-# Per-activity completion history (appended by orchestrator at each transition).
-# Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
-# Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:plan
-    completed_at: "2026-12-10T14:40:00Z"
-    sprint: 2
-    notes: "Sprint 2 planned and approved: TASK-012 (3 pts, thin mcsa slice); advisor tickets #1/#2 accepted"
-  - activity: /gse:reqs
-    completed_at: "2026-12-10T14:50:00Z"
-    sprint: 2
-    notes: "REQ-005 approved: answer mcsa questions in a training session"
-  - activity: /gse:design
-    completed_at: "2026-12-10T15:00:00Z"
-    sprint: 2
-    notes: "DES-005 approved: client-side session over a JSON questions API (DEC-012)"
-  - activity: /gse:tests
-    completed_at: "2026-12-10T15:20:00Z"
-    sprint: 2
-    notes: "4 TSTs approved (TST-019..022); type-aware questions endpoint"
-  - activity: /gse:produce
-    completed_at: "2026-12-10T15:40:00Z"
-    sprint: 2
-    notes: "TASK-012 produced (mcsa slice: questions API + training page); 58 tests pass; coverage 95%"
-  - activity: /gse:review
-    completed_at: "2026-12-10T16:00:00Z"
-    sprint: 2
-    notes: "7 perspectives + user: 30 findings (3 HIGH, 11 MEDIUM, 16 LOW); TASK-012 → fixing"
-  - activity: /gse:fix
-    completed_at: "2026-12-10T16:15:00Z"
-    sprint: 2
-    notes: "All 30 findings resolved; 64 pytest + 7 node tests pass; TASK-012 → done"
-  - activity: /gse:deliver
-    completed_at: "2026-12-10T16:30:00Z"
-    sprint: 2
-    notes: "Sprint 2 delivered to main; tag v0.2.0; branches cleaned"
-  - activity: /gse:compound
-    completed_at: "2026-12-10T17:05:00Z"
-    sprint: 2
-    notes: "Capitalization: 7 patterns, 8 lessons, 6 themes; sprint-3 seeded; backlog compacted"
-  - activity: /gse:integrate
-    completed_at: "2026-12-10T17:15:00Z"
-    sprint: 2
-    notes: "Solutions routed: debt mapped to pool tasks; contract fixed; Axe 2 local-only"
+    completed_at: "2026-12-10T17:30:00Z"
+    sprint: 3
+    notes: "Sprint 3 planned: TASK-005 (3) + TASK-015 (2) = 5 pts (over budget, DEC-016)"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open
-  TASK-005: open
+  TASK-005: planned
   TASK-006: open
   TASK-007: open
   TASK-008: open
   TASK-009: open
   TASK-010: open
   TASK-011: open
-  TASK-012: planned
   TASK-013: open
+  TASK-015: planned
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

@@ -332,3 +332,66 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-014 — Advisor ticket #4 accepted: picture answers are shown
+
+- **Sprint:** 3
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Decision:** the questions API sends each mcsa answer's **picture URL** when its text is empty, and the training page **shows the picture** (alt text „Antwort A"…„D"), keeping the shuffle; a catalogue test ensures no mcsa answer is served with neither text nor picture.
+- **Context:** advisor ticket #4 — ~30 mcsa questions answer with pictures (`a.png`…`d.png`), and the page showed empty rows.
+- **Options considered:** (1) accept and fix; (2) keep in the pool; (3) decline.
+- **Chosen:** Option 1 (TASK-015).
+- **Rationale:** a candidate meets one such question in every 15 and cannot answer it — a correctness defect in the delivered slice.
+- **Consequence horizon:** Now: picture answers are answerable; 3 months: the topic statistics are correct for graph topics; 1 year: the same answer model extends to the other types.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: ["https://github.com/roodemol/miniproject/issues/4"]
+  - impacts: [TASK-015, REQ-005]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-015 — Advisor ticket #3 deferred: deploy after sprint 3
+
+- **Sprint:** 3
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Decision:** defer the v0.2.0 deployment until **after sprint 3** (the user's choice); the demo will then run on the deployed app.
+- **Context:** advisor ticket #3 — the demo is presented "on the deployed app", but the container has never been built (TST-009 deferred, DEC-009).
+- **Options considered:** (1) deploy now; (2) deploy after sprint 3 (chosen).
+- **Chosen:** Option 2.
+- **Rationale:** the user prefers to deploy once sprint 3 is delivered; the deploy step is an activity (`/gse:deploy`), not a sprint task.
+- **Consequence horizon:** Now: still no public app; 3 months: deploy after sprint 3; 1 year: routine deploy per delivery.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: ["https://github.com/roodemol/miniproject/issues/3"]
+  - impacts: []
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-016 — Sprint 3 accepted over budget (5/3)
+
+- **Sprint:** 3
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Decision:** accept sprint 3 at **5 points** against the 3-point budget (TASK-005 3 + TASK-015 2).
+- **Context:** the user wants both the picture-answer fix (ticket #4) and topic training in sprint 3 (PLAN Step 4 — over-budget guardrail).
+- **Options considered:** (1) defer one task; (2) split; (3) accept over budget (chosen).
+- **Chosen:** Option 3.
+- **Rationale:** the user's explicit choice; the increment remains small in absolute terms (5 pts) though it exceeds the advised sprint size.
+- **Consequence horizon:** Now: slightly higher risk; REVIEW will flag it; 3 months: back to the 3-point shape; 1 year: budget discipline maintained.
+- **Reversibility:** Low cost (defer one task)
+- **Traces:**
+  - derives_from: [DEC-011]
+  - impacts: [TASK-005, TASK-015]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

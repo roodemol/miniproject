@@ -135,8 +135,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:compound"         # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T14:15:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:integrate"        # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T14:25:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -190,6 +190,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T14:15:00Z"
     sprint: 1
     notes: "Capitalization: 6 patterns, 6 lessons, 6 themes; sprint-2 seeded; backlog compacted"
+  - activity: /gse:integrate
+    completed_at: "2026-12-10T14:25:00Z"
+    sprint: 1
+    notes: "4 technical-debt tasks added to the pool (TASK-008..011); Axe 2 local-only; sprint 1 cycle complete"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change

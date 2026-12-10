@@ -137,3 +137,99 @@ items:
     github_issue: null
     created: "2026-12-10T11:50:00Z"
     updated: "2026-12-10T11:50:00Z"
+
+  - id: TASK-008
+    title: "Parameterise the catalogue reader for additional exam areas"
+    description: >-
+      Make the reader accept a data root / exam area instead of the fixed amateurfunk-ilr
+      path, so DEC-003's multi-area evolution can reuse one code path (compound Axe 1 debt).
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: null
+    traces:
+      implements: []
+      derives_from: [DEC-003]
+    acceptance_criteria: "The reader resolves its catalogue and figures from an injectable data root; the amateur-radio area still works unchanged."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: compound
+    origin_ref: compound.md
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T14:20:00Z"
+    updated: "2026-12-10T14:20:00Z"
+
+  - id: TASK-009
+    title: "Execute the container test on a Docker-capable host"
+    description: >-
+      Run TST-009 (REQ-102): build the root Dockerfile (ARM64), start it, confirm port 8000
+      and the memory footprint — deferred in sprint 1 for lack of Docker (DEC-009).
+    artefact_type: test
+    sprint: null
+    priority: should
+    complexity: null
+    traces:
+      implements: [REQ-102]
+      derives_from: [DEC-009]
+    acceptance_criteria: "The image builds, serves 200 on port 8000, and stays within 512 MB on ARM64."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: compound
+    origin_ref: compound.md
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T14:20:00Z"
+    updated: "2026-12-10T14:20:00Z"
+
+  - id: TASK-010
+    title: "Add the E2E browser layer for the study flow"
+    description: >-
+      Add Playwright-based end-to-end tests once the study flow (R3) exists; sprint 1 delivered
+      the acceptance criteria at the integration level only (DEC-008).
+    artefact_type: test
+    sprint: null
+    priority: should
+    complexity: null
+    traces:
+      implements: []
+      derives_from: [DEC-008]
+    acceptance_criteria: "A browser test covers home → licence level → training → About and the FR/DE switch, with a screenshot as evidence."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: compound
+    origin_ref: compound.md
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T14:20:00Z"
+    updated: "2026-12-10T14:20:00Z"
+
+  - id: TASK-011
+    title: "Lock the runtime dependencies for reproducible builds"
+    description: >-
+      Runtime dependencies are exact-pinned in requirements.txt; add a lock/constraints file so a
+      fresh container build is bit-reproducible (compound Axe 1 debt).
+    artefact_type: config
+    sprint: null
+    priority: could
+    complexity: null
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "A lock/constraints file pins the full transitive dependency set; the container build uses it."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: compound
+    origin_ref: compound.md
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T14:20:00Z"
+    updated: "2026-12-10T14:20:00Z"

@@ -24,8 +24,8 @@ tasks:
 
 budget:
   total: 6                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
-  consumed: 3                             # sum of completed task complexity (TASK-004 produced)
-  remaining: 3                            # total - consumed
+  consumed: 6                             # sum of completed task complexity (TASK-004 + TASK-022 produced)
+  remaining: 0                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -51,12 +51,15 @@ workflow:
     - activity: tests
       completed_at: "2026-12-10T22:22:48Z"
       notes: "Test strategy updated: TST-028..037 (REQ-006/007/008 + REQ-103 policy); API shapes unchanged"
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-10T22:55:00Z"
+      notes: "TASK-004 (match-text/open-text, TCP-009) + TASK-022 (mode screen, TCP-010); 113 pytest + 26 node green; both TASKs → review"
+  active: review
+  pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T22:22:48Z"
+  last_evaluated: "2026-12-10T22:55:00Z"
   scope_changes: []
   alerts:
     - budget_pressure   # 6/3, accepted by the user (DEC-019)
@@ -67,4 +70,4 @@ risks:
     mitigation: "Keep each task showable; the review flags the over-budget effect; return to the 3-point shape in the next sprint"
 
 created: "2026-12-10T21:50:38Z"           # ISO 8601
-updated: "2026-12-10T22:22:48Z"           # ISO 8601
+updated: "2026-12-10T22:55:00Z"           # ISO 8601

@@ -332,16 +332,16 @@ items:
       After choosing a licence level the candidate reaches a mode-selection screen with six tiles;
       Thementraining opens the existing topic-training session; the tiles for modes not yet built are
       greyed out and do nothing when clicked.
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: null
-    git: {branch: "gse/sprint-04/feat/mode-selection", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    git: {branch: "gse/sprint-04/feat/mode-selection", branch_status: active, worktree: null, worktree_status: null, last_commit: "10fe1f8", uncommitted_changes: 0}
     github_issue: null
     created: "2026-12-10T21:10:00Z"
-    updated: "2026-12-10T21:50:38Z"
+    updated: "2026-12-10T22:50:00Z"
 
   - id: TASK-023
     title: "Random-questions mode with a chosen question count"

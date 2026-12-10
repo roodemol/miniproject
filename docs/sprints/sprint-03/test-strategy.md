@@ -7,7 +7,7 @@ gse:
     derives_from: []
     implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-101, REQ-102, REQ-103]
     decided_by: [DEC-003, DEC-004, DEC-007, DEC-012, DEC-017]
-  status: draft
+  status: approved
   carried_from: 2
   created: "2026-12-10"
   updated: "2026-12-10"

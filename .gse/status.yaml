@@ -188,8 +188,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:preview"          # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T18:20:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:tests"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T18:30:00Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:plan
@@ -212,6 +212,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T18:15:00Z"
     sprint: 3
     notes: "TASK-016 (About version + founder line) fixed on branch (done)"
+  - activity: /gse:tests
+    completed_at: "2026-12-10T18:30:00Z"
+    sprint: 3
+    notes: "Test strategy approved: TST-023..027"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open

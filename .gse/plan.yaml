@@ -1,0 +1,74 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+# Target: .gse/plan.yaml
+# This is the AUTHORITATIVE schema — plan.md and spec reference this template.
+
+version: 1
+id: "PLN-001"                             # PLN-NNN — artefact ID for traceability
+sprint: 1                                 # Sprint number (integer, 1+)
+mode: full                                # full | lightweight (micro has no plan.yaml)
+status: active                            # active | completed | abandoned (draft = awaiting approval)
+goal: >-                                  # Short sprint goal (user-provided)
+  A running app shell: choose an exam area, reach Training and About,
+  with the ILR question catalogue loaded.
+
+tasks:
+  - id: TASK-001
+    order: 1
+    complexity: 3
+    branch: "gse/sprint-01/chore/app-scaffold"
+  - id: TASK-002
+    order: 2
+    complexity: 3
+    branch: "gse/sprint-01/chore/import-catalogue"
+  - id: TASK-003
+    order: 3
+    complexity: 3
+    branch: "gse/sprint-01/feat/platform-selection"
+
+budget:
+  total: 9                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 10)
+  consumed: 0                             # sum of completed task complexity
+  remaining: 9                            # total - consumed
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - activity: collect
+      completed_at: "2026-12-10T09:44:17Z"
+      notes: "Adopt-mode initial inventory of existing project artefacts"
+    - activity: assess
+      completed_at: "2026-12-10T09:44:17Z"
+      notes: "Gap analysis: 6 goals uncovered; 6 candidate TASKs seeded in pool"
+    - activity: plan
+      completed_at: "2026-12-10T09:45:00Z"
+      notes: "Sprint 1 planned: TASK-001, TASK-002, TASK-003 (7 pts)"
+    - activity: reqs
+      completed_at: "2026-12-10T09:50:00Z"
+      notes: "6 REQs approved for sprint 1 (REQ-001..004, REQ-101, REQ-102)"
+    - activity: design
+      completed_at: "2026-12-10T10:00:00Z"
+      notes: "Design approved: 4 DES decisions, 5 DECs (incl. OQ-001/002 resolutions)"
+    - activity: preview
+      completed_at: "2026-12-10T10:15:00Z"
+      notes: "Runnable scaffold approved after one adjustment round (DEC-006); all pages 200, 3 tests pass"
+    - activity: tests
+      completed_at: "2026-12-10T10:30:00Z"
+      notes: "Test strategy approved: 17 TSTs (unit/integration/e2e/policy); atdd recommended"
+  active: produce
+  pending: [review, deliver]
+  skipped: []
+
+coherence:
+  last_evaluated: "2026-12-10T10:30:00Z"
+  scope_changes:
+    - timestamp: "2026-12-10T10:30:00Z"
+      trigger: preview-feedback
+      description: "DEC-007 per-question folders: TASK-002 grown 1 -> 3 pts; sprint budget 7 -> 9"
+      budget_impact: "+2 pts"
+  alerts: []
+
+risks: []
+
+created: "2026-12-10T09:45:00Z"           # ISO 8601
+updated: "2026-12-10T10:30:00Z"           # ISO 8601

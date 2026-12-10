@@ -1,0 +1,71 @@
+/* Exam Navigator — baseline styles (DEC-001, DEC-004, DEC-006).
+   Accent colour #6599cd as the page background; a white content card sits on top. */
+:root {
+  --accent: #6599cd;          /* brand accent — page background, borders, highlights */
+  --accent-ink: #2f5e91;      /* darker shade — text/links on white (~6.7:1, DEC-002) */
+  --ink: #1c1c1c;
+  --muted: #6b6b6b;
+  --line: #e2e2e2;
+  --surface: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--accent);
+  line-height: 1.5;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.25rem;
+  background: var(--surface);
+}
+
+.site-header .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.site-header .brand-logo { height: 34px; width: auto; }
+.site-header .brand-name { font-weight: 700; color: var(--accent-ink); }
+.site-header nav { display: flex; align-items: center; }
+.site-header nav a { margin-left: 1rem; color: var(--ink); text-decoration: none; }
+.site-header nav a:hover { color: var(--accent-ink); }
+
+.lang-switch { margin-left: 1rem; }
+.lang-switch a { margin-left: 0.15rem; color: var(--muted); padding: 0 0.15rem; }
+.lang-switch a.active { color: var(--accent-ink); font-weight: 700; }
+
+.site-main {
+  max-width: 720px;
+  margin: 1.5rem auto;
+  padding: 1.5rem 1.5rem;
+  background: var(--surface);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.muted { color: var(--muted); }
+
+.area-list { list-style: none; padding: 0; }
+.area { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
+.area.enabled { border-left: 4px solid var(--accent); background: #f7fafd; }
+.area.enabled a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+.area.disabled { color: var(--muted); cursor: not-allowed; background: #fafafa; }
+.area .soon { font-size: 0.8rem; }
+
+.about-intro { display: flex; gap: 1rem; align-items: flex-start; margin: 1rem 0; }
+.about-intro .about-logo { height: 120px; width: auto; flex: 0 0 auto; }
+
+.sidebar-preview { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+.q-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  font-size: 0.85rem;
+}
+.q-btn.current { border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

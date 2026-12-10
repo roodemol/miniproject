@@ -1,0 +1,15 @@
+{
+  "app.name": "Exam Navigator",
+  "nav.home": "Accueil",
+  "home.title": "Choisissez un domaine d'examen",
+  "home.subtitle": "Preparez votre examen",
+  "area.soon": "Bientot disponible",
+  "about.title": "A propos",
+  "about.version": "Version",
+  "about.author": "Auteur",
+  "about.intro": "Exam Navigator est une plateforme d'apprentissage multilingue pour la preparation aux examens. La premiere matiere est la radio amateur luxembourgeoise (BASE, NOVICE, HAREC).",
+  "about.founder": "Developpe initialement pour le RL - Reseau Luxembourgeois.",
+  "training.title": "Entrainement",
+  "training.sidebar": "Apercu des questions",
+  "level": "Niveau"
+}

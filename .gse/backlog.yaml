@@ -1,0 +1,209 @@
+# GSE-One Unified Backlog
+# Single source of truth for all work items (TASK).
+# Items are either in the pool (sprint: null) or assigned to a sprint.
+# Git state is tracked per-TASK — no separate worktree tracking file.
+
+items:
+  - id: TASK-001
+    title: "Scaffold the Exam Navigator application"
+    description: >-
+      Set up the FastAPI + Jinja2 web application skeleton and the canonical directory
+      structure (src/, tests/, docs/, data/), the root Dockerfile (port 8000, ARM64),
+      and the FR/DE internationalisation resource files kept separate from application logic.
+    artefact_type: config
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: >-
+      App starts locally and serves a placeholder page; pytest collects from tests/;
+      Dockerfile builds; FR and DE resource files exist.
+    status: in-progress
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: assess
+    origin_ref: GAP-01
+    git:
+      branch: "gse/sprint-01/chore/app-scaffold"
+      branch_status: active
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T09:45:00Z"
+
+  - id: TASK-002
+    title: "Import the ILR catalogue and adopt per-question folders"
+    description: >-
+      Bring data/amateurfunk-ilr/ under version control, restructure each question's materials
+      into its own folder data/amateurfunk-ilr/questions/qNNN/, rewrite the image references in
+      ilr-questions.data.json accordingly, and add a data loader that reads the catalogue and
+      resolves figure paths from the question folder (DEC-007).
+    artefact_type: import
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: >-
+      Catalogue loads and validates its structure (every question has a number, a topic
+      category and a licence level); per-level counts are derived from the data (currently
+      509 / 235 / 77); every question has a folder questions/qNNN/ and every referenced figure
+      exists in that folder; figure lookup by question number resolves to the correct file.
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: assess
+    origin_ref: GAP-02
+    git:
+      branch: "gse/sprint-01/chore/import-catalogue"
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T09:45:00Z"
+
+  - id: TASK-003
+    title: "R1 — Platform, exam selection and About"
+    description: >-
+      Home screen listing exam areas (amateur radio enabled; inland waterway and driving
+      theory greyed out and not clickable), licence-level selection (BASE 77 / NOVICE 235 /
+      HAREC 509), navigation to Training and About, and an About page showing app name and
+      version, EUPL v1.2, © ILR, and the repository link.
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: >-
+      HAREC → 509 questions available, NOVICE → 235, BASE → 77; clicking the greyed-out
+      area does nothing; About shows name, version and licences.
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: assess
+    origin_ref: GAP-03
+    git:
+      branch: "gse/sprint-01/feat/platform-selection"
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T09:45:00Z"
+
+  - id: TASK-004
+    title: "R2 — Three question types"
+    description: >-
+      Type 1a mcsa (exactly one correct answer, shuffled answers, immediate feedback),
+      Type 2 match-text (normalised case/spaces comparison to the solution), Type 3 open-text
+      (free answer then self-assessment correct/partial/wrong; no AI scoring).
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: null
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: >-
+      mcsa question shows four shuffled answers with one correct; match-text "LX1RTGY" accepts
+      the normalised form; open-text offers correct/partial/wrong self-assessment.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: assess
+    origin_ref: GAP-04
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T09:44:17Z"
+
+  - id: TASK-005
+    title: "R3 — Four study modes with question sidebar"
+    description: >-
+      Topic training (pick categories), random questions, repeat wrong answers, and single
+      question by number. A sidebar lists every session question as a numbered button
+      (neutral / green / red / highlighted current), and clicking jumps to that question.
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: null
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: >-
+      Topic training on category 1.1 yields 21 (BASE) / 69 (NOVICE) / 108 (HAREC) questions;
+      after 3 wrong answers "repeat wrong answers" builds a 3-question session; sidebar colours
+      reflect status and navigation works.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: assess
+    origin_ref: GAP-05
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T09:44:17Z"
+
+  - id: TASK-006
+    title: "R4 — Progress persistence and multilingual UI"
+    description: >-
+      Persist per-question and per-subject progress (answered, correct, last timestamp) in the
+      browser (localStorage), scoped per exam area. Language switch FR ↔ DE at runtime without
+      reload for UI texts, questions, answers and solutions, falling back to the area's first
+      language when a text is missing.
+    artefact_type: code
+    sprint: null
+    priority: must
+    complexity: null
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: >-
+      Answering 2 questions (1 correct, 1 wrong) and reloading shows 2 answered, 1 correct (50%);
+      switching to DE mid-question changes the question text in place.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: assess
+    origin_ref: GAP-06
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T09:44:17Z"

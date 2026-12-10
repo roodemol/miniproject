@@ -1,0 +1,15 @@
+{
+  "app.name": "Exam Navigator",
+  "nav.home": "Startseite",
+  "home.title": "Waehlen Sie einen Pruefungsbereich",
+  "home.subtitle": "Bereiten Sie Ihre Pruefung vor",
+  "area.soon": "Demnächst verfuegbar",
+  "about.title": "Ueber",
+  "about.version": "Version",
+  "about.author": "Autor",
+  "about.intro": "Exam Navigator ist eine mehrsprachige Lernplattform zur Pruefungsvorbereitung. Das erste Thema ist der luxemburgische Amateurfunk (BASE, NOVICE, HAREC).",
+  "about.founder": "Ursprünglich entwickelt für den RL – Réseau Luxembourgeois.",
+  "training.title": "Training",
+  "training.sidebar": "Fragenuebersicht",
+  "level": "Stufe"
+}

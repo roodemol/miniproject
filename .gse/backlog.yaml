@@ -5,15 +5,15 @@
 
 items:
   - id: TASK-004
-    title: "R2 — Three question types"
+    title: "R2 — match-text and open-text question types"
     description: >-
-      Type 1a mcsa (exactly one correct answer, shuffled answers, immediate feedback),
-      Type 2 match-text (normalised case/spaces comparison to the solution), Type 3 open-text
-      (free answer then self-assessment correct/partial/wrong; no AI scoring).
+      Type 2 match-text (normalised case/spaces comparison to the solution) and Type 3 open-text
+      (free answer then self-assessment correct/partial/wrong; no AI scoring). The mcsa type (Type 1a)
+      is delivered by the sprint-2 slice TASK-012.
     artefact_type: code
     sprint: null
     priority: must
-    complexity: null
+    complexity: 3
     traces:
       implements: []
       derives_from: []
@@ -38,15 +38,15 @@ items:
     updated: "2026-12-10T09:44:17Z"
 
   - id: TASK-005
-    title: "R3 — Four study modes with question sidebar"
+    title: "R3 — Topic training with the question sidebar"
     description: >-
-      Topic training (pick categories), random questions, repeat wrong answers, and single
-      question by number. A sidebar lists every session question as a numbered button
-      (neutral / green / red / highlighted current), and clicking jumps to that question.
+      Topic training (pick categories) with a sidebar that lists every session question as a numbered
+      button (neutral / green / red / highlighted current); clicking jumps to that question. The
+      repeat-wrong-answers and single-question-by-number modes are split out to TASK-013.
     artefact_type: code
     sprint: null
     priority: must
-    complexity: null
+    complexity: 3
     traces:
       implements: []
       derives_from: []
@@ -81,7 +81,7 @@ items:
     artefact_type: code
     sprint: null
     priority: must
-    complexity: null
+    complexity: 3
     traces:
       implements: []
       derives_from: []
@@ -115,7 +115,7 @@ items:
     artefact_type: doc
     sprint: null
     priority: should
-    complexity: null
+    complexity: 1
     traces:
       implements: []
       derives_from: []
@@ -146,7 +146,7 @@ items:
     artefact_type: code
     sprint: null
     priority: could
-    complexity: null
+    complexity: 3
     traces:
       implements: []
       derives_from: [DEC-003]
@@ -170,7 +170,7 @@ items:
     artefact_type: test
     sprint: null
     priority: should
-    complexity: null
+    complexity: 1
     traces:
       implements: [REQ-102]
       derives_from: [DEC-009]
@@ -194,7 +194,7 @@ items:
     artefact_type: test
     sprint: null
     priority: should
-    complexity: null
+    complexity: 2
     traces:
       implements: []
       derives_from: [DEC-008]
@@ -218,7 +218,7 @@ items:
     artefact_type: config
     sprint: null
     priority: could
-    complexity: null
+    complexity: 1
     traces:
       implements: []
       derives_from: []
@@ -233,3 +233,56 @@ items:
     github_issue: null
     created: "2026-12-10T14:20:00Z"
     updated: "2026-12-10T14:20:00Z"
+
+  - id: TASK-012
+    title: "R2 (slice) — answer mcsa questions in random mode with immediate feedback"
+    description: >-
+      Thinnest end-to-end slice (advisor ticket #1): within one licence level, serve the mcsa questions
+      one after another in random order, with shuffled answers and immediate correct/incorrect feedback.
+      88 % of the catalogue is mcsa.
+    artefact_type: code
+    sprint: 2
+    priority: must
+    complexity: 3
+    traces:
+      implements: [REQ-002]
+      derives_from: []
+    acceptance_criteria: >-
+      In a chosen level, the app serves mcsa questions in random order with shuffled answers and shows
+      correct/incorrect immediately on answering.
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: advisor
+    origin_ref: "https://github.com/roodemol/miniproject/issues/1"
+    git: {branch: "gse/sprint-02/feat/mcsa-random", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: 1
+    created: "2026-12-10T14:30:00Z"
+    updated: "2026-12-10T14:30:00Z"
+
+  - id: TASK-013
+    title: "R3 (slice) — repeat wrong answers and single-question-by-number"
+    description: >-
+      The two remaining R3 study modes, split out of TASK-005 (advisor ticket #2 sizing): repeat the
+      questions the candidate answered wrongly, and open a single question by its number.
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-002]
+      derives_from: []
+    acceptance_criteria: >-
+      After a session with 3 wrong answers, "repeat wrong answers" builds a 3-question session; a single
+      question can be opened by number.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: TASK-005
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T14:30:00Z"
+    updated: "2026-12-10T14:30:00Z"

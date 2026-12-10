@@ -231,3 +231,51 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-010 — Advisor ticket #1 accepted: thinnest end-to-end slice is sprint 2
+
+- **Sprint:** 2
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Decision:** Sprint 2 delivers the thinnest end-to-end slice: answer **mcsa** questions within one licence level, in random order, shuffled answers, immediate correct/incorrect feedback (TASK-012). The match-text / open-text types (TASK-004 narrowed) and the remaining study modes (TASK-005 narrowed + TASK-013 split) follow as later slices.
+- **Context:** Advisor ticket #1 observed that after sprint 1 a visitor could pick a level and then do nothing — no route serves a question, so the demo needs a candidate who answers.
+- **Options considered:** (1) accept the thin slice; (2) keep the original larger R2+R3 scope; (3) discuss.
+- **Chosen:** Option 1.
+- **Rationale:** makes `main` demoable (a candidate answers a question); mcsa is 88 % of the catalogue; small sprints keep each deliverable showable.
+- **Consequence horizon:**
+  - **Now:** one answerable question flow; the other types/modes remain in the pool.
+  - **3 months:** the remaining slices land one by one, each demoable.
+  - **1 year:** the full four-mode trainer, built from small verified slices.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: ["https://github.com/roodemol/miniproject/issues/1"]
+  - impacts: [TASK-012, TASK-004, TASK-005, TASK-013]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-011 — Advisor ticket #2 accepted: sprint budget 3, pool tasks sized
+
+- **Sprint:** 2
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Decision:** the sprint budget is lowered from 10 to **3** complexity points (the course sprint size); every pool task is sized and any task above 3 points is split into showable slices (TASK-004 narrowed; TASK-005 split → TASK-013).
+- **Context:** Advisor ticket #2 — sprint 1 consumed 9 points in one sitting; the four open tasks had `complexity: null`; each of TASK-004/005/006 covered a whole requirement.
+- **Options considered:** (1) lower the budget and split; (2) keep 10; (3) discuss.
+- **Chosen:** Option 1.
+- **Rationale:** 3-point sprints deliver about three times more often, each with something showable, and keep `main` demoable; a late task then costs one small sprint instead of the whole increment.
+- **Consequence horizon:**
+  - **Now:** budget 3; sized pool; the thin slice fits exactly.
+  - **3 months:** a steady cadence of small, verifiable deliveries.
+  - **1 year:** the whole trainer built from small, always-demoable increments.
+- **Reversibility:** Low cost (a config value)
+- **Traces:**
+  - derives_from: ["https://github.com/roodemol/miniproject/issues/2"]
+  - impacts: [TASK-004, TASK-005, TASK-006, TASK-013]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

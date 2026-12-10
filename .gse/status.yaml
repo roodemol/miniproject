@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 1                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
+current_sprint: 2                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -135,76 +135,29 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:integrate"        # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T14:25:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:plan"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T14:40:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:plan
-    completed_at: "2026-12-10T09:45:00Z"
-    sprint: 1
-    notes: "Sprint 1 planned and approved: TASK-001, TASK-002, TASK-003 (7 pts)"
-  - activity: /gse:reqs
-    completed_at: "2026-12-10T09:50:00Z"
-    sprint: 1
-    notes: "6 REQs approved (REQ-001..004, REQ-101, REQ-102)"
-  - activity: /gse:design
-    completed_at: "2026-12-10T10:00:00Z"
-    sprint: 1
-    notes: "Design approved; OQ-001/OQ-002 resolved; DEC-001..005 recorded"
-  - activity: /gse:preview
-    completed_at: "2026-12-10T10:15:00Z"
-    sprint: 1
-    notes: "Runnable scaffold approved after 1 feedback round (DEC-006)"
-  - activity: /gse:tests
-    completed_at: "2026-12-10T10:30:00Z"
-    sprint: 1
-    notes: "Test strategy approved: 17 TSTs; DEC-007 (per-question folders) from test review"
-  - activity: /gse:produce
-    completed_at: "2026-12-10T11:45:00Z"
-    sprint: 1
-    notes: "TASK-001 produced (scaffold finalised); 12 tests pass; evidence TCP-001"
-  - activity: /gse:produce
-    completed_at: "2026-12-10T12:05:00Z"
-    sprint: 1
-    notes: "TASK-002 produced (catalogue imported; per-question folders; reader); 23 tests pass; evidence TCP-002"
-  - activity: /gse:produce
-    completed_at: "2026-12-10T12:25:00Z"
-    sprint: 1
-    notes: "TASK-003 produced (R1 pages; ATDD, 7 acceptance tests first); 30 tests pass; evidence TCP-003"
-  - activity: /gse:review
-    completed_at: "2026-12-10T13:05:00Z"
-    sprint: 1
-    notes: "7 perspectives: 34 findings (1 HIGH, 11 MEDIUM, 22 LOW); tasks moved to fixing"
-  - activity: /gse:fix
-    completed_at: "2026-12-10T13:40:00Z"
-    sprint: 1
-    notes: "All findings fixed (36 total); 51 tests pass; coverage 96%; 3 tasks → done"
-  - activity: /gse:deliver
-    completed_at: "2026-12-10T14:00:00Z"
-    sprint: 1
-    notes: "Sprint 1 delivered to main; tag v0.1.0; branches cleaned"
-  - activity: /gse:compound
-    completed_at: "2026-12-10T14:15:00Z"
-    sprint: 1
-    notes: "Capitalization: 6 patterns, 6 lessons, 6 themes; sprint-2 seeded; backlog compacted"
-  - activity: /gse:integrate
-    completed_at: "2026-12-10T14:25:00Z"
-    sprint: 1
-    notes: "4 technical-debt tasks added to the pool (TASK-008..011); Axe 2 local-only; sprint 1 cycle complete"
-
-# Stale sprint detection (complexity/session-based, not calendar-based)
+    completed_at: "2026-12-10T14:40:00Z"
+    sprint: 2
+    notes: "Sprint 2 planned and approved: TASK-012 (3 pts, thin mcsa slice); advisor tickets #1/#2 accepted"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
-  TASK-001: review
-  TASK-002: review
-  TASK-003: review
   TASK-004: open
   TASK-005: open
   TASK-006: open
   TASK-007: open
+  TASK-008: open
+  TASK-009: open
+  TASK-010: open
+  TASK-011: open
+  TASK-012: planned
+  TASK-013: open
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

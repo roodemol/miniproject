@@ -41,7 +41,7 @@ guardrails:
 
 # --- Section 6: Complexity ---
 complexity:
-  budget_per_sprint: 10                # Directional tool, not precise constraint.
+  budget_per_sprint: 3                 # Directional tool, not precise constraint (advisor #2: course sprint = 3 pts).
                                        # One point measures coupled effort + complexity for
                                        # the AI + user pair (code added + AI generation +
                                        # human review). Indicative anchor: 1 pt ≈ 1

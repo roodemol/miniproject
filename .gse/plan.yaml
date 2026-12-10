@@ -55,20 +55,30 @@ workflow:
     - activity: tests
       completed_at: "2026-12-10T10:30:00Z"
       notes: "Test strategy approved: 17 TSTs (unit/integration/e2e/policy); atdd recommended"
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-10T12:25:00Z"
+      notes: "TASK-001/002/003 produced and merged to integration; 30 tests pass"
+    - activity: review
+      completed_at: "2026-12-10T13:05:00Z"
+      notes: "7 perspectives; 34 findings (1 HIGH, 11 MEDIUM, 22 LOW) → fix required"
+  active: fix
+  pending: [fix, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T10:30:00Z"
+  last_evaluated: "2026-12-10T13:05:00Z"
   scope_changes:
     - timestamp: "2026-12-10T10:30:00Z"
       trigger: preview-feedback
       description: "DEC-007 per-question folders: TASK-002 grown 1 -> 3 pts; sprint budget 7 -> 9"
       budget_impact: "+2 pts"
+    - timestamp: "2026-12-10T13:05:00Z"
+      trigger: review
+      description: "34 review findings (1 HIGH, 11 MEDIUM, 22 LOW) → fix inserted before deliver"
+      budget_impact: "0 pts (correction pass)"
   alerts: []
 
 risks: []
 
 created: "2026-12-10T09:45:00Z"           # ISO 8601
-updated: "2026-12-10T12:20:00Z"           # ISO 8601
+updated: "2026-12-10T13:05:00Z"           # ISO 8601

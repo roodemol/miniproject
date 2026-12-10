@@ -46,5 +46,6 @@
   "topics.start": "Démarrer l'exercice",
   "topics.all": "Tous les thèmes",
   "topics.empty": "Aucun thème disponible.",
-"nav.menu": "Menu principal"
+  "nav.menu": "Menu principal",
+  "training.answer_word": "Réponse"
 }

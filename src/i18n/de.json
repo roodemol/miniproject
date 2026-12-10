@@ -46,5 +46,6 @@
   "topics.start": "Übung starten",
   "topics.all": "Alle Themen üben",
   "topics.empty": "Keine Themen verfügbar.",
-"nav.menu": "Hauptmenü"
+  "nav.menu": "Hauptmenü",
+  "training.answer_word": "Antwort"
 }

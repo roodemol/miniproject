@@ -185,7 +185,45 @@
     return "wrong";
   }
 
-  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, recordResult: recordResult, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark, normalizeText: normalizeText, matchTextCorrect: matchTextCorrect, assessmentStatus: assessmentStatus };
+  /**
+   * The expected solution text of a non-mcsa question, in the requested UI language
+   * (REQ-007 AC2/AC3): the language's text, else the other language, else an em dash when the
+   * catalogue has none. This is a DOM-free decision, so it is unit-tested here (RVW-135).
+   * @param {object} question — a match-text / open-text question (may carry `solution`)
+   * @param {string} lang — "fr" | "de" (any other value falls back to the DE-first preference)
+   * @returns {string} the solution text to reveal, never empty (em dash when the catalogue has none)
+   */
+  function solutionText(question, lang) {
+    var solution = (question && question.solution) || {};
+    var text = lang === "fr"
+      ? (solution.text_fr || solution.text_de)
+      : (solution.text_de || solution.text_fr);
+    return text || "\u2014";
+  }
+
+  /**
+   * The match-text verdict of a recorded answer (REQ-007 AC2): "correct" or "wrong". DOM-free,
+   * so the DOM layer only maps it to the right label/class. An absent record counts as wrong.
+   * @param {object} recorded — the recorded result ({correct: boolean}) or undefined
+   * @returns {string} "correct" | "wrong"
+   */
+  function matchVerdict(recorded) {
+    return recorded && recorded.correct ? "correct" : "wrong";
+  }
+
+  /**
+   * The i18n label key of an open-text self-assessment, shown as feedback (REQ-007 AC4). DOM-free,
+   * so the DOM layer only looks the key up. An unexpected / missing choice is treated as wrong.
+   * @param {string} status — "correct" | "partial" | "wrong"
+   * @returns {string} "assess_correct" | "assess_partial" | "assess_wrong"
+   */
+  function assessmentFeedbackLabel(status) {
+    if (status === "correct") return "assess_correct";
+    if (status === "partial") return "assess_partial";
+    return "assess_wrong";
+  }
+
+  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, recordResult: recordResult, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark, normalizeText: normalizeText, matchTextCorrect: matchTextCorrect, assessmentStatus: assessmentStatus, solutionText: solutionText, matchVerdict: matchVerdict, assessmentFeedbackLabel: assessmentFeedbackLabel };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api; // Node (unit tests)
   }

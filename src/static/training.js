@@ -313,12 +313,6 @@
     }
   }
 
-  /** The expected solution text of a non-mcsa question, in the active UI language (falls back). */
-  function solutionText(question) {
-    var solution = question.solution || {};
-    return pick(solution.text_fr, solution.text_de);
-  }
-
   /**
    * Render the shared text-answering form used by match-text and open-text (REQ-007, RVW-133):
    * a labelled input/textarea in a form, so Enter submits. Match-text and open-text differ only
@@ -434,7 +428,8 @@
    * Show the expected solution under the question (REQ-007 AC2/AC3), preserving line breaks.
    * `role="status"` makes the revealed solution a live region, so assistive tech announces the
    * learning payload (not only the "correct/wrong" verdict) for match-text and open-text alike,
-   * before focus moves on (RVW-139).
+   * before focus moves on (RVW-139). The text (language fallback + em dash) is decided DOM-free
+   * in session.js, not here (RVW-135).
    */
   function showSolution(question) {
     var block = document.createElement("p");
@@ -443,14 +438,13 @@
     var label = document.createElement("strong");
     label.textContent = labels.solution + ": ";
     block.appendChild(label);
-    var text = solutionText(question);
-    block.appendChild(document.createTextNode(text || "\u2014")); // em dash when the catalogue has none
+    block.appendChild(document.createTextNode(session.solutionText(question, uiLang)));
     answersEl.appendChild(block);
   }
 
   /** Paint the match-text verdict: correct (green) or wrong (red) — never colour alone (REQ-103). */
   function paintMatchResult(recorded) {
-    if (recorded && recorded.correct) {
+    if (session.matchVerdict(recorded) === "correct") {
       feedbackEl.textContent = "\u2705 " + labels.correct;
       feedbackEl.classList.add("is-correct");
     } else {
@@ -515,9 +509,7 @@
       confirm.textContent = "";
       return;
     }
-    var word = status === "correct" ? labels.assess_correct
-      : status === "partial" ? labels.assess_partial
-        : labels.assess_wrong;
+    var word = labels[session.assessmentFeedbackLabel(status)];
     confirm.textContent = labels.assess_recorded + " " + word;
   }
 
@@ -534,7 +526,7 @@
   function submitMatch(question, rawAnswer) {
     if (submitted) return;
     submitted = true;
-    var correct = session.matchTextCorrect(rawAnswer, solutionText(question));
+    var correct = session.matchTextCorrect(rawAnswer, session.solutionText(question, uiLang));
     results[index] = { answer: rawAnswer, correct: correct };
     paintMatchResult(results[index]);
     showSolution(question);

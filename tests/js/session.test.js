@@ -183,3 +183,35 @@ test("TST-030 recordResult stores the given status without mutating the previous
 test("TST-030 the sidebar partial mark is a non-colour glyph (REQ-103, RVW-124)", () => {
   assert.strictEqual(session.statusMark("partial"), "\u2248");
 });
+
+// --- Sprint 4 FIX — decisions moved out of the DOM layer (RVW-135, REQ-007 AC2/AC3/AC4) ---
+
+test("RVW-135 solutionText resolves the expected solution in the UI language", () => {
+  const q = { solution: { text_fr: "LIMA", text_de: "LIMA X-RAY" } };
+  assert.strictEqual(session.solutionText(q, "fr"), "LIMA");
+  assert.strictEqual(session.solutionText(q, "de"), "LIMA X-RAY");
+});
+
+test("RVW-135 solutionText falls back to the other language when one is empty", () => {
+  assert.strictEqual(session.solutionText({ solution: { text_fr: "", text_de: "Antwort" } }, "fr"), "Antwort");
+  assert.strictEqual(session.solutionText({ solution: { text_fr: "réponse", text_de: "" } }, "de"), "réponse");
+});
+
+test("RVW-135 solutionText shows an em dash when the catalogue has no solution", () => {
+  // qn 482 is empty in both languages upstream — the reveal must not show an empty line.
+  assert.strictEqual(session.solutionText({ solution: { text_fr: "", text_de: "" } }, "de"), "\u2014");
+  assert.strictEqual(session.solutionText({}, "de"), "\u2014");
+});
+
+test("RVW-135 matchVerdict maps a recorded match-text answer to correct or wrong", () => {
+  assert.strictEqual(session.matchVerdict({ correct: true }), "correct");
+  assert.strictEqual(session.matchVerdict({ correct: false }), "wrong");
+  assert.strictEqual(session.matchVerdict(undefined), "wrong"); // an absent record is not correct
+});
+
+test("RVW-135 assessmentFeedbackLabel picks the shown feedback key per self-assessment", () => {
+  assert.strictEqual(session.assessmentFeedbackLabel("correct"), "assess_correct");
+  assert.strictEqual(session.assessmentFeedbackLabel("partial"), "assess_partial");
+  assert.strictEqual(session.assessmentFeedbackLabel("wrong"), "assess_wrong");
+  assert.strictEqual(session.assessmentFeedbackLabel(""), "assess_wrong"); // never silently correct
+});

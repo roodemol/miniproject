@@ -13,14 +13,18 @@ def test_counts_match_the_catalogue():
 
 
 def test_counts_are_derived_not_hard_coded():
-    # TST-001 — recompute the counts from the loaded data: they must agree
-    # (the numbers come from the data, never embedded in the code).
-    expected = {licence: 0 for licence in catalogue.LICENCES}
-    for question in catalogue.questions():
-        levels = question["L"]
-        for licence in catalogue.LICENCES:
-            if levels.get(licence):
-                expected[licence] += 1
+    # TST-001 — recompute the counts from the RAW catalogue file with an independent
+    # method (sets of question numbers), and check they agree with counts().
+    import json
+
+    raw = json.loads(catalogue.DATA_FILE.read_text(encoding="utf-8"))
+    numbers = {licence: set() for licence in catalogue.LICENCES}
+    for category in raw["categories"]:
+        for question in category["questions"]:
+            for licence in catalogue.LICENCES:
+                if question["L"].get(licence):
+                    numbers[licence].add(question["qn"])
+    expected = {licence: len(values) for licence, values in numbers.items()}
     assert catalogue.counts() == expected
 
 

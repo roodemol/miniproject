@@ -32,12 +32,16 @@ def test_catalogue_text_is_not_embedded_in_source():
 
 
 def test_licence_counts_are_not_hard_coded_in_source():
-    # TST-015 — the per-licence counts are derived from the data, not literal.
-    literal_counts = ("509", "235", "77")
+    # TST-015 / RVW-020 — the per-licence counts must not appear as standalone integer
+    # literals in the source (a word-boundary match avoids false positives such as a
+    # port number or a value inside a longer token).
+    import re
+
+    pattern = re.compile(r"(?<![\w.])(?:509|235|77)(?![\w.])")
     offenders = []
     for path in _source_files():
         source = path.read_text(encoding="utf-8")
-        if any(count in source for count in literal_counts):
+        if pattern.search(source):
             offenders.append(str(path.relative_to(ROOT)))
     assert offenders == [], f"licence counts hard-coded in source: {offenders}"
 

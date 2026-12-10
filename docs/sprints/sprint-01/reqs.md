@@ -71,14 +71,14 @@ gse:
 - **Feature:** app-navigation
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 1 — About discloses AI-assisted creation (RVW-036)
 - **Type:** functional
 - **Actor:** course participant (candidate)
-- **Capability:** navigate to the Training area and to an About page; the About page shows the app name and version, EUPL v1.2 for the software, © ILR for the question catalogue, and the repository link
-- **Rationale:** reach the training area and understand what the app is and under which licences it is published
+- **Capability:** navigate to the Training area and to an About page; the About page shows the app name and version, EUPL v1.2 for the software, © ILR for the question catalogue, the repository link, and a note that the application was created with AI assistance (vibe coding)
+- **Rationale:** reach the training area and understand what the app is, under which licences it is published, and how it was produced
 - **Priority:** Must
 - **Acceptance Criteria:**
-  1. Given the home screen, when I open About, then I see the app name and version, the EUPL v1.2 notice, the © ILR notice and the repository link.
+  1. Given the home screen, when I open About, then I see the app name and version, the EUPL v1.2 notice, the © ILR notice, the repository link, and a note that the app was built with AI assistance.
   2. Given the home screen, when I start training, then the Training page is reached.
 - **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
 

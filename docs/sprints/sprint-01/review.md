@@ -22,8 +22,8 @@ DA execution: isolated.
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 1     | 1        | 0         |
 | MEDIUM   | 12    | 9        | 3         |
-| LOW      | 22    | 9        | 13        |
-| **Total**| **35**| 18       | 17        |
+| LOW      | 23    | 10       | 13        |
+| **Total**| **36**| 19       | 17        |
 
 **HIGH or MEDIUM findings exist → the three sprint tasks move to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -229,6 +229,16 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 
 ### RVW-034 [LOW] — REQ-001 AC2 (click no-op) verified only at markup level
 - The actual click interaction is never executed (E2E deferred). Mark as indirectly verified or implement the thin E2E layer. task: TASK-003
+
+### RVW-036 [LOW] — About should disclose that the app was AI-assisted ("vibe coding")
+- severity: LOW
+- perspective: user (raised during the fix pass)
+- location: `src/templates/about.html`, `src/i18n/*.json`, `reqs.md` REQ-003
+- finding: The About page lists the licence and author but does not state that the application was created with AI assistance. The user asked for this to be visible.
+- suggestion: Add a line to About (DE/FR) stating the app was built with AI assistance ("vibe coding"), and reflect it in REQ-003.
+- task: TASK-003
+- status: fixed
+- fixed_by_commit: (this fix commit)
 
 ---
 

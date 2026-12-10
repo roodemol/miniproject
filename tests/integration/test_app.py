@@ -29,13 +29,14 @@ def test_home_page_renders():
 
 
 def test_about_page_shows_identity_and_licences():
-    # TST-006
+    # TST-006 (+ RVW-036)
     resp = client.get("/about")
     assert resp.status_code == 200
     assert "Exam Navigator" in resp.text
     assert "EUPL v1.2" in resp.text
     assert "ILR" in resp.text
     assert "Gilles Risch - LX3GR" in resp.text
+    assert "Vibe Coding" in resp.text  # the AI-assisted creation is disclosed
 
 
 def test_training_route_serves_level():

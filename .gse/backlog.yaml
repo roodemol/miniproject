@@ -54,10 +54,11 @@ items:
       Topic training on category 1.1 yields 21 (BASE) / 69 (NOVICE) / 108 (HAREC) questions; the
       sidebar lists every session question with its status (neutral / correct / wrong) and marks the
       current one; clicking a sidebar button jumps to that question.
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T20:15:00Z"
+    review_findings_fixed: 19
     test_evidence:
       status: pass
       campaign_ref: "docs/sprints/sprint-03/test-reports/campaign-006-TASK-005.md"
@@ -282,10 +283,11 @@ items:
     acceptance_criteria: >-
       A question whose answers are pictures shows the four pictures (with alt text) and can be
       answered; a test ensures no mcsa answer is served with neither text nor picture.
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T20:15:00Z"
+    review_findings_fixed: 6
     test_evidence:
       status: pass
       campaign_ref: "docs/sprints/sprint-03/test-reports/campaign-007-TASK-015.md"

@@ -24,12 +24,12 @@ DA execution: isolated.
 | Severity | Count | Resolved | Remaining |
 |----------|-------|----------|-----------|
 | CRITICAL | 0     | 0        | 0         |
-| HIGH     | 1     | 0        | 1         |
-| MEDIUM   | 14    | 0        | 14        |
-| LOW      | 10    | 0        | 10        |
-| **Total**| **25**| 0        | 25        |
+| HIGH     | 1     | 1        | 0         |
+| MEDIUM   | 14    | 14       | 0         |
+| LOW      | 10    | 10       | 0         |
+| **Total**| **25**| 25       | 0         |
 
-**HIGH or MEDIUM findings exist → TASK-005 and TASK-015 move to `fixing`; `/gse:fix` is required before delivery.**
+**All findings fixed in the `/gse:fix` pass (commits `e87dc80` code/tests, `eb8e5bb` docs/state) — no open HIGH or MEDIUM finding remains; the sprint may proceed to DELIVER.**
 
 Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, test-strategist
 (IMPL), ux-advocate, devil-advocate (P16).
@@ -45,6 +45,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
 ## HIGH
 
 ### RVW-037 [HIGH] — The remembered category filter makes "Alle Themen" / the level link unreachable
+- status: fixed · fixed_by_commit: e87dc80
 - severity: HIGH · perspective: code-reviewer + devil-advocate (both flagged; devil rated HIGH)
 - location: `src/static/training.js:33-41` (with `src/templates/topics.html:27`, `src/templates/levels.html:11`)
 - finding: `categories` is read back from `sessionStorage` **only when the URL carries no `category`**
@@ -63,6 +64,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
 ## MEDIUM
 
 ### RVW-038 [MEDIUM] — The sidebar correct/wrong state is colour-only for sighted users
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: ux-advocate
 - location: `src/static/training.js:125-136`, `src/static/style.css:139-141`
 - finding: `updateSidebar()` distinguishes answered questions only by the `is-correct`/`is-wrong`
@@ -74,6 +76,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   `tests/policy/test_accessibility_policy.py` to assert the sidebar states are not colour-only.
 
 ### RVW-039 [MEDIUM] — Revisiting an answered question drops its feedback and can overwrite its status
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: ux-advocate
 - location: `src/static/training.js:139-144`, `151-159` (with `src/static/session.js:77-83`)
 - finding: `jump()` calls `renderQuestion()`, which clears the selection, the feedback and re-enables
@@ -86,6 +89,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   intended, state it explicitly and keep the first result immutable.
 
 ### RVW-040 [MEDIUM] — Sidebar buttons are below the 44px minimum touch target
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: ux-advocate
 - location: `src/static/style.css:134-138`
 - finding: `.sidebar-item { min-width: 2rem; min-height: 2rem; }` is 32×32px — below the 44×44px
@@ -96,6 +100,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   still wraps acceptably at 360px.
 
 ### RVW-041 [MEDIUM] — On mobile the whole sidebar renders above the question
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: ux-advocate
 - location: `src/static/style.css:143-146` (with `src/templates/training.html:16-17`)
 - finding: at `max-width: 600px` the layout is `flex-direction: column`, and because
@@ -107,6 +112,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   in the template, or `column-reverse`) and/or collapse the sidebar behind a summary/toggle.
 
 ### RVW-042 [MEDIUM] — Sidebar statuses are lost on reload / language switch
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: architect + devil-advocate
 - location: `src/static/training.js:60-68`, `346` (claim at `:9`)
 - finding: `saveSession` persists only `{order, index}`; on reload `load()` resets
@@ -119,6 +125,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   in-memory only.
 
 ### RVW-043 [MEDIUM] — The sidebar rendering (REQ-006 AC2–AC4) has no page/DOM test
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: test-strategist + requirements-analyst + devil-advocate
 - location: `src/static/training.js:101-144`; `tests/integration/test_topic_training.py:26`
 - finding: the only automated coverage is the DOM-free state model (TST-024) plus an assertion that
@@ -131,6 +138,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   land the deferred Playwright layer (TASK-010, DEC-008).
 
 ### RVW-044 [MEDIUM] — The categories API is checked only against a snapshot, not the raw oracle
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: test-strategist
 - location: `tests/integration/test_acceptance_r3.py:33-56`
 - finding: the category **filter** endpoint is cross-checked against the raw catalogue JSON, but
@@ -141,6 +149,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   the API's category set and per-category counts equal it, mirroring the filter-endpoint oracle.
 
 ### RVW-045 [MEDIUM] — The level+type rule is duplicated, with two notions of category membership
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: architect
 - location: `src/catalogue.py:216-267` (predicate at `:233-235` and `:256`)
 - finding: `questions_for` filters by `type` + level `L` + `question.get("cat") in wanted`, while
@@ -154,6 +163,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   definition (prefer the `cat` field), and add its consistency to `_validate`.
 
 ### RVW-046 [MEDIUM] — REQ-005 AC5 (picture shown with alt text, answerable) is untested at the page
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: requirements-analyst + test-strategist
 - location: `docs/sprints/sprint-03/test-strategy.md:53-65`; `tests/integration/test_acceptance_r3_pictures.py:16-31`; `src/static/training.js:195-205, 262-265`
 - finding: TST-023 asserts only that the API serves `image_url` and that the file is fetchable;
@@ -166,6 +176,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   text builder into a pure function and unit-test it.
 
 ### RVW-047 [MEDIUM] — `answer_image_url` stats the filesystem on every request (uncached)
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: code-reviewer + architect
 - location: `src/catalogue.py:197-213` (called per answer at `src/app.py:236`)
 - finding: `answer_image_url` calls `candidate.exists()` for each picture answer and is invoked for
@@ -176,6 +187,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   `reset_cache`), consistent with `_FIGURE_URLS`.
 
 ### RVW-048 [MEDIUM] — The QuestionsAPI output contract omits the `image_url` answer field
+- status: fixed · fixed_by_commit: eb8e5bb
 - severity: MEDIUM · perspective: architect
 - location: `docs/sprints/sprint-03/design.md:119-128` vs `src/app.py:220-246` (field written at `:236`)
 - finding: the carried-over QuestionsAPI contract still documents mcsa answers as "each with FR/DE
@@ -188,6 +200,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   `categories_for`) to the CatalogueReader contract's public functions.
 
 ### RVW-049 [MEDIUM] — The QuestionsAPI input contract says a single `category`, but the API accepts a list
+- status: fixed · fixed_by_commit: eb8e5bb
 - severity: MEDIUM · perspective: architect
 - location: `docs/sprints/sprint-03/design.md:124` and `:68` vs `src/app.py:188-217`
 - finding: the contract documents "an optional `category` (a catalogue `catid`, e.g. `1.1`)" —
@@ -199,6 +212,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   repeated, and that an unknown `category` yields an empty session.
 
 ### RVW-050 [MEDIUM] — Marked-answer images (`question.png`) are publicly served
+- status: fixed · fixed_by_commit: e87dc80
 - severity: MEDIUM · perspective: security-auditor
 - location: `src/app.py:24-26` (mount of `data/amateurfunk-ilr/questions`), affecting `data/amateurfunk-ilr/questions/**/question.png`
 - finding: the app mounts the entire questions directory with `StaticFiles`, and the Dockerfile
@@ -213,6 +227,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   route that serves only filenames the catalogue references.
 
 ### RVW-051 [MEDIUM] — Budget / bookkeeping drift, and no fresh Gate after DEC-016
+- status: fixed · fixed_by_commit: eb8e5bb
 - severity: MEDIUM · perspective: devil-advocate
 - location: `.gse/plan.yaml` (budget block, coherence ledger), `.gse/status.yaml`
 - finding: `budget.total: 8` against the cap of 3, and the `consumed`/`remaining` values and the
@@ -229,6 +244,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
 ## LOW
 
 ### RVW-052 [LOW] — Duplicated asset-URL resolution logic
+- status: fixed · fixed_by_commit: e87dc80
 - severity: LOW · perspective: code-reviewer + architect
 - location: `src/catalogue.py:197-213` (duplicating `:156-194`)
 - finding: `answer_image_url` re-implements the folder-path construction, the existence check and the
@@ -238,6 +254,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   to; caching can then live in one place.
 
 ### RVW-053 [LOW] — `answer_image_url` does not normalise the image name to a basename
+- status: fixed · fixed_by_commit: e87dc80
 - severity: LOW · perspective: security-auditor
 - location: `src/catalogue.py:197-213` (contrast `:176-194`)
 - finding: `figure_url` reduces the file name to a basename (`Path(path).name`), but
@@ -249,6 +266,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   the URL from the basename; consider a shape check for the `image` field in `_validate`.
 
 ### RVW-054 [LOW] — The tested `createSession` helper is unused; initialisation is re-implemented inline
+- status: fixed · fixed_by_commit: e87dc80
 - severity: LOW · perspective: code-reviewer + architect
 - location: `src/static/training.js:346` (helper at `src/static/session.js:60-67`)
 - finding: the sprint adds and unit-tests `session.createSession([...])`, but the production path
@@ -258,6 +276,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   `.statuses`), or drop the helper.
 
 ### RVW-055 [LOW] — Multi-category (union) filtering is untested; REQ-006 lacks a multi-select AC
+- status: fixed · fixed_by_commit: eb8e5bb
 - severity: LOW · perspective: test-strategist + devil-advocate + requirements-analyst
 - location: `tests/integration/test_acceptance_r3.py:60-73`; `tests/integration/test_topic_training.py:22-26`; `docs/sprints/sprint-03/reqs.md:133-141`
 - finding: REQ-006's capability says "one or more topic categories", and the training-page test sends
@@ -267,6 +286,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   equals the raw union of the two categories in catalogue order.
 
 ### RVW-056 [LOW] — The category filter is never tested composing with a non-mcsa type
+- status: fixed · fixed_by_commit: e87dc80
 - severity: LOW · perspective: test-strategist
 - location: `tests/integration/test_acceptance_r3.py:63-67`
 - finding: TST-025 states the edge case "the filter composes with `type`", yet every category query
@@ -276,6 +296,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   a category with no questions of the requested type returns an empty session.
 
 ### RVW-057 [LOW] — TST-024's declared edge cases are not materialised in the JS tests
+- status: fixed · fixed_by_commit: e87dc80
 - severity: LOW · perspective: test-strategist
 - location: `tests/js/session.test.js:56-90`
 - finding: TST-024 names three edge cases — an empty session; jumping to the same index twice;
@@ -285,6 +306,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   applied twice to the same index.
 
 ### RVW-058 [LOW] — The "text answer with a picture" edge case is unimplemented; TST-023's wording is false
+- status: fixed · fixed_by_commit: eb8e5bb
 - severity: LOW · perspective: devil-advocate
 - location: `src/static/training.js:194-204` (spec: `docs/sprints/sprint-03/test-strategy.md:64`)
 - finding: TST-023's edge case says "a question whose text answer also has a picture keeps the text
@@ -295,6 +317,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   implemented image-priority rule and add a synthetic test.
 
 ### RVW-059 [LOW] — `answer_image_url` degrades silently when the referenced file is missing
+- status: fixed · fixed_by_commit: e87dc80
 - severity: LOW · perspective: devil-advocate
 - location: `src/catalogue.py:197-213` (policy: `tests/policy/test_acceptance_r3_policy.py`)
 - finding: on a missing file `answer_image_url` returns `None`, and the client then renders neither
@@ -305,6 +328,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   resolves on disk) and/or surface a missing answer file instead of dropping it.
 
 ### RVW-060 [LOW] — The header/layout and focus-ring changes have no regression guard
+- status: fixed · fixed_by_commit: e87dc80
 - severity: LOW · perspective: test-strategist
 - location: `src/templates/base.html:15-22`; `src/static/style.css:97-99`
 - finding: the sprint reshaped the header (`nav.main-menu` + `aria-label="{{ t('nav.menu') }}"`, the
@@ -316,6 +340,7 @@ evidence: TCP-006 (TASK-005) and TCP-007 (TASK-015), both `pass`; full suite gre
   stylesheet policy assertion that the global `:focus-visible` outline rule remains.
 
 ### RVW-061 [LOW] — Focus after a sidebar jump leaves no visible cue
+- status: fixed · fixed_by_commit: e87dc80
 - severity: LOW · perspective: ux-advocate
 - location: `src/static/training.js:212` (with `:139-144`)
 - finding: activating a sidebar button moves focus via `heading.focus()` to the question text, which

@@ -8,7 +8,7 @@ current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-10-1625.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+pause_checkpoint: "checkpoint-2026-12-10-1658.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -404,6 +404,70 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     evidence: "preflight overall: warnings → ok; no source changes"
     severity: info
     timestamp: "2026-12-10T15:34:33Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  # --- Post-delivery / pause (coach, moment /gse:pause) ---
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "Escalation of the earlier /gse:pause sustainability note (then mid-sprint): the project is now closed, and an entire full-mode SDLC (profile → adopt → 3 sprints → production deploy) plus a post-delivery block all ran inside one calendar day (~09:45–20:50). Nothing to fix — but shipping AND deploying a whole project in a single day is an exceptional pace for a first project."
+    evidence: "activity_history all dated 2026-12-10; sprint 3 ~17:30–20:50 (8 activities + 25-finding review + fix); plan.yaml status completed; post-delivery deploy + presentation + advisor issues #3/#4."
+    severity: medium
+    timestamp: "2026-12-10T15:58:33Z"
+    sprint: 3
+    summarized: false
+    decision: advise
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "Repeat — already advised at the earlier /gse:pause; sprint-3 over-cap gated (DEC-016 5/3, DEC-018 retrospective 8/3) and plan.yaml.risks already prescribes 'return to the 3-point shape next sprint'."
+    evidence: "prior /gse:pause sprint_velocity entry; DEC-016, DEC-018."
+    severity: info
+    timestamp: "2026-12-10T15:58:33Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: workflow_health
+    moment: "/gse:pause"
+    observation: "The deploy blockage flagged at the previous /gse:pause is resolved — deploy succeeded (HTTP 200, version check OK); the mid-sprint main/integration reconcile was already capitalized as a REVIEW custom-check; post-delivery work (deploy, presentation, issue closure) followed sanctioned commands."
+    evidence: "deploy healthy; review.custom_checks[0]; status.yaml."
+    severity: info
+    timestamp: "2026-12-10T15:58:33Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: quality_trends
+    moment: "/gse:pause"
+    observation: "No signal — quality holds and improves across the project (review findings 36 → 30 → 25; coverage 96% → 97%; suite green at 96 Python + 17 JS); already covered at earlier pauses."
+    evidence: "review.md summaries; campaign-008."
+    severity: info
+    timestamp: "2026-12-10T15:58:33Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    observation: "No signal — consecutive_acceptances 0 and pushback_dismissed 0 (no Gate-level acceptance streak); observed behaviour is the opposite of passive (scope additions, merge-strategy choices, drove the post-delivery block)."
+    evidence: "status.yaml P16 counters; session transcript."
+    severity: info
+    timestamp: "2026-12-10T15:58:33Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: process_deviation
+    moment: "/gse:pause"
+    observation: "DEC-016/DEC-018 are one-off gated overrides already capitalized as a REVIEW custom-check (budget/Gate discipline); the English presentation was kept local/git-ignored by the user's explicit choice (a scope call, not a skipped activity)."
+    evidence: "DEC-016, DEC-018, review.custom_checks[1]; user request."
+    severity: info
+    timestamp: "2026-12-10T15:58:33Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    observation: "No signal — profile_drift_signals empty; declared profile (beginner / de / collaborative / contextual_tips) held across the session."
+    evidence: "status.yaml profile_drift_signals: {}."
+    severity: info
+    timestamp: "2026-12-10T15:58:33Z"
     sprint: 3
     summarized: false
     decision: skip

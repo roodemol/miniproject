@@ -13,7 +13,7 @@ gse:
   traces:
     derives_from: [PLN-002]
     decided_by: [DEC-010, DEC-011]
-  status: seeded
+  status: approved
   carried_from: 2
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -108,7 +108,7 @@ gse:
 - **Feature:** training-session
 - **Status:** approved
 - **Since:** sprint 2
-- **Changed:** sprint 2 — select-then-submit feedback (preview feedback)
+- **Changed:** sprint 3 — picture answers (ticket #4); was "select-then-submit feedback" in sprint 2
 - **Type:** functional
 - **Actor:** course participant (candidate)
 - **Capability:** within a chosen licence level, be served the mcsa questions one after another in a random order; each question shows its text and its answers in a shuffled order; the candidate **selects an answer and submits it** to get the result — a correct choice highlighted green, or a wrong choice highlighted red with the correct answer highlighted green; the candidate then moves to the next question
@@ -119,7 +119,26 @@ gse:
   2. Given a question is displayed, when I look at its answers, then the answer options appear in a shuffled order (not necessarily the catalogue order).
   3. Given I select an answer and submit it, when it is correct, then its answer row is highlighted green; when it is wrong, then its row is highlighted red and the correct answer's row is highlighted green.
   4. Given the result is shown, when I continue, then the next question is displayed.
-- **Traces:** derives_from (TASK-012) | tested_by (TST-019, TST-020, TST-021 — deferred, TST-022) | supersedes (—) | superseded_by (—)
+  5. Given a question whose answers are pictures (no text), when it is displayed, then each answer shows its picture (with alternative text) and can be selected and submitted like a text answer.
+- **Traces:** derives_from (TASK-012, TASK-015) | tested_by (TST-019, TST-020, TST-021 — deferred, TST-022, TST-023) | supersedes (—) | superseded_by (—)
+
+### REQ-006 — Topic training with a question sidebar
+
+- **Feature:** study-modes
+- **Status:** approved
+- **Since:** sprint 3
+- **Changed:** —
+- **Type:** functional
+- **Actor:** course participant (candidate)
+- **Capability:** start a topic-training session by choosing one or more topic categories within a licence level; every question of the session is listed in a sidebar as a numbered button showing its status — neutral (not answered), green (correct), red (wrong) and highlighted (the current question); clicking a button jumps to that question
+- **Rationale:** revise a chosen topic and see at a glance which questions are still open (project card R3)
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given a licence level, when I pick a topic category (e.g. 1.1), then a session is built from that category's questions (21 for BASE, 69 for NOVICE, 108 for HAREC).
+  2. Given a session is running, when I look at the sidebar, then every question of the session appears as a numbered button.
+  3. Given I have answered a question, when I look at the sidebar, then its button is green when correct and red when wrong; the current question's button is highlighted.
+  4. Given the sidebar, when I click a question's button, then that question is displayed.
+- **Traces:** derives_from (TASK-005) | tested_by (TST-024) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -183,7 +202,8 @@ _None yet._
 | REQ-101 | app-maintainability| sprint 1 | —                 | TST-014                                      | approved | —             |
 | REQ-102 | app-deployment     | sprint 1 | —                 | TST-009 (deferred, DEC-009)                  | approved | —             |
 | REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018                                      | approved | —             |
-| REQ-005 | training-session   | sprint 2 | DES-005           | TST-019, TST-020, TST-022 (TST-021 deferred)  | approved | —             |
+| REQ-005 | training-session   | sprint 2 | DES-005           | TST-019, TST-020, TST-022, TST-023 (TST-021 deferred) | approved | —             |
+| REQ-006 | study-modes        | sprint 3 |                   | TST-024                                      | approved | —             |
 
 > The `Design` column references the sprint-1 DES- decisions (sprint-1 `design.md`); the `Tests`
 > column references the sprint-1 TSTs (sprint-1 `test-strategy.md`). Both remain readable in

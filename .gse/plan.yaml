@@ -39,8 +39,11 @@ workflow:
     - activity: plan
       completed_at: "2026-12-10T17:30:00Z"
       notes: "Sprint 3 planned: TASK-005 (3) + TASK-015 (2) = 5 pts; over budget accepted (DEC-016)"
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-10T17:45:00Z"
+      notes: "REQ-006 approved (topic training + sidebar); REQ-005 extended (picture answers)"
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:

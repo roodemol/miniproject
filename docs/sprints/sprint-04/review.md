@@ -41,6 +41,33 @@ claim marked Verified turned out false). Its findings are the *unverifiable-clai
 report statements presented as test-verified are not actually asserted (RVW-158, RVW-159), and one
 carried acceptance criterion contradicts the shipped behaviour (RVW-161).
 
+## Fix pass — resolutions (14 MEDIUM)
+
+`/gse:fix --severity MEDIUM` on branch `gse/sprint-04/fix/rvw-medium`; one commit per finding; full
+suite after the pass **114 pytest / 41 node** (baseline 113 / 26). No HIGH finding remains.
+
+| Finding | Fix | Commit |
+|---|---|---|
+| RVW-131 | reqs.md: REQ-007/008/006/103 traceability + matrix rebuilt (DES-007/008, TST-028..039) | `19e44f2` |
+| RVW-132 | design.md: DES-007 "Reuses" + Inform-tier bullet corrected (tiles *echo* the styling via `.mode-*`) | `dca51ff` |
+| RVW-133 | training.js: one shared `renderTextForm` helper | `6ddc3b8` |
+| RVW-134 | tests/js/dom-stub.js + training.test.js: 6 DOM-harness tests | `23e6f08` |
+| RVW-135 | session.js: DOM-free `solutionText`/`matchVerdict`/`assessmentFeedbackLabel` + tests | `a8f71b1` |
+| RVW-136 | session.js: DOM-free `mergeQuestions`/`rendererFor` + tests | `8014516` |
+| RVW-137 | style.css: `.training-actions button` uses `--accent-ink` (≈6.7:1) | `082dc4a` |
+| RVW-138 | style.css: `.text-answer` border darkened to ≈3.03:1 | `a316d5e` |
+| RVW-139 | training.js: `.solution-block` gets `role="status"` (announced) | `2175174` |
+| RVW-158 | policy test: TST-037 focus/44px sub-tests point at the new contracts | `49239c7` |
+| RVW-159 | policy test: active-tile contrast pair asserted (6.40:1) | `20ee96d` |
+| RVW-160 | `.gse/status.yaml`: `consecutive_acceptances` reconciled via `counters.py` (stale flag cleared) | (state) |
+| RVW-161 | training.js: topic sessions keep catalogue order; REQ-005 AC1 / REQ-006 AC5 / design amended; TST-038 pins it; **DEC-022** | `9811ca2` |
+| RVW-163 | de.json/fr.json: match-text hint reworded (extra/leading/trailing spaces) | `6b15947` |
+
+**Still open:** the 23 LOW findings (non-blocking; `review_findings_open` counts HIGH+MEDIUM only,
+now 0). Notable residuals recorded in the fix pass: RVW-164 (`maxlength` magic number), RVW-165
+(no session-reset affordance), RVW-166 (test-strategy `File:` line), and the E2E gap (TASK-010) —
+the DOM harness asserts rendered DOM, not layout/real focus.
+
 The new client logic is correctly guarded: diacritic-safe, non-backtracking normalisation; empty
 answers rejected; answered questions re-render read-only; `{level}` validated before any `href`;
 no new XSS/secret/injection surface; the design's accessibility findings (RVW-119..130) are

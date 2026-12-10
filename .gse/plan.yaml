@@ -57,12 +57,15 @@ workflow:
     - activity: review
       completed_at: "2026-12-10T23:05:00Z"
       notes: "7 perspectives (6 parallel + devil's advocate): 37 findings — 0 HIGH, 14 MEDIUM, 23 LOW; no regression; security clean; fix inserted"
-  active: fix
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-10T23:15:00Z"
+      notes: "All 14 MEDIUM findings fixed (13 commits); 114 pytest + 41 node green; DEC-022 (catalogue order); TASK-004/022 → done"
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T23:05:00Z"
+  last_evaluated: "2026-12-10T23:15:00Z"
   scope_changes:
     - timestamp: "2026-12-10T23:05:00Z"
       trigger: review
@@ -77,4 +80,4 @@ risks:
     mitigation: "Keep each task showable; the review flags the over-budget effect; return to the 3-point shape in the next sprint"
 
 created: "2026-12-10T21:50:38Z"           # ISO 8601
-updated: "2026-12-10T22:55:00Z"           # ISO 8601
+updated: "2026-12-10T23:15:00Z"           # ISO 8601

@@ -525,3 +525,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-022 — Topic training keeps the catalogue question order
+
+- **Sprint:** 4
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-04/fix/rvw-medium
+- **Decision:** a topic-training session serves its questions in **catalogue order**; shuffling the question order is reserved for the future "Zufällige Fragen" mode (pool TASK-023). Answer **options** stay shuffled (REQ-005 AC2).
+- **Context:** RVW-161 (devil's advocate, MEDIUM) found REQ-006 AC5 ("the union … in catalogue order", added sprint 3) contradicted the shipped behaviour — `training.js` shuffled every session — while REQ-005 AC1 (sprint 2) asked for a random question order. The user resolved the contradiction: catalogue order for topic training; a separate mode for shuffling.
+- **Options considered:** (1) keep shuffling and drop "in catalogue order" from REQ-006; (2) make topic training order-preserving and re-scope REQ-005's random question order to the future random mode (chosen).
+- **Chosen:** Option 2.
+- **Excluded alternative:** option 1 — excluded because the candidate needs a stable, catalogue-following order to work through a topic and to use the numbered sidebar as a reference (the user's explicit instruction), and the random-questions mode is already the natural home for shuffling (P8).
+- **Rationale:** makes the sidebar numbering predictable and the requirement set self-consistent; no rework later since the random mode arrives with its own task.
+- **Consequence horizon:**
+  - **Now:** topic sessions list questions in catalogue order; a regression test (TST-038) pins it; REQ-005 AC1 and REQ-006 AC5 amended.
+  - **3 months:** the random-questions mode (TASK-023) shuffles; no conflict.
+  - **1 year:** each mode owns its ordering rule; the shared page keeps one `orderSession` decision point.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [RVW-161, REQ-006]
+  - impacts: [REQ-005, REQ-006, DES-008, TASK-023, TST-038]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

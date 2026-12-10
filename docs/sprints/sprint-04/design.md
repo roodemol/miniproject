@@ -172,7 +172,7 @@ _Carried over sprint to sprint._
 - **Interface:** `GET /amateurfunk/{level}/modes` (see Interface Contracts). `{level}` is validated (`404` otherwise, mirroring `topics`/`training`).
 - **Layout:** six tiles reusing the licence-level tile styling; Thementraining is an anchor to `/amateurfunk/{level}/topics`; the other five are `<div>`/`<span>` with an i18n "coming soon" label and `aria-disabled="true"` (no `href` — genuinely inert, not merely styled).
 - **i18n:** one key per mode label + one "coming soon" key, in `de.json` and `fr.json`.
-- **Reuses:** the licence-level page's tile component and CSS; the existing `/topics` route (unchanged).
+- **Reuses:** the existing `/topics` route (unchanged); the mode tiles **echo** the licence-level tile styling through dedicated `.mode-*` classes rather than reusing that page's component verbatim — the mode grid needs its own tile body (name + subtitle + open/coming-soon line), so a shared component was not factored (DES-007 amendment, RVW-132).
 - **Notes:** R3 is delivered in phases (DEC-020); the tiles for later modes are placeholders until their sprints ship.
 
 ### DES-008 — Answering match-text and open-text questions in a session
@@ -213,7 +213,7 @@ _Constraints carried from the `/gse:preview` UX pass (ux-advocate) into PRODUCE;
 
 _Autonomous design choices made during this activity (P7 / P16), listed for review._
 
-- The mode tiles are **reused CSS classes** from the licence-level page rather than new styles.
+- The mode tiles **echo** the licence-level styling through dedicated `.mode-*` classes (grid of tiles with name/subtitle/open-or-soon lines) rather than reusing the licence-level page's component verbatim (RVW-132).
 - The "coming soon" marker is a **bilingual i18n key** (`modes.coming_soon`) rather than per-mode strings.
 - The open-text **partial** status is shown in the sidebar with a `≈` glyph (with `aria-label`), not a third colour — to satisfy REQ-103.
 - The match-text normalisation lives in the **client** (`session.js`), matching the existing evaluate() code, rather than a new server endpoint.

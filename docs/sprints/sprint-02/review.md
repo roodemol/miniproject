@@ -65,13 +65,13 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - perspective: code-reviewer + ux-advocate · location: `src/static/style.css` `.training-actions button`
 - finding: `#ffffff` text on `var(--accent)` `#6599cd` ≈ **3.0:1**, below the 4.5:1 required for normal text; REQ-103 requires ≥ 4.5:1. TST-018 only scans for the `--accent-ink` token, so it slips through.
 - suggestion: use `var(--accent-ink)` (`#2f5e91`, white ≈ 6.7:1) as the button background or dark text; extend the accessibility policy test to cover control text.
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ### S2-005 [MEDIUM] — Switching FR/DE restarts the session (the question changes)
 - perspective: user (test run) · location: `src/static/training.js` (`load` re-shuffles), `src/templates/base.html` (the language switch is a full-page link)
 - finding: the language switch reloads the page; the client re-fetches and re-shuffles, so a different question appears and the session position is lost.
 - suggestion: keep the session across a language switch — e.g. persist the session (question order + index) in `sessionStorage` keyed by level, or defer to R4's in-place switch; at minimum, document the limitation.
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ### S2-006 [MEDIUM] — `training.js` is undocumented
 - perspective: user (source inspection) · location: `src/static/training.js`
@@ -83,49 +83,49 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - perspective: code-reviewer + architect · location: `src/app.py` (`_question_payload` → `catalogue.figure_url` → `figure_path` → `exists()`)
 - finding: for each returned question the endpoint calls `Path.exists()`; a HAREC session does ~68 `stat()` calls per API request, repeated on each load — an N+1 I/O pattern; the async handler also does blocking I/O.
 - suggestion: resolve and cache each question's figure URL once (next to the cached index), so the payload shaper does no I/O.
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ### S2-008 [MEDIUM] — Domain logic sits in the web layer; tests re-implement it
 - perspective: architect + code-reviewer + test-strategist · location: `src/app.py:132-175`, `tests/integration/test_acceptance_r2.py`
 - finding: the level/type filtering and the question→JSON projection are domain rules that reach into the raw catalogue schema, but they live in the router; `tests/.../test_acceptance_r2.py` re-implements the exact predicate to build its expected set, so a shared misreading (e.g. forgetting the level filter) would pass the test.
 - suggestion: add a framework-free accessor to `src/catalogue.py` (e.g. `questions_for(level, type)`) and keep the router thin; break the test oracle's mirroring with an independent expectation (disjoint level sets or a spot-checked number).
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ### S2-009 [MEDIUM] — Traceability of REQ-005 not reconciled
 - perspective: requirements-analyst + devil-advocate (A04) · location: `docs/sprints/sprint-02/reqs.md` (REQ-005 `Traces`, matrix row)
 - finding: REQ-005's Traces line is `tested_by (—)` and its matrix row has empty Design/Tests cells, while the test-strategy maps REQ-005 → TST-019/020/021 and the campaign marks it pass. DELIVER's coverage check reads `reqs.md`, so a `must` REQ may be flagged uncovered.
 - suggestion: set `tested_by (TST-019, TST-020, TST-022 — TST-021 deferred)` and fill the matrix Design cell (`DES-005`, `DEC-012`).
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ### S2-010 [MEDIUM] — Keyboard focus lost after "Next"; the end-of-session is not announced
 - perspective: code-reviewer + ux-advocate · location: `src/static/training.js` (`next`, `renderQuestion`, `showFinished`), `training.html`
 - finding: after Next, `renderQuestion()` hides the focused Next button → focus falls to `<body>`, so a keyboard user must Tab through the header each question; `showFinished()` writes into a non-live region while the live regions are cleared, so a screen reader gets no "session finished" announcement.
 - suggestion: move focus to the new question (heading with `tabindex="-1"` or the answers container) after render, and put the finished message in the live region.
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ### S2-011 [MEDIUM] — Fetch failure is silent and offers no recovery; an empty level is reported as "all answered"
 - perspective: ux-advocate · location: `src/static/training.js` (`load` `.catch`, empty branch → `showFinished`)
 - finding: on a fetch/API failure the error text is written to a non-live element (`#training-status` has no `role`/`aria-live`) with no retry control; and `if (!questions.length) showFinished()` reuses the end-of-session message, so a level with no mcsa questions falsely reports "Alle Fragen beantwortet.".
 - suggestion: make the error region live with a Retry button, and add a distinct empty-state message (`training.empty`).
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ### S2-012 [MEDIUM] — Per-row correct/wrong is colour-only (contradicts the preview claim)
 - perspective: ux-advocate + devil-advocate (A03) · location: `src/static/training.js` `submit`, `src/static/style.css` `.answer-row.correct/.wrong`
 - finding: after submit the only per-row signal is a background colour; the preview promised a per-row ✅/❌ label ("not colour-only"). The overall result line carries text, but *which* row is the correct one is conveyed by hue alone — the deuteranopia/protanopia failure case.
 - suggestion: add a non-colour cue per row (a ✓/✗ prefix or an `aria-label`), or soften the preview claim.
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ### S2-013 [MEDIUM] — REQ-005's capability text contradicts AC3
 - perspective: requirements-analyst · location: `docs/sprints/sprint-02/reqs.md` REQ-005 (Capability vs AC3)
 - finding: the Capability says "choosing an answer gives an **immediate** result", AC3 (and the code) say "select an answer **and submit it**". The Capability sentence was left stale when AC3 was reworded.
 - suggestion: reword the Capability to "selects an answer and submits it to get the result".
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ### S2-014 [MEDIUM] — Carried overview drift
 - perspective: architect · location: `docs/sprints/sprint-02/design.md` (Shared State `selected_level`, Component Diagram)
 - finding: the `selected_level` Shared-State row still lists scope `PageRoutes, CatalogueAPI` (the QuestionsAPI / client JS now also consume it via the query parameter, not a path segment), and the Component Diagram omits the documented `type` parameter.
 - suggestion: update the row and the diagram to match the contract.
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed
 
 ## LOW
 

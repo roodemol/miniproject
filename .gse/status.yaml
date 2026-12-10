@@ -8,7 +8,7 @@ current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-10-1619.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+pause_checkpoint: "checkpoint-2026-12-10-1625.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -321,6 +321,70 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     evidence: "RVW-051, DEC-018, review.custom_checks[1]."
     severity: info
     timestamp: "2026-12-10T20:52:00Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  # --- Sprint 3 / pause #2 (coach, moment /gse:pause) ---
+  - axis: workflow_health
+    moment: "/gse:pause"
+    observation: "Two lifecycle commands this session could not proceed: a redundant /gse:deliver on the frozen sprint, then a /gse:deploy (Learner mode) that aborted because the required .env is absent."
+    evidence: "plan.yaml status completed (deliver no-op); deploy aborted at learner preflight — .env and .env.training missing."
+    severity: medium
+    timestamp: "2026-12-10T15:25:35Z"
+    sprint: 3
+    summarized: false
+    decision: advise
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "Repeat — sustainability already advised at the previous /gse:pause (single-day cadence); re-advising would saturate."
+    evidence: "prior /gse:pause sustainability advise entry."
+    severity: info
+    timestamp: "2026-12-10T15:25:35Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "Repeat — sprint_velocity already advised at the previous /gse:pause; sprint-3 over-cap already gated (DEC-016/DEC-018)."
+    evidence: "prior /gse:pause sprint_velocity advise entry."
+    severity: info
+    timestamp: "2026-12-10T15:25:35Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: quality_trends
+    moment: "/gse:pause"
+    observation: "No signal — quality trending up (findings 36→30→25, coverage 96%→97%, sprint-3 suite green)."
+    evidence: "sprint review archives."
+    severity: info
+    timestamp: "2026-12-10T15:25:35Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    observation: "No signal — consecutive_acceptances 0, pushback_dismissed 0."
+    evidence: "status.yaml P16 counters."
+    severity: info
+    timestamp: "2026-12-10T15:25:35Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    observation: "No signal — profile_drift_signals empty."
+    evidence: "status.yaml profile_drift_signals: {}."
+    severity: info
+    timestamp: "2026-12-10T15:25:35Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: process_deviation
+    moment: "/gse:pause"
+    observation: "No signal — DEC-016/DEC-018 are one-off gated overrides, not a recurring pattern."
+    evidence: "decisions.md."
+    severity: info
+    timestamp: "2026-12-10T15:25:35Z"
     sprint: 3
     summarized: false
     decision: skip

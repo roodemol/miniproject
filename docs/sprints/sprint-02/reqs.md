@@ -108,7 +108,7 @@ gse:
 - **Feature:** training-session
 - **Status:** approved
 - **Since:** sprint 2
-- **Changed:** —
+- **Changed:** sprint 2 — select-then-submit feedback (preview feedback)
 - **Type:** functional
 - **Actor:** course participant (candidate)
 - **Capability:** within a chosen licence level, be served the mcsa questions one after another in a random order; each question shows its text and its answers in a shuffled order; choosing an answer gives an immediate correct/incorrect result and, when wrong, reveals the correct answer; the candidate then moves to the next question
@@ -117,7 +117,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given a chosen licence level that has mcsa questions, when I start a session, then the questions are presented one at a time in a random order.
   2. Given a question is displayed, when I look at its answers, then the answer options appear in a shuffled order (not necessarily the catalogue order).
-  3. Given I choose an answer, when it is correct, then the app shows a correct result immediately; when it is wrong, then it shows a wrong result and reveals the correct answer.
+  3. Given I select an answer and submit it, when it is correct, then its answer row is highlighted green; when it is wrong, then its row is highlighted red and the correct answer's row is highlighted green.
   4. Given the result is shown, when I continue, then the next question is displayed.
 - **Traces:** derives_from (TASK-012) | tested_by (—) | supersedes (—) | superseded_by (—)
 

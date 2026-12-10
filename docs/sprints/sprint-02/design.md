@@ -161,6 +161,7 @@ _Carried over sprint to sprint._
 | `ui_language` | PageRoutes, templates | German (DE) by default; FR/DE switcher via `?lang=` this sprint; browser storage in sprint 2 | FR/DE text selection | REQ-003 |
 | `session_questions` | training page, client JS | in-page JavaScript: the level's mcsa questions, shuffled **once** at session start | the session order must be fixed once and stay stable | REQ-005 |
 | `session_index` | training page, client JS | in-page JavaScript: the current question index and the feedback state | the current question + its result drive what is displayed | REQ-005 |
+| `session_selection` | training page, client JS | in-page JavaScript: the answer the candidate selected and whether it has been submitted | the submit step reveals the feedback before the next question | REQ-005 |
 
 ## Technology Choices
 

@@ -28,8 +28,8 @@ tasks:
 
 budget:
   total: 9                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 10)
-  consumed: 0                             # sum of completed task complexity
-  remaining: 9                            # total - consumed
+  consumed: 3                             # sum of completed task complexity
+  remaining: 6                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -71,4 +71,4 @@ coherence:
 risks: []
 
 created: "2026-12-10T09:45:00Z"           # ISO 8601
-updated: "2026-12-10T10:30:00Z"           # ISO 8601
+updated: "2026-12-10T11:40:00Z"           # ISO 8601

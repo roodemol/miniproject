@@ -20,7 +20,7 @@ items:
     acceptance_criteria: >-
       App starts locally and serves a placeholder page; pytest collects from tests/;
       Dockerfile builds; FR and DE resource files exist.
-    status: in-progress
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -33,6 +33,13 @@ items:
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-001-TASK-001.md"
+      timestamp: "2026-12-10T11:40:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "12 passed / 0 failed (4 unit, 6 integration, 2 policy); TST-009 container deferred — docker unavailable"
     github_issue: null
     created: "2026-12-10T09:44:17Z"
     updated: "2026-12-10T09:45:00Z"

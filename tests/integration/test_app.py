@@ -19,6 +19,7 @@ def test_expected_routes_exist():
 
 
 def test_home_page_renders():
+    # TST-004
     resp = client.get("/")
     assert resp.status_code == 200
     assert "Amateurfunk" in resp.text
@@ -26,6 +27,7 @@ def test_home_page_renders():
 
 
 def test_about_page_shows_identity_and_licences():
+    # TST-006
     resp = client.get("/about")
     assert resp.status_code == 200
     assert "Exam Navigator" in resp.text
@@ -35,12 +37,14 @@ def test_about_page_shows_identity_and_licences():
 
 
 def test_training_route_serves_level():
+    # TST-008
     resp = client.get("/amateurfunk/harec/training")
     assert resp.status_code == 200
     assert "HAREC" in resp.text
 
 
 def test_catalogue_api_returns_counts():
+    # TST-007
     resp = client.get("/api/catalogue")
     assert resp.status_code == 200
     assert resp.json() == {"levels": {"BASE": 77, "NOVICE": 235, "HAREC": 509}}

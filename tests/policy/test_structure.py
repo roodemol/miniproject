@@ -40,12 +40,14 @@ def _is_mirrored(source: Path) -> bool:
 
 
 def test_source_modules_carry_a_header():
+    # TST-014
     assert SRC.is_dir(), "src/ directory is missing"
     without_header = [str(p.relative_to(ROOT)) for p in _source_files() if not _has_header(p)]
     assert without_header == [], f"modules without a header comment: {without_header}"
 
 
 def test_tests_mirror_the_source_structure():
+    # TST-014
     tests = _test_files()
     assert tests, "no test files found under tests/"
     missing = [str(p.relative_to(ROOT)) for p in _source_files() if not _is_mirrored(p)]

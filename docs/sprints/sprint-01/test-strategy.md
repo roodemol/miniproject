@@ -163,6 +163,8 @@ gse:
 > **E2E Evidence (default):** each E2E test captures a final screenshot (saved under
 > `tests/e2e/screenshots/`) as execution evidence.
 
+> **Deferred for sprint 1 (DEC-008):** no browser / Playwright is available in this environment, so this level is **not executed** this sprint. The four scenarios are verified at the integration level (`TestClient`). The level is re-enabled when the study flow (R3, sprint 2) needs real-browser coverage.
+
 ### TST-010 — Choose an exam area and reach training (all licence levels)
 
 - **Validates:** REQ-001, REQ-002

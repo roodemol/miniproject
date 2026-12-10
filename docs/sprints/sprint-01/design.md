@@ -152,7 +152,8 @@ _Carried over sprint to sprint._
   - Input: key (str), language code (`fr`/`de`)
   - Output: translated string
   - Errors: none
-  - Invariants: falls back to the area's first language (`fr`) when a key is missing
+  - Invariants: falls back to the default language (`de`) when a key is missing
+  - Errors: `I18nError` when a resource file is missing or malformed (RVW-013)
   - Side effects: none (read-only)
 
 ## Data Model

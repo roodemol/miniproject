@@ -13,7 +13,7 @@ from src import catalogue
 from src.i18n import t
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR.parent / "data" / "amateurfunk-ilr"
+DATA_DIR = catalogue.DATA_DIR  # single source for the data location (RVW-022)
 
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 templates.env.globals["t"] = t
@@ -37,16 +37,16 @@ def _lang(lang: str) -> str:
     return lang if lang in SUPPORTED_LANGS else DEFAULT_LANG
 
 
-# Licence levels offered inside the amateur-radio area (REQ-002). The question
-# count shown for each level is derived from the catalogue (never hard-coded).
-AMATEURFUNK_LEVELS = ["BASE", "NOVICE", "HAREC"]
+# Licence levels offered inside the amateur-radio area (REQ-002). Derived from the single
+# source in the reader (RVW-015); the count per level comes from the catalogue, never hard-coded.
+AMATEURFUNK_LEVELS = list(catalogue.LICENCES)
 
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible
 # labels come from the i18n resources (key `area.<id>`), never hard-coded here.
 EXAM_AREAS = [
-    {"id": "amateurfunk", "enabled": True, "levels": ["BASE", "NOVICE", "HAREC"]},
-    {"id": "binnenfunk", "enabled": False, "levels": []},
-    {"id": "fuehrerschein", "enabled": False, "levels": []},
+    {"id": "amateurfunk", "enabled": True},
+    {"id": "binnenfunk", "enabled": False},
+    {"id": "fuehrerschein", "enabled": False},
 ]
 
 

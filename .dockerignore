@@ -1,0 +1,11 @@
+# Build context exclusions (RVW-017).
+.git/
+.gse/
+.worktrees/
+docs/
+tests/
+__pycache__/
+.pytest_cache/
+*.md
+requirements-dev.txt
+data/amateurfunk-ilr/ilr/

@@ -187,6 +187,7 @@ gse:
   1. click "Binnenschifffahrt"
   2. observe the page
 - **Success criteria:** no navigation and no error; the URL is unchanged
+- **Note (RVW-034 / DEC-008):** the browser variant is deferred (no browser in this environment); it is verified at the markup level instead (rendered without an anchor).
 - **Level:** e2e
 
 ### TST-012 — Switch language and reach About

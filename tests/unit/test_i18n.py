@@ -11,15 +11,15 @@ def test_translation_differs_per_language():
     assert de != fr
 
 
-def test_unknown_language_falls_back_to_first_language():
-    # TST-003 — an unsupported language code falls back to the first language (FR).
-    assert t("home.title", "xx") == t("home.title", "fr")
+def test_unknown_language_falls_back_to_the_default_language():
+    # TST-003 / RVW-030 — an unsupported language code falls back to the app default (DE).
+    assert t("home.title", "xx") == t("home.title", "de")
 
 
-def test_key_missing_in_language_falls_back_to_first_language(monkeypatch):
-    # TST-003 edge case — a key present in FR but absent in DE falls back to FR.
-    monkeypatch.setattr(i18n, "_CACHE", {"fr": {"only.fr": "Bonjour"}, "de": {}})
-    assert i18n.t("only.fr", "de") == "Bonjour"
+def test_key_missing_in_language_falls_back_to_the_default(monkeypatch):
+    # TST-003 edge case — a key present in DE but absent in FR falls back to DE.
+    monkeypatch.setattr(i18n, "_CACHE", {"de": {"only.de": "Hallo"}, "fr": {}})
+    assert i18n.t("only.de", "fr") == "Hallo"
 
 
 def test_key_absent_everywhere_returns_the_key():

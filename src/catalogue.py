@@ -21,6 +21,8 @@ LICENCES = ("BASE", "NOVICE", "HAREC")
 
 # Parsed catalogue, kept in memory after the first read (read-only data).
 _CACHE: dict | None = None
+# Question index by number, cached alongside the catalogue (RVW-014).
+_BY_NUMBER: dict[int, dict] | None = None
 
 
 class CatalogueError(Exception):
@@ -110,9 +112,10 @@ def load(path: Path | None = None) -> dict:
 
 
 def reset_cache() -> None:
-    """Forget the in-memory catalogue (used by tests and after a data update)."""
-    global _CACHE
+    """Forget the in-memory catalogue and question index (tests, or after a data update)."""
+    global _CACHE, _BY_NUMBER
     _CACHE = None
+    _BY_NUMBER = None
 
 
 def questions() -> list[dict]:
@@ -125,8 +128,11 @@ def questions() -> list[dict]:
 
 
 def _by_number() -> dict[int, dict]:
-    """Index the questions by their number (``qn``)."""
-    return {question["qn"]: question for question in questions()}
+    """Index the questions by their number (``qn``), cached on first use (RVW-014)."""
+    global _BY_NUMBER
+    if _BY_NUMBER is None:
+        _BY_NUMBER = {question["qn"]: question for question in questions()}
+    return _BY_NUMBER
 
 
 def counts() -> dict:

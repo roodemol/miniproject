@@ -279,3 +279,28 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-012 — Client-side training session over a JSON questions API
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-02/integration
+- **Decision:** the training session runs **client-side**: the server stays stateless and serves the level's mcsa questions via `GET /api/questions?level=<code>`; JavaScript shuffles the questions **once** at session start and tracks the current question and the feedback state.
+- **Context:** REQ-005 needs a session (random order, shuffled answers, immediate feedback) while the server stays stateless (DEC-005).
+- **Options considered:** (1) client session over a JSON API — chosen; (2) server-rendered page with the questions embedded; (3) server round-trips per answer.
+- **Chosen:** Option 1.
+- **Rationale:** keeps the server stateless and the pages small, reuses the existing JSON-API pattern, and prepares the browser-stored progress (R4).
+- **Consequence horizon:**
+  - **Now:** a small client script; one new JSON endpoint.
+  - **3 months:** R4 progress reuses the same client session.
+  - **1 year:** the other question types plug into the same session.
+- **Reversibility:** Medium cost
+- **Traces:**
+  - derives_from: [REQ-005]
+  - impacts: [DES-005, TASK-012]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

@@ -38,8 +38,11 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-10T14:50:00Z"
       notes: "REQ-005 approved (answer mcsa questions in a training session)"
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-12-10T15:00:00Z"
+      notes: "DES-005 approved: client-side session over a JSON questions API (DEC-012)"
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:

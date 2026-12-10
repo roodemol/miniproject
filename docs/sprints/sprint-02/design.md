@@ -5,10 +5,10 @@ gse:
   branch: gse/sprint-02/integration
   traces:
     derives_from: []
-    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-101, REQ-102]
+    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-101, REQ-102, REQ-103]
     tested_by: []
-    decided_by: []
-  status: seeded
+    decided_by: [DEC-012]
+  status: approved
   carried_from: 1
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -38,6 +38,23 @@ Static assets (CSS, the RL logos) and the ILR figures are served from the data f
 server is **stateless** in this increment: the selected exam area and licence level travel in
 the URL, and per-user progress will live in the browser (sprint 2).
 
+## Design Decisions
+
+_Per sprint — the DES- decisions taken in this sprint (not carried to the next sprint)._
+
+### DES-005 — Client-side training session over a JSON questions API
+
+- **Context:** REQ-005 needs a training session (random order, shuffled answers, immediate feedback, then the next question) while the server stays stateless (DEC-005).
+- **Options Considered:**
+  1. Client-side session over a JSON API (`GET /api/questions?level=<code>`): the server stays stateless; JavaScript shuffles once and tracks the current question + feedback; prepares the browser-stored progress (R4). *(chosen)*
+  2. Server-rendered single page with all questions embedded; JavaScript manages the session — no new endpoint, but a larger page.
+  3. Server round-trips per answer — the server tracks the session; contradicts DEC-005.
+- **Decision:** Option 1.
+- **Rationale:** keeps the server stateless and the pages small, reuses the existing JSON-API pattern, and lays the ground for R4's browser-stored progress.
+- **Trade-offs:** needs a small amount of client-side JavaScript; the questions are fetched after the page loads.
+- **Implements:** REQ-005
+- **Status:** accepted
+
 ## Component Diagram
 
 _Carried over sprint to sprint._
@@ -49,6 +66,7 @@ Browser (HTML / CSS / small JS)
 WebApp (FastAPI)
    ├── PageRoutes          (Jinja2: home, licence levels, training, about)
    ├── CatalogueAPI        (GET /api/catalogue)
+   ├── QuestionsAPI        (GET /api/questions?level=<code> — the level's mcsa questions)
    ├── CatalogueReader  ──▶ data/amateurfunk-ilr/ilr-questions.data.json
    ├── I18n             ──▶ src/i18n/fr.json, src/i18n/de.json
    └── Static           ──▶ src/static (CSS),
@@ -63,6 +81,7 @@ Component responsibilities:
 | WebApp | route requests, render pages, expose the API | CatalogueReader, I18n |
 | PageRoutes | render home / licence levels / training / about from templates + data | CatalogueReader, I18n |
 | CatalogueAPI | serve the catalogue counts as JSON | CatalogueReader |
+| QuestionsAPI | serve a level's mcsa questions as JSON for the client session | CatalogueReader |
 | CatalogueReader | parse + validate the catalogue; derive counts; resolve figures | — (stable) |
 | I18n | load FR/DE resource files; lookup with fallback | — (stable) |
 
@@ -97,6 +116,17 @@ _Carried over sprint to sprint._
   - Side effects: none (read-only)
   - **Serving contract:** consumers use `figure_url`, not this path (RVW-023).
 
+### Interface: QuestionsAPI
+
+- **Provider:** WebApp (PageRoutes / JSON API)
+- **Consumer:** the training page's client-side JavaScript
+- **Contract:**
+  - Input: query `level` (BASE / NOVICE / HAREC); an unknown level is rejected with 404.
+  - Output: JSON — the level's `mcsa` questions, each with its number, FR/DE text, answers (each with FR/DE text and the `correct` flag) and, when present, its figure URL (`figure_url`).
+  - Errors: 404 for an unknown level; the catalogue error types surface as 500 if the data is unreadable.
+  - Invariants: only `mcsa` questions; the `correct` flag is present; answers keep their catalogue order (the client shuffles).
+  - Side effects: none (read-only).
+
 ### Interface: I18n.t
 
 - **Provider:** I18n
@@ -129,6 +159,8 @@ _Carried over sprint to sprint._
 | `selected_area` | PageRoutes, CatalogueAPI | URL path segment | every area page must know which exam is active | REQ-001 |
 | `selected_level` | PageRoutes, CatalogueAPI | URL path segment | drives which questions are offered | REQ-002 |
 | `ui_language` | PageRoutes, templates | German (DE) by default; FR/DE switcher via `?lang=` this sprint; browser storage in sprint 2 | FR/DE text selection | REQ-003 |
+| `session_questions` | training page, client JS | in-page JavaScript: the level's mcsa questions, shuffled **once** at session start | the session order must be fixed once and stay stable | REQ-005 |
+| `session_index` | training page, client JS | in-page JavaScript: the current question index and the feedback state | the current question + its result drive what is displayed | REQ-005 |
 
 ## Technology Choices
 

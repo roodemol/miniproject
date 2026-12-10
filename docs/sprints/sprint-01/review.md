@@ -110,7 +110,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: The Component Diagram still shows `images/` (DEC-007 moved to `questions/qNNN/`); a `/api/question/{n}` endpoint is documented but not implemented; the `CatalogueReader` contract names the wrong return type and omits `counts()`; exam-area labels are hardcoded in `src/app.py` instead of the i18n resources; `figure_path` returns an absolute FS path not a mount URL; `DATA_DIR` is duplicated in `app.py` and not area-parameterisable.
 - suggestion: Update the carried overview and interface contracts to match the code; move area labels into `src/i18n/*.json`.
 - task: TASK-001 / TASK-002 / TASK-003
-- status: open
+- status: fixed
+- fixed_by_commit: 0b197c9
 
 ### RVW-009 [MEDIUM] — Focus ring is the same colour as the page background
 - severity: MEDIUM
@@ -191,7 +192,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - `src/catalogue.py` — `DATA_DIR` hardwired to `amateurfunk-ilr`; DEC-003 promises multi-area. Accept a data-root/area argument. task: TASK-002
 
 ### RVW-023 [LOW] — `figure_path` returns an absolute FS path and is unused
-- `src/catalogue.py` — returns an OS path; no caller in `src/app.py`; the interface lists consumers that do not consume it. Return a mount-relative URL or document the mapping. task: TASK-002
+- `src/catalogue.py` — returns an OS path; no caller in `src/app.py`; the interface lists consumers that do not consume it. Return a mount-relative URL or document the mapping. task: TASK-002 — status: fixed (figure_url added; 0b197c9)
 
 ### RVW-024 [LOW] — Ineffective/absent ARIA
 - `home.html`, `base.html` — `aria-disabled` on a plain `<li>` and `aria-label="Language"` on a `<span>` have no effect; no `aria-current` on the active nav/language. task: TASK-003
@@ -218,7 +219,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - `reqs.md` Traceability Matrix (`Design`/`Tests` empty, `tested_by (—)`); `backlog.yaml` TASK `traces.implements: []`. Populate them. task: TASK-001 / TASK-002 / TASK-003
 
 ### RVW-032 [LOW] — REQ-004 AC2 "is served" untested at HTTP level
-- No test GETs a figure via the `/area/amateurfunk` mount. Add an integration assertion or narrow the AC. task: TASK-002
+- No test GETs a figure via the `/area/amateurfunk` mount. Add an integration assertion or narrow the AC. task: TASK-002 — status: fixed (HTTP figure test; 0b197c9)
 
 ### RVW-033 [LOW] — Accessibility target not captured as a requirement
 - `reqs.md` Quality Coverage Matrix marks Accessibility "no"; the agreed target (keyboard, ≥4.5:1, labels) is only in DEC-002. Add a short NFR or mark it deferred. task: TASK-003

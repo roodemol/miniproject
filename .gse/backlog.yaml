@@ -58,6 +58,11 @@ items:
     requires_review: true
     delivered_at: null
     completed_at: null
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-03/test-reports/campaign-006-TASK-005.md"
+      timestamp: "2026-12-10T19:00:00Z"
+      pass_rate: 100
     origin: assess
     origin_ref: GAP-05
     git:
@@ -281,6 +286,11 @@ items:
     requires_review: true
     delivered_at: null
     completed_at: null
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-03/test-reports/campaign-007-TASK-015.md"
+      timestamp: "2026-12-10T19:30:00Z"
+      pass_rate: 100
     origin: advisor
     origin_ref: "https://github.com/roodemol/miniproject/issues/4"
     git: {branch: "gse/sprint-03/fix/picture-answers", branch_status: committed, worktree: null, worktree_status: null, last_commit: "014f74c", uncommitted_changes: 0}

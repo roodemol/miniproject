@@ -65,7 +65,7 @@ def test_req001_disabled_areas_are_rendered_without_a_link_and_aria_disabled():
         html = client.get(f"/?lang={lang}").text
         blocks = re.findall(r"<li\b.*?</li>", html, re.DOTALL)
         for area in [a for a in EXAM_AREAS if not a["enabled"]]:
-            label = area[f"label_{lang}"]
+            label = t(f"area.{area['id']}", lang)
             matching = [b for b in blocks if label in b]
             assert matching, f"no home list entry for the disabled area {label!r} ({lang})"
             for block in matching:

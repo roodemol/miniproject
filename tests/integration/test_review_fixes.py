@@ -2,6 +2,7 @@
 # RVW-002: `level` and `lang` inputs are validated; RVW-027: unknown URLs get a styled 404.
 from fastapi.testclient import TestClient
 
+from src import catalogue
 from src.app import app
 
 client = TestClient(app)
@@ -50,4 +51,13 @@ def test_rvw003_public_assets_still_served():
     # RVW-003: only the RL logos and the question figures stay reachable.
     assert client.get("/area/amateurfunk/rl/img/rl_logo_26x60.gif").status_code == 200
     assert client.get("/area/amateurfunk/questions/q034/figure.png").status_code == 200
+
+
+def test_rvw032_figure_is_served_over_http():
+    # RVW-032 — a referenced figure is reachable over HTTP (REQ-004 AC2 "is served").
+    url = catalogue.figure_url(34)
+    assert url is not None
+    resp = client.get(url)
+    assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("image/")
 

@@ -13,6 +13,10 @@ DATA_DIR = BASE_DIR / "data" / "amateurfunk-ilr"
 DATA_FILE = DATA_DIR / "ilr-questions.data.json"
 QUESTION_DIR = DATA_DIR / "questions"
 
+# Mount point under which the question figures are served (RVW-023): the reader exposes
+# figure URLs relative to this prefix, never an on-disk path.
+AREA_URL_PREFIX = "/area/amateurfunk/questions"
+
 LICENCES = ("BASE", "NOVICE", "HAREC")
 
 # Parsed catalogue, kept in memory after the first read (read-only data).
@@ -158,3 +162,19 @@ def figure_path(question_number: int) -> str | None:
         return None
     candidate = QUESTION_DIR / f"q{question_number:03d}" / image
     return str(candidate) if candidate.exists() else None
+
+
+def figure_url(question_number: int) -> str | None:
+    """Return the serving URL for a question's figure (the stable HTTP contract).
+
+    The URL is relative to the application mount (:data:`AREA_URL_PREFIX`); the folder is
+    derived from the integer number alone. The on-disk path from :func:`figure_path` is an
+    implementation detail and is never exposed to HTTP consumers.
+
+    :param question_number: the question number (``qn``).
+    :returns: a URL such as ``/area/amateurfunk/questions/q034/figure.png``, or ``None``.
+    """
+    path = figure_path(question_number)
+    if path is None:
+        return None
+    return f"{AREA_URL_PREFIX}/q{question_number:03d}/{Path(path).name}"

@@ -41,29 +41,12 @@ def _lang(lang: str) -> str:
 # count shown for each level is derived from the catalogue (never hard-coded).
 AMATEURFUNK_LEVELS = ["BASE", "NOVICE", "HAREC"]
 
-# Exam areas — amateur radio enabled, the others greyed out (REQ-001).
+# Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible
+# labels come from the i18n resources (key `area.<id>`), never hard-coded here.
 EXAM_AREAS = [
-    {
-        "id": "amateurfunk",
-        "label_fr": "Radioamateur",
-        "label_de": "Amateurfunk",
-        "enabled": True,
-        "levels": ["BASE", "NOVICE", "HAREC"],
-    },
-    {
-        "id": "binnenfunk",
-        "label_fr": "Navigation interieure",
-        "label_de": "Binnenschifffahrt",
-        "enabled": False,
-        "levels": [],
-    },
-    {
-        "id": "fuehrerschein",
-        "label_fr": "Theorie du permis",
-        "label_de": "Fuehrerscheintheorie",
-        "enabled": False,
-        "levels": [],
-    },
+    {"id": "amateurfunk", "enabled": True, "levels": ["BASE", "NOVICE", "HAREC"]},
+    {"id": "binnenfunk", "enabled": False, "levels": []},
+    {"id": "fuehrerschein", "enabled": False, "levels": []},
 ]
 
 

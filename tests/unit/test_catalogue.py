@@ -55,3 +55,14 @@ def test_figure_path_none_for_a_question_without_a_figure():
 def test_figure_path_none_for_an_unknown_question():
     # TST-002 edge case — an unknown number returns None (interface contract).
     assert catalogue.figure_path(999999) is None
+
+
+def test_figure_url_points_to_the_mount():
+    # RVW-023 — the serving contract is a mount-relative URL, not an on-disk path.
+    assert catalogue.figure_url(34) == "/area/amateurfunk/questions/q034/figure.png"
+
+
+def test_figure_url_none_when_no_figure():
+    # RVW-023 — a question without a figure has no serving URL.
+    qn = next(q["qn"] for q in catalogue.questions() if "image" not in q)
+    assert catalogue.figure_url(qn) is None

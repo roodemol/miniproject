@@ -8,10 +8,10 @@
   {% for area in areas %}
     {% if area.enabled %}
       <li class="area enabled">
-        <a href="/{{ area.id }}?lang={{ lang }}">{{ area['label_' ~ lang] }}</a>
+        <a href="/{{ area.id }}?lang={{ lang }}">{{ t('area.' ~ area.id, lang) }}</a>
       </li>
     {% else %}
-      <li class="area disabled" aria-disabled="true">{{ area['label_' ~ lang] }} <span class="soon">{{ t('area.soon', lang) }}</span></li>
+      <li class="area disabled" aria-disabled="true">{{ t('area.' ~ area.id, lang) }} <span class="soon">{{ t('area.soon', lang) }}</span></li>
     {% endif %}
   {% endfor %}
 </ul>

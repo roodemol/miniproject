@@ -94,11 +94,12 @@ Browser (HTML / CSS / small JS)
    │  HTTP
    ▼
 WebApp (FastAPI)
-   ├── PageRoutes          (Jinja2: home, training, about)
-   ├── CatalogueAPI        (GET /api/catalogue, /api/question/{n})
+   ├── PageRoutes          (Jinja2: home, licence levels, training, about)
+   ├── CatalogueAPI        (GET /api/catalogue)
    ├── CatalogueReader  ──▶ data/amateurfunk-ilr/ilr-questions.data.json
    ├── I18n             ──▶ src/i18n/fr.json, src/i18n/de.json
-   └── Static           ──▶ src/static (CSS), data/amateurfunk-ilr/images (figures),
+   └── Static           ──▶ src/static (CSS),
+                            data/amateurfunk-ilr/questions/qNNN (figures),
                             data/amateurfunk-ilr/rl/img (logos)
 ```
 
@@ -107,9 +108,9 @@ Component responsibilities:
 | Component | Responsibility | Dependencies |
 |---|---|---|
 | WebApp | route requests, render pages, expose the API | CatalogueReader, I18n |
-| PageRoutes | render home / training / about from templates + data | CatalogueReader, I18n |
-| CatalogueAPI | serve catalogue and per-question data as JSON | CatalogueReader |
-| CatalogueReader | parse + validate the catalogue; resolve figure paths | — (stable) |
+| PageRoutes | render home / licence levels / training / about from templates + data | CatalogueReader, I18n |
+| CatalogueAPI | serve the catalogue counts as JSON | CatalogueReader |
+| CatalogueReader | parse + validate the catalogue; derive counts; resolve figures | — (stable) |
 | I18n | load FR/DE resource files; lookup with fallback | — (stable) |
 
 ## Interface Contracts
@@ -120,12 +121,16 @@ _Carried over sprint to sprint._
 
 - **Provider:** CatalogueReader
 - **Consumer:** PageRoutes, CatalogueAPI
-- **Contract:**
-  - Input: none (path configured from the active exam area)
-  - Output: `list[Question]`; `Question` has number, topic category, licence levels, type, FR/DE text, answers, solution, figure flag
-  - Errors: `CatalogueNotFound`, `CatalogueMalformed` (JSON parse or schema error)
-  - Invariants: 509 questions loaded; question numbers unique
-  - Side effects: none (read-only)
+- **Contract (public functions):**
+  - `load(path: Path | None = None) -> dict` — parsed, validated catalogue (`{version, source, categories}`); cached for the default path.
+  - `questions() -> list[dict]` — the catalogue flattened to a list of question entries.
+  - `counts() -> dict` — per-licence question counts, **derived** from each question's `L` map.
+  - `figure_path(question_number: int) -> str | None` — on-disk path of a question's figure (implementation detail), or `None` when the question has no figure or the file is absent.
+  - `figure_url(question_number: int) -> str | None` — the serving URL (`/area/amateurfunk/questions/qNNN/<file>`), or `None`.
+  - Errors: `CatalogueNotFound`, `CatalogueMalformed` (missing file, invalid JSON, schema violation, duplicate number).
+  - Invariants: every question in the file is loaded; question numbers are unique.
+  - Side effects: none (read-only).
+- **Note (RVW-022, future):** the data directory is currently fixed to `amateurfunk-ilr`; multi-area support (DEC-003) is a later enhancement.
 
 ### Interface: CatalogueReader.figure_path
 
@@ -137,6 +142,7 @@ _Carried over sprint to sprint._
   - Errors: none (returns `None`)
   - Invariants: never raises for a question without a figure
   - Side effects: none (read-only)
+  - **Serving contract:** consumers use `figure_url`, not this path (RVW-023).
 
 ### Interface: I18n.t
 
@@ -155,7 +161,7 @@ _Carried over sprint to sprint._
 
 | Entity | Key Fields | Relationships |
 |---|---|---|
-| ExamArea | id, enabled, languages, levels, data_path, branding | has many LicenceLevel |
+| ExamArea | id, enabled, levels (visible label via i18n key `area.<id>`) | has many LicenceLevel |
 | LicenceLevel | code (BASE/NOVICE/HAREC), question_count | has many Question |
 | Question | number, topic_category, licence_levels, type (mcsa/match-text/open-text), text_fr, text_de, answers, solution, folder (`data/amateurfunk-ilr/questions/qNNN/`) | belongs to a LicenceLevel, belongs to a topic_category; its materials live in its folder (DEC-007) |
 | Progress (sprint 2) | question_number, answered, correct, last_answered_at | per exam area, stored in the browser |

@@ -47,5 +47,16 @@
   "topics.all": "Tous les thèmes",
   "topics.empty": "Aucun thème disponible.",
   "nav.menu": "Menu principal",
-  "training.answer_word": "Réponse"
+  "training.answer_word": "Réponse",
+  "training.answer_label": "Votre réponse",
+  "training.match_hint": "Écrivez la réponse en lettres. La casse, les espaces, les tirets et les accents sont ignorés.",
+  "training.open_hint": "Écrivez votre réponse, comparez-la à la solution et évaluez-vous vous-même.",
+  "training.reveal": "Envoyer la réponse",
+  "training.solution": "Solution",
+  "training.assess_question": "Comment était votre réponse ?",
+  "training.assess_correct": "Correct",
+  "training.assess_partial": "Partiel",
+  "training.assess_wrong": "Faux",
+  "training.assess_recorded": "Votre évaluation :",
+  "training.status_partial": "partiel"
 }

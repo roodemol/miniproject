@@ -121,3 +121,65 @@ test("statusMark gives a non-colour mark for an answered question (RVW-038)", ()
   assert.strictEqual(session.statusMark("wrong"), "\u2717");
   assert.strictEqual(session.statusMark("neutral"), "");
 });
+
+// --- Sprint 4 — match-text and open-text answering (REQ-007, DES-008, TST-028/029/030) ---
+
+test("TST-028 match-text accepts a normalised answer", () => {
+  const solution = "LIMA X-RAY ONE ROMEO TANGO GOLF YANKEE";
+  assert.strictEqual(
+    session.matchTextCorrect("lima xray one romeo tango golf yankee", solution),
+    true,
+  );
+});
+
+test("TST-028 normalisation ignores case, duplicated whitespace and hyphens on both sides", () => {
+  assert.strictEqual(session.normalizeText("  LIMA X-RAY\tONE  "), "lima xray one");
+  assert.strictEqual(session.matchTextCorrect("  lima   xray one ", "LIMA X-RAY ONE"), true);
+});
+
+test("TST-028 normalisation folds diacritics (NFD + combining marks, OQ-003)", () => {
+  assert.strictEqual(session.normalizeText("Café Ünïcode"), "cafe unicode");
+  assert.strictEqual(session.matchTextCorrect("cafe", "Café"), true);
+});
+
+test("TST-029 match-text rejects a different answer", () => {
+  const solution = "LIMA X-RAY ONE ROMEO TANGO GOLF YANKEE";
+  assert.strictEqual(
+    session.matchTextCorrect("lima xray one romeo tango golf zulu", solution),
+    false,
+  );
+});
+
+test("TST-029 an empty match-text answer is wrong", () => {
+  assert.strictEqual(session.matchTextCorrect("", "LIMA X-RAY"), false);
+  assert.strictEqual(session.matchTextCorrect("   ", "LIMA X-RAY"), false);
+});
+
+test("TST-030 the open-text result follows the self-assessment, with no scoring", () => {
+  // No automatic scoring: the recorded status is exactly the candidate's own choice.
+  assert.strictEqual(session.assessmentStatus("correct"), "correct");
+  assert.strictEqual(session.assessmentStatus("partial"), "partial");
+  assert.strictEqual(session.assessmentStatus("wrong"), "wrong");
+  // An unexpected / missing choice is not silently accepted as correct.
+  assert.strictEqual(session.assessmentStatus(""), "wrong");
+  assert.strictEqual(session.assessmentStatus(undefined), "wrong");
+});
+
+test("TST-030 the self-assessment is recorded in the sidebar status", () => {
+  let s = session.createSession([{}, {}, {}]);
+  s = session.recordResult(s, 0, session.assessmentStatus("partial"));
+  assert.strictEqual(s.statuses[0], "partial");
+  assert.notStrictEqual(s.statuses[0], "correct"); // partial counts as not correct
+});
+
+test("TST-030 recordResult stores the given status without mutating the previous state", () => {
+  const s = session.createSession([{}, {}, {}]);
+  const before = s.statuses.slice();
+  const after = session.recordResult(s, 2, "partial");
+  assert.strictEqual(after.statuses[2], "partial");
+  assert.deepStrictEqual(s.statuses, before);
+});
+
+test("TST-030 the sidebar partial mark is a non-colour glyph (REQ-103, RVW-124)", () => {
+  assert.strictEqual(session.statusMark("partial"), "\u2248");
+});

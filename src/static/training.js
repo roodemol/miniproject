@@ -1,8 +1,11 @@
-// Exam Navigator — client-side mcsa training session (REQ-005, DES-005).
+// Exam Navigator — client-side training session (REQ-005, REQ-006, REQ-007, DES-005, DES-008).
 //
-// Fetches the level's mcsa questions from the JSON questions API, shuffles the session once,
-// renders one question at a time with its answers shuffled once, and drives the
-// select → submit → green/red feedback (not colour-only) → next flow. Vanilla JS, no build step.
+// Fetches the level's questions of every type (mcsa, match-text, open-text — REQ-006 AC1) from
+// the JSON questions API, shuffles the session once, renders one question at a time, and drives
+// each type's answering interaction: mcsa select → submit → green/red feedback; match-text a
+// typed answer compared to the solution after normalisation (DES-008); open-text a free answer,
+// then the solution revealed and self-assessed correct / partial / wrong (no AI scoring). The
+// sidebar (REQ-006) shows every question's status for all three types. Vanilla JS, no build step.
 //
 // The DOM-free session logic lives in src/static/session.js and is unit-tested with
 // `node --test` (tests/js/session.test.js), so this file only wires that logic to the page.
@@ -41,8 +44,9 @@
   try { window.sessionStorage.removeItem("training-categories:" + level); } catch (error) { /* ignore */ }
 
   var questions = [];
-  var statuses = []; // per-question status: "neutral" | "correct" | "wrong" (REQ-006)
-  var results = {};  // index → { chosen } for answered questions, so a revisit keeps its result (RVW-039)
+  var statuses = []; // per-question status: "neutral" | "correct" | "partial" | "wrong" (REQ-006, REQ-007)
+  var results = {};  // index → the recorded answer: {chosen} (mcsa), {answer, correct} (match-text),
+                     // {answer, assessment} (open-text) — so a revisit keeps its result (RVW-039)
   var answerOrders = {}; // question number → the answer index order shown, so a reload keeps it (RVW-042)
   var index = 0;
   var selection = null; // the selected radio input
@@ -157,8 +161,9 @@
   /** The accessible label of a sidebar button: "Frage 3, richtig" (status in words, not colour). */
   function sidebarLabel(i) {
     var word = statuses[i] === "correct" ? labels.status_correct
-      : statuses[i] === "wrong" ? labels.status_wrong
-        : labels.status_neutral;
+      : statuses[i] === "partial" ? labels.status_partial
+        : statuses[i] === "wrong" ? labels.status_wrong
+          : labels.status_neutral;
     return labels.question_word + " " + (i + 1) + ", " + word;
   }
 
@@ -168,6 +173,7 @@
     sidebarEl.querySelectorAll(".sidebar-item").forEach(function (button) {
       var i = Number(button.dataset.index);
       button.classList.toggle("is-correct", statuses[i] === "correct");
+      button.classList.toggle("is-partial", statuses[i] === "partial");
       button.classList.toggle("is-wrong", statuses[i] === "wrong");
       button.classList.toggle("is-current", i === index);
       var mark = button.querySelector(".sidebar-mark");
@@ -190,11 +196,12 @@
   }
 
   /**
-   * Render the current question: its text, its optional figure and its answers. An already
-   * answered question is re-rendered with its recorded result — the inputs stay disabled and the
-   * feedback is restored, so a revisit can never overwrite its status (RVW-039). Moves focus to
-   * the question so a keyboard user does not re-tab through the header (S2-010), unless the jump
-   * came from the sidebar (RVW-061).
+   * Render the current question: its text and its optional figure, then the answering
+   * interaction for its type (mcsa answers, a match-text input, or an open-text textarea).
+   * An already answered question is re-rendered with its recorded result — the inputs stay
+   * disabled and the feedback is restored, so a revisit can never overwrite its status
+   * (RVW-039). Moves focus to the question so a keyboard user does not re-tab through the
+   * header (S2-010), unless the jump came from the sidebar (RVW-061).
    * @param {object} [opts]
    * @param {boolean} [opts.focusSidebar] — keep focus on the sidebar button instead of the heading
    */
@@ -224,6 +231,43 @@
     }
 
     answersEl.textContent = "";
+    // Default state; the per-type renderer adjusts the buttons (the match/open forms carry
+    // their own submit control, so the shared one stays hidden for them).
+    submitBtn.disabled = true;
+    submitBtn.hidden = false;
+    nextBtn.hidden = true;
+
+    if (question.type === "match-text") {
+      answersEl.setAttribute("role", "group");
+      answersEl.setAttribute("aria-label", labels.answer_label);
+      renderMatchText(question, answered);
+    } else if (question.type === "open-text") {
+      answersEl.setAttribute("role", "group");
+      answersEl.setAttribute("aria-label", labels.answer_label);
+      renderOpenText(question, answered);
+    } else {
+      answersEl.setAttribute("role", "radiogroup");
+      answersEl.setAttribute("aria-label", labels.answers);
+      renderMcsaAnswers(question, answered);
+    }
+
+    if (opts.focusSidebar && sidebarEl) {
+      var button = sidebarEl.querySelector('.sidebar-item[data-index="' + index + '"]');
+      if (button) button.focus();
+    } else {
+      heading.focus();
+    }
+    saveSession();
+    updateSidebar();
+  }
+
+  /**
+   * Render the mcsa answering interaction (REQ-005): one labelled row per answer with a radio.
+   * An already answered question is re-rendered with its recorded result (RVW-039).
+   * @param {object} question — the current mcsa question
+   * @param {boolean} answered — whether the session already holds a recorded result for it
+   */
+  function renderMcsaAnswers(question, answered) {
     question.answers.forEach(function (answer, i) {
       var row = document.createElement("label");
       row.className = "answer-row";
@@ -267,15 +311,260 @@
       submitBtn.hidden = false;
       nextBtn.hidden = true;
     }
+  }
 
-    if (opts.focusSidebar && sidebarEl) {
-      var button = sidebarEl.querySelector('.sidebar-item[data-index="' + index + '"]');
-      if (button) button.focus();
+  /** The expected solution text of a non-mcsa question, in the active UI language (falls back). */
+  function solutionText(question) {
+    var solution = question.solution || {};
+    return pick(solution.text_fr, solution.text_de);
+  }
+
+  /** Render a match-text question (REQ-007): a labelled text input in a form, so Enter submits. */
+  function renderMatchText(question, answered) {
+    var recorded = results[index];
+    var form = document.createElement("form");
+    form.className = "match-form";
+    form.noValidate = true;
+
+    var label = document.createElement("label");
+    label.className = "match-label";
+    label.htmlFor = "match-input";
+    label.textContent = labels.answer_label;
+    form.appendChild(label);
+
+    var hint = document.createElement("p");
+    hint.className = "muted match-hint";
+    hint.id = "match-hint";
+    hint.textContent = labels.match_hint;
+    form.appendChild(hint);
+
+    var input = document.createElement("input");
+    input.type = "text";
+    input.id = "match-input";
+    input.className = "text-answer";
+    input.maxLength = 512; // well above any real solution (DES-008, RVW-117)
+    input.autocomplete = "off";
+    input.setAttribute("aria-describedby", "match-hint");
+    if (recorded) input.value = recorded.answer || "";
+    input.disabled = answered;
+    form.appendChild(input);
+
+    var send = document.createElement("button");
+    send.type = "submit";
+    send.className = "action-primary";
+    send.textContent = labels.submit;
+    send.disabled = answered;
+    form.appendChild(send);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (submitted) return;
+      submitMatch(question, input.value);
+    });
+    answersEl.appendChild(form);
+
+    submitBtn.hidden = true; // the form owns the submit action (RVW-127)
+    if (answered) {
+      paintMatchResult(recorded);
+      showSolution(question);
+      nextBtn.hidden = false;
     } else {
-      heading.focus();
+      nextBtn.hidden = true;
     }
-    saveSession();
+  }
+
+  /**
+   * Render an open-text question (REQ-007): a labelled textarea in a form; submitting reveals
+   * the solution and the self-assessment buttons. An already answered question restores its
+   * recorded answer and assessment (RVW-039, RVW-125).
+   */
+  function renderOpenText(question, answered) {
+    var recorded = results[index] || {};
+    var form = document.createElement("form");
+    form.className = "open-form";
+    form.noValidate = true;
+
+    var label = document.createElement("label");
+    label.className = "open-label";
+    label.htmlFor = "open-input";
+    label.textContent = labels.answer_label;
+    form.appendChild(label);
+
+    var hint = document.createElement("p");
+    hint.className = "muted open-hint";
+    hint.id = "open-hint";
+    hint.textContent = labels.open_hint;
+    form.appendChild(hint);
+
+    var area = document.createElement("textarea");
+    area.id = "open-input";
+    area.className = "text-answer open-input";
+    area.rows = 3;
+    area.setAttribute("aria-describedby", "open-hint");
+    if (recorded.answer) area.value = recorded.answer;
+    area.disabled = answered;
+    form.appendChild(area);
+
+    var send = document.createElement("button");
+    send.type = "submit";
+    send.className = "action-primary";
+    send.textContent = labels.reveal;
+    send.disabled = answered;
+    form.appendChild(send);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (submitted) return;
+      submitOpen(question, area.value);
+    });
+    answersEl.appendChild(form);
+
+    submitBtn.hidden = true; // the form owns the submit action (RVW-127)
+    if (answered) {
+      revealOpen(question, recorded.assessment || null);
+      nextBtn.hidden = false;
+    } else {
+      nextBtn.hidden = true;
+    }
+  }
+
+  /** Show the expected solution under the question (REQ-007 AC2/AC3), preserving line breaks. */
+  function showSolution(question) {
+    var block = document.createElement("p");
+    block.className = "solution-block";
+    var label = document.createElement("strong");
+    label.textContent = labels.solution + ": ";
+    block.appendChild(label);
+    var text = solutionText(question);
+    block.appendChild(document.createTextNode(text || "\u2014")); // em dash when the catalogue has none
+    answersEl.appendChild(block);
+  }
+
+  /** Paint the match-text verdict: correct (green) or wrong (red) — never colour alone (REQ-103). */
+  function paintMatchResult(recorded) {
+    if (recorded && recorded.correct) {
+      feedbackEl.textContent = "\u2705 " + labels.correct;
+      feedbackEl.classList.add("is-correct");
+    } else {
+      feedbackEl.textContent = "\u274C " + labels.wrong;
+      feedbackEl.classList.add("is-wrong");
+    }
+  }
+
+  /**
+   * Build the open-text self-assessment block (REQ-007 AC3/AC4, DES-008): three buttons marked
+   * with a glyph + `aria-pressed`, plus a confirmation line. No scoring — the candidate decides.
+   * @param {object} question — the current open-text question
+   * @param {string|null} chosen — the previously recorded assessment ("correct"/"partial"/"wrong")
+   */
+  function revealOpen(question, chosen) {
+    if (!answersEl.querySelector(".solution-block")) showSolution(question);
+    if (!answersEl.querySelector(".assess")) {
+      var group = document.createElement("div");
+      group.className = "assess";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", labels.assess_question);
+
+      var ask = document.createElement("p");
+      ask.className = "assess-question";
+      ask.textContent = labels.assess_question;
+      group.appendChild(ask);
+
+      [
+        { choice: "correct", text: "\u2713 " + labels.assess_correct, cls: "assess-correct" },
+        { choice: "partial", text: "\u2248 " + labels.assess_partial, cls: "assess-partial" },
+        { choice: "wrong", text: "\u2717 " + labels.assess_wrong, cls: "assess-wrong" },
+      ].forEach(function (item) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "assess-btn " + item.cls;
+        button.dataset.choice = item.choice;
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = item.text;
+        button.addEventListener("click", function () { assessOpen(question, item.choice); });
+        group.appendChild(button);
+      });
+      answersEl.appendChild(group);
+
+      var confirm = document.createElement("p");
+      confirm.className = "assess-confirm";
+      confirm.setAttribute("role", "status");
+      answersEl.appendChild(confirm);
+    }
+    markAssessment(chosen);
+  }
+
+  /** Reflect the chosen self-assessment: `aria-pressed` + `is-chosen` class + a confirmation line. */
+  function markAssessment(status) {
+    answersEl.querySelectorAll(".assess-btn").forEach(function (button) {
+      var on = button.dataset.choice === status;
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      button.classList.toggle("is-chosen", on);
+    });
+    var confirm = answersEl.querySelector(".assess-confirm");
+    if (!confirm) return;
+    if (!status) {
+      confirm.textContent = "";
+      return;
+    }
+    var word = status === "correct" ? labels.assess_correct
+      : status === "partial" ? labels.assess_partial
+        : labels.assess_wrong;
+    confirm.textContent = labels.assess_recorded + " " + word;
+  }
+
+  /** Record a question's status in the sidebar and persist (REQ-006, REQ-007). */
+  function recordStatus(status) {
+    statuses = session.recordResult(
+      { questions: questions, index: index, statuses: statuses }, index, status
+    ).statuses;
     updateSidebar();
+    saveSession();
+  }
+
+  /** Submit a match-text answer (REQ-007 AC1/AC2): normalise, compare, reveal the solution. */
+  function submitMatch(question, rawAnswer) {
+    if (submitted) return;
+    submitted = true;
+    var correct = session.matchTextCorrect(rawAnswer, solutionText(question));
+    results[index] = { answer: rawAnswer, correct: correct };
+    paintMatchResult(results[index]);
+    showSolution(question);
+    var input = answersEl.querySelector("#match-input");
+    if (input) input.disabled = true;
+    var send = answersEl.querySelector(".match-form button");
+    if (send) send.disabled = true;
+    recordStatus(correct ? "correct" : "wrong");
+    nextBtn.hidden = false;
+    nextBtn.focus();
+  }
+
+  /** Submit an open-text answer (REQ-007 AC3): record it and reveal the solution + self-assessment. */
+  function submitOpen(question, rawAnswer) {
+    if (submitted) return;
+    submitted = true;
+    var recorded = results[index] || {};
+    recorded.answer = rawAnswer;
+    results[index] = recorded;
+    var area = answersEl.querySelector("#open-input");
+    if (area) area.disabled = true;
+    var send = answersEl.querySelector(".open-form button");
+    if (send) send.disabled = true;
+    revealOpen(question, recorded.assessment || null);
+    saveSession();
+    var first = answersEl.querySelector(".assess-btn");
+    if (first) first.focus();
+  }
+
+  /** Record an open-text self-assessment (REQ-007 AC3/AC4); re-selectable until "next" (RVW-125). */
+  function assessOpen(question, choice) {
+    var recorded = results[index] || {};
+    recorded.answer = recorded.answer || "";
+    recorded.assessment = session.assessmentStatus(choice);
+    results[index] = recorded;
+    recordStatus(recorded.assessment);
+    markAssessment(recorded.assessment);
+    nextBtn.hidden = false;
   }
 
   /**
@@ -345,12 +634,8 @@
 
     paintResult(question, chosenIndex);
 
-    statuses = session.recordAnswer(
-      { questions: questions, index: index, statuses: statuses }, index, result.isCorrect
-    ).statuses;
     results[index] = { chosen: chosenIndex };
-    updateSidebar();
-    saveSession();
+    recordStatus(result.isCorrect ? "correct" : "wrong");
 
     nextBtn.focus();
   }
@@ -397,21 +682,30 @@
     if (retryBtn) retryBtn.hidden = false;
   }
 
-  /** Fetch the level's mcsa questions, order them (stored or shuffled), and start the session. */
+  /**
+   * Fetch the level's questions of every type and start the session (REQ-005, REQ-006 AC1,
+   * REQ-007 AC5). One request per type (the API serves one type at a time, DES-008); the
+   * responses are unioned and then ordered (stored or shuffled) in one pass.
+   */
   function load() {
     statusEl.hidden = false;
     statusEl.textContent = labels.loading;
     if (retryBtn) retryBtn.hidden = true;
-    var url = api + "?level=" + encodeURIComponent(level) + "&type=mcsa";
-    categories.forEach(function (c) { url += "&category=" + encodeURIComponent(c); });
-    fetch(url, { headers: { Accept: "application/json" } })
-      .then(function (resp) {
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        return resp.json();
-      })
-      .then(function (body) {
+    var base = api + "?level=" + encodeURIComponent(level);
+    var filter = categories.map(function (c) { return "&category=" + encodeURIComponent(c); }).join("");
+    var types = ["mcsa", "match-text", "open-text"];
+    Promise.all(types.map(function (type) {
+      return fetch(base + "&type=" + type + filter, { headers: { Accept: "application/json" } })
+        .then(function (resp) {
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          return resp.json();
+        })
+        .then(function (body) { return body.questions || []; });
+    }))
+      .then(function (lists) {
         statusEl.hidden = true;
-        questions = orderSession(body.questions || []);
+        var merged = lists.reduce(function (all, list) { return all.concat(list); }, []);
+        questions = orderSession(merged);
         if (!questions.length) {
           showEmpty();
           return;

@@ -47,5 +47,16 @@
   "topics.all": "Alle Themen üben",
   "topics.empty": "Keine Themen verfügbar.",
   "nav.menu": "Hauptmenü",
-  "training.answer_word": "Antwort"
+  "training.answer_word": "Antwort",
+  "training.answer_label": "Deine Antwort",
+  "training.match_hint": "Schreibe die Antwort in Buchstaben. Groß-/Kleinschreibung, Leerzeichen, Bindestriche und Akzente werden ignoriert.",
+  "training.open_hint": "Schreibe deine Antwort, vergleiche sie mit der Lösung und beurteile dich selbst.",
+  "training.reveal": "Antwort abschicken",
+  "training.solution": "Lösung",
+  "training.assess_question": "Wie war deine Antwort?",
+  "training.assess_correct": "Richtig",
+  "training.assess_partial": "Teilweise",
+  "training.assess_wrong": "Falsch",
+  "training.assess_recorded": "Deine Bewertung:",
+  "training.status_partial": "teilweise"
 }

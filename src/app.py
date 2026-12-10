@@ -66,8 +66,19 @@ TRAINING_LABELS = (
     "training.sidebar",
     "training.status_neutral",
     "training.status_correct",
+    "training.status_partial",
     "training.status_wrong",
     "training.answer_word",
+    "training.answer_label",
+    "training.match_hint",
+    "training.open_hint",
+    "training.reveal",
+    "training.solution",
+    "training.assess_question",
+    "training.assess_correct",
+    "training.assess_partial",
+    "training.assess_wrong",
+    "training.assess_recorded",
 )
 
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible

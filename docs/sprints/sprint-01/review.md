@@ -21,9 +21,9 @@ DA execution: isolated.
 |----------|-------|----------|-----------|
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 1     | 1        | 0         |
-| MEDIUM   | 12    | 0        | 12        |
-| LOW      | 22    | 0        | 22        |
-| **Total**| **35**| 0        | 35        |
+| MEDIUM   | 12    | 1        | 11        |
+| LOW      | 22    | 1        | 21        |
+| **Total**| **35**| 2        | 33        |
 
 **HIGH or MEDIUM findings exist → the three sprint tasks move to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -52,7 +52,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: `/amateurfunk/{level}/training` accepts any segment (e.g. `banana` → 200 "BANANA"); `?lang=xx` yields area labels with no text (empty key `label_xx`) while the heading falls back to French — a half-rendered page. Autoescaping prevents XSS, so this is correctness/hardening, not injection.
 - suggestion: Constrain `level` to `{BASE, NOVICE, HAREC}` (404 or redirect otherwise) and normalise `lang` to `{fr, de}` (default DE).
 - task: TASK-003
-- status: open
+- status: fixed
+- fixed_by_commit: 5db9678
 
 ### RVW-003 [MEDIUM] — Static mount publishes the whole data directory
 - severity: MEDIUM
@@ -198,7 +199,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - `base.html` — prefix the page context. task: TASK-003
 
 ### RVW-027 [LOW] — Unknown URLs return raw JSON
-- `src/app.py` — add a styled, translated 404 page. task: TASK-003
+- `src/app.py` — add a styled, translated 404 page. task: TASK-003 — status: fixed (404 page added; 5db9678)
 
 ### RVW-028 [LOW] — Inert "buttons" and no back-link on Training
 - `training.html` — the numbered preview looks clickable; add a "← levels" link / breadcrumb. task: TASK-003

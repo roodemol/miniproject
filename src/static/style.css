@@ -24,7 +24,6 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.5rem 1rem;
   padding: 0.4rem 1rem;
   background: var(--surface);
@@ -46,13 +45,25 @@ body {
 }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--accent-ink); }
 
-.lang-switch { display: inline-flex; align-items: center; gap: 0.75rem; margin-left: 0.75rem; }
+/* The header menu sits left, next to the brand (TASK-018). */
+.site-header .main-menu { margin-left: 0.25rem; }
+.site-header .main-menu a { border-radius: 6px; }
+.site-header .main-menu a:hover { background: #eef3f8; }
+
+/* The language control reads as a switch: a segmented pill, the active side highlighted. */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  margin-left: auto;                 /* keep the menu on the left, the switch on the right */
+  padding: 2px;
+  border: 1px solid var(--line); border-radius: 999px; background: #eef3f8;
+}
 .lang-switch a {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; min-width: 44px;
-  color: var(--muted);
+  min-height: 44px; min-width: 44px; padding: 0 0.5rem;
+  border-radius: 999px; color: var(--muted); text-decoration: none;
 }
-.lang-switch a.active { color: var(--accent-ink); font-weight: 700; }
+.lang-switch a:hover { color: var(--accent-ink); }
+.lang-switch a.active { background: var(--accent-ink); color: #ffffff; font-weight: 700; }
 
 .site-main {
   max-width: 720px;

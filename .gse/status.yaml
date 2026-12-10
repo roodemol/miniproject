@@ -188,8 +188,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:review"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T19:50:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:fix"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T20:20:00Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:plan
@@ -232,10 +232,14 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T19:50:00Z"
     sprint: 3
     notes: "7-perspective review: 25 findings (1 HIGH, 14 MEDIUM, 10 LOW); TASK-005/015 → fixing"
+  - activity: /gse:fix
+    completed_at: "2026-12-10T20:20:00Z"
+    sprint: 3
+    notes: "All 25 findings fixed (RVW-037..061); TASK-005/015 → done; DEC-018; TCP-008 (96 Python + 17 JS)"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open
-  TASK-005: fixing
+  TASK-005: done
   TASK-006: open
   TASK-007: open
   TASK-008: open
@@ -243,7 +247,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-010: open
   TASK-011: open
   TASK-013: open
-  TASK-015: fixing
+  TASK-015: done
   TASK-016: done
   TASK-017: done
   TASK-018: done

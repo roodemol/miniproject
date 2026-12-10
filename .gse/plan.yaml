@@ -72,12 +72,15 @@ workflow:
     - activity: review
       completed_at: "2026-12-10T19:50:00Z"
       notes: "7-perspective review: 25 findings (1 HIGH, 14 MEDIUM, 10 LOW) → TASK-005/015 move to fixing; fix inserted"
-  active: fix
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-10T20:20:00Z"
+      notes: "All 25 findings fixed (RVW-037..061); TASK-005/015 → done; DEC-018 records the budget additions; TCP-008 evidence (96 Python + 17 JS)"
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T19:50:00Z"
+  last_evaluated: "2026-12-10T20:20:00Z"
   scope_changes:
     - timestamp: "2026-12-10T17:30:00Z"
       trigger: advisor-tickets
@@ -108,4 +111,4 @@ risks:
     mitigation: "Keep each task small and showable; the review flags the over-budget effect (RVW-051); return to the 3-point shape next sprint"
 
 created: "2026-12-10T17:30:00Z"           # ISO 8601
-updated: "2026-12-10T19:50:00Z"           # ISO 8601
+updated: "2026-12-10T20:20:00Z"           # ISO 8601

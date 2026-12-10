@@ -119,7 +119,9 @@ async def training(request: Request, level: str, lang: str = DEFAULT_LANG):
         request,
         "training.html",
         {"level": level_code, "lang": lang, "logo": RL_LOGO_SMALL,
-         "labels": {key: t(key, lang) for key in TRAINING_LABELS}},
+         # The client script reads short keys (labels.correct, …), so strip the
+         # "training." prefix when building the dict (S2-001).
+         "labels": {key.split(".")[-1]: t(key, lang) for key in TRAINING_LABELS}},
     )
 
 

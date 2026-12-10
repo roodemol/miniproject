@@ -20,8 +20,10 @@ templates.env.globals["t"] = t
 
 app = FastAPI(title="Exam Navigator", version="0.1.0")
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
-# The amateur-radio area assets (RL logos, question figures) are served from data/.
-app.mount("/area/amateurfunk", StaticFiles(directory=str(DATA_DIR)), name="area-assets")
+# Only the needed data subdirectories are served (RVW-003): the RL logos and the
+# per-question figures. The raw catalogue, the index files and the source PDFs stay private.
+app.mount("/area/amateurfunk/rl", StaticFiles(directory=str(DATA_DIR / "rl")), name="area-branding")
+app.mount("/area/amateurfunk/questions", StaticFiles(directory=str(DATA_DIR / "questions")), name="area-questions")
 
 AUTHOR = "Gilles Risch - LX3GR"
 RL_LOGO_SMALL = "rl_logo_26x60.gif"

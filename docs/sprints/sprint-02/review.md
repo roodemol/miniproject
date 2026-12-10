@@ -20,10 +20,10 @@ DA execution: isolated. Plus **3 findings reported by the user during their own 
 | Severity | Count | Resolved | Remaining |
 |----------|-------|----------|-----------|
 | CRITICAL | 0     | 0        | 0         |
-| HIGH     | 3     | 0        | 3         |
-| MEDIUM   | 14    | 0        | 14        |
+| HIGH     | 3     | 2        | 1         |
+| MEDIUM   | 14    | 1        | 13        |
 | LOW      | 16    | 0        | 16        |
-| **Total**| **33**| 0        | 33        |
+| **Total**| **33**| 3        | 30        |
 
 **HIGH or MEDIUM findings exist → TASK-012 moves to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -39,7 +39,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: the server builds `labels` keyed by the **full i18n keys** (`training.correct`, …) — `{key: t(key, lang) for key in TRAINING_LABELS}` — while the script reads **short** keys (`labels.correct`). Every label resolved from `labels` is therefore `undefined`: on a correct or wrong answer the feedback shows "✅ undefined" / "❌ undefined — undefined: …", and the progress line reads "undefined 1 undefined 447".
 - suggestion: make the two sides agree — build the dict with the short keys (`{key.split(".")[-1]: t(key, lang) …}`) or read the full keys in the JS — and add a regression test that renders the page and checks the labels block keys.
 - task: TASK-012
-- status: open
+- status: fixed
+- fixed_by_commit: 56c19ad (regression test 10dad44)
 
 ### S2-002 [HIGH] — REQ-005's acceptance criteria have no executing verification (and the coverage headline overstates it)
 - severity: HIGH · perspective: test-strategist + devil-advocate (A01) + requirements-analyst
@@ -47,7 +48,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: REQ-005's four acceptance criteria (random order, shuffled answers, select→submit green/red + reveal, next) live **only** in `training.js`, which has **no test at all** (no JS harness). TST-019/020 test the API and the markup; TST-021 (the only browser test) is deferred (DEC-008). Yet the campaign headline reads "58 passed / 95 %" — Python-only — presenting REQ-005 as verified. The S2-001 defect is the direct proof of the gap.
 - suggestion: extract the pure logic (`shuffle`, the chosen-vs-correct decision, next/finish) into importable functions and add `node --test` unit tests (Node is available); qualify the coverage headline as "Python coverage"; and/or record an explicit DEC accepting the client-behaviour gap against REQ-005's ACs.
 - task: TASK-012
-- status: open
+- status: fixed
+- fixed_by_commit: (session.js + node --test; doc comments)
 
 ### S2-003 [HIGH] — The "sibling types reuse the endpoint" contract is hollow; the payload drops `solution`
 - severity: HIGH · perspective: architect + devil-advocate (A02)

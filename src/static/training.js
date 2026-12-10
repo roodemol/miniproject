@@ -1,13 +1,18 @@
 // Exam Navigator — client-side mcsa training session (REQ-005, DES-005).
+//
 // Fetches the level's mcsa questions from the JSON questions API, shuffles the session once,
 // renders one question at a time with its answers shuffled once, and drives the
 // select → submit → green/red feedback (not colour-only) → next flow. Vanilla JS, no build step.
+//
+// The DOM-free session logic lives in src/static/session.js and is unit-tested with
+// `node --test` (tests/js/session.test.js), so this file only wires that logic to the page.
 (function () {
   "use strict";
 
   var app = document.getElementById("training-app");
   if (!app) return;
 
+  var session = window.TrainingSession;
   var level = app.dataset.level;
   var api = app.dataset.api || "/api/questions";
   var uiLang = app.dataset.lang || "de";
@@ -26,23 +31,21 @@
   var selection = null; // the selected radio input
   var submitted = false;
 
-  // Pick the FR text in French UI, the DE text otherwise (the app default is German).
+  /**
+   * Pick the text of the active UI language.
+   * @param {string} textFr
+   * @param {string} textDe
+   * @returns {string} the FR text in French UI, the DE text otherwise (falling back)
+   */
   function pick(textFr, textDe) {
     return uiLang === "fr" ? (textFr || textDe) : (textDe || textFr);
   }
 
-  // Fisher–Yates shuffle on a copy (the session order must be fixed once and stay stable).
-  function shuffle(items) {
-    var copy = items.slice();
-    for (var i = copy.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = tmp;
-    }
-    return copy;
-  }
-
+  /**
+   * Render the current question: its text, its optional figure and its answers, and reset
+   * the per-question state (selection, feedback, which button is shown).
+   * @returns {void}
+   */
   function renderQuestion() {
     var question = questions[index];
     selection = null;
@@ -94,31 +97,33 @@
     });
   }
 
+  /**
+   * Evaluate the candidate's selection: colour the rows (correct green, a wrong choice red),
+   * write the result line and reveal the correct answer when wrong.
+   * @returns {void}
+   */
   function submit() {
     if (submitted || !selection) return;
     submitted = true;
 
     var question = questions[index];
     var chosenIndex = Number(selection.value);
-    var chosen = question.answers[chosenIndex];
-    var correctIndex = question.answers.findIndex(function (a) {
-      return a.correct;
-    });
+    var result = session.evaluate(question.answers, chosenIndex);
 
     answersEl.querySelectorAll(".answer-row").forEach(function (row) {
       row.querySelector("input").disabled = true;
       var i = Number(row.dataset.index);
-      if (i === correctIndex) row.classList.add("correct");
-      if (i === chosenIndex && !chosen.correct) row.classList.add("wrong");
+      if (i === result.correctIndex) row.classList.add("correct");
+      if (i === chosenIndex && !result.isCorrect) row.classList.add("wrong");
     });
 
-    if (chosen.correct) {
+    if (result.isCorrect) {
       feedbackEl.textContent = "\u2705 " + labels.correct;
       feedbackEl.classList.add("is-correct");
     } else {
       var correctText = pick(
-        question.answers[correctIndex].text_fr,
-        question.answers[correctIndex].text_de
+        question.answers[result.correctIndex].text_fr,
+        question.answers[result.correctIndex].text_de
       );
       feedbackEl.textContent =
         "\u274C " + labels.wrong + " — " + labels.correct_answer + ": " + correctText;
@@ -130,6 +135,7 @@
     nextBtn.focus();
   }
 
+  /** Show the end-of-session state (no more questions). */
   function showFinished() {
     progressEl.textContent = "";
     answersEl.textContent = "";
@@ -140,15 +146,18 @@
     nextBtn.hidden = true;
   }
 
+  /** Advance to the next question, or finish the session. */
   function next() {
-    index += 1;
-    if (index >= questions.length) {
+    var state = session.advance(index, questions.length);
+    if (state.finished) {
       showFinished();
       return;
     }
+    index = state.index;
     renderQuestion();
   }
 
+  /** Fetch the level's mcsa questions, shuffle them once, and start the session. */
   function load() {
     var url = api + "?level=" + encodeURIComponent(level) + "&type=mcsa";
     fetch(url, { headers: { Accept: "application/json" } })
@@ -158,8 +167,8 @@
       })
       .then(function (body) {
         // Shuffle the questions AND each question's answers once, at session start.
-        questions = shuffle(body.questions || []).map(function (question) {
-          return Object.assign({}, question, { answers: shuffle(question.answers || []) });
+        questions = session.shuffle(body.questions || []).map(function (question) {
+          return Object.assign({}, question, { answers: session.shuffle(question.answers || []) });
         });
         statusEl.hidden = true;
         if (!questions.length) {
@@ -168,9 +177,10 @@
         }
         renderQuestion();
       })
-      .catch(function () {
+      .catch(function (error) {
         statusEl.hidden = false;
         statusEl.textContent = labels.error;
+        if (window.console) window.console.error("training session load failed:", error);
       });
   }
 

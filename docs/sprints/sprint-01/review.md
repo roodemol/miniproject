@@ -21,9 +21,9 @@ DA execution: isolated.
 |----------|-------|----------|-----------|
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 1     | 1        | 0         |
-| MEDIUM   | 12    | 5        | 7         |
-| LOW      | 22    | 3        | 19        |
-| **Total**| **35**| 8        | 27        |
+| MEDIUM   | 12    | 9        | 3         |
+| LOW      | 22    | 9        | 13        |
+| **Total**| **35**| 18       | 17        |
 
 **HIGH or MEDIUM findings exist → the three sprint tasks move to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -120,7 +120,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: `:focus-visible { outline: 2px solid var(--accent) }` uses the same `#6599cd` as `body { background: var(--accent) }` → the focus indicator is invisible on the accent surface (contrast 1:1); on white it is ~3.0:1 (at the WCAG 1.4.11 floor). The accessibility consequence of choosing the accent as background was not surfaced at the DEC-006 Gate.
 - suggestion: Use a distinct focus colour (e.g. `--accent-ink` or a dark ring); run a contrast/a11y check.
 - task: TASK-001
-- status: open
+- status: fixed
+- fixed_by_commit: ab8ecf6
 
 ### RVW-010 [MEDIUM] — Header controls too small; no responsive rules
 - severity: MEDIUM
@@ -129,7 +130,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: Language links are ~24 px tall and ~5 px apart (mis-tap risk on phones); the header cannot wrap and there are no `@media` rules, so on a ~360 px viewport it overflows and the content card runs edge-to-edge.
 - suggestion: 44×44 px hit areas, larger gap between FR/DE, a small `@media (max-width: 640px)` breakpoint (header wrap, body gutter, `.about-intro` stacking).
 - task: TASK-003
-- status: open
+- status: fixed
+- fixed_by_commit: ab8ecf6
 
 ### RVW-011 [MEDIUM] — DE/FR UI strings missing diacritics
 - severity: MEDIUM
@@ -138,7 +140,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: Inconsistent ASCII-ification of the default (German) text — "Waehlen", "Pruefungsbereich", "Ueber", "Fragenuebersicht" — beside correct "Demnächst"/"Ursprünglich"; French likewise ("A propos", "Preparez", "Bientot"). Visible misspelling for the German/French-speaking audience.
 - suggestion: Use proper German/French orthography (UTF-8).
 - task: TASK-003
-- status: open
+- status: fixed
+- fixed_by_commit: ab8ecf6
 
 ### RVW-012 [MEDIUM] — REQ-003 has no acceptance criterion for the FR/DE language switch
 - severity: MEDIUM
@@ -195,19 +198,19 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - `src/catalogue.py` — returns an OS path; no caller in `src/app.py`; the interface lists consumers that do not consume it. Return a mount-relative URL or document the mapping. task: TASK-002 — status: fixed (figure_url added; 0b197c9)
 
 ### RVW-024 [LOW] — Ineffective/absent ARIA
-- `home.html`, `base.html` — `aria-disabled` on a plain `<li>` and `aria-label="Language"` on a `<span>` have no effect; no `aria-current` on the active nav/language. task: TASK-003
+- `home.html`, `base.html` — `aria-disabled` on a plain `<li>` and `aria-label="Language"` on a `<span>` have no effect; no `aria-current` on the active nav/language. task: TASK-003 — status: fixed (aria-disabled dropped; labelled group + aria-current added; ab8ecf6)
 
 ### RVW-025 [LOW] — Lists lose their list semantics
-- `style.css` (`list-style: none`) — add `role="list"` (Safari/VoiceOver). task: TASK-003
+- `style.css` (`list-style: none`) — add `role="list"` (Safari/VoiceOver). task: TASK-003 — status: fixed (ab8ecf6)
 
 ### RVW-026 [LOW] — All pages share one identical `<title>`
-- `base.html` — prefix the page context. task: TASK-003
+- `base.html` — prefix the page context. task: TASK-003 — status: fixed (per-page title block; ab8ecf6)
 
 ### RVW-027 [LOW] — Unknown URLs return raw JSON
 - `src/app.py` — add a styled, translated 404 page. task: TASK-003 — status: fixed (404 page added; 5db9678)
 
 ### RVW-028 [LOW] — Inert "buttons" and no back-link on Training
-- `training.html` — the numbered preview looks clickable; add a "← levels" link / breadcrumb. task: TASK-003
+- `training.html` — the numbered preview looks clickable; add a "← levels" link / breadcrumb. task: TASK-003 — status: fixed (placeholder text + back link; ab8ecf6)
 
 ### RVW-029 [LOW] — Artefact metadata drift
 - `preview.md` status is `draft` (should be `approved`); `design.md`/`test-strategy.md` omit DEC-006/DEC-007 in `decided_by`. task: TASK-001

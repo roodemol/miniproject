@@ -3,7 +3,7 @@
 # JSON catalogue API. The catalogue is loaded by src/catalogue.py.
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -40,6 +40,30 @@ def _lang(lang: str) -> str:
 # Licence levels offered inside the amateur-radio area (REQ-002). Derived from the single
 # source in the reader (RVW-015); the count per level comes from the catalogue, never hard-coded.
 AMATEURFUNK_LEVELS = list(catalogue.LICENCES)
+
+# The catalogue's question types the questions API can serve (S2-016): an unknown type is
+# rejected instead of silently returning an empty session.
+KNOWN_QUESTION_TYPES = ("mcsa", "match-text", "open-text")
+
+# UI labels handed to the client training script (REQ-005). The text comes from the i18n
+# resources at render time, never hard-coded in the JavaScript.
+TRAINING_LABELS = (
+    "training.answers",
+    "training.submit",
+    "training.next",
+    "training.correct",
+    "training.wrong",
+    "training.correct_answer",
+    "training.loading",
+    "training.error",
+    "training.question_word",
+    "training.of_word",
+    "training.finished",
+    "training.empty",
+    "training.retry",
+    "training.figure_alt",
+    "training.noscript",
+)
 
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible
 # labels come from the i18n resources (key `area.<id>`), never hard-coded here.
@@ -90,9 +114,10 @@ async def about(request: Request, lang: str = DEFAULT_LANG):
 
 @app.get("/amateurfunk/{level}/training", response_class=HTMLResponse)
 async def training(request: Request, level: str, lang: str = DEFAULT_LANG):
-    """Training page for the chosen licence level (REQ-002 / REQ-003).
+    """Training page for the chosen licence level (REQ-002 / REQ-003 / REQ-005).
 
-    An unknown level is rejected with 404 (RVW-002).
+    Renders the mcsa session shell (DES-005): the client script fetches the level's
+    questions from the questions API. An unknown level is rejected with 404 (RVW-002).
     """
     lang = _lang(lang)
     level_code = level.upper()
@@ -101,7 +126,10 @@ async def training(request: Request, level: str, lang: str = DEFAULT_LANG):
     return templates.TemplateResponse(
         request,
         "training.html",
-        {"level": level_code, "lang": lang, "logo": RL_LOGO_SMALL},
+        {"level": level_code, "lang": lang, "logo": RL_LOGO_SMALL,
+         # The client script reads short keys (labels.correct, …), so strip the
+         # "training." prefix when building the dict (S2-001).
+         "labels": {key.split(".")[-1]: t(key, lang) for key in TRAINING_LABELS}},
     )
 
 
@@ -109,6 +137,72 @@ async def training(request: Request, level: str, lang: str = DEFAULT_LANG):
 async def catalogue_api():
     """JSON catalogue API returning the per-licence question counts (REQ-004)."""
     return {"levels": catalogue.counts()}
+
+
+@app.get("/api/questions")
+async def questions_api(level: str, qtype: str = Query("mcsa", alias="type")):
+    """JSON questions API — a level's questions of a given type (REQ-005, DES-005).
+
+    Type-aware endpoint feeding the client-side training session: the questions of the
+    requested ``type`` (optional, default ``mcsa``) that belong to the requested licence
+    ``level``. An unknown level or type is rejected with 404 (RVW-002 / S2-016). mcsa
+    questions carry their ``answers`` (each with a ``correct`` flag); the other types carry
+    their answer in ``solution`` (S2-003). The answers keep their catalogue order (the client
+    shuffles); a question contributes its figure URL when it has one.
+    """
+    level_code = level.upper()
+    if level_code not in AMATEURFUNK_LEVELS:
+        raise HTTPException(status_code=404, detail="Unknown licence level")
+    if qtype not in KNOWN_QUESTION_TYPES:
+        raise HTTPException(status_code=404, detail="Unknown question type")
+    selected = catalogue.questions_for(level_code, qtype)
+    return {
+        "level": level_code,
+        "type": qtype,
+        "count": len(selected),
+        "questions": [_question_payload(question) for question in selected],
+    }
+
+
+def _question_payload(question: dict) -> dict:
+    """Shape one catalogue question for the JSON questions API (REQ-005, DES-005, S2-003).
+
+    mcsa questions expose their ``answers`` (each with a ``correct`` flag); the match-text and
+    open-text questions expose their answer in ``solution`` instead.
+    """
+    payload = {
+        "number": question["qn"],
+        "type": question.get("type"),
+        "text_fr": question.get("fr"),
+        "text_de": question.get("de"),
+        "answers": [
+            {
+                "text_fr": answer.get("fr"),
+                "text_de": answer.get("de"),
+                "correct": bool(answer.get("correct")),
+            }
+            for answer in question.get("answers", [])
+        ],
+        "figure_url": catalogue.figure_url(question["qn"]),
+    }
+    solution = question.get("solution")
+    if solution:
+        payload["solution"] = {"text_fr": solution.get("fr"), "text_de": solution.get("de")}
+    return payload
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    """Add baseline security headers to every response (S2-015)."""
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "same-origin"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; img-src 'self' data:; object-src 'none'; "
+        "frame-ancestors 'none'; base-uri 'self'"
+    )
+    return response
 
 
 @app.exception_handler(StarletteHTTPException)

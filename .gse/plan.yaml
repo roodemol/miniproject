@@ -20,8 +20,8 @@ tasks:
 
 budget:
   total: 3                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
-  consumed: 0                             # sum of completed task complexity
-  remaining: 3                            # total - consumed
+  consumed: 3                             # sum of completed task complexity
+  remaining: 0                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -47,8 +47,17 @@ workflow:
     - activity: tests
       completed_at: "2026-12-10T15:20:00Z"
       notes: "4 TSTs approved (TST-019..022); type-aware questions endpoint (default mcsa)"
-  active: produce
-  pending: [produce, review, deliver]
+    - activity: produce
+      completed_at: "2026-12-10T15:40:00Z"
+      notes: "TASK-012 produced (mcsa slice: questions API + training page); 58 tests pass"
+    - activity: review
+      completed_at: "2026-12-10T16:00:00Z"
+      notes: "7 perspectives + user test run: 30 findings (3 HIGH, 11 MEDIUM, 16 LOW) → fix required"
+    - activity: fix
+      completed_at: "2026-12-10T16:15:00Z"
+      notes: "All 30 findings resolved (incl. the user-reported 'undefined' bug and the JS unit tests)"
+  active: deliver
+  pending: [deliver]
   skipped: []
 
 coherence:
@@ -58,6 +67,10 @@ coherence:
       trigger: advisor-tickets
       description: "Advisor #1 (thin slice) and #2 (budget 3 + sizing) accepted: TASK-004 narrowed, TASK-005 split → TASK-013, TASK-012 created"
       budget_impact: "-7 pts (budget 10 → 3)"
+    - timestamp: "2026-12-10T16:00:00Z"
+      trigger: review
+      description: "33 findings (3 HIGH, 14 MEDIUM, 16 LOW) → fix inserted before deliver"
+      budget_impact: "0 pts (correction pass)"
   alerts: []
 
 risks: []

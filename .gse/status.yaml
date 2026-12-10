@@ -50,7 +50,7 @@ counters_last_write: ""                # ISO 8601 — last integrity-counter wri
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: ""                 # HEAD SHA at the start of the current creator activity (TASK-003) — cleared after reconciliation
+activity_start_sha: ""                 # HEAD SHA at the start of the current creator activity — cleared after reconciliation (TASK-012 reconciled)
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -135,8 +135,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:tests"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T15:20:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:fix"              # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T16:15:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -158,6 +158,18 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T15:20:00Z"
     sprint: 2
     notes: "4 TSTs approved (TST-019..022); type-aware questions endpoint"
+  - activity: /gse:produce
+    completed_at: "2026-12-10T15:40:00Z"
+    sprint: 2
+    notes: "TASK-012 produced (mcsa slice: questions API + training page); 58 tests pass; coverage 95%"
+  - activity: /gse:review
+    completed_at: "2026-12-10T16:00:00Z"
+    sprint: 2
+    notes: "7 perspectives + user: 30 findings (3 HIGH, 11 MEDIUM, 16 LOW); TASK-012 → fixing"
+  - activity: /gse:fix
+    completed_at: "2026-12-10T16:15:00Z"
+    sprint: 2
+    notes: "All 30 findings resolved; 64 pytest + 7 node tests pass; TASK-012 → done"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open

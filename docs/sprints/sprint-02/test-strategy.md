@@ -74,6 +74,8 @@ gse:
 
 ## E2E Tests
 
+> **Deferred for sprint 2 (DEC-008):** no browser / Playwright is available, so this level is **not executed**; TST-021's scenarios are covered at the integration level and by the `node --test` unit tests of the session logic (`src/static/session.js`). Re-enabled when the study flow is complete (sprint 3+).
+
 ### TST-021 — Select, submit, feedback, next
 
 - **Validates:** REQ-005

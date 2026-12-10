@@ -1,10 +1,31 @@
 {% extends "base.html" %}
 {% block title %}{{ t('training.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
 {% block content %}
-<!-- Training page (REQ-002 / REQ-003). The study modes and the question sidebar
-     arrive in sprint 2 (TASK-005); this page is a placeholder, not clickable. -->
-<h1>{{ t('training.title', lang) }}</h1>
-<p>{{ t('level', lang) }}: {{ level }}</p>
-<p class="muted">{{ t('training.placeholder', lang) }}</p>
+<!-- Training page — mcsa session (REQ-005, DES-005). The client script fetches the level's
+     mcsa questions, shuffles them once, and drives select → submit → feedback → next.
+     The page keeps the existing shell (DEC-006); only the card's content changes. -->
+<h1>{{ t('training.title', lang) }} · {{ level }}</h1>
+<p class="muted" id="training-status" role="status">{{ t('training.loading', lang) }}</p>
+
+<section id="training-app"
+         data-level="{{ level }}"
+         data-lang="{{ lang }}"
+         data-api="/api/questions">
+  <p id="progress" class="muted" aria-live="polite"></p>
+  <div id="question-container"></div>
+  <div id="answers" role="radiogroup" aria-label="{{ t('training.answers', lang) }}"></div>
+  <p id="feedback" class="feedback" role="status"></p>
+  <noscript><p class="muted">{{ t('training.noscript', lang) }}</p></noscript>
+  <div class="training-actions">
+    <button id="submit-btn" type="button" disabled>{{ t('training.submit', lang) }}</button>
+    <button id="next-btn" type="button" hidden>{{ t('training.next', lang) }}</button>
+    <button id="retry-btn" type="button" hidden>{{ t('training.retry', lang) }}</button>
+  </div>
+</section>
+
+<script id="training-labels" type="application/json">{{ labels|tojson }}</script>
+<script src="/static/session.js" defer></script>
+<script src="/static/training.js" defer></script>
+
 <p><a href="/amateurfunk?lang={{ lang }}">{{ t('training.back', lang) }}</a></p>
 {% endblock %}

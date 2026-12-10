@@ -66,7 +66,7 @@ Browser (HTML / CSS / small JS)
 WebApp (FastAPI)
    ├── PageRoutes          (Jinja2: home, licence levels, training, about)
    ├── CatalogueAPI        (GET /api/catalogue)
-   ├── QuestionsAPI        (GET /api/questions?level=<code> — the level's mcsa questions)
+   ├── QuestionsAPI        (GET /api/questions?level=<code>&type=<type> — default type mcsa)
    ├── CatalogueReader  ──▶ data/amateurfunk-ilr/ilr-questions.data.json
    ├── I18n             ──▶ src/i18n/fr.json, src/i18n/de.json
    └── Static           ──▶ src/static (CSS),
@@ -157,7 +157,7 @@ _Carried over sprint to sprint._
 | Name | Scope (components) | Mechanism | Rationale | Traces |
 |------|-------------------|-----------|-----------|--------|
 | `selected_area` | PageRoutes, CatalogueAPI | URL path segment | every area page must know which exam is active | REQ-001 |
-| `selected_level` | PageRoutes, CatalogueAPI | URL path segment | drives which questions are offered | REQ-002 |
+| `selected_level` | PageRoutes, CatalogueAPI, QuestionsAPI (and the training client via `data-level`) | URL path segment (pages) / query parameter (API) | drives which questions are offered | REQ-002, REQ-005 |
 | `ui_language` | PageRoutes, templates | German (DE) by default; FR/DE switcher via `?lang=` this sprint; browser storage in sprint 2 | FR/DE text selection | REQ-003 |
 | `session_questions` | training page, client JS | in-page JavaScript: the level's mcsa questions, shuffled **once** at session start | the session order must be fixed once and stay stable | REQ-005 |
 | `session_index` | training page, client JS | in-page JavaScript: the current question index and the feedback state | the current question + its result drive what is displayed | REQ-005 |

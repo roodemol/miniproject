@@ -574,6 +574,44 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 4
     summarized: false
     decision: skip
+  # --- Sprint 4 / REQS closure (coach, moment activity_closure:/gse:reqs) ---
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:reqs"
+    observation: "New signal: the user accepted the recommended option at every Gate this sprint (plan, budget, REQS draft, REQS approval) — 4 in a row, at/over the beginner threshold (3). The human-in-the-loop is currently passive on choices that shape the whole sprint. NOTE: status.yaml consecutive_acceptances reads 0 (the P16 counter was not incremented this sprint), so this is an observation, not a counter-triggered pushback. The user has just broken the streak by answering the image question with a free-text reply instead of an option."
+    evidence: "status.yaml consecutive_acceptances = 0 (file) vs 4 observed Gate acceptances; profile.yaml.it_expertise: beginner (threshold 3); free-text reply on the sprint-4 image question."
+    severity: medium
+    timestamp: "2026-12-10T22:05:00Z"
+    sprint: 4
+    summarized: false
+    decision: advise
+    recommended_action: "At the DESIGN Gate, take the Discuss option once and interrogate one recommendation before adopting it — or run a focused challenge later with /gse:review --devil-only. Optional, dismissible."
+  - axis: quality_trends
+    moment: "activity_closure:/gse:reqs"
+    observation: "No advice — the count trend (36 → 30 → 25) was already reported. Positive note for the ledger: this is the first closure where a HIGH-severity issue was caught at REQS (before any code exists) — detection moving left, the direction the sprint-promotion advisory called for."
+    evidence: "requirements-analyst pass this closure: 12 findings (1 HIGH, 7 MEDIUM, 4 LOW), all resolved before approval."
+    severity: info
+    timestamp: "2026-12-10T22:05:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: workflow_health
+    moment: "activity_closure:/gse:reqs"
+    observation: "No signal — standard sequence (PLAN closed, REQS ran as the active activity); both Open Questions correctly deferred to DESIGN via the OQ protocol; DEC-020 is a sanctioned gated call, not a skipped step."
+    evidence: "plan.yaml.workflow reqs → closed; OQ-003/OQ-004 resolves_in: DESIGN; DEC-020."
+    severity: info
+    timestamp: "2026-12-10T22:05:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: process_deviation
+    moment: "activity_closure:/gse:reqs"
+    observation: "No deviation — the REQS scope stays inside the sprint-4 plan set at PLAN (REQ-003 ← TASK-019; REQ-007/008 ← TASK-004/TASK-022); no un-gated task was added. The sprint-3 REVIEW custom-check (budget Gate for post-PLAN additions) remains the guard should more scope enter."
+    evidence: "plan.yaml.tasks; DEC-020; no new TASK created at this closure."
+    severity: info
+    timestamp: "2026-12-10T22:05:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
 
 last_activity: "/gse:reqs"              # e.g., /gse:produce
 last_activity_timestamp: "2026-12-10T22:01:58Z"  # ISO 8601 timestamp
@@ -616,6 +654,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-021: open
   TASK-022: planned
   TASK-023: open
+  TASK-024: open
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

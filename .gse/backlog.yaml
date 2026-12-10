@@ -369,3 +369,31 @@ items:
     github_issue: null
     created: "2026-12-10T21:10:00Z"
     updated: "2026-12-10T21:10:00Z"
+
+  - id: TASK-024
+    title: "Serve the redrawn SVG figure when one exists"
+    description: >-
+      Question folders may now contain a redrawn figure.svg beside the original figure.png (an
+      external illustrator drops them in per question). The catalogue reader currently takes the
+      file name from the catalogue's image field (figure.png), so a new figure.svg is never shown.
+      Make the reader prefer the SVG when it exists, without editing the external catalogue.
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-004]
+      derives_from: []
+    acceptance_criteria: >-
+      A question folder that holds both figure.png and figure.svg is served the SVG; a folder that
+      holds only the PNG keeps serving the PNG; a question with no figure is unchanged.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: null
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T22:05:00Z"
+    updated: "2026-12-10T22:05:00Z"

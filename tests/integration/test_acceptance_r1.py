@@ -6,7 +6,7 @@
 #   REQ-001 → TST-004 (home lists areas; disabled areas have no link, aria-disabled)
 #             TST-011 (browser click on a disabled area is a no-op — browser variant
 #                      deferred, checked here at the markup/integration level)
-#   REQ-002 → TST-010 (level selection → training), TST-008 (training route serves level)
+#   REQ-002 → TST-010 (level selection → study-mode screen), TST-008 (training route serves level)
 #   REQ-003 → TST-006 (About identity + licences), TST-005 (FR/DE switch),
 #             TST-013 (About reachable from every page — browser variant deferred)
 import re
@@ -90,8 +90,9 @@ def test_req002_level_selection_shows_the_question_count_per_level():
 
     href_paths = _anchor_paths(html)
     for level in LEVELS:
-        # Each level is offered and links to its training page.
-        assert f"/amateurfunk/{level.lower()}/training" in href_paths, f"{level} not linked to training"
+        # Each level is offered and links to its study-mode screen — the single entry point
+        # to a session (REQ-008, DES-007) — and its question count is shown (derived from data).
+        assert f"/amateurfunk/{level.lower()}/modes" in href_paths, f"{level} not linked to modes"
         # The level's question count is shown (derived from the data).
         assert str(counts[level]) in html, f"question count for {level} not shown"
 

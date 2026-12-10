@@ -11,7 +11,7 @@ items:
       (free answer then self-assessment correct/partial/wrong; no AI scoring). The mcsa type (Type 1a)
       is delivered by the sprint-2 slice TASK-012.
     artefact_type: code
-    sprint: null
+    sprint: 4
     priority: must
     complexity: 3
     traces:
@@ -20,22 +20,23 @@ items:
     acceptance_criteria: >-
       mcsa question shows four shuffled answers with one correct; match-text "LX1RTGY" accepts
       the normalised form; open-text offers correct/partial/wrong self-assessment.
-    status: open
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T23:15:00Z"
+    review_findings_fixed: 9
     origin: assess
     origin_ref: GAP-04
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-04/feat/match-open-text"
+      branch_status: active
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: "9811ca2"
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-10T09:44:17Z"
-    updated: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T23:15:00Z"
 
   - id: TASK-006
     title: "R4 — Progress persistence and multilingual UI"
@@ -225,3 +226,204 @@ items:
     github_issue: null
     created: "2026-12-10T14:30:00Z"
     updated: "2026-12-10T14:30:00Z"
+
+  - id: TASK-019
+    title: "About page content revision (both languages)"
+    description: >-
+      Rework the About page in FR and DE: replace the "Über" heading with "Exam Navigator — Version
+      x.y.z" in a larger font; drop "Ursprünglich entwickelt für den RL — Réseau Luxembourgeois."
+      and merge the intro into one paragraph ("Exam Navigator ist eine mehrsprachige Lernplattform
+      zur Prüfungsvorbereitung. Das erste Thema ist der luxemburgische Amateurfunk (BASE, NOVICE,
+      HAREC). Entwickelt für den RL (Radioamateurs du Luxembourg)."); remove the "Vibe Coding" /
+      GSE-One-Methodik sentence; replace the bare "Software" wording with "Diese Software steht
+      unter der EUPL v1.2"; make "EUPL v1.2" a link that opens the licence on the EU server in a
+      new window/tab. Updates REQ-003 — handled during the sprint-4 REQS step.
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: [REQ-003]
+      derives_from: []
+    acceptance_criteria: >-
+      The About page shows "Exam Navigator — Version x.y.z" as its heading (larger font) and the
+      merged intro paragraph, with no "Vibe Coding" / GSE-One mention; the licence line reads
+      "Diese Software steht unter der EUPL v1.2", and clicking "EUPL v1.2" opens the EUPL licence
+      page on the EU server in a new browser window/tab — in both FR and DE.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: null
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T21:10:00Z"
+    updated: "2026-12-10T21:10:00Z"
+
+  - id: TASK-020
+    title: "Enlarge the answer pictures in picture answers"
+    description: >-
+      In mcsa questions whose answer options are pictures, render the pictures roughly twice as
+      large so the different options are easier to tell apart. Touches the picture-answer feature
+      of REQ-005 (delivered in sprint 3, TASK-015).
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-005]
+      derives_from: []
+    acceptance_criteria: >-
+      A mcsa question with picture answers shows each answer picture at approximately double its
+      current size, and the layout still fits comfortably on a phone.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: null
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T21:10:00Z"
+    updated: "2026-12-10T21:10:00Z"
+
+  - id: TASK-021
+    title: "Make the Back button match the Submit button style"
+    description: >-
+      Give the "Zurück" (back) control on the training page the same visual design as the
+      "Übermitteln" (submit) button, so the two controls look consistent.
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "The back control on the training page uses the same button styling as the submit button."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: null
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T21:10:00Z"
+    updated: "2026-12-10T21:10:00Z"
+
+  - id: TASK-022
+    title: "Study-mode selection screen between licence level and training"
+    description: >-
+      Insert a mode-selection screen after the licence-level choice and before the training page:
+      six tiles styled like the licence-level screen. Active now: Thementraining (opens the existing
+      topic-training flow). Planned/later: Zufällige Fragen (TASK-023), Wiederholung falscher Fragen
+      (TASK-013), Einzelne Frage per Nummer (TASK-013), Prüfungssimulation (later), Merkblätter
+      (later). Modes not yet implemented appear greyed out and are not clickable, like the
+      unavailable exam areas on the home screen. Introduces a new requirement (study-mode selection)
+      to be elicited in the sprint-4 REQS step.
+    artefact_type: code
+    sprint: 4
+    priority: should
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: [REQ-006, TASK-013]
+    acceptance_criteria: >-
+      After choosing a licence level the candidate reaches a mode-selection screen with six tiles;
+      Thementraining opens the existing topic-training session; the tiles for modes not yet built are
+      greyed out and do nothing when clicked.
+    status: done
+    requires_review: true
+    delivered_at: null
+    completed_at: "2026-12-10T23:15:00Z"
+    review_findings_fixed: 5
+    origin: user
+    origin_ref: null
+    git: {branch: "gse/sprint-04/feat/mode-selection", branch_status: active, worktree: null, worktree_status: null, last_commit: "9811ca2", uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T21:10:00Z"
+    updated: "2026-12-10T23:15:00Z"
+
+  - id: TASK-023
+    title: "Random-questions mode with a chosen question count"
+    description: >-
+      New study mode (2nd tile on the mode-selection screen, TASK-022): let the candidate choose how
+      many questions to work through, then serve that many questions in a random order. Depends on
+      the mode-selection screen. New requirement to be elicited in the sprint-4 REQS step.
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [TASK-022]
+    acceptance_criteria: >-
+      From the mode-selection screen I can pick a question count and start a session that presents
+      exactly that many random questions with the same answering behaviour as topic training.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: null
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T21:10:00Z"
+    updated: "2026-12-10T21:10:00Z"
+
+  - id: TASK-024
+    title: "Serve the redrawn SVG figure when one exists"
+    description: >-
+      Question folders may now contain a redrawn figure.svg beside the original figure.png (an
+      external illustrator drops them in per question). The catalogue reader currently takes the
+      file name from the catalogue's image field (figure.png), so a new figure.svg is never shown.
+      Make the reader prefer the SVG when it exists, without editing the external catalogue.
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-004]
+      derives_from: []
+    acceptance_criteria: >-
+      A question folder that holds both figure.png and figure.svg is served the SVG; a folder that
+      holds only the PNG keeps serving the PNG; a question with no figure is unchanged.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: null
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T22:05:00Z"
+    updated: "2026-12-10T22:05:00Z"
+
+  - id: TASK-025
+    title: "Make accent-coloured UI meet the 4.5:1 contrast target"
+    description: >-
+      Reported by the sprint-4 UX pass (RVW-120): the accent colour #6599cd yields roughly 3.0:1 for
+      white-on-accent button labels and accent text — below REQ-103's 4.5:1 target. Exists app-wide
+      (submit buttons, language switch), predating sprint 4. Verify with a contrast tool and darken
+      the accent shade used for text/fills; keep the lighter tint for non-text decoration.
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-103]
+      derives_from: []
+    acceptance_criteria: >-
+      White-on-accent button labels and accent-coloured text reach at least 4.5:1 contrast, confirmed
+      by the accessibility policy test.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: RVW-120
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T22:12:00Z"
+    updated: "2026-12-10T22:12:00Z"

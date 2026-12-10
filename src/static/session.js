@@ -75,9 +75,22 @@
    * @returns {object} the updated state
    */
   function recordAnswer(state, index, isCorrect) {
+    return recordResult(state, index, isCorrect ? "correct" : "wrong");
+  }
+
+  /**
+   * Record a question's status in the sidebar (REQ-006, REQ-007). Any of the four statuses is
+   * accepted, so an open-text self-assessment can be stored as "partial" rather than being
+   * forced to correct/wrong. Returns a new state; the previous one is never mutated.
+   * @param {object} state — a state from createSession
+   * @param {number} index — the answered question's index
+   * @param {string} status — "neutral" | "correct" | "partial" | "wrong"
+   * @returns {object} the updated state
+   */
+  function recordResult(state, index, status) {
     var statuses = state.statuses.slice();
     if (index >= 0 && index < statuses.length) {
-      statuses[index] = isCorrect ? "correct" : "wrong";
+      statuses[index] = status;
     }
     return { questions: state.questions, index: state.index, statuses: statuses };
   }
@@ -112,18 +125,130 @@
 
   /**
    * The visible non-colour marker for a sidebar/status value (REQ-103, RVW-038): a tick for a
-   * correct answer, a cross for a wrong one, and nothing while neutral — so an answered button
-   * is distinguishable without relying on its colour.
-   * @param {string} status — "neutral" | "correct" | "wrong"
-   * @returns {string} "\u2713", "\u2717" or ""
+   * correct answer, a cross for a wrong one, an "almost equal" glyph for a partial one, and
+   * nothing while neutral — so an answered button is distinguishable without relying on its
+   * colour.
+   * @param {string} status — "neutral" | "correct" | "partial" | "wrong"
+   * @returns {string} "\u2713", "\u2248", "\u2717" or ""
    */
   function statusMark(status) {
     if (status === "correct") return "\u2713";
+    if (status === "partial") return "\u2248";
     if (status === "wrong") return "\u2717";
     return "";
   }
 
-  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark };
+  /**
+   * Normalise a text answer for the match-text comparison (REQ-007, DES-008, OQ-003): Unicode
+   * NFD decomposition with the combining marks stripped (diacritics folded), lower-cased,
+   * hyphens removed, then whitespace collapsed and trimmed. Both the typed answer and the
+   * expected solution go through it, so the rule lives in one place. The steps are linear and
+   * non-backtracking (no regex with nested quantifiers) — a pathological paste cannot stall it
+   * (RVW-117).
+   * @param {string} text
+   * @returns {string} the folded form used for the comparison
+   */
+  function normalizeText(text) {
+    var value = String(text == null ? "" : text);
+    // decompose (é → e + combining acute), then drop the combining marks (U+0300–U+036F).
+    var folded = value.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return folded
+      .replace(/-/g, "")        // hyphens are ignored ("X-RAY" = "XRAY")
+      .toLowerCase()
+      .replace(/\s+/g, " ")     // collapse runs of whitespace (incl. NBSP/tabs/newlines)
+      .trim();
+  }
+
+  /**
+   * Whether a typed match-text answer is accepted (REQ-007 AC1/AC2). Both sides are normalised;
+   * an empty (or whitespace-only) answer is always wrong.
+   * @param {string} answer — what the candidate typed
+   * @param {string} solution — the expected solution
+   * @returns {boolean}
+   */
+  function matchTextCorrect(answer, solution) {
+    var typed = normalizeText(answer);
+    if (!typed) return false;
+    return typed === normalizeText(solution);
+  }
+
+  /**
+   * Map an open-text self-assessment to a sidebar status (REQ-007 AC3/AC4, DES-008). There is
+   * no scoring: the candidate's choice is recorded as-is, and "partial" counts as not correct.
+   * An unexpected or missing choice is treated as wrong rather than silently as correct.
+   * @param {string} choice — "correct" | "partial" | "wrong"
+   * @returns {string} "correct" | "partial" | "wrong"
+   */
+  function assessmentStatus(choice) {
+    if (choice === "correct") return "correct";
+    if (choice === "partial") return "partial";
+    return "wrong";
+  }
+
+  /**
+   * The expected solution text of a non-mcsa question, in the requested UI language
+   * (REQ-007 AC2/AC3): the language's text, else the other language, else an em dash when the
+   * catalogue has none. This is a DOM-free decision, so it is unit-tested here (RVW-135).
+   * @param {object} question — a match-text / open-text question (may carry `solution`)
+   * @param {string} lang — "fr" | "de" (any other value falls back to the DE-first preference)
+   * @returns {string} the solution text to reveal, never empty (em dash when the catalogue has none)
+   */
+  function solutionText(question, lang) {
+    var solution = (question && question.solution) || {};
+    var text = lang === "fr"
+      ? (solution.text_fr || solution.text_de)
+      : (solution.text_de || solution.text_fr);
+    return text || "\u2014";
+  }
+
+  /**
+   * The match-text verdict of a recorded answer (REQ-007 AC2): "correct" or "wrong". DOM-free,
+   * so the DOM layer only maps it to the right label/class. An absent record counts as wrong.
+   * @param {object} recorded — the recorded result ({correct: boolean}) or undefined
+   * @returns {string} "correct" | "wrong"
+   */
+  function matchVerdict(recorded) {
+    return recorded && recorded.correct ? "correct" : "wrong";
+  }
+
+  /**
+   * The i18n label key of an open-text self-assessment, shown as feedback (REQ-007 AC4). DOM-free,
+   * so the DOM layer only looks the key up. An unexpected / missing choice is treated as wrong.
+   * @param {string} status — "correct" | "partial" | "wrong"
+   * @returns {string} "assess_correct" | "assess_partial" | "assess_wrong"
+   */
+  function assessmentFeedbackLabel(status) {
+    if (status === "correct") return "assess_correct";
+    if (status === "partial") return "assess_partial";
+    return "assess_wrong";
+  }
+
+  /**
+   * Union the per-type question lists fetched from the API into one session list (REQ-006 AC1,
+   * REQ-007 AC5). Order is preserved: the lists are concatenated as given, so a type cannot be
+   * dropped and the session order follows the fetch order. DOM-free (RVW-136).
+   * @param {Array<Array>} lists — one question list per requested type
+   * @returns {Array} every question of every list, concatenated in order
+   */
+  function mergeQuestions(lists) {
+    return (lists || []).reduce(function (all, list) {
+      return all.concat(list || []);
+    }, []);
+  }
+
+  /**
+   * The renderer key for a question type (REQ-007 AC5): the DOM layer maps it to the matching
+   * answering interaction. An unknown type falls back to "mcsa". DOM-free (RVW-136).
+   * @param {string} type — "mcsa" | "match-text" | "open-text"
+   * @returns {string} "mcsa" | "match-text" | "open-text"
+   */
+  function rendererFor(type) {
+    if (type === "match-text") return "match-text";
+    if (type === "open-text") return "open-text";
+    return "mcsa";
+  }
+
+  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, recordResult: recordResult, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark, normalizeText: normalizeText, matchTextCorrect: matchTextCorrect, assessmentStatus: assessmentStatus, solutionText: solutionText, matchVerdict: matchVerdict, assessmentFeedbackLabel: assessmentFeedbackLabel, mergeQuestions: mergeQuestions, rendererFor: rendererFor };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api; // Node (unit tests)
   }

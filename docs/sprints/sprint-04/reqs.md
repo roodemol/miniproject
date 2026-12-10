@@ -5,16 +5,21 @@ gse:
   branch: gse/sprint-04/integration
   carried_from: 3
   elicitation_summary: >-
-    (carried from sprint 1) User confirmed the synthesis drawn from docs/project.md and the
-    requirements document: functional goals — (1) choose an exam area and licence level,
-    (2) answer three question types, (3) four study modes with a question sidebar, (4) browser
-    progress + FR/DE language. Quality expectations — simple and distraction-free, runs in the
-    browser on phone and laptop, bilingual FR/DE, progress kept locally without an account,
-    maintainable structure with tests mirroring the source.
+    Sprint 4 user intent (verbatim): "im nächsten Sprint arbeiten wir am Task-004" plus a set of
+    small changes — (1) rework the About page in both languages (new heading "Exam Navigator —
+    Version x.y.z" in a larger font, merged intro, drop the "Vibe Coding"/GSE-One note, the line
+    "Diese Software steht unter der EUPL v1.2" with a clickable licence link opening on the EU
+    server); (2) show the answer pictures roughly twice as large; (3) nest the navigation: after
+    the licence level, a study-mode selection screen of six tiles with the not-yet-built modes
+    greyed out; (4) give the back button the same style as the submit button. Agent reformulation
+    — functional themes: (a) answer the catalogue's match-text and open-text questions, (b) a
+    study-mode selection screen as the entry point to the modes, (c) the About page reworked.
+    Quality expectations: always bilingual FR/DE, keep the accessibility baseline, simple and
+    distraction-free.
   traces:
-    derives_from: [PLN-003]
-    decided_by: [DEC-010, DEC-011, DEC-017]
-  status: seeded
+    derives_from: [PLN-004]
+    decided_by: [DEC-020]
+  status: approved
   created: "2026-12-10"
   updated: "2026-12-10"
 ---
@@ -87,6 +92,8 @@ gse:
   3. Given the home screen, when I switch FR/DE, then the UI text changes to the chosen language.
 - **Traces:** derives_from (TASK-003) | tested_by (TST-003, TST-005, TST-006, TST-012, TST-013, TST-027) | supersedes (—) | superseded_by (—)
 
+> **Deferred (sprint 4, DESIGN):** the About-page rework (new heading, merged intro, AI-assistance note removed, clickable EUPL link) belongs to TASK-019, which was **not** selected into sprint 4. The change to this REQ was therefore rolled back on 2026-12-10 so the requirement keeps matching the shipped app; it will be re-applied in the REQS step of the sprint that plans TASK-019. Security note for that change: the new external links must render `rel="noopener noreferrer"` (RVW-114).
+
 ### REQ-004 — Question catalogue is loaded and served
 
 - **Feature:** catalogue-loading
@@ -108,14 +115,14 @@ gse:
 - **Feature:** training-session
 - **Status:** approved
 - **Since:** sprint 2
-- **Changed:** sprint 3 — picture answers (ticket #4); was "select-then-submit feedback" in sprint 2
+- **Changed:** sprint 3 — picture answers (ticket #4); was "select-then-submit feedback" in sprint 2; sprint 4 — question order is catalogue order, not random (RVW-161; "random questions" is the later pool TASK-023)
 - **Type:** functional
 - **Actor:** course participant (candidate)
-- **Capability:** within a chosen licence level, be served the mcsa questions one after another in a random order; each question shows its text and its answers in a shuffled order; the candidate **selects an answer and submits it** to get the result — a correct choice highlighted green, or a wrong choice highlighted red with the correct answer highlighted green; the candidate then moves to the next question
+- **Capability:** within a chosen licence level, be served the mcsa questions one after another in catalogue order; each question shows its text and its answers in a shuffled order; the candidate **selects an answer and submits it** to get the result — a correct choice highlighted green, or a wrong choice highlighted red with the correct answer highlighted green; the candidate then moves to the next question
 - **Rationale:** the core purpose — practise the questions; today nothing can be answered after choosing a level (advisor ticket #1)
 - **Priority:** Must
 - **Acceptance Criteria:**
-  1. Given a chosen licence level that has mcsa questions, when I start a session, then the questions are presented one at a time in a random order.
+  1. Given a chosen licence level that has mcsa questions, when I start a session, then the questions are presented one at a time in catalogue order (not shuffled — RVW-161).
   2. Given a question is displayed, when I look at its answers, then the answer options appear in a shuffled order (not necessarily the catalogue order).
   3. Given I select an answer and submit it, when it is correct, then its answer row is highlighted green; when it is wrong, then its row is highlighted red and the correct answer's row is highlighted green.
   4. Given the result is shown, when I continue, then the next question is displayed.
@@ -127,19 +134,56 @@ gse:
 - **Feature:** study-modes
 - **Status:** approved
 - **Since:** sprint 3
-- **Changed:** sprint 3 (post-review: AC3/AC4 clarified, AC5 multi-select added — RVW-055)
+- **Changed:** sprint 3 (post-review: AC3/AC4 clarified, AC5 multi-select added — RVW-055); sprint 4 — the session also contains the category's match-text and open-text questions (REQ-007, RVW-103); sprint 4 (FIX) — AC5 order stated as catalogue order (not shuffled), agreeing with REQ-005 (RVW-161)
 - **Type:** functional
 - **Actor:** course participant (candidate)
 - **Capability:** start a topic-training session by choosing one or more topic categories within a licence level; every question of the session is listed in a sidebar as a numbered button showing its status — neutral (not answered), green (correct), red (wrong) and highlighted (the current question); clicking a button jumps to that question
 - **Rationale:** revise a chosen topic and see at a glance which questions are still open (project card R3)
 - **Priority:** Must
 - **Acceptance Criteria:**
-  1. Given a licence level, when I pick a topic category (e.g. 1.1), then a session is built from that category's questions (21 for BASE, 69 for NOVICE, 108 for HAREC).
+  1. Given a licence level, when I pick a topic category (e.g. 1.1), then a session is built from that category's questions — its mcsa questions (21 for BASE, 69 for NOVICE, 108 for HAREC) plus any match-text and open-text questions it holds (REQ-007).
   2. Given a session is running, when I look at the sidebar, then every question of the session appears as a numbered button.
   3. Given I have answered a question, when I look at the sidebar, then its button is green when correct and red when wrong, and it carries a visible ✓/✗ mark (never colour alone); the current question's button is highlighted.
   4. Given the sidebar, when I click a question's button, then that question is displayed, and a question already answered shows its recorded result rather than a blank reset.
-  5. Given several topic categories are selected, when the session starts, then it contains the union of their questions, in catalogue order (RVW-055).
-- **Traces:** derives_from (TASK-005) | tested_by (TST-024, TST-025) | supersedes (—) | superseded_by (—)
+  5. Given several topic categories are selected, when the session starts, then it contains the union of their questions, each type in catalogue order, and the session is not shuffled (REQ-005 AC1, RVW-161).
+- **Traces:** derives_from (TASK-005) | tested_by (TST-024, TST-025, TST-036, TST-038) | supersedes (—) | superseded_by (—)
+
+### REQ-007 — Answer match-text and open-text questions
+
+- **Feature:** question-types
+- **Status:** approved
+- **Since:** sprint 4
+- **Changed:** —
+- **Type:** functional
+- **Actor:** course participant (candidate)
+- **Capability:** within a study session, answer the catalogue's match-text questions by typing a text answer compared to the expected solution (case-insensitive; leading, trailing and duplicated whitespace and hyphens ignored), and its open-text questions by typing a free answer, then revealing the solution and self-assessing it as correct / partial / wrong (no AI scoring). A session serves every question of its scope whatever its type, so match-text and open-text questions appear alongside the mcsa ones (REQ-005, REQ-006).
+- **Rationale:** practise the two non-mcsa question types of the real catalogue (project card R2)
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given a match-text question whose solution is "LIMA X-RAY ONE ROMEO TANGO GOLF YANKEE", when I type "lima xray one romeo tango golf yankee", then it is accepted as correct.
+  2. Given a match-text question, when I type a different text, then it is marked wrong and the expected solution is shown; an empty answer is wrong.
+  3. Given an open-text question, when I submit a free answer, then the expected solution is revealed and I can mark my answer correct / partial / wrong.
+  4. Given an open-text self-assessment, then my choice is recorded and shown as feedback; no AI scoring is used.
+  5. Given a session that contains more than one question type, when I move to the next question, then each type presents its own answering interaction.
+- **Traces:** derives_from (TASK-004) | tested_by (TST-028, TST-029, TST-030, TST-031, TST-039) | supersedes (—) | superseded_by (—)
+
+### REQ-008 — Study-mode selection screen
+
+- **Feature:** study-modes
+- **Status:** approved
+- **Since:** sprint 4
+- **Changed:** —
+- **Type:** functional
+- **Actor:** course participant (candidate)
+- **Capability:** after choosing a licence level, choose a study mode from a screen of six tiles styled like the licence-level screen: Thementraining, Zufällige Fragen, Wiederholung falscher Fragen, Einzelne Frage per Nummer, Prüfungssimulation, Merkblätter. Only Thementraining is active and opens the existing topic-training flow (REQ-006); the other five are shown greyed out with a non-colour cue and cannot be opened. The mode screen is the single route to a session, so its priority is Must. The four modes of project card R3 are delivered in phases (DEC-020); Prüfungssimulation and Merkblätter stay out of scope.
+- **Rationale:** reach each study mode from one clear entry screen, and show the modes that are still to come
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given a licence level is chosen, when the screen opens, then six mode tiles are shown: Thementraining, Zufällige Fragen, Wiederholung falscher Fragen, Einzelne Frage per Nummer, Prüfungssimulation, Merkblätter.
+  2. Given the mode screen, when I choose Thementraining, then the existing topic-training flow (REQ-006) opens.
+  3. Given the mode screen, when I click a mode not yet implemented, then nothing happens (no navigation, no error); the tile carries a non-colour cue (`aria-disabled="true"` plus a visible "bientôt disponible" / "bald verfügbar" label) besides the greyed styling.
+  4. Given the mode screen, when I switch FR/DE, then the tile labels change language.
+- **Traces:** derives_from (TASK-022) | tested_by (TST-032, TST-033, TST-034, TST-035, TST-037) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -183,7 +227,7 @@ gse:
 - **Target:** every interactive control is reachable by keyboard with a visible focus indicator; body and link text contrast is at least 4.5:1; state is never conveyed by colour alone
 - **Measurement:** policy tests over the stylesheet and the client script plus a manual keyboard pass
 - **Priority:** Should
-- **Traces:** derives_from (TASK-003) | tested_by (TST-018) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (TST-018, TST-037) | supersedes (—) | superseded_by (—)
 
 ## Retired Requirements
 
@@ -202,12 +246,14 @@ _None yet._
 | REQ-004 | catalogue-loading  | sprint 1 | DES-002           | TST-002, TST-007, TST-017                    | approved | —             |
 | REQ-101 | app-maintainability| sprint 1 | —                 | TST-014                                      | approved | —             |
 | REQ-102 | app-deployment     | sprint 1 | —                 | TST-009 (deferred, DEC-009)                  | approved | —             |
-| REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018                                      | approved | —             |
+| REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018, TST-037                             | approved | —             |
 | REQ-005 | training-session   | sprint 2 | DES-005           | TST-019, TST-020, TST-022, TST-023, TST-026 (TST-021 deferred) | approved | —             |
-| REQ-006 | study-modes        | sprint 3 | DES-006           | TST-024, TST-025                             | approved | —             |
+| REQ-006 | study-modes        | sprint 3 | DES-006           | TST-024, TST-025, TST-036, TST-038           | approved | —             |
+| REQ-007 | question-types     | sprint 4 | DES-008           | TST-028, TST-029, TST-030, TST-031, TST-039 | approved | —             |
+| REQ-008 | study-modes        | sprint 4 | DES-007           | TST-032, TST-033, TST-034, TST-035, TST-037 | approved | —             |
 
-> The `Design` column references the DES- decisions of the sprint that introduced the REQ; the
-> `Tests` column references the sprint's TSTs (`docs/sprints/sprint-01/..3/`).
+> The `Design` column references the DES- decisions that shape the REQ (sprint 4 for REQ-007/REQ-008);
+> the `Tests` column references the TSTs (`docs/sprints/sprint-01/..4/`).
 
 ## Quality Coverage Matrix
 
@@ -218,7 +264,7 @@ _Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:
 | Performance       | partial  | REQ-102      | Response-time target not set for this increment (small catalogue, browser-local) — deferred |
 | Security          | partial  | —            | No accounts, no personal data this increment; question data is public — accepted |
 | Reliability       | partial  | REQ-004      | Catalogue load errors not specified yet — deferred to DESIGN |
-| Usability         | partial  | REQ-001, REQ-003 | Visual style and look-and-feel not specified — OQ-001 (resolved) |
+| Usability         | partial  | REQ-001, REQ-003, REQ-008 | Visual style and look-and-feel not specified — OQ-001 (resolved) |
 | Maintainability   | yes      | REQ-101, REQ-102 | — |
 | Accessibility     | yes      | REQ-103      | Target met: keyboard, contrast >= 4.5:1, non-colour state |
 | Compatibility     | partial  | REQ-102      | Target browsers/versions not listed — deferred |
@@ -227,4 +273,32 @@ _Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:
 
 _Questions that need resolution before requirements are finalized. Structured entries auto-consumed by the **activity-entry scan** (spec P6); resolution fields stay empty until the question is resolved. On carry-over to the next sprint, only `status: pending` questions are kept._
 
-_None pending — OQ-001 (visual identity) and OQ-002 (accessibility target) were resolved in sprint 1 (see `docs/sprints/sprint-01/reqs.md`)._
+### OQ-003 — Match-text: are accented letters also folded?
+
+- **status:** resolved
+- **resolves_in:** DESIGN
+- **impact:** behavioral
+- **raised_at:** sprint 4 (REQS, REQ-007 — RVW-113)
+- **question:** The comparison ignores case, whitespace and hyphens. Should accented/composed letters (é → e, ç → c) also be folded for match-text answers?
+- **resolved_at:** "2026-12-10"
+- **resolved_in:** DESIGN
+- **answer:** Yes — fold diacritics as well (NFD normalise + strip combining marks), in addition to case, whitespace and hyphens. Bound the input with a maxlength and keep the comparison linear / non-backtracking (RVW-117).
+- **answered_by:** user
+- **confidence:** High
+- **traces:** [DES-008]
+
+### OQ-004 — Where does the study-mode selection screen live?
+
+- **status:** resolved
+- **resolves_in:** DESIGN
+- **impact:** architectural
+- **raised_at:** sprint 4 (REQS, REQ-008)
+- **question:** Should the mode-selection screen be its own page with its own URL (linkable, natural Back behaviour), or is it rendered inline above the session?
+- **resolved_at:** "2026-12-10"
+- **resolved_in:** DESIGN
+- **answer:** Its own server-rendered page at `/amateurfunk/{level}/modes`, with `{level}` validated against the known levels (404 otherwise) exactly like the topics and training routes.
+- **answered_by:** user
+- **confidence:** High
+- **traces:** [DEC-021, DES-007]
+
+_OQ-001 (visual identity) and OQ-002 (accessibility target) were resolved in sprint 1 (see `docs/sprints/sprint-01/reqs.md`)._

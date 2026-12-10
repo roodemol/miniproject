@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ t('modes.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
+{% block content %}
+<!-- Study-mode selection screen (REQ-008, DES-007) — the entry point after the licence level.
+     Six tiles: Thementraining is the anchor to the existing topic flow; the other five are
+     inert placeholders (<div>, role="link" aria-disabled, no href) until their sprints ship
+     (DEC-020). Labels come from STUDY_MODES + the i18n resources; the level in every href is
+     the validated upper-case code, never the raw path segment (RVW-115). -->
+<h1>{{ t('modes.title', lang) }} · {{ level }}</h1>
+<ul class="mode-list" role="list">
+  {% for mode in modes %}
+    <li class="mode">
+      {% if mode.enabled %}
+        <a class="mode-tile is-active" href="/amateurfunk/{{ level|lower }}/topics?lang={{ lang }}"
+           aria-label="{{ mode.label }} — {{ labels.open }}">
+          <span class="mode-name">{{ mode.label }}</span>
+          <span class="mode-sub">{{ labels.topics_subtitle }}</span>
+          <span class="mode-open">{{ labels.open }} →</span>
+        </a>
+      {% else %}
+        <div class="mode-tile is-disabled" role="link" aria-disabled="true">
+          <span class="mode-name">{{ mode.label }}</span>
+          <span class="mode-soon">{{ labels.coming_soon }}</span>
+        </div>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+<p><a href="/amateurfunk?lang={{ lang }}">{{ t('training.back', lang) }}</a></p>
+{% endblock %}

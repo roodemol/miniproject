@@ -34,6 +34,7 @@ Example: mcsa question 1 — "Watt (W)" correct among four answers; match-text q
 
 R3 — Four study modes with a question sidebar (Section 6). Topic training (pick categories), random questions, repeat wrong answers, single question by number. The sidebar shows every question of the session as a numbered button: neutral (not answered), green (correct), red (wrong), highlighted (current), and clicking a button jumps to that question.
 Example: topic training on category 1.1 → 21 questions for BASE, 69 for NOVICE, 108 for HAREC; after a session with 3 wrong answers, « repeat wrong answers » builds a session of 3 questions.
+_(Delivery note, sprint 4 — DEC-020: R3 is delivered in phases. The mode-selection screen (REQ-008) ships in sprint 4 with only "Thementraining" active; "random questions", "repeat wrong answers" and "single question by number" follow in later increments (pool TASK-023, TASK-013). The demo step 5 is reachable once those ship.)_
 
 R4 — Progress persistence and multilingual UI (Sections 3, 4). Per question and per exam subject, store answered (yes/no), correct (yes/no) and the timestamp of the last answer, in the browser (`localStorage`); progress is exam-area-specific. Language switch FR ↔ DE at runtime, without reload, for UI texts, questions, answers and solutions; a missing text falls back to the first language of that area.
 Example: answer 2 questions (1 correct, 1 wrong) in amateur radio, reload the page → the progress view still shows 2 answered, 1 correct (50 %); switching to DE mid-question changes the question text in place.

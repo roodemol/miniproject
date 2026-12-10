@@ -2,17 +2,17 @@
 {% block title %}{{ t('levels.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
 {% block content %}
 <!-- Licence-level selection inside the amateur-radio area (REQ-002).
-     Each level shows its question count (derived from the catalogue) and links
-     to the training page for that level (DEC-005: the level travels in the URL). -->
+     Each level shows its question count (derived from the catalogue) and links to the
+     study-mode selection screen (REQ-008, DES-007), the single entry point to a session;
+     the level travels in the URL (DEC-005). -->
 <h1>{{ t('levels.title', lang) }}</h1>
 <ul class="level-list" role="list">
   {% for level in levels %}
     <li class="level">
-      <a href="/amateurfunk/{{ level|lower }}/training?lang={{ lang }}">
+      <a href="/amateurfunk/{{ level|lower }}/modes?lang={{ lang }}">
         <span class="level-name">{{ level }}</span>
         <span class="count">{{ counts[level] }} {{ t('levels.questions', lang) }}</span>
       </a>
-      <a class="level-topics" href="/amateurfunk/{{ level|lower }}/topics?lang={{ lang }}">{{ t('topics.title', lang) }}</a>
     </li>
   {% endfor %}
 </ul>

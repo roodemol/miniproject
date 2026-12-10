@@ -447,3 +447,107 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-019 — Sprint 4 accepted over the 3-point budget (6/3)
+
+- **Sprint:** 4
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Branch:** gse/sprint-04/integration
+- **Decision:** accept sprint 4 at **6 points** against the 3-point cap — TASK-004 (match-text + open-text question types, 3) and TASK-022 (study-mode selection screen, 3).
+- **Context:** the PLAN --strategic budget Gate ran with the user's chosen scope (TASK-004 + TASK-022) at 6/3; the user knowingly accepted the over-budget option.
+- **Options considered:** (1) defer TASK-022 to a later sprint; (2) split the sprint into two smaller ones; (3) accept over-budget (chosen).
+- **Chosen:** Option 3.
+- **Excluded alternative:** splitting into two sub-sprints — excluded because the two tasks have disjoint surfaces (question-type handling vs a new mode-selection screen) and the user wants R2 completed plus the R3 entry point in one increment; deferring TASK-022 would delay the study-mode entry for no integration benefit (P8).
+- **Rationale:** TASK-004 closes goal R2 entirely; TASK-022 opens R3 and, once built, lets the not-yet-implemented modes show as greyed tiles. Both are user-chosen; the over-budget state stays visible in the ledger and the health dashboard.
+- **Consequence horizon:**
+  - **Now:** sprint 4 stands at 6/3 (over cap); review will flag the over-budget effect.
+  - **3 months:** second consecutive over-cap sprint (sprint 3: 8/3) — the 3-point shape is at risk if the pattern repeats.
+  - **1 year:** the item to watch is the recurring over-budget pattern (sprints 3 and 4), not this increment; PLAN should keep gating additions earlier.
+- **Reversibility:** Low cost (defer TASK-022 to the pool)
+- **Traces:**
+  - derives_from: [DEC-016, DEC-018]
+  - impacts: [TASK-004, TASK-022]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-020 — Study modes delivered in phases: the mode screen activates Thementraining only (R3)
+
+- **Sprint:** 4
+- **Type:** scope
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:reqs
+- **Branch:** gse/sprint-04/integration
+- **Decision:** the study-mode selection screen (REQ-008) shows six tiles but activates only **Thementraining** in this increment; Zufällige Fragen, Wiederholung falscher Fragen and Einzelne Frage per Nummer are deferred (pool: TASK-023, TASK-013), and Prüfungssimulation and Merkblätter stay out of scope. Project card R3 is delivered in phases.
+- **Context:** the requirements quality pass (RVW-101, HIGH) flagged that the draft REQ-008 contradicts project card R3 (four in-scope modes) and the demo (step 5 runs "repeat wrong answers"). The user's explicit request was six tiles with the not-yet-implemented options greyed out and not selectable.
+- **Options considered:** (1) activate all four R3 modes this increment; (2) deliver R3 in phases, greyed tiles, recorded decision (chosen).
+- **Chosen:** Option 2.
+- **Excluded alternative:** activating all four modes now — excluded because the user deliberately scoped this increment to the mode screen plus the two question types, and the two remaining modes are already captured as pool tasks (TASK-013, TASK-023) for a later sprint (P8).
+- **Rationale:** honours the user's scope while keeping the card honest; greyed tiles keep the not-yet-built modes visible without implying they work.
+- **Consequence horizon:**
+  - **Now:** only Thementraining opens; five tiles are greyed and non-clickable.
+  - **3 months:** Zufällige Fragen and the R3 slices are implemented; the tiles light up without re-layout.
+  - **1 year:** exam simulation and fact sheets remain out of scope (project card "Out of scope"); the demo reaches its full six steps only after the remaining R3 modes ship.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [REQ-008]
+  - impacts: [TASK-022, TASK-023, TASK-013]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-021 — The study-mode selection is its own page at /amateurfunk/{level}/modes
+
+- **Sprint:** 4
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-04/integration
+- **Decision:** the study-mode selection screen is a **server-rendered page with its own URL** (`GET /amateurfunk/{level}/modes`), not an inline block. `{level}` is validated against the known levels (404 otherwise, like the `topics`/`training` routes); the six tiles reuse the licence-level styling; Thementraining links to `/amateurfunk/{level}/topics` and the five not-yet-built modes are inert non-anchor tiles.
+- **Context:** OQ-004 asked where the mode screen lives. It is the single route to a session (REQ-008 Must), so its shape affects navigation, linking and the Back behaviour.
+- **Options considered:** (1) its own page with its own URL; (2) an inline block inside an existing page.
+- **Chosen:** Option 1.
+- **Excluded alternative:** the inline block — excluded because it would leave the entry screen without a stable address, break the browser Back button's natural behaviour, and force the tile markup into a page with a different purpose (P8).
+- **Rationale:** matches the existing server-rendered routing pattern, keeps the server stateless, makes the screen linkable and testable, and mirrors the security boundary already used by the sibling routes (RVW-115).
+- **Consequence horizon:**
+  - **Now:** one new route + template; the licence-level page links to it.
+  - **3 months:** the later modes light up their tiles without a routing change.
+  - **1 year:** further exam areas reuse the same `/area/{id}/{level}/modes` shape.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [OQ-004, REQ-008]
+  - impacts: [DES-007, TASK-022]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-022 — Topic training keeps the catalogue question order
+
+- **Sprint:** 4
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-04/fix/rvw-medium
+- **Decision:** a topic-training session serves its questions in **catalogue order**; shuffling the question order is reserved for the future "Zufällige Fragen" mode (pool TASK-023). Answer **options** stay shuffled (REQ-005 AC2).
+- **Context:** RVW-161 (devil's advocate, MEDIUM) found REQ-006 AC5 ("the union … in catalogue order", added sprint 3) contradicted the shipped behaviour — `training.js` shuffled every session — while REQ-005 AC1 (sprint 2) asked for a random question order. The user resolved the contradiction: catalogue order for topic training; a separate mode for shuffling.
+- **Options considered:** (1) keep shuffling and drop "in catalogue order" from REQ-006; (2) make topic training order-preserving and re-scope REQ-005's random question order to the future random mode (chosen).
+- **Chosen:** Option 2.
+- **Excluded alternative:** option 1 — excluded because the candidate needs a stable, catalogue-following order to work through a topic and to use the numbered sidebar as a reference (the user's explicit instruction), and the random-questions mode is already the natural home for shuffling (P8).
+- **Rationale:** makes the sidebar numbering predictable and the requirement set self-consistent; no rework later since the random mode arrives with its own task.
+- **Consequence horizon:**
+  - **Now:** topic sessions list questions in catalogue order; a regression test (TST-038) pins it; REQ-005 AC1 and REQ-006 AC5 amended.
+  - **3 months:** the random-questions mode (TASK-023) shuffles; no conflict.
+  - **1 year:** each mode owns its ordering rule; the shared page keeps one `orderSession` decision point.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [RVW-161, REQ-006]
+  - impacts: [REQ-005, REQ-006, DES-008, TASK-023, TST-038]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

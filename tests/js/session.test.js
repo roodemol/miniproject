@@ -121,3 +121,122 @@ test("statusMark gives a non-colour mark for an answered question (RVW-038)", ()
   assert.strictEqual(session.statusMark("wrong"), "\u2717");
   assert.strictEqual(session.statusMark("neutral"), "");
 });
+
+// --- Sprint 4 — match-text and open-text answering (REQ-007, DES-008, TST-028/029/030) ---
+
+test("TST-028 match-text accepts a normalised answer", () => {
+  const solution = "LIMA X-RAY ONE ROMEO TANGO GOLF YANKEE";
+  assert.strictEqual(
+    session.matchTextCorrect("lima xray one romeo tango golf yankee", solution),
+    true,
+  );
+});
+
+test("TST-028 normalisation ignores case, duplicated whitespace and hyphens on both sides", () => {
+  assert.strictEqual(session.normalizeText("  LIMA X-RAY\tONE  "), "lima xray one");
+  assert.strictEqual(session.matchTextCorrect("  lima   xray one ", "LIMA X-RAY ONE"), true);
+});
+
+test("TST-028 normalisation folds diacritics (NFD + combining marks, OQ-003)", () => {
+  assert.strictEqual(session.normalizeText("Café Ünïcode"), "cafe unicode");
+  assert.strictEqual(session.matchTextCorrect("cafe", "Café"), true);
+});
+
+test("TST-029 match-text rejects a different answer", () => {
+  const solution = "LIMA X-RAY ONE ROMEO TANGO GOLF YANKEE";
+  assert.strictEqual(
+    session.matchTextCorrect("lima xray one romeo tango golf zulu", solution),
+    false,
+  );
+});
+
+test("TST-029 an empty match-text answer is wrong", () => {
+  assert.strictEqual(session.matchTextCorrect("", "LIMA X-RAY"), false);
+  assert.strictEqual(session.matchTextCorrect("   ", "LIMA X-RAY"), false);
+});
+
+test("TST-030 the open-text result follows the self-assessment, with no scoring", () => {
+  // No automatic scoring: the recorded status is exactly the candidate's own choice.
+  assert.strictEqual(session.assessmentStatus("correct"), "correct");
+  assert.strictEqual(session.assessmentStatus("partial"), "partial");
+  assert.strictEqual(session.assessmentStatus("wrong"), "wrong");
+  // An unexpected / missing choice is not silently accepted as correct.
+  assert.strictEqual(session.assessmentStatus(""), "wrong");
+  assert.strictEqual(session.assessmentStatus(undefined), "wrong");
+});
+
+test("TST-030 the self-assessment is recorded in the sidebar status", () => {
+  let s = session.createSession([{}, {}, {}]);
+  s = session.recordResult(s, 0, session.assessmentStatus("partial"));
+  assert.strictEqual(s.statuses[0], "partial");
+  assert.notStrictEqual(s.statuses[0], "correct"); // partial counts as not correct
+});
+
+test("TST-030 recordResult stores the given status without mutating the previous state", () => {
+  const s = session.createSession([{}, {}, {}]);
+  const before = s.statuses.slice();
+  const after = session.recordResult(s, 2, "partial");
+  assert.strictEqual(after.statuses[2], "partial");
+  assert.deepStrictEqual(s.statuses, before);
+});
+
+test("TST-030 the sidebar partial mark is a non-colour glyph (REQ-103, RVW-124)", () => {
+  assert.strictEqual(session.statusMark("partial"), "\u2248");
+});
+
+// --- Sprint 4 FIX — decisions moved out of the DOM layer (RVW-135, REQ-007 AC2/AC3/AC4) ---
+
+test("RVW-135 solutionText resolves the expected solution in the UI language", () => {
+  const q = { solution: { text_fr: "LIMA", text_de: "LIMA X-RAY" } };
+  assert.strictEqual(session.solutionText(q, "fr"), "LIMA");
+  assert.strictEqual(session.solutionText(q, "de"), "LIMA X-RAY");
+});
+
+test("RVW-135 solutionText falls back to the other language when one is empty", () => {
+  assert.strictEqual(session.solutionText({ solution: { text_fr: "", text_de: "Antwort" } }, "fr"), "Antwort");
+  assert.strictEqual(session.solutionText({ solution: { text_fr: "réponse", text_de: "" } }, "de"), "réponse");
+});
+
+test("RVW-135 solutionText shows an em dash when the catalogue has no solution", () => {
+  // qn 482 is empty in both languages upstream — the reveal must not show an empty line.
+  assert.strictEqual(session.solutionText({ solution: { text_fr: "", text_de: "" } }, "de"), "\u2014");
+  assert.strictEqual(session.solutionText({}, "de"), "\u2014");
+});
+
+test("RVW-135 matchVerdict maps a recorded match-text answer to correct or wrong", () => {
+  assert.strictEqual(session.matchVerdict({ correct: true }), "correct");
+  assert.strictEqual(session.matchVerdict({ correct: false }), "wrong");
+  assert.strictEqual(session.matchVerdict(undefined), "wrong"); // an absent record is not correct
+});
+
+test("RVW-135 assessmentFeedbackLabel picks the shown feedback key per self-assessment", () => {
+  assert.strictEqual(session.assessmentFeedbackLabel("correct"), "assess_correct");
+  assert.strictEqual(session.assessmentFeedbackLabel("partial"), "assess_partial");
+  assert.strictEqual(session.assessmentFeedbackLabel("wrong"), "assess_wrong");
+  assert.strictEqual(session.assessmentFeedbackLabel(""), "assess_wrong"); // never silently correct
+});
+
+// --- Sprint 4 FIX — three-type union and type→renderer selection (RVW-136, REQ-006 AC1, REQ-007 AC5) ---
+
+test("RVW-136 mergeQuestions unions the three type lists with every type present", () => {
+  const mcsa = [{ number: 1, type: "mcsa" }];
+  const match = [{ number: 2, type: "match-text" }];
+  const open = [{ number: 3, type: "open-text" }];
+  const merged = session.mergeQuestions([mcsa, match, open]);
+  assert.strictEqual(merged.length, 3, "no type is dropped from the union");
+  assert.deepStrictEqual(merged.map((q) => q.type), ["mcsa", "match-text", "open-text"]);
+});
+
+test("RVW-136 mergeQuestions keeps the fetch order and tolerates empties", () => {
+  const a = [{ number: 1 }, { number: 2 }];
+  const c = [{ number: 3 }];
+  assert.deepStrictEqual(session.mergeQuestions([a, [], c]).map((q) => q.number), [1, 2, 3]);
+  assert.deepStrictEqual(session.mergeQuestions([]), []);
+});
+
+test("RVW-136 rendererFor routes each type to its answering interaction", () => {
+  assert.strictEqual(session.rendererFor("mcsa"), "mcsa");
+  assert.strictEqual(session.rendererFor("match-text"), "match-text");
+  assert.strictEqual(session.rendererFor("open-text"), "open-text");
+  assert.strictEqual(session.rendererFor(undefined), "mcsa"); // an unknown type is not a blank screen
+});

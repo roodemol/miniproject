@@ -270,8 +270,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:compound"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T20:45:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:integrate"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T20:50:00Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:plan
@@ -326,6 +326,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T20:45:00Z"
     sprint: 3
     notes: "Capitalized sprint 3 (3 axes); seeded sprint-04 files; backlog compacted; alignment.md (REQ-101 AUD-001 false positive)"
+  - activity: /gse:integrate
+    completed_at: "2026-12-10T20:50:00Z"
+    sprint: 3
+    notes: "Axe 1: 2 review custom-checks added to config; Axe 2: local export only (no tickets); Axe 3: LRN-001 + git-competency practising"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open

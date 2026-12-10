@@ -153,3 +153,11 @@ coach:
     engagement_pattern: true           # 6. P16 acceptance-streak / pushback_dismissed observation
     process_deviation: true            # 7. Sanctioned activities bypassed (e.g., produce without preview)
     sustainability: true               # 8. Session length / cadence drift from profile
+
+# --- Section 16: Review (custom checks) ---
+# Extra items REVIEW reads in addition to its standard perspectives. Populated by
+# /gse:integrate Axe 1 from the sprint's compound.md lessons learned.
+review:
+  custom_checks:
+    - "All sprint writes (code AND state/record commits) go on the sprint integration branch — nothing lands on main during an active sprint (compound sprint 3, theme: branch/record hygiene)"
+    - "Any task added after PLAN while the sprint is over its complexity cap carries a short budget Gate (compound sprint 3, theme: budget/Gate discipline)"

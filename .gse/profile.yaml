@@ -55,8 +55,8 @@ competency_map:                             # Progressive competency tracking �
     testing:                                # promoted aware → practising (sprint 2: user test run found 3 defects; asked for JS tests)
       level: practising
       last_session: "2026-12-10"
-    git-version-control:
-      level: aware
+    git-version-control:                    # promoted aware → practising (sprint 3: chose delivery merge strategies, followed the merge reconcile + cleanup; LRN-001)
+      level: practising
       last_session: "2026-12-10"
     requirements-and-design:                # promoted aware → practising (sprint 2: scope steering DEC-010/011; overview review S2-014)
       level: practising

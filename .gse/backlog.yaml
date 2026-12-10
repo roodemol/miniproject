@@ -15,7 +15,7 @@ items:
     priority: must
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-101, REQ-102]
       derives_from: []
     acceptance_criteria: >-
       App starts locally and serves a placeholder page; pytest collects from tests/;
@@ -56,7 +56,7 @@ items:
     priority: must
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-004]
       derives_from: []
     acceptance_criteria: >-
       Catalogue loads and validates its structure (every question has a number, a topic
@@ -99,7 +99,7 @@ items:
     priority: must
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-001, REQ-002, REQ-003, REQ-103]
       derives_from: []
     acceptance_criteria: >-
       HAREC → 509 questions available, NOVICE → 235, BASE → 77; clicking the greyed-out

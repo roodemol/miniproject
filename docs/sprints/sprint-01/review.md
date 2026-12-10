@@ -22,8 +22,8 @@ DA execution: isolated.
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 1     | 1        | 0         |
 | MEDIUM   | 12    | 12       | 0         |
-| LOW      | 23    | 10       | 13        |
-| **Total**| **36**| 23       | 13        |
+| LOW      | 23    | 13       | 10        |
+| **Total**| **36**| 26       | 10        |
 
 **HIGH or MEDIUM findings exist → the three sprint tasks move to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -216,19 +216,19 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - `training.html` — the numbered preview looks clickable; add a "← levels" link / breadcrumb. task: TASK-003 — status: fixed (placeholder text + back link; ab8ecf6)
 
 ### RVW-029 [LOW] — Artefact metadata drift
-- `preview.md` status is `draft` (should be `approved`); `design.md`/`test-strategy.md` omit DEC-006/DEC-007 in `decided_by`. task: TASK-001
+- `preview.md` status is `draft` (should be `approved`); `design.md`/`test-strategy.md` omit DEC-006/DEC-007 in `decided_by`. task: TASK-001 — status: fixed
 
 ### RVW-030 [LOW] — i18n fallback language (FR) contradicts the German-first default
 - `src/i18n/__init__.py` — confirm the fallback order with the user; make it explicit. task: TASK-001
 
 ### RVW-031 [LOW] — Reverse traceability not back-filled
-- `reqs.md` Traceability Matrix (`Design`/`Tests` empty, `tested_by (—)`); `backlog.yaml` TASK `traces.implements: []`. Populate them. task: TASK-001 / TASK-002 / TASK-003
+- `reqs.md` Traceability Matrix (`Design`/`Tests` empty, `tested_by (—)`); `backlog.yaml` TASK `traces.implements: []`. Populate them. task: TASK-001 / TASK-002 / TASK-003 — status: fixed
 
 ### RVW-032 [LOW] — REQ-004 AC2 "is served" untested at HTTP level
 - No test GETs a figure via the `/area/amateurfunk` mount. Add an integration assertion or narrow the AC. task: TASK-002 — status: fixed (HTTP figure test; 0b197c9)
 
 ### RVW-033 [LOW] — Accessibility target not captured as a requirement
-- `reqs.md` Quality Coverage Matrix marks Accessibility "no"; the agreed target (keyboard, ≥4.5:1, labels) is only in DEC-002. Add a short NFR or mark it deferred. task: TASK-003
+- `reqs.md` Quality Coverage Matrix marks Accessibility "no"; the agreed target (keyboard, ≥4.5:1, labels) is only in DEC-002. Add a short NFR or mark it deferred. task: TASK-003 — status: fixed (REQ-103 + TST-018)
 
 ### RVW-034 [LOW] — REQ-001 AC2 (click no-op) verified only at markup level
 - The actual click interaction is never executed (E2E deferred). Mark as indirectly verified or implement the thin E2E layer. task: TASK-003

@@ -48,7 +48,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given the home screen loads, when the page appears, then the amateur-radio area is selectable and the inland-waterway and driving-theory areas appear greyed out.
   2. Given the home screen, when I click on a greyed-out area, then nothing happens (no navigation and no error).
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (TST-004, TST-010, TST-011) | supersedes (—) | superseded_by (—)
 
 ### REQ-002 — Licence-level selection
 
@@ -64,7 +64,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given the amateur-radio area, when I choose HAREC, then 509 questions are made available.
   2. Given the amateur-radio area, when I choose NOVICE, then 235 questions are made available; when I choose BASE, then 77 questions are made available.
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (TST-001, TST-008, TST-010) | supersedes (—) | superseded_by (—)
 
 ### REQ-003 — Navigation to Training and About
 
@@ -81,7 +81,7 @@ gse:
   1. Given the home screen, when I open About, then I see the app name and version, the EUPL v1.2 notice, the © ILR notice, the repository link, and a note that the app was built with AI assistance.
   2. Given the home screen, when I start training, then the Training page is reached.
   3. Given the home screen, when I switch FR/DE, then the UI text changes to the chosen language.
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (TST-003, TST-005, TST-006, TST-012, TST-013) | supersedes (—) | superseded_by (—)
 
 ### REQ-004 — Question catalogue is loaded and served
 
@@ -97,7 +97,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given the catalogue file, when the application starts, then all questions are loaded, each carrying its topic category and licence level (per-level counts are derived from the data, currently 509 / 235 / 77).
   2. Given a question whose entry references a figure, when it is displayed, then the referenced file exists in that question's folder (`questions/qNNN/`) and is served.
-- **Traces:** derives_from (TASK-002) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-002) | tested_by (TST-002, TST-007, TST-017) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -113,7 +113,7 @@ gse:
 - **Target:** all source under `src/`, tests mirroring the structure of `src/`, each module carrying its header, documentation under `docs/`
 - **Measurement:** project review against the structure and module rules of the requirements document (sections 1.2 and 20)
 - **Priority:** Must
-- **Traces:** derives_from (TASK-001) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-001) | tested_by (TST-014) | supersedes (—) | superseded_by (—)
 
 ### REQ-102 — Containerised, portable deployment
 
@@ -127,7 +127,21 @@ gse:
 - **Target:** the root Dockerfile builds; the application listens on port 8000; it runs on ARM64 within 512 MB
 - **Measurement:** build the image and start it; check the listening port and the memory footprint
 - **Priority:** Should
-- **Traces:** derives_from (TASK-001) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-001) | tested_by (TST-009 — deferred, DEC-009) | supersedes (—) | superseded_by (—)
+
+### REQ-103 — Accessibility baseline
+
+- **Feature:** app-accessibility
+- **Status:** approved
+- **Since:** sprint 1
+- **Changed:** —
+- **Type:** non-functional
+- **Category:** usability
+- **Metric:** keyboard operability and colour contrast of text
+- **Target:** every interactive control is reachable by keyboard with a visible focus indicator; body and link text contrast is at least 4.5:1
+- **Measurement:** a policy test over the stylesheet (focus indicator distinct from the page background; text uses the accessible ink token) plus a manual keyboard pass
+- **Priority:** Should
+- **Traces:** derives_from (TASK-003) | tested_by (TST-018) | supersedes (—) | superseded_by (—)
 
 ## Retired Requirements
 
@@ -138,14 +152,15 @@ _None yet._
 
 ## Traceability Matrix
 
-| Req ID  | Feature            | Since    | Design | Tests | Status | Superseded by |
-|---------|--------------------|----------|--------|-------|--------|---------------|
-| REQ-001 | app-navigation     | sprint 1 |        |       | approved | —             |
-| REQ-002 | licence-levels     | sprint 1 |        |       | approved | —             |
-| REQ-003 | app-navigation     | sprint 1 |        |       | approved | —             |
-| REQ-004 | catalogue-loading  | sprint 1 |        |       | approved | —             |
-| REQ-101 | app-maintainability| sprint 1 |        |       | approved | —             |
-| REQ-102 | app-deployment     | sprint 1 |        |       | approved | —             |
+| Req ID  | Feature            | Since    | Design            | Tests                                        | Status   | Superseded by |
+|---------|--------------------|----------|-------------------|----------------------------------------------|----------|---------------|
+| REQ-001 | app-navigation     | sprint 1 | DES-001, DES-003  | TST-004, TST-010, TST-011                    | approved | —             |
+| REQ-002 | licence-levels     | sprint 1 | DES-003           | TST-001, TST-008, TST-010                    | approved | —             |
+| REQ-003 | app-navigation     | sprint 1 | DES-001, DES-004  | TST-003, TST-005, TST-006, TST-012, TST-013  | approved | —             |
+| REQ-004 | catalogue-loading  | sprint 1 | DES-002           | TST-002, TST-007, TST-017                    | approved | —             |
+| REQ-101 | app-maintainability| sprint 1 | —                 | TST-014                                      | approved | —             |
+| REQ-102 | app-deployment     | sprint 1 | —                 | TST-009 (deferred, DEC-009)                  | approved | —             |
+| REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018                                      | approved | —             |
 
 ## Quality Coverage Matrix
 
@@ -158,7 +173,7 @@ _Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:
 | Reliability       | partial  | REQ-004      | Catalogue load errors not specified yet — deferred to DESIGN |
 | Usability         | partial  | REQ-001, REQ-003 | Visual style and look-and-feel not specified — OQ-001 |
 | Maintainability   | yes      | REQ-101, REQ-102 | — |
-| Accessibility     | no       | —            | Target level not set (e.g. keyboard navigation, WCAG level) — OQ-002 |
+| Accessibility     | yes      | REQ-103      | Target met: keyboard, contrast >= 4.5:1, labels (TST-018) |
 | Compatibility     | partial  | REQ-102      | Target browsers/versions not listed — deferred |
 
 ## Open Questions

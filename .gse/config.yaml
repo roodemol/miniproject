@@ -108,7 +108,7 @@ testing:
     video_on_failure_only: true        # save video only when test fails
   coverage:
     tool: auto                         # auto-detect | coverage.py | istanbul | c8
-    minimum: 60                        # % minimum code coverage (Hard guardrail)
+    minimum: 80                        # % minimum code coverage (Hard guardrail)
   environment:
     db_test: auto                      # auto | sqlite-memory | docker-postgres | none
     mocks: auto                        # auto-detect mock needs

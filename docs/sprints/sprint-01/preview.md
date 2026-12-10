@@ -8,7 +8,7 @@ gse:
   traces:
     derives_from: [REQ-001, REQ-002, REQ-003]
     implements: [REQ-001, REQ-002, REQ-003]
-  status: draft
+  status: approved
   created: "2026-12-10"
   updated: "2026-12-10"
 ---

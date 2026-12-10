@@ -6,7 +6,7 @@ gse:
   traces:
     derives_from: []
     implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-101, REQ-102]
-    decided_by: [DEC-003, DEC-004]
+    decided_by: [DEC-003, DEC-004, DEC-007]
   status: approved
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -22,7 +22,7 @@ gse:
 
 - **Domain:** web
 - **Pyramid target:** Unit 40% / Integration 30% / E2E 25% / Policy 5%
-- **Coverage target:** 60% (from `config.yaml → testing.coverage.minimum`)
+- **Coverage target:** 80% (from `config.yaml → testing.coverage.minimum`)
 - **Framework:** pytest (+ `httpx` for the FastAPI TestClient); Playwright for E2E/visual later
 - **Rationale:** (1) the project is a **web** app with a user-facing interface — E2E catches
   navigation and rendering the unit tests cannot; (2) REQ-001/002/003 are `must` priorities, so
@@ -244,6 +244,15 @@ gse:
   - enforces: [REQ-004]
 - **Level:** policy
 
+### TST-018 — Accessibility baseline is preserved
+
+- **Enforces:** the stylesheet keeps a focus indicator distinct from the page background, and body/link text uses the accessible ink token (contrast >= 4.5:1)
+- **Source:** REQ-103, DEC-002
+- **Tool:** custom (static scan of `src/static/style.css`)
+- **Traces:**
+  - enforces: [REQ-103, DEC-002]
+- **Level:** policy
+
 ## Test Data
 
 | Dataset | Purpose | Location |
@@ -262,6 +271,7 @@ gse:
 | REQ-004 | TST-002 | TST-007, TST-017 | | medium |
 | REQ-101 | | | | medium (policy: TST-014) |
 | REQ-102 | | TST-009 | | medium |
+| REQ-103 | | | | low (policy: TST-018) |
 
 ## Notes
 

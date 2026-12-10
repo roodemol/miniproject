@@ -7,7 +7,7 @@ version: 1
 id: "PLN-002"                             # PLN-NNN — artefact ID for traceability
 sprint: 2                                 # Sprint number (integer, 1+)
 mode: full                                # full | lightweight (micro has no plan.yaml)
-status: active                            # active | completed | abandoned
+status: completed                         # active | completed | abandoned
 goal: >-                                  # Short sprint goal (user-provided)
   Answer mcsa questions: choose a licence level, get the mcsa questions in random order
   with shuffled answers and immediate correct/incorrect feedback.
@@ -56,8 +56,11 @@ workflow:
     - activity: fix
       completed_at: "2026-12-10T16:15:00Z"
       notes: "All 30 findings resolved (incl. the user-reported 'undefined' bug and the JS unit tests)"
-  active: deliver
-  pending: [deliver]
+    - activity: deliver
+      completed_at: "2026-12-10T16:30:00Z"
+      notes: "Sprint 2 delivered to main; tag v0.2.0; branches cleaned"
+  active: null
+  pending: []
   skipped: []
 
 coherence:

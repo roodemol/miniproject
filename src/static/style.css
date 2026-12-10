@@ -83,6 +83,10 @@ body {
 
 /* Training session (REQ-005) — the question, its answer rows and the feedback line. */
 .question-text { font-weight: 600; margin: 0.25rem 0 0.75rem; }
+/* The question heading is focused programmatically to move the reading position (S2-010); it is
+   not an interactive control, so it must not draw the focus ring (which looked like a black box
+   around the whole question). Interactive controls keep their ring (RVW-009). */
+.question-text:focus { outline: none; }
 .question-figure { max-width: 100%; height: auto; margin: 0.5rem 0; }
 #answers { display: grid; gap: 0.5rem; margin: 0.5rem 0; }
 .answer-row {

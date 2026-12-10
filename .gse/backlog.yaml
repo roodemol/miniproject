@@ -20,10 +20,10 @@ items:
     acceptance_criteria: >-
       App starts locally and serves a placeholder page; pytest collects from tests/;
       Dockerfile builds; FR and DE resource files exist.
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T13:40:00Z"
     origin: assess
     origin_ref: GAP-01
     git:
@@ -63,10 +63,10 @@ items:
       category and a licence level); per-level counts are derived from the data (currently
       509 / 235 / 77); every question has a folder questions/qNNN/ and every referenced figure
       exists in that folder; figure lookup by question number resolves to the correct file.
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T13:40:00Z"
     origin: assess
     origin_ref: GAP-02
     git:
@@ -104,10 +104,10 @@ items:
     acceptance_criteria: >-
       HAREC → 509 questions available, NOVICE → 235, BASE → 77; clicking the greyed-out
       area does nothing; About shows name, version and licences.
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T13:40:00Z"
     origin: assess
     origin_ref: GAP-03
     git:

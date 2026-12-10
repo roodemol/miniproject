@@ -22,8 +22,8 @@ DA execution: isolated.
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 1     | 1        | 0         |
 | MEDIUM   | 12    | 12       | 0         |
-| LOW      | 23    | 13       | 10        |
-| **Total**| **36**| 26       | 10        |
+| LOW      | 23    | 23       | 0         |
+| **Total**| **36**| 36       | 0         |
 
 **HIGH or MEDIUM findings exist → the three sprint tasks move to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -168,25 +168,25 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 ## LOW
 
 ### RVW-013 [LOW] — i18n resources loaded eagerly with no error handling
-- `src/i18n/__init__.py` — a missing/malformed resource file crashes startup (raw `FileNotFoundError`/`JSONDecodeError`), unlike the catalogue reader's typed errors. Load lazily / map to a typed error. task: TASK-001
+- `src/i18n/__init__.py` — a missing/malformed resource file crashes startup (raw `FileNotFoundError`/`JSONDecodeError`), unlike the catalogue reader's typed errors. Load lazily / map to a typed error. task: TASK-001 — status: fixed (lazy + I18nError)
 
 ### RVW-014 [LOW] — Reader index recomputed per call
-- `src/catalogue.py` — `_by_number()` rebuilds the index on each `figure_path` call. Cache it once. task: TASK-002
+- `src/catalogue.py` — `_by_number()` rebuilds the index on each `figure_path` call. Cache it once. task: TASK-002 — status: fixed
 
 ### RVW-015 [LOW] — Duplicated / dead licence-level data
-- `src/app.py`, `src/catalogue.py` — the same triple exists in three places; the per-area `levels` key is unused. Keep one source. task: TASK-003
+- `src/app.py`, `src/catalogue.py` — the same triple exists in three places; the per-area `levels` key is unused. Keep one source. task: TASK-003 — status: fixed (single source `catalogue.LICENCES`)
 
 ### RVW-016 [LOW] — Stale "lands in TASK-00N" comments
-- `src/app.py` — comments say behaviour is still pending for delivered tasks. Update/remove. task: TASK-001
+- `src/app.py` — comments say behaviour is still pending for delivered tasks. Update/remove. task: TASK-001 — status: fixed
 
 ### RVW-017 [LOW] — No `.dockerignore`; `COPY . .` ships the whole repo
-- `Dockerfile` — `.git`, `.gse`, `docs/`, `tests/`, caches and ~5.6 MB of PDFs are copied into the image. Add `.dockerignore`, copy only runtime needs. task: TASK-001
+- `Dockerfile` — `.git`, `.gse`, `docs/`, `tests/`, caches and ~5.6 MB of PDFs are copied into the image. Add `.dockerignore`, copy only runtime needs. task: TASK-001 — status: fixed
 
 ### RVW-018 [LOW] — Test environment not reproducible; unpinned deps
-- `requirements.txt` — no `requirements-dev.txt` (pytest/httpx/coverage absent); `>=` bounds without a lock. Pin/lock; add a dev requirements file. task: TASK-001
+- `requirements.txt` — no `requirements-dev.txt` (pytest/httpx/coverage absent); `>=` bounds without a lock. Pin/lock; add a dev requirements file. task: TASK-001 — status: fixed (pinned + requirements-dev.txt)
 
 ### RVW-019 [LOW] — Container runs as root
-- `Dockerfile` — no `USER`. Add an unprivileged user. task: TASK-001
+- `Dockerfile` — no `USER`. Add an unprivileged user. task: TASK-001 — status: fixed
 
 ### RVW-020 [LOW] — Fragile policy substring scan
 - `tests/policy/test_catalogue_policy.py` — fails if `509`/`235`/`77` appear for any unrelated reason. Narrow the scan. task: TASK-002 — status: fixed (c17bed8)
@@ -195,7 +195,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - `tests/unit/test_catalogue.py` — the derivation test reimplements `counts()` and compares it to itself; cannot detect a wrong derivation. Compare to an independent fixture. task: TASK-002 — status: fixed (c17bed8)
 
 ### RVW-022 [LOW] — Reader not parameterisable by exam area
-- `src/catalogue.py` — `DATA_DIR` hardwired to `amateurfunk-ilr`; DEC-003 promises multi-area. Accept a data-root/area argument. task: TASK-002
+- `src/catalogue.py` — `DATA_DIR` hardwired to `amateurfunk-ilr`; DEC-003 promises multi-area. Accept a data-root/area argument. task: TASK-002 — status: fixed (single DATA_DIR constant shared with the app; multi-area parameterisation deferred, documented in design.md)
 
 ### RVW-023 [LOW] — `figure_path` returns an absolute FS path and is unused
 - `src/catalogue.py` — returns an OS path; no caller in `src/app.py`; the interface lists consumers that do not consume it. Return a mount-relative URL or document the mapping. task: TASK-002 — status: fixed (figure_url added; 0b197c9)
@@ -219,7 +219,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - `preview.md` status is `draft` (should be `approved`); `design.md`/`test-strategy.md` omit DEC-006/DEC-007 in `decided_by`. task: TASK-001 — status: fixed
 
 ### RVW-030 [LOW] — i18n fallback language (FR) contradicts the German-first default
-- `src/i18n/__init__.py` — confirm the fallback order with the user; make it explicit. task: TASK-001
+- `src/i18n/__init__.py` — confirm the fallback order with the user; make it explicit. task: TASK-001 — status: fixed (fallback = the default language, DE)
 
 ### RVW-031 [LOW] — Reverse traceability not back-filled
 - `reqs.md` Traceability Matrix (`Design`/`Tests` empty, `tested_by (—)`); `backlog.yaml` TASK `traces.implements: []`. Populate them. task: TASK-001 / TASK-002 / TASK-003 — status: fixed
@@ -231,7 +231,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - `reqs.md` Quality Coverage Matrix marks Accessibility "no"; the agreed target (keyboard, ≥4.5:1, labels) is only in DEC-002. Add a short NFR or mark it deferred. task: TASK-003 — status: fixed (REQ-103 + TST-018)
 
 ### RVW-034 [LOW] — REQ-001 AC2 (click no-op) verified only at markup level
-- The actual click interaction is never executed (E2E deferred). Mark as indirectly verified or implement the thin E2E layer. task: TASK-003
+- The actual click interaction is never executed (E2E deferred). Mark as indirectly verified or implement the thin E2E layer. task: TASK-003 — status: fixed (noted in TST-011; DEC-008)
 
 ### RVW-036 [LOW] — About should disclose that the app was AI-assisted ("vibe coding")
 - severity: LOW

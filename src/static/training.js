@@ -319,113 +319,115 @@
     return pick(solution.text_fr, solution.text_de);
   }
 
-  /** Render a match-text question (REQ-007): a labelled text input in a form, so Enter submits. */
-  function renderMatchText(question, answered) {
-    var recorded = results[index];
+  /**
+   * Render the shared text-answering form used by match-text and open-text (REQ-007, RVW-133):
+   * a labelled input/textarea in a form, so Enter submits. Match-text and open-text differ only
+   * in the element, the i18n keys, the submit callback and the answered branch — all passed in
+   * via `options`, so the structure lives in one place and the two types cannot drift apart.
+   * An already answered question restores the recorded answer and the per-type answered view.
+   * @param {object} question — the current question
+   * @param {boolean} answered — whether the session already holds a recorded result
+   * @param {object} options — the per-type parts:
+   *   formClass/labelClass/hintId/hintClass/hintText (styling + i18n), inputId, multiline
+   *   (textarea vs input), submitText, onSubmit(question, value), onAnswered(question, recorded)
+   */
+  function renderTextForm(question, answered, options) {
+    var recorded = results[index] || {};
     var form = document.createElement("form");
-    form.className = "match-form";
+    form.className = options.formClass;
     form.noValidate = true;
 
     var label = document.createElement("label");
-    label.className = "match-label";
-    label.htmlFor = "match-input";
+    label.className = options.labelClass;
+    label.htmlFor = options.inputId;
     label.textContent = labels.answer_label;
     form.appendChild(label);
 
     var hint = document.createElement("p");
-    hint.className = "muted match-hint";
-    hint.id = "match-hint";
-    hint.textContent = labels.match_hint;
+    hint.className = "muted " + options.hintClass;
+    hint.id = options.hintId;
+    hint.textContent = options.hintText;
     form.appendChild(hint);
 
-    var input = document.createElement("input");
-    input.type = "text";
-    input.id = "match-input";
-    input.className = "text-answer";
-    input.maxLength = 512; // well above any real solution (DES-008, RVW-117)
-    input.autocomplete = "off";
-    input.setAttribute("aria-describedby", "match-hint");
-    if (recorded) input.value = recorded.answer || "";
-    input.disabled = answered;
-    form.appendChild(input);
+    var field;
+    if (options.multiline) {
+      field = document.createElement("textarea");
+      field.rows = 3;
+    } else {
+      field = document.createElement("input");
+      field.type = "text";
+      field.maxLength = 512; // well above any real solution (DES-008, RVW-117)
+      field.autocomplete = "off";
+    }
+    field.id = options.inputId;
+    field.className = "text-answer" + (options.multiline ? " open-input" : "");
+    field.setAttribute("aria-describedby", options.hintId);
+    if (recorded.answer) field.value = recorded.answer;
+    field.disabled = answered;
+    form.appendChild(field);
 
     var send = document.createElement("button");
     send.type = "submit";
     send.className = "action-primary";
-    send.textContent = labels.submit;
+    send.textContent = options.submitText;
     send.disabled = answered;
     form.appendChild(send);
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       if (submitted) return;
-      submitMatch(question, input.value);
+      options.onSubmit(question, field.value);
     });
     answersEl.appendChild(form);
 
     submitBtn.hidden = true; // the form owns the submit action (RVW-127)
     if (answered) {
-      paintMatchResult(recorded);
-      showSolution(question);
+      options.onAnswered(question, recorded);
       nextBtn.hidden = false;
     } else {
       nextBtn.hidden = true;
     }
   }
 
+  /** Render a match-text question (REQ-007): a labelled text input; the typed answer is compared. */
+  function renderMatchText(question, answered) {
+    renderTextForm(question, answered, {
+      formClass: "match-form",
+      labelClass: "match-label",
+      hintId: "match-hint",
+      hintClass: "match-hint",
+      hintText: labels.match_hint,
+      inputId: "match-input",
+      multiline: false,
+      submitText: labels.submit,
+      onSubmit: submitMatch,
+      onAnswered: function (question, recorded) {
+        paintMatchResult(recorded);
+        showSolution(question);
+      },
+    });
+  }
+
   /**
-   * Render an open-text question (REQ-007): a labelled textarea in a form; submitting reveals
-   * the solution and the self-assessment buttons. An already answered question restores its
-   * recorded answer and assessment (RVW-039, RVW-125).
+   * Render an open-text question (REQ-007): a labelled textarea; submitting reveals the solution
+   * and the self-assessment buttons. A revisit restores its recorded answer and assessment
+   * (RVW-039, RVW-125).
    */
   function renderOpenText(question, answered) {
-    var recorded = results[index] || {};
-    var form = document.createElement("form");
-    form.className = "open-form";
-    form.noValidate = true;
-
-    var label = document.createElement("label");
-    label.className = "open-label";
-    label.htmlFor = "open-input";
-    label.textContent = labels.answer_label;
-    form.appendChild(label);
-
-    var hint = document.createElement("p");
-    hint.className = "muted open-hint";
-    hint.id = "open-hint";
-    hint.textContent = labels.open_hint;
-    form.appendChild(hint);
-
-    var area = document.createElement("textarea");
-    area.id = "open-input";
-    area.className = "text-answer open-input";
-    area.rows = 3;
-    area.setAttribute("aria-describedby", "open-hint");
-    if (recorded.answer) area.value = recorded.answer;
-    area.disabled = answered;
-    form.appendChild(area);
-
-    var send = document.createElement("button");
-    send.type = "submit";
-    send.className = "action-primary";
-    send.textContent = labels.reveal;
-    send.disabled = answered;
-    form.appendChild(send);
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      if (submitted) return;
-      submitOpen(question, area.value);
+    renderTextForm(question, answered, {
+      formClass: "open-form",
+      labelClass: "open-label",
+      hintId: "open-hint",
+      hintClass: "open-hint",
+      hintText: labels.open_hint,
+      inputId: "open-input",
+      multiline: true,
+      submitText: labels.reveal,
+      onSubmit: submitOpen,
+      onAnswered: function (question, recorded) {
+        revealOpen(question, recorded.assessment || null);
+      },
     });
-    answersEl.appendChild(form);
-
-    submitBtn.hidden = true; // the form owns the submit action (RVW-127)
-    if (answered) {
-      revealOpen(question, recorded.assessment || null);
-      nextBtn.hidden = false;
-    } else {
-      nextBtn.hidden = true;
-    }
   }
 
   /** Show the expected solution under the question (REQ-007 AC2/AC3), preserving line breaks. */

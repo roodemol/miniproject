@@ -18,7 +18,7 @@ DATA_DIR = catalogue.DATA_DIR  # single source for the data location (RVW-022)
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 templates.env.globals["t"] = t
 
-app = FastAPI(title="Exam Navigator", version="0.2.0")  # keep in step with the release tag (DELIVER)
+app = FastAPI(title="Exam Navigator", version="0.3.0")  # keep in step with the release tag (DELIVER)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 # Only the needed data subdirectories are served (RVW-003): the RL logos and the
 # per-question figures. The raw catalogue, the index files and the source PDFs stay private.

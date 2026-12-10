@@ -100,7 +100,7 @@ gse:
 - **Steps:**
   1. `GET /about`
   2. inspect the version text and the intro block
-- **Expected:** 200; the page shows the app version (it tracks the release tag, currently 0.2.0); the founder note appears as a paragraph **after** the `.about-intro` block, on its own line.
+- **Expected:** 200; the page shows the app version (it tracks the release tag, currently 0.3.0); the founder note appears as a paragraph **after** the `.about-intro` block, on its own line.
 - **Edge cases:** the FR and DE pages both show it; a future version bump updates the single source (`app` version).
 - **Level:** integration
 

@@ -23,6 +23,8 @@ LICENCES = ("BASE", "NOVICE", "HAREC")
 _CACHE: dict | None = None
 # Question index by number, cached alongside the catalogue (RVW-014).
 _BY_NUMBER: dict[int, dict] | None = None
+# Resolved figure URLs, cached per question to avoid a filesystem stat per request (S2-007).
+_FIGURE_URLS: dict[int, str | None] = {}
 
 
 class CatalogueError(Exception):
@@ -112,10 +114,11 @@ def load(path: Path | None = None) -> dict:
 
 
 def reset_cache() -> None:
-    """Forget the in-memory catalogue and question index (tests, or after a data update)."""
+    """Forget the in-memory catalogue, question index and figure URLs (tests, data update)."""
     global _CACHE, _BY_NUMBER
     _CACHE = None
     _BY_NUMBER = None
+    _FIGURE_URLS.clear()
 
 
 def questions() -> list[dict]:
@@ -175,12 +178,35 @@ def figure_url(question_number: int) -> str | None:
 
     The URL is relative to the application mount (:data:`AREA_URL_PREFIX`); the folder is
     derived from the integer number alone. The on-disk path from :func:`figure_path` is an
-    implementation detail and is never exposed to HTTP consumers.
+    implementation detail and is never exposed to HTTP consumers. The result is cached per
+    question (S2-007), so a session load does not stat the filesystem per question.
 
     :param question_number: the question number (``qn``).
     :returns: a URL such as ``/area/amateurfunk/questions/q034/figure.png``, or ``None``.
     """
-    path = figure_path(question_number)
-    if path is None:
-        return None
-    return f"{AREA_URL_PREFIX}/q{question_number:03d}/{Path(path).name}"
+    if question_number not in _FIGURE_URLS:
+        path = figure_path(question_number)
+        _FIGURE_URLS[question_number] = (
+            None
+            if path is None
+            else f"{AREA_URL_PREFIX}/q{question_number:03d}/{Path(path).name}"
+        )
+    return _FIGURE_URLS[question_number]
+
+
+def questions_for(level: str, question_type: str) -> list[dict]:
+    """Return a level's questions of one type, in catalogue order (the domain rule, S2-008).
+
+    This is the filter the JSON API and any future caller share; keeping it here means the
+    catalogue schema is read in exactly one place.
+
+    :param level: the licence code (BASE / NOVICE / HAREC), case-insensitive.
+    :param question_type: the catalogue ``type`` value (mcsa / match-text / open-text).
+    :returns: the matching question entries (empty when none match).
+    """
+    code = level.upper()
+    return [
+        question
+        for question in questions()
+        if question.get("type") == question_type and question.get("L", {}).get(code)
+    ]

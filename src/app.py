@@ -41,6 +41,10 @@ def _lang(lang: str) -> str:
 # source in the reader (RVW-015); the count per level comes from the catalogue, never hard-coded.
 AMATEURFUNK_LEVELS = list(catalogue.LICENCES)
 
+# The catalogue's question types the questions API can serve (S2-016): an unknown type is
+# rejected instead of silently returning an empty session.
+KNOWN_QUESTION_TYPES = ("mcsa", "match-text", "open-text")
+
 # UI labels handed to the client training script (REQ-005). The text comes from the i18n
 # resources at render time, never hard-coded in the JavaScript.
 TRAINING_LABELS = (
@@ -137,20 +141,17 @@ async def questions_api(level: str, type: str = "mcsa"):
 
     Type-aware endpoint feeding the client-side training session: the questions of the
     requested ``type`` (optional, default ``mcsa``) that belong to the requested licence
-    ``level``. An unknown level is rejected with 404 (RVW-002). Only the requested type is
-    returned; the answers keep their catalogue order (the client shuffles) and each carries
-    its FR/DE text and its ``correct`` flag. A question contributes its figure URL when it
-    has one. Sibling types (``match-text``, ``open-text``) reuse the endpoint with their own
-    ``type`` value.
+    ``level``. An unknown level or type is rejected with 404 (RVW-002 / S2-016). mcsa
+    questions carry their ``answers`` (each with a ``correct`` flag); the other types carry
+    their answer in ``solution`` (S2-003). The answers keep their catalogue order (the client
+    shuffles); a question contributes its figure URL when it has one.
     """
     level_code = level.upper()
     if level_code not in AMATEURFUNK_LEVELS:
         raise HTTPException(status_code=404, detail="Unknown licence level")
-    selected = [
-        question
-        for question in catalogue.questions()
-        if question.get("type") == type and question.get("L", {}).get(level_code)
-    ]
+    if type not in KNOWN_QUESTION_TYPES:
+        raise HTTPException(status_code=404, detail="Unknown question type")
+    selected = catalogue.questions_for(level_code, type)
     return {
         "level": level_code,
         "type": type,
@@ -160,9 +161,14 @@ async def questions_api(level: str, type: str = "mcsa"):
 
 
 def _question_payload(question: dict) -> dict:
-    """Shape one catalogue question for the JSON questions API (REQ-005, DES-005)."""
-    return {
+    """Shape one catalogue question for the JSON questions API (REQ-005, DES-005, S2-003).
+
+    mcsa questions expose their ``answers`` (each with a ``correct`` flag); the match-text and
+    open-text questions expose their answer in ``solution`` instead.
+    """
+    payload = {
         "number": question["qn"],
+        "type": question.get("type"),
         "text_fr": question.get("fr"),
         "text_de": question.get("de"),
         "answers": [
@@ -175,6 +181,10 @@ def _question_payload(question: dict) -> dict:
         ],
         "figure_url": catalogue.figure_url(question["qn"]),
     }
+    solution = question.get("solution")
+    if solution:
+        payload["solution"] = {"text_fr": solution.get("fr"), "text_de": solution.get("de")}
+    return payload
 
 
 @app.exception_handler(StarletteHTTPException)

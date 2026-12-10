@@ -7,8 +7,8 @@ current_sprint: 1                      # 0 = pre-first-sprint baseline (just aft
 current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                  # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-10-1120.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -214,12 +214,13 @@ activity_history:                      # list of { activity, completed_at, sprin
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
-  TASK-001: planned
-  TASK-002: planned
-  TASK-003: planned
+  TASK-001: review
+  TASK-002: review
+  TASK-003: review
   TASK-004: open
   TASK-005: open
   TASK-006: open
+  TASK-007: open
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

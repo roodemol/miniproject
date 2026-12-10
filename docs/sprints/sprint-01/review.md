@@ -21,9 +21,9 @@ DA execution: isolated.
 |----------|-------|----------|-----------|
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 1     | 1        | 0         |
-| MEDIUM   | 12    | 2        | 10        |
-| LOW      | 22    | 1        | 21        |
-| **Total**| **35**| 3        | 32        |
+| MEDIUM   | 12    | 5        | 7         |
+| LOW      | 22    | 3        | 19        |
+| **Total**| **35**| 8        | 27        |
 
 **HIGH or MEDIUM findings exist → the three sprint tasks move to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -72,7 +72,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: `CatalogueNotFound` / `CatalogueMalformed` (missing file, bad JSON, malformed root, missing field, duplicate number) and `figure_path`-file-absent are never exercised; the strategy's "reader tests protect against format drift" claim is unbacked.
 - suggestion: Add unit tests for those paths; introduce a cache-reset/injection seam; soften the claim.
 - task: TASK-002
-- status: open
+- status: fixed
+- fixed_by_commit: c17bed8
 
 ### RVW-005 [MEDIUM] — i18n unit test cannot distinguish languages
 - severity: MEDIUM
@@ -81,7 +82,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: `t("app.name", "de")` uses a key whose FR/DE values are identical → passes even if DE returned FR. The declared fallback branch is untested (FR and DE key sets are identical).
 - suggestion: Assert on a key whose FR/DE values differ (e.g. `home.title`) and add a fallback test.
 - task: TASK-001
-- status: open
+- status: fixed
+- fixed_by_commit: c17bed8
 
 ### RVW-006 [MEDIUM] — E2E layer not executed; "language switch in place" not delivered
 - severity: MEDIUM
@@ -153,7 +155,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: Public functions carry only terse `#` comments; none has a docstring describing purpose, parameters, return value, raised exceptions, or the resolution rules (e.g. the `questions/qNNN/` folder convention, per-licence counting based on `L`, i18n fallback). The code-reviewer pass noted this as "house style" and did not raise it; the user disagrees and considers it a defect for maintainability.
 - suggestion: Add PEP 257 docstrings to every public function/module (purpose, args, returns, raises, invariants); keep the module headers. This also satisfies REQ-101's "each module carrying its header" in spirit at function level.
 - task: TASK-001 / TASK-002
-- status: open
+- status: fixed
+- fixed_by_commit: c17bed8
 
 ## LOW
 
@@ -179,10 +182,10 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - `Dockerfile` — no `USER`. Add an unprivileged user. task: TASK-001
 
 ### RVW-020 [LOW] — Fragile policy substring scan
-- `tests/policy/test_catalogue_policy.py` — fails if `509`/`235`/`77` appear for any unrelated reason. Narrow the scan. task: TASK-002
+- `tests/policy/test_catalogue_policy.py` — fails if `509`/`235`/`77` appear for any unrelated reason. Narrow the scan. task: TASK-002 — status: fixed (c17bed8)
 
 ### RVW-021 [LOW] — Circular count test
-- `tests/unit/test_catalogue.py` — the derivation test reimplements `counts()` and compares it to itself; cannot detect a wrong derivation. Compare to an independent fixture. task: TASK-002
+- `tests/unit/test_catalogue.py` — the derivation test reimplements `counts()` and compares it to itself; cannot detect a wrong derivation. Compare to an independent fixture. task: TASK-002 — status: fixed (c17bed8)
 
 ### RVW-022 [LOW] — Reader not parameterisable by exam area
 - `src/catalogue.py` — `DATA_DIR` hardwired to `amateurfunk-ilr`; DEC-003 promises multi-area. Accept a data-root/area argument. task: TASK-002

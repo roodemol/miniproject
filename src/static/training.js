@@ -430,10 +430,16 @@
     });
   }
 
-  /** Show the expected solution under the question (REQ-007 AC2/AC3), preserving line breaks. */
+  /**
+   * Show the expected solution under the question (REQ-007 AC2/AC3), preserving line breaks.
+   * `role="status"` makes the revealed solution a live region, so assistive tech announces the
+   * learning payload (not only the "correct/wrong" verdict) for match-text and open-text alike,
+   * before focus moves on (RVW-139).
+   */
   function showSolution(question) {
     var block = document.createElement("p");
     block.className = "solution-block";
+    block.setAttribute("role", "status");
     var label = document.createElement("strong");
     label.textContent = labels.solution + ": ";
     block.appendChild(label);

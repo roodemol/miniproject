@@ -1,0 +1,233 @@
+# Decision Journal
+
+<!-- Append DEC-NNN entries below. Gate/Inform: full format. Auto-tier: logged in decisions-auto.log. -->
+<!-- Target: .gse/decisions.md -->
+<!-- This is the AUTHORITATIVE format — spec §11 and activities reference this template. -->
+
+## Format
+
+Each DEC-NNN entry follows this canonical structure — the single DEC format; activities and spec §11.2 — Format follow it. The `sprint:` field is REQUIRED — it lets `/gse:compound` Axe 2 filter entries by sprint.
+
+<!-- Begin DEC entries below this line. Entries are appended chronologically. -->
+
+## DEC-001 — Visual identity and branding
+
+- **Sprint:** 1
+- **Type:** cosmetic
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Use accent colour sRGB #6599cd, keep the home screen neutral, and show the RL logo inside the amateur-radio area.
+- **Context:** OQ-001 asked for the baseline look-and-feel. The user provided a direct specification rather than choosing among generated options.
+- **Options considered:** the user supplied the specification directly (accent #6599cd, neutral home screen, RL logo inside the amateur-radio area).
+- **Chosen:** accent sRGB #6599cd; neutral home screen; RL logo (of the two provided GIFs) shown only inside the amateur-radio area.
+- **Rationale:** keeps the subject-neutral platform home plain while giving the amateur-radio area its sponsor (RL) branding.
+- **Consequence horizon:**
+  - **Now:** CSS accent token + logo placement in the amateur-radio area.
+  - **3 months:** the accent is a reusable theme token; a new exam area can carry its own branding without renaming the app.
+  - **1 year:** brand-neutral platform home with per-area branding.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [OQ-001, REQ-001, REQ-003]
+  - impacts: [DES-004, TASK-003]
+  - supersedes: []
+- **Status:** superseded by DEC-006
+- **Decided by:** user
+
+## DEC-002 — Accessibility target
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Target "solid basics" accessibility — keyboard operability, colour contrast >= 4.5:1, labelled interactive controls; no formal WCAG certification claimed.
+- **Context:** OQ-002 asked what accessibility level the app should aim for.
+- **Options considered:** (1) solid basics (recommended), (2) full WCAG 2.1 AA, (3) no specific target.
+- **Chosen:** solid basics.
+- **Rationale:** proportionate to a small exam trainer for a single learner; keeps review effort focused on the study flow; can be raised to WCAG AA later without rework.
+- **Consequence horizon:**
+  - **Now:** keyboard-usable controls, adequate contrast, labels on interactive elements.
+  - **3 months:** a consistent baseline to extend if the audience widens.
+  - **1 year:** upgrade path to WCAG 2.1 AA remains open.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [OQ-002, REQ-101]
+  - impacts: [DES-004, TASK-003]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-003 — Application architecture
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Inform
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Build one FastAPI application that serves server-rendered Jinja2 pages plus a small JSON API for the question catalogue; keep FR/DE UI text in separate resource files, away from application logic.
+- **Context:** The requirements document fixes the stack (FastAPI + HTML pages via Jinja2 + JSON API); the design has to turn that into a concrete module layout.
+- **Options considered:** not applicable (Inform tier)
+- **Rationale:** matches the course stack and the requirements; server-rendered pages keep the UI simple and robust; the JSON API feeds the client-side study modes; separate language files keep i18n out of the logic (eases the FR/DE requirement).
+- **Consequence horizon:**
+  - **Now:** a single deployable app with pages + catalogue API.
+  - **3 months:** new pages reuse the same layout and language files.
+  - **1 year:** additional exam areas plug in as data folders.
+- **Reversibility:** Medium cost
+- **Traces:**
+  - derives_from: [REQ-001, REQ-003, REQ-004, REQ-101, REQ-102]
+  - impacts: [DES-001, TASK-001, TASK-003]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** agent
+
+## DEC-004 — Catalogue data model and reader
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Inform
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Load the catalogue from data/amateurfunk-ilr/ilr-questions.data.json through a dedicated reader module, and resolve a question's figure by its number under data/amateurfunk-ilr/images/<qn>/.
+- **Context:** REQ-004 requires the 509 questions and their figures to be loaded and served.
+- **Options considered:** not applicable (Inform tier)
+- **Rationale:** keeps data access in one module (testable, reusable by pages and API); the question number is the natural key shared by catalogue and figures.
+- **Consequence horizon:**
+  - **Now:** one reader serving both the pages and the API.
+  - **3 months:** new study modes read the same model.
+  - **1 year:** additional exam areas reuse the reader with a different data folder.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [REQ-004]
+  - impacts: [DES-002, TASK-002]
+  - supersedes: []
+- **Status:** superseded by DEC-007
+- **Decided by:** agent
+
+## DEC-005 — Stateless navigation and session state
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Inform
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Carry the selected exam area and licence level in the URL (path segments) instead of server-side session state; keep per-user progress in the browser (localStorage) as required for the later increment.
+- **Context:** REQ-001/REQ-002 need the chosen area and level to be known across pages, while this increment stores no server-side data.
+- **Options considered:** not applicable (Inform tier)
+- **Rationale:** a stateless server is simpler to run and deploy; URLs stay shareable; no database is written, consistent with the requirements.
+- **Consequence horizon:**
+  - **Now:** pages derive area/level from the URL.
+  - **3 months:** progress and the last selection persist in the browser.
+  - **1 year:** a server-side account option could be added without changing the URL scheme.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [REQ-001, REQ-002]
+  - impacts: [DES-003, TASK-003]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** agent
+
+## DEC-006 — Visual identity revision after preview feedback
+
+- **Sprint:** 1
+- **Type:** cosmetic
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:preview
+- **Branch:** gse/sprint-01/integration
+- **Decision:** the page background is the accent colour sRGB #6599cd (with a white content card on top); the app starts in German (DE) with an FR/DE switcher; the RL logo appears top-left next to "Exam Navigator" inside the amateur-radio area; the About page carries a short explanation, the RL logo, the founder note ("originally developed for the RL – Réseau Luxembourgeois") and the author "Gilles Risch - LX3GR".
+- **Context:** preview feedback — the first scaffold was French-only, white-backgrounded, and lacked the RL logo and the author; the user revised the visual identity.
+- **Options considered:** the user provided the revision directly.
+- **Chosen:** background = accent #6599cd; default UI language German; RL logo in the amateur-radio header and on About; About explanation + founder note + author.
+- **Rationale:** gives the app its intended RL brand presence and a bilingual default, improving recognisability.
+- **Consequence horizon:**
+  - **Now:** coloured page background, header logo, About content, German default.
+  - **3 months:** per-area branding can reuse the same accent/logo tokens.
+  - **1 year:** the platform home is no longer strictly neutral — a per-area theme boundary should be defined.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [OQ-001, REQ-001, REQ-003]
+  - impacts: [DES-004, TASK-003]
+  - supersedes: [DEC-001]
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-007 — Per-question data folders
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:tests
+- **Branch:** gse/sprint-01/integration
+- **Decision:** every question's materials live in `data/amateurfunk-ilr/questions/qNNN/` (NNN zero-padded to 3 digits, e.g. `q034`); the JSON `image` field names the figure file inside that folder (e.g. `figure.png`); the catalogue reader resolves materials from the question's folder.
+- **Context:** the figures currently live in `data/amateurfunk-ilr/images/<qn>/` while the catalogue is elsewhere; the user wants one folder per question so future materials (explanations, audio) have an obvious home and their presence can be tested.
+- **Options considered:** (A) per-question folders `questions/qNNN/` — clean, testable, extensible; (B) keep `images/<qn>/` plus an existence test only — no migration; (C) hybrid — per-question folders only when extra materials exist.
+- **Chosen:** Option A.
+- **Rationale:** clean per-question ownership; trivial existence tests; a natural home for future materials; the migration is small and mechanical.
+- **Consequence horizon:**
+  - **Now:** migrate the figure files, update the 68 image references in the JSON; TASK-002 grows (1 → 3 pts).
+  - **3 months:** explanations/audio attach to a question without a new convention.
+  - **1 year:** consistent per-question packaging reused for new exam areas.
+- **Reversibility:** Medium cost
+- **Traces:**
+  - derives_from: [REQ-004]
+  - impacts: [DES-002, TASK-002]
+  - supersedes: [DEC-004]
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-008 — Browser E2E layer deferred for sprint 1
+
+- **Sprint:** 1
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-01/fix/review-fixes
+- **Decision:** Deliver sprint 1 without executing the browser E2E layer (TST-010..013); the acceptance criteria are verified at the integration level (FastAPI `TestClient`) instead.
+- **Context:** No browser / Playwright in this environment; the strategy declares "E2E before REVIEW and DELIVER" (RVW-006).
+- **Options considered:** install Playwright and run the E2E; accept the integration-level substitute and record the deviation.
+- **Chosen:** accept the substitute and record this deviation (exit of the strategy's Hard ordering).
+- **Rationale:** the four scenarios (navigation, inert disabled area, level→training, About) are covered at the integration level; the only uncovered nuance is a *true in-place* language switch, which belongs to R4 (TASK-006, sprint 2) and is not a sprint-1 requirement.
+- **Consequence horizon:**
+  - **Now:** no browser-level regression net this increment.
+  - **3 months:** add Playwright when the UI grows (R3 study modes).
+  - **1 year:** E2E expected for the full study flow.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [RVW-006]
+  - impacts: [TASK-003, TASK-006]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-009 — Container test deferred; coverage now measured
+
+- **Sprint:** 1
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-01/fix/review-fixes
+- **Decision:** Deliver with the container test (TST-009, REQ-102) deferred until a Docker-capable host; the code-coverage target is now measured (**96 %**, minimum 60 %) instead of deferred.
+- **Context:** No Docker in the environment; the coverage tool was missing and the 60 % minimum is a Hard guardrail (RVW-007).
+- **Options considered:** run TST-009 on a Docker host now; measure coverage and record the container deferral with a follow-up.
+- **Chosen:** coverage measured now (`pytest-cov`); container deferral recorded, to be verified at DELIVER/CI.
+- **Rationale:** coverage is measurable here and closes that half of the gap; the container build is environment-blocked, so it is deferred with an explicit record rather than a silent skip.
+- **Consequence horizon:**
+  - **Now:** container build/listen unverified.
+  - **3 months:** verify in CI or on the deploy host.
+  - **1 year:** container is part of the release gate.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [RVW-007]
+  - impacts: [TASK-001]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

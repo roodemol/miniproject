@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ t('levels.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
+{% block content %}
+<!-- Licence-level selection inside the amateur-radio area (REQ-002).
+     Each level shows its question count (derived from the catalogue) and links
+     to the training page for that level (DEC-005: the level travels in the URL). -->
+<h1>{{ t('levels.title', lang) }}</h1>
+<ul class="level-list" role="list">
+  {% for level in levels %}
+    <li class="level">
+      <a href="/amateurfunk/{{ level|lower }}/training?lang={{ lang }}">
+        <span class="level-name">{{ level }}</span>
+        <span class="count">{{ counts[level] }} {{ t('levels.questions', lang) }}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

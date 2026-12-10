@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Styled 404 page for unknown URLs (RVW-027). -->
+<h1>{{ t('error.notfound.title', lang) }}</h1>
+<p>{{ t('error.notfound.text', lang) }}</p>
+<p><a href="/?lang={{ lang }}">{{ t('nav.home', lang) }}</a></p>
+{% endblock %}

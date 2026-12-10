@@ -1,0 +1,205 @@
+---
+gse:
+  type: requirement
+  sprint: 1
+  branch: gse/sprint-01/integration
+  elicitation_summary: >-
+    User confirmed the synthesis drawn from docs/project.md and the requirements document:
+    functional goals — (1) choose an exam area and licence level, (2) answer three question
+    types, (3) four study modes with a question sidebar, (4) browser progress + FR/DE language.
+    Quality expectations — simple and distraction-free, runs in the browser on phone and
+    laptop, bilingual FR/DE, progress kept locally without an account, maintainable structure
+    with tests mirroring the source. This sprint's REQs cover only the first sprint's tasks
+    (app scaffold, catalogue import, home screen / exam selection).
+  traces:
+    derives_from: [PLN-001]
+    decided_by: []
+  status: approved
+  created: "2026-12-10"
+  updated: "2026-12-10"
+---
+
+# Requirements — Sprint 1
+
+> ID convention: REQ-001..REQ-099 for functional requirements, REQ-101..REQ-199
+> for non-functional requirements. The `type` field per REQ remains authoritative.
+> IDs are project-unique and never reused: the next id is the highest REQ number found
+> in any reqs.md (`docs/sprints/` and `docs/archive/`, retired REQs included) + 1, within its range.
+>
+> Carry-over: this file holds the COMPLETE current state of the project's requirements
+> (every REQ, active and retired), not only this sprint's additions. `Since` records the
+> sprint that created a REQ (never changes); `Changed` records the last sprint that modified it
+> (`—` when never modified). `Feature` is a short kebab-case slug reused from the slugs already in
+> this file; a new slug is created only when none fits, and the agent announces it.
+
+## Functional Requirements
+
+### REQ-001 — Home screen lists the exam areas
+
+- **Feature:** app-navigation
+- **Status:** approved
+- **Since:** sprint 1
+- **Changed:** —
+- **Type:** functional
+- **Actor:** course participant (candidate)
+- **Capability:** see the available exam areas on the home screen — the amateur-radio area is enabled, while the inland-waterway and driving-theory areas are shown greyed out and cannot be opened
+- **Rationale:** start revising the right exam, and understand at a glance which areas are not yet available
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given the home screen loads, when the page appears, then the amateur-radio area is selectable and the inland-waterway and driving-theory areas appear greyed out.
+  2. Given the home screen, when I click on a greyed-out area, then nothing happens (no navigation and no error).
+- **Traces:** derives_from (TASK-003) | tested_by (TST-004, TST-010, TST-011) | supersedes (—) | superseded_by (—)
+
+### REQ-002 — Licence-level selection
+
+- **Feature:** licence-levels
+- **Status:** approved
+- **Since:** sprint 1
+- **Changed:** —
+- **Type:** functional
+- **Actor:** course participant (candidate)
+- **Capability:** choose a licence level (BASE, NOVICE or HAREC) inside the amateur-radio area and see the number of questions that matches it
+- **Rationale:** revise exactly the questions of my exam level
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given the amateur-radio area, when I choose HAREC, then 509 questions are made available.
+  2. Given the amateur-radio area, when I choose NOVICE, then 235 questions are made available; when I choose BASE, then 77 questions are made available.
+- **Traces:** derives_from (TASK-003) | tested_by (TST-001, TST-008, TST-010) | supersedes (—) | superseded_by (—)
+
+### REQ-003 — Navigation to Training and About
+
+- **Feature:** app-navigation
+- **Status:** approved
+- **Since:** sprint 1
+- **Changed:** sprint 1 — About discloses AI-assisted creation (RVW-036); language switch added as AC3 (RVW-012)
+- **Type:** functional
+- **Actor:** course participant (candidate)
+- **Capability:** navigate to the Training area and to an About page; the About page shows the app name and version, EUPL v1.2 for the software, © ILR for the question catalogue, the repository link, and a note that the application was created with AI assistance (vibe coding)
+- **Rationale:** reach the training area and understand what the app is, under which licences it is published, and how it was produced
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given the home screen, when I open About, then I see the app name and version, the EUPL v1.2 notice, the © ILR notice, the repository link, and a note that the app was built with AI assistance.
+  2. Given the home screen, when I start training, then the Training page is reached.
+  3. Given the home screen, when I switch FR/DE, then the UI text changes to the chosen language.
+- **Traces:** derives_from (TASK-003) | tested_by (TST-003, TST-005, TST-006, TST-012, TST-013) | supersedes (—) | superseded_by (—)
+
+### REQ-004 — Question catalogue is loaded and served
+
+- **Feature:** catalogue-loading
+- **Status:** approved
+- **Since:** sprint 1
+- **Changed:** sprint 1 — per-question folders (DEC-007)
+- **Type:** functional
+- **Actor:** course participant (candidate)
+- **Capability:** the application reads the ILR catalogue (`ilr-questions.data.json`) and resolves each question's materials from its own folder `data/amateurfunk-ilr/questions/qNNN/`
+- **Rationale:** answer the real exam questions, with their figures, and give each question a single place for its materials
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given the catalogue file, when the application starts, then all questions are loaded, each carrying its topic category and licence level (per-level counts are derived from the data, currently 509 / 235 / 77).
+  2. Given a question whose entry references a figure, when it is displayed, then the referenced file exists in that question's folder (`questions/qNNN/`) and is served.
+- **Traces:** derives_from (TASK-002) | tested_by (TST-002, TST-007, TST-017) | supersedes (—) | superseded_by (—)
+
+## Non-Functional Requirements
+
+### REQ-101 — Maintainable project structure and testability
+
+- **Feature:** app-maintainability
+- **Status:** approved
+- **Since:** sprint 1
+- **Changed:** —
+- **Type:** non-functional
+- **Category:** maintainability
+- **Metric:** organisation of source code, tests and documentation
+- **Target:** all source under `src/`, tests mirroring the structure of `src/`, each module carrying its header, documentation under `docs/`
+- **Measurement:** project review against the structure and module rules of the requirements document (sections 1.2 and 20)
+- **Priority:** Must
+- **Traces:** derives_from (TASK-001) | tested_by (TST-014) | supersedes (—) | superseded_by (—)
+
+### REQ-102 — Containerised, portable deployment
+
+- **Feature:** app-deployment
+- **Status:** approved
+- **Since:** sprint 1
+- **Changed:** —
+- **Type:** non-functional
+- **Category:** maintainability
+- **Metric:** container build and runtime footprint
+- **Target:** the root Dockerfile builds; the application listens on port 8000; it runs on ARM64 within 512 MB
+- **Measurement:** build the image and start it; check the listening port and the memory footprint
+- **Priority:** Should
+- **Traces:** derives_from (TASK-001) | tested_by (TST-009 — deferred, DEC-009) | supersedes (—) | superseded_by (—)
+
+### REQ-103 — Accessibility baseline
+
+- **Feature:** app-accessibility
+- **Status:** approved
+- **Since:** sprint 1
+- **Changed:** —
+- **Type:** non-functional
+- **Category:** usability
+- **Metric:** keyboard operability and colour contrast of text
+- **Target:** every interactive control is reachable by keyboard with a visible focus indicator; body and link text contrast is at least 4.5:1
+- **Measurement:** a policy test over the stylesheet (focus indicator distinct from the page background; text uses the accessible ink token) plus a manual keyboard pass
+- **Priority:** Should
+- **Traces:** derives_from (TASK-003) | tested_by (TST-018) | supersedes (—) | superseded_by (—)
+
+## Retired Requirements
+
+_REQs that no longer apply. They are kept here (never deleted) so their ids stay reserved and
+their history stays readable._
+
+_None yet._
+
+## Traceability Matrix
+
+| Req ID  | Feature            | Since    | Design            | Tests                                        | Status   | Superseded by |
+|---------|--------------------|----------|-------------------|----------------------------------------------|----------|---------------|
+| REQ-001 | app-navigation     | sprint 1 | DES-001, DES-003  | TST-004, TST-010, TST-011                    | approved | —             |
+| REQ-002 | licence-levels     | sprint 1 | DES-003           | TST-001, TST-008, TST-010                    | approved | —             |
+| REQ-003 | app-navigation     | sprint 1 | DES-001, DES-004  | TST-003, TST-005, TST-006, TST-012, TST-013  | approved | —             |
+| REQ-004 | catalogue-loading  | sprint 1 | DES-002           | TST-002, TST-007, TST-017                    | approved | —             |
+| REQ-101 | app-maintainability| sprint 1 | —                 | TST-014                                      | approved | —             |
+| REQ-102 | app-deployment     | sprint 1 | —                 | TST-009 (deferred, DEC-009)                  | approved | —             |
+| REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018                                      | approved | —             |
+
+## Quality Coverage Matrix
+
+_Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:reqs`)._
+
+| Quality Dimension | Covered? | Requirements | Gaps / Deferred |
+|-------------------|----------|--------------|-----------------|
+| Performance       | partial  | REQ-102      | Response-time target not set for this increment (small catalogue, browser-local) — deferred |
+| Security          | partial  | —            | No accounts, no personal data this increment; question data is public — accepted |
+| Reliability       | partial  | REQ-004      | Catalogue load errors not specified yet — deferred to DESIGN |
+| Usability         | partial  | REQ-001, REQ-003 | Visual style and look-and-feel not specified — OQ-001 |
+| Maintainability   | yes      | REQ-101, REQ-102 | — |
+| Accessibility     | yes      | REQ-103      | Target met: keyboard, contrast >= 4.5:1, labels (TST-018) |
+| Compatibility     | partial  | REQ-102      | Target browsers/versions not listed — deferred |
+
+## Open Questions
+
+_Questions that need resolution before requirements are finalized. Structured entries auto-consumed by the **activity-entry scan** (spec P6); resolution fields stay empty until the question is resolved._
+
+- **OQ-001** — Which visual style and colour scheme should the app use (baseline look-and-feel for all screens)?
+  - resolves_in: DESIGN
+  - impact: cosmetic
+  - status: resolved
+  - raised_at: REQ-001
+  - resolved_at: "2026-12-10"
+  - resolved_in: DESIGN
+  - answer: "Accent colour sRGB #6599cd; the home screen stays neutral; the RL logo is shown inside the amateur-radio area (two GIF versions available under data/amateurfunk-ilr/rl/img/)."
+  - answered_by: user
+  - confidence: Verified
+  - traces: [DEC-001]
+
+- **OQ-002** — What accessibility target should the app meet (e.g. keyboard navigation, contrast, WCAG level)?
+  - resolves_in: DESIGN
+  - impact: behavioral
+  - status: resolved
+  - raised_at: REQ-001
+  - resolved_at: "2026-12-10"
+  - resolved_in: DESIGN
+  - answer: "Solid basics: keyboard operability, colour contrast >= 4.5:1, labelled interactive controls; no formal WCAG certification claimed."
+  - answered_by: user
+  - confidence: Verified
+  - traces: [DEC-002]

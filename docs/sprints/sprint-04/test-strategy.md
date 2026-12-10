@@ -29,7 +29,7 @@ gse:
 ## Test Strategy
 
 - **Domain:** web
-- **Pyramid target:** Unit 40% / Integration 30% / E2E 25% / Policy 5%
+- **Pyramid target:** Unit 40% / Integration 30% / E2E 25% (**deferred — 0 E2E tests; pending TASK-010, DEC-008**) / Policy 5%
 - **Coverage target:** 80% (from `config.yaml → testing.coverage.minimum`; sprint-3 delivery reached 97%)
 - **Framework:** pytest (+ `httpx` for the FastAPI TestClient); `node --test` for the extracted client-session logic (`src/static/session.js`); Playwright for E2E/visual (TASK-010, still deferred — DEC-008)
 - **Rationale:** (1) the project is a **web** app with a user-facing interface — E2E catches

@@ -641,6 +641,35 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 4
     summarized: false
     decision: skip
+  # --- Sprint 4 / TESTS closure (coach, moment activity_closure:/gse:tests) ---
+  - axis: quality_trends
+    moment: "activity_closure:/gse:tests"
+    observation: "New signal (distinct from the earlier TASK-010 recommendation): the strategy declares a pyramid Unit 40 / Integration 30 / E2E 25 / Policy 5, but E2E is structurally unbacked (0 E2E tests; nothing in TST-028..037 changes that). The strategy-review auto-triggers legitimately did not fire, so the drift would stay silent."
+    evidence: "TST-028..037 (unit/integration/policy); E2E count = 0 (TASK-010 pool); auto-triggers unmet."
+    severity: low
+    timestamp: "2026-12-10T22:25:00Z"
+    sprint: 4
+    summarized: false
+    decision: advise
+    recommended_action: "Re-state the E2E 25% as 'deferred — pending TASK-010' (applied this closure) or run /gse:tests --review-strategy manually. Optional, dismissible."
+  - axis: workflow_health
+    moment: "activity_closure:/gse:tests"
+    observation: "No signal — standard closure; the new TST block traces coherently to REQ-006/007/008 + the REQ-103 policy constraint. The review passes not firing is correct behaviour (all documented conditions evaluated and unmet)."
+    evidence: "plan.yaml workflow tests → closed; TST traces; auto-trigger conditions recorded."
+    severity: info
+    timestamp: "2026-12-10T22:25:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: process_deviation
+    moment: "activity_closure:/gse:tests"
+    observation: "No deviation — nothing bypassed; the two conditional review passes correctly did not run. The earlier REQS-side scope deviation (REQ-003) remains the only open process item, already logged."
+    evidence: "auto-trigger conditions all unmet; no new DEC- methodology-deviation entry."
+    severity: info
+    timestamp: "2026-12-10T22:25:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
 
 last_activity: "/gse:tests"             # e.g., /gse:produce
 last_activity_timestamp: "2026-12-10T22:22:48Z"  # ISO 8601 timestamp

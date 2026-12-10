@@ -52,3 +52,39 @@ test("advance moves to the next index while questions remain", () => {
 test("advance reports finished on the last question", () => {
   assert.deepStrictEqual(session.advance(2, 3), { finished: true, index: 2 });
 });
+
+// --- Sprint 3 — question sidebar session model (REQ-006, TST-024) ---
+
+test("createSession marks every question neutral and starts at the first", () => {
+  const s = session.createSession([{}, {}, {}]);
+  assert.strictEqual(s.index, 0);
+  assert.deepStrictEqual(s.statuses, ["neutral", "neutral", "neutral"]);
+});
+
+test("recordAnswer marks a question correct or wrong", () => {
+  let s = session.createSession([{}, {}, {}]);
+  s = session.recordAnswer(s, 1, true);
+  s = session.recordAnswer(s, 2, false);
+  assert.deepStrictEqual(s.statuses, ["neutral", "correct", "wrong"]);
+});
+
+test("recordAnswer does not mutate the previous session state", () => {
+  const s = session.createSession([{}, {}, {}]);
+  const before = s.statuses.slice();
+  session.recordAnswer(s, 0, true);
+  assert.deepStrictEqual(s.statuses, before);
+});
+
+test("jumpTo moves the current index and leaves the statuses untouched", () => {
+  let s = session.createSession([{}, {}, {}]);
+  s = session.recordAnswer(s, 0, true);
+  s = session.jumpTo(s, 2);
+  assert.strictEqual(s.index, 2);
+  assert.deepStrictEqual(s.statuses, ["correct", "neutral", "neutral"]);
+});
+
+test("jumpTo clamps out-of-range targets", () => {
+  const s = session.createSession([{}, {}, {}]);
+  assert.strictEqual(session.jumpTo(s, -5).index, 0);
+  assert.strictEqual(session.jumpTo(s, 99).index, 2);
+});

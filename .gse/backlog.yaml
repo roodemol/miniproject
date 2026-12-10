@@ -314,7 +314,7 @@ items:
     completed_at: "2026-12-10T16:45:00Z"
     origin: ad-hoc
     origin_ref: quick
-    git: {branch: "gse/quick/error-404-image", branch_status: active, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    git: {branch: "gse/quick/error-404-image", branch_status: merged, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
     github_issue: null
     created: "2026-12-10T16:45:00Z"
     updated: "2026-12-10T16:45:00Z"

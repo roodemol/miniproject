@@ -21,11 +21,15 @@ tasks:
     order: 2
     complexity: 2
     branch: "gse/sprint-03/fix/picture-answers"
+  - id: TASK-016
+    order: 3
+    complexity: 1
+    branch: "gse/sprint-03/fix/about"
 
 budget:
-  total: 5                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
+  total: 6                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
   consumed: 0                             # sum of completed task complexity
-  remaining: 5                            # total - consumed
+  remaining: 6                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -56,6 +60,10 @@ coherence:
       trigger: advisor-tickets
       description: "Ticket #4 accepted (TASK-015 picture answers); ticket #3 deferred (deploy after sprint 3)"
       budget_impact: "+2 pts (over the 3-point cap)"
+    - timestamp: "2026-12-10T18:05:00Z"
+      trigger: user-request
+      description: "About-page fixes (version display 0.1.0→0.2.0; founder line below the intro) → TASK-016 added"
+      budget_impact: "+1 pt (now 6/3, over budget)"
   alerts:
     - budget_pressure   # accepted over budget (5/3, DEC-016)
 

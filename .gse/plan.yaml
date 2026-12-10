@@ -7,7 +7,7 @@ version: 1
 id: "PLN-001"                             # PLN-NNN — artefact ID for traceability
 sprint: 1                                 # Sprint number (integer, 1+)
 mode: full                                # full | lightweight (micro has no plan.yaml)
-status: active                            # active | completed | abandoned (draft = awaiting approval)
+status: completed                         # active | completed | abandoned (draft = awaiting approval)
 goal: >-                                  # Short sprint goal (user-provided)
   A running app shell: choose an exam area, reach Training and About,
   with the ILR question catalogue loaded.

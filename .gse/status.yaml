@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
 current_sprint: 1                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -189,8 +189,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: advise
 
-last_activity: "/gse:fix"              # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T13:40:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:deliver"          # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T14:00:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -236,6 +236,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T13:40:00Z"
     sprint: 1
     notes: "All findings fixed (36 total); 51 tests pass; coverage 96%; 3 tasks → done"
+  - activity: /gse:deliver
+    completed_at: "2026-12-10T14:00:00Z"
+    sprint: 1
+    notes: "Sprint 1 delivered to main; tag v0.1.0; branches cleaned"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change

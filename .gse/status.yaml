@@ -269,6 +269,61 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T20:35:00Z"
     summarized: true
     decision: summarize
+  # --- Sprint 3 / pause (coach, moment /gse:pause) ---
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "The whole project ran on one day; sprint 3 packed 8 activities + a 25-finding review into ~3h; the user chose the pause themselves."
+    evidence: "activity_history all 2026-12-10; sprint 3 17:30→20:50."
+    severity: low
+    timestamp: "2026-12-10T20:52:00Z"
+    sprint: 3
+    summarized: false
+    decision: advise
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "Points across sprints 9 → 3 → 8; sprint 3 at 8 vs the 3-pt cap (gated via DEC-016/018). Plan sprint 4 smaller."
+    evidence: "sprints 1/2/3 budget ratios; DEC-016, DEC-018."
+    severity: low
+    timestamp: "2026-12-10T20:52:00Z"
+    sprint: 3
+    summarized: false
+    decision: advise
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    observation: "No declared-vs-observed mismatch."
+    evidence: "profile_drift_signals: {}."
+    severity: info
+    timestamp: "2026-12-10T20:52:00Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: workflow_health
+    moment: "/gse:pause"
+    observation: "The mid-sprint reconcile was already capitalized (review custom-check added) — no new signal."
+    evidence: "review.custom_checks[0]."
+    severity: info
+    timestamp: "2026-12-10T20:52:00Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: quality_trends
+    moment: "/gse:pause"
+    observation: "Quality holds/improves (findings 36→30→25; suite green)."
+    evidence: "review.md summaries; campaign-008."
+    severity: info
+    timestamp: "2026-12-10T20:52:00Z"
+    sprint: 3
+    summarized: false
+    decision: skip
+  - axis: process_deviation
+    moment: "/gse:pause"
+    observation: "Ad-hoc additions already recorded (DEC-018) and covered by a new review custom-check."
+    evidence: "RVW-051, DEC-018, review.custom_checks[1]."
+    severity: info
+    timestamp: "2026-12-10T20:52:00Z"
+    sprint: 3
+    summarized: false
+    decision: skip
 
 last_activity: "/gse:integrate"            # e.g., /gse:produce
 last_activity_timestamp: "2026-12-10T20:50:00Z"  # ISO 8601 timestamp

@@ -397,3 +397,31 @@ items:
     github_issue: null
     created: "2026-12-10T22:05:00Z"
     updated: "2026-12-10T22:05:00Z"
+
+  - id: TASK-025
+    title: "Make accent-coloured UI meet the 4.5:1 contrast target"
+    description: >-
+      Reported by the sprint-4 UX pass (RVW-120): the accent colour #6599cd yields roughly 3.0:1 for
+      white-on-accent button labels and accent text — below REQ-103's 4.5:1 target. Exists app-wide
+      (submit buttons, language switch), predating sprint 4. Verify with a contrast tool and darken
+      the accent shade used for text/fills; keep the lighter tint for non-text decoration.
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-103]
+      derives_from: []
+    acceptance_criteria: >-
+      White-on-accent button labels and accent-coloured text reach at least 4.5:1 contrast, confirmed
+      by the accessibility policy test.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: review
+    origin_ref: RVW-120
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T22:12:00Z"
+    updated: "2026-12-10T22:12:00Z"

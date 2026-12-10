@@ -612,9 +612,38 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 4
     summarized: false
     decision: skip
+  # --- Sprint 4 / DESIGN closure (coach, moment activity_closure:/gse:design) ---
+  - axis: process_deviation
+    moment: "activity_closure:/gse:design"
+    observation: "New incidence, mirror of the sprint-3 theme: REQS wrote the REQ-003 About rework as part of this sprint, but that work belongs to pool item TASK-019, not in sprint 4. Caught one activity later by DESIGN's scope analysis; rolled back cleanly, no loss. There is no REQS-closure guard for 'a new/changed REQ must trace to an in-sprint TASK' (the existing Scope Reconciliation covers only produce/task)."
+    evidence: "REQ-003 rollback during /gse:design; backlog TASK-019 sprint: null; config review.custom_checks[1] covers the task-side direction only."
+    severity: low
+    timestamp: "2026-12-10T22:10:00Z"
+    sprint: 4
+    summarized: false
+    decision: advise
+    recommended_action: "Consider a lightweight REQS-closure guard: every REQ created or modified this sprint must trace to an in-sprint TASK (or be explicitly parked on its pool item). Optional, dismissible."
+  - axis: workflow_health
+    moment: "activity_closure:/gse:design"
+    observation: "No new advice — standard complete sequence; DESIGN closed with DES-007/DES-008 approved, DEC-021 recorded, OQ-003/OQ-004 resolved exactly as scheduled. The REQ-003 rollback is reported once under process_deviation."
+    evidence: "plan.yaml.workflow design → closed; DES-007/DES-008 + DEC-021; OQ-003/OQ-004 resolved_in: DESIGN."
+    severity: info
+    timestamp: "2026-12-10T22:10:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: quality_trends
+    moment: "activity_closure:/gse:design"
+    observation: "No new advice — review-findings trend unchanged. Security pass returned 2 MEDIUM + 3 LOW, all resolved or deferred; residual findings rest on TASK-019 (pool) and are dormant until it is pulled in."
+    evidence: "security pass: 2 MEDIUM + 3 LOW; DES-007/DES-008 approved."
+    severity: info
+    timestamp: "2026-12-10T22:10:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
 
-last_activity: "/gse:design"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T22:07:39Z"  # ISO 8601 timestamp
+last_activity: "/gse:preview"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T22:21:11Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   # Sprint 4 history — reset at PLAN promotion (sprint 3's history is archived in docs/sprints/sprint-03/plan-summary.md).
@@ -638,6 +667,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T22:07:39Z"
     sprint: 4
     notes: "DES-007 (mode screen, own page /amateurfunk/{level}/modes) + DES-008 (match-text/open-text answering); DEC-021; REQ-003 About change rolled back (belongs to TASK-019); OQ-003/OQ-004 resolved; security pass RVW-114..118"
+  - activity: /gse:preview
+    completed_at: "2026-12-10T22:21:11Z"
+    sprint: 4
+    notes: "Static preview approved (mode screen + text/open question types); UX pass RVW-119..130 (1 HIGH + 6 MEDIUM + 5 LOW) folded into DES-007/008 and pool TASK-025"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: planned
@@ -659,6 +692,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-022: planned
   TASK-023: open
   TASK-024: open
+  TASK-025: open
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

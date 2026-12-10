@@ -45,12 +45,15 @@ workflow:
     - activity: design
       completed_at: "2026-12-10T22:07:39Z"
       notes: "DES-007 (mode screen at /amateurfunk/{level}/modes) + DES-008 (match-text/open-text answering); DEC-021; OQ-003/OQ-004 resolved; security pass RVW-114..118"
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-10T22:21:11Z"
+      notes: "Static preview approved (mode screen + text/open question types); UX pass RVW-119..130 (1 HIGH + 6 MEDIUM + 5 LOW) folded into DES-007/008 and pool TASK-025"
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T22:07:39Z"
+  last_evaluated: "2026-12-10T22:21:11Z"
   scope_changes: []
   alerts:
     - budget_pressure   # 6/3, accepted by the user (DEC-019)
@@ -61,4 +64,4 @@ risks:
     mitigation: "Keep each task showable; the review flags the over-budget effect; return to the 3-point shape in the next sprint"
 
 created: "2026-12-10T21:50:38Z"           # ISO 8601
-updated: "2026-12-10T22:07:39Z"           # ISO 8601
+updated: "2026-12-10T22:21:11Z"           # ISO 8601

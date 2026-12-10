@@ -201,6 +201,14 @@ _Findings of the `/gse:design` Step 5.5 security pass (security-auditor), sprint
 
 No HIGH findings: the sprint adds no authentication surface, no personal data, no secrets and no new dependency.
 
+## Accessibility Notes (sprint 4)
+
+_Constraints carried from the `/gse:preview` UX pass (ux-advocate) into PRODUCE; they refine DES-007 / DES-008 within the REQ-103 baseline._
+
+- **DES-007 — mode tiles:** mute the five inactive tiles via background/border only; their title and subtitle text must reach **≥ 4.5:1** contrast (RVW-119). Expose the five as **disabled widgets** (`role="link" aria-disabled="true"` or `<button disabled>`) so assistive technology announces them, and keep the "bald verfügbar"/"bientôt disponible" text always visible (RVW-123). The **whole** Thementraining tile is the anchor, with an accessible name combining mode + action (RVW-129).
+- **DES-008 — session:** the self-assessment marks the chosen button with `aria-pressed` plus a visible confirmation line and stays re-selectable until "next" (RVW-125); match-text uses a visible `<label>` and submits on Enter (RVW-127); every status is conveyed by a mark, never colour alone.
+- **Global (verify at PRODUCE):** a `:focus-visible` indicator distinct from the current-question ring (RVW-122); sidebar targets ≥ 44 px (RVW-124); the muted token on the page background ≥ 4.5:1 (RVW-121). The accent-contrast issue (RVW-120) exists app-wide and is tracked as pool **TASK-025**.
+
 ## Inform-tier Decisions
 
 _Autonomous design choices made during this activity (P7 / P16), listed for review._

@@ -104,7 +104,7 @@ items:
     acceptance_criteria: >-
       HAREC → 509 questions available, NOVICE → 235, BASE → 77; clicking the greyed-out
       area does nothing; About shows name, version and licences.
-    status: planned
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -112,14 +112,21 @@ items:
     origin_ref: GAP-03
     git:
       branch: "gse/sprint-01/feat/platform-selection"
-      branch_status: planned
+      branch_status: active
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-003-TASK-003.md"
+      timestamp: "2026-12-10T12:40:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "30 passed / 0 failed (8 unit, 16 integration incl. 7 acceptance, 6 policy); TST-010..013 browser E2E deferred (Playwright absent) — criteria verified at integration level; TST-009 container deferred (no docker); coverage not measured"
     github_issue: null
     created: "2026-12-10T09:44:17Z"
-    updated: "2026-12-10T09:45:00Z"
+    updated: "2026-12-10T12:40:00Z"
 
   - id: TASK-004
     title: "R2 — Three question types"

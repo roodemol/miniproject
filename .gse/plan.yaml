@@ -48,12 +48,15 @@ workflow:
     - activity: preview
       completed_at: "2026-12-10T22:21:11Z"
       notes: "Static preview approved (mode screen + text/open question types); UX pass RVW-119..130 (1 HIGH + 6 MEDIUM + 5 LOW) folded into DES-007/008 and pool TASK-025"
-  active: tests
-  pending: [produce, review, deliver]
+    - activity: tests
+      completed_at: "2026-12-10T22:22:48Z"
+      notes: "Test strategy updated: TST-028..037 (REQ-006/007/008 + REQ-103 policy); API shapes unchanged"
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T22:21:11Z"
+  last_evaluated: "2026-12-10T22:22:48Z"
   scope_changes: []
   alerts:
     - budget_pressure   # 6/3, accepted by the user (DEC-019)
@@ -64,4 +67,4 @@ risks:
     mitigation: "Keep each task showable; the review flags the over-budget effect; return to the 3-point shape in the next sprint"
 
 created: "2026-12-10T21:50:38Z"           # ISO 8601
-updated: "2026-12-10T22:21:11Z"           # ISO 8601
+updated: "2026-12-10T22:22:48Z"           # ISO 8601

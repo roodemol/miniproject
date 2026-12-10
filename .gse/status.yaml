@@ -642,8 +642,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:preview"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T22:21:11Z"  # ISO 8601 timestamp
+last_activity: "/gse:tests"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T22:22:48Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   # Sprint 4 history — reset at PLAN promotion (sprint 3's history is archived in docs/sprints/sprint-03/plan-summary.md).
@@ -671,6 +671,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T22:21:11Z"
     sprint: 4
     notes: "Static preview approved (mode screen + text/open question types); UX pass RVW-119..130 (1 HIGH + 6 MEDIUM + 5 LOW) folded into DES-007/008 and pool TASK-025"
+  - activity: /gse:tests
+    completed_at: "2026-12-10T22:22:48Z"
+    sprint: 4
+    notes: "Test strategy updated: TST-028..037 (REQ-006/007/008 + REQ-103 policy TST); API shapes unchanged (DES-008)"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: planned

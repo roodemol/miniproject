@@ -85,7 +85,7 @@ gse:
   1. Given the home screen, when I open About, then I see the app name and version, the EUPL v1.2 notice, the © ILR notice, the repository link, and a note that the app was built with AI assistance.
   2. Given the home screen, when I start training, then the Training page is reached.
   3. Given the home screen, when I switch FR/DE, then the UI text changes to the chosen language.
-- **Traces:** derives_from (TASK-003) | tested_by (TST-003, TST-005, TST-006, TST-012, TST-013) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (TST-003, TST-005, TST-006, TST-012, TST-013, TST-027) | supersedes (—) | superseded_by (—)
 
 ### REQ-004 — Question catalogue is loaded and served
 
@@ -120,7 +120,7 @@ gse:
   3. Given I select an answer and submit it, when it is correct, then its answer row is highlighted green; when it is wrong, then its row is highlighted red and the correct answer's row is highlighted green.
   4. Given the result is shown, when I continue, then the next question is displayed.
   5. Given a question whose answers are pictures (no text), when it is displayed, then each answer shows its picture (with alternative text) and can be selected and submitted like a text answer.
-- **Traces:** derives_from (TASK-012, TASK-015) | tested_by (TST-019, TST-020, TST-021 — deferred, TST-022, TST-023) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-012, TASK-015) | tested_by (TST-019, TST-020, TST-021 — deferred, TST-022, TST-023, TST-026) | supersedes (—) | superseded_by (—)
 
 ### REQ-006 — Topic training with a question sidebar
 
@@ -138,7 +138,7 @@ gse:
   2. Given a session is running, when I look at the sidebar, then every question of the session appears as a numbered button.
   3. Given I have answered a question, when I look at the sidebar, then its button is green when correct and red when wrong; the current question's button is highlighted.
   4. Given the sidebar, when I click a question's button, then that question is displayed.
-- **Traces:** derives_from (TASK-005) | tested_by (TST-024) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-005) | tested_by (TST-024, TST-025) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -197,13 +197,13 @@ _None yet._
 |---------|--------------------|----------|-------------------|----------------------------------------------|----------|---------------|
 | REQ-001 | app-navigation     | sprint 1 | DES-001, DES-003  | TST-004, TST-010, TST-011                    | approved | —             |
 | REQ-002 | licence-levels     | sprint 1 | DES-003           | TST-001, TST-008, TST-010                    | approved | —             |
-| REQ-003 | app-navigation     | sprint 1 | DES-001, DES-004  | TST-003, TST-005, TST-006, TST-012, TST-013  | approved | —             |
+| REQ-003 | app-navigation     | sprint 1 | DES-001, DES-004  | TST-003, TST-005, TST-006, TST-012, TST-013, TST-027 | approved | —             |
 | REQ-004 | catalogue-loading  | sprint 1 | DES-002           | TST-002, TST-007, TST-017                    | approved | —             |
 | REQ-101 | app-maintainability| sprint 1 | —                 | TST-014                                      | approved | —             |
 | REQ-102 | app-deployment     | sprint 1 | —                 | TST-009 (deferred, DEC-009)                  | approved | —             |
 | REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018                                      | approved | —             |
-| REQ-005 | training-session   | sprint 2 | DES-005           | TST-019, TST-020, TST-022, TST-023 (TST-021 deferred) | approved | —             |
-| REQ-006 | study-modes        | sprint 3 |                   | TST-024                                      | approved | —             |
+| REQ-005 | training-session   | sprint 2 | DES-005           | TST-019, TST-020, TST-022, TST-023, TST-026 (TST-021 deferred) | approved | —             |
+| REQ-006 | study-modes        | sprint 3 | DES-006           | TST-024, TST-025                             | approved | —             |
 
 > The `Design` column references the sprint-1 DES- decisions (sprint-1 `design.md`); the `Tests`
 > column references the sprint-1 TSTs (sprint-1 `test-strategy.md`). Both remain readable in

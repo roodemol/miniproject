@@ -135,8 +135,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:tests"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T15:20:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:produce"          # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T15:40:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -158,6 +158,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T15:20:00Z"
     sprint: 2
     notes: "4 TSTs approved (TST-019..022); type-aware questions endpoint"
+  - activity: /gse:produce
+    completed_at: "2026-12-10T15:40:00Z"
+    sprint: 2
+    notes: "TASK-012 produced (mcsa slice: questions API + training page); 58 tests pass; coverage 95%"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open

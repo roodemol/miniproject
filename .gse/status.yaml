@@ -388,9 +388,28 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 3
     summarized: false
     decision: skip
+  # --- Sprint 3 / deploy (coach, moment activity_closure:/gse:deploy) ---
+  - axis: workflow_health
+    moment: "activity_closure:/gse:deploy"
+    observation: "First deployment exercised (training/app-only mode, detecting COOLIFY_URL + COOLIFY_API_TOKEN + DEPLOY_DOMAIN + DEPLOY_USER → starting phase 6). Preflight raised one warning (Dockerfile missing ARG SOURCE_COMMIT cache-bust); it was fixed on a short deploy branch, merged to main and pushed before deploying. deploy-app returned healthy (HTTP 200) at https://miniproject-v03.gse.streamtex.org; the post-deploy version check is OK (live /about shows 0.3.0, repo HEAD 0411654, tag v0.3.0)."
+    evidence: "deploy.py deploy-app → status healthy, http_code 200; curl /about → 'Version 0.3.0'; commit 0411654"
+    severity: info
+    timestamp: "2026-12-10T15:34:33Z"
+    sprint: 3
+    summarized: false
+    decision: advise
+  - axis: quality_trends
+    moment: "activity_closure:/gse:deploy"
+    observation: "No new quality signal — the deploy did not change application code; the only code-adjacent change was the Dockerfile cache-bust ARG, which preflight then reported clean."
+    evidence: "preflight overall: warnings → ok; no source changes"
+    severity: info
+    timestamp: "2026-12-10T15:34:33Z"
+    sprint: 3
+    summarized: false
+    decision: skip
 
-last_activity: "/gse:integrate"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T20:50:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:deploy"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T15:34:33Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:plan
@@ -449,6 +468,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T20:50:00Z"
     sprint: 3
     notes: "Axe 1: 2 review custom-checks added to config; Axe 2: local export only (no tickets); Axe 3: LRN-001 + git-competency practising"
+  - activity: /gse:deploy
+    completed_at: "2026-12-10T15:34:33Z"
+    sprint: 3
+    notes: "Deployed to shared training server (app-only mode). Dockerfile ARG SOURCE_COMMIT added (commit 0411654) then pushed; app healthy at https://miniproject-v03.gse.streamtex.org (HTTP 200); version check OK (0.3.0)"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open

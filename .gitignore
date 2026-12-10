@@ -12,3 +12,5 @@ __pycache__/
 .gse/local/
 .coverage
 .pytest_cache/
+# Local presentation — kept off GitHub (user request, 2026-12-10)
+praesentation/

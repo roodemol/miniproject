@@ -187,7 +187,9 @@ body {
 .match-hint, .open-hint { margin: 0; font-size: 0.9rem; }
 .text-answer {
   width: 100%; min-height: 44px; padding: 0.5rem 0.6rem;
-  border: 1px solid var(--line); border-radius: 8px;
+  /* #949494 boundary is >= 3:1 against the white card, so the field edge is a visible UI
+     boundary (WCAG 1.4.11); the old --line #e2e2e2 was 1.3:1 (RVW-138). */
+  border: 1px solid #949494; border-radius: 8px;
   font: inherit; color: var(--ink); background: var(--surface);
 }
 .open-input { min-height: 5.5rem; resize: vertical; }

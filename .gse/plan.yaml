@@ -54,13 +54,20 @@ workflow:
     - activity: produce
       completed_at: "2026-12-10T22:55:00Z"
       notes: "TASK-004 (match-text/open-text, TCP-009) + TASK-022 (mode screen, TCP-010); 113 pytest + 26 node green; both TASKs → review"
-  active: review
+    - activity: review
+      completed_at: "2026-12-10T23:05:00Z"
+      notes: "7 perspectives (6 parallel + devil's advocate): 37 findings — 0 HIGH, 14 MEDIUM, 23 LOW; no regression; security clean; fix inserted"
+  active: fix
   pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T22:55:00Z"
-  scope_changes: []
+  last_evaluated: "2026-12-10T23:05:00Z"
+  scope_changes:
+    - timestamp: "2026-12-10T23:05:00Z"
+      trigger: review
+      description: "37 review findings (0 HIGH, 14 MEDIUM, 23 LOW) → fix inserted before deliver"
+      budget_impact: "0 pts (fix work, no new scope)"
   alerts:
     - budget_pressure   # 6/3, accepted by the user (DEC-019)
 

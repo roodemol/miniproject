@@ -31,9 +31,9 @@ ATDD respected: `pytest tests/integration/test_modes.py tests/policy/test_access
 | TST-033 | integration | REQ-008 | pass — Thementraining whole-tile anchor → `/topics`; five tiles `<div>` with no `href`, `role="link" aria-disabled="true"`, visible "bald verfügbar" |
 | TST-034 | integration | REQ-008 | pass — FR labels + "bientôt disponible" vs DE |
 | TST-035 | integration | REQ-008 | pass — `/amateurfunk/ZZZ/modes` → styled 404, no tiles |
-| TST-037 | policy | REQ-103 | pass — inactive tiles are disabled non-anchor widgets; muted-tile text ≥ 4.5:1; `:focus-visible`; sidebar ≥ 44 px; self-assessment exposes `aria-pressed` |
+| TST-037 | policy | REQ-103 | pass — inactive tiles are disabled non-anchor widgets; muted-tile text ≥ 4.5:1; `:focus-visible`; sidebar ≥ 44 px; self-assessment exposes `aria-pressed`. **Caveat (RVW-158):** the `:focus-visible` and sidebar-≥44px checks were already green before the sprint (pre-existing global CSS) and the ≥44px check targets the training sidebar, not the new `.mode-tile` — so 2 of the 5 TST-037 tests could not have failed. |
 
-Contrast verified numerically by the tests: inactive-tile text 6.56:1 on the muted tile, 7.34:1 on white, 6.40:1 active accent-ink.
+Contrast values reported by the implementer: inactive-tile text 6.56:1 on the muted tile, 7.34:1 on white, 6.40:1 active accent-ink. **Correction (RVW-159):** only the muted-tile/surface pairs are asserted by the policy test; the active-tile (`--accent-ink`) figure is arithmetic, not test-backed.
 
 ## Scope reconciliation
 

@@ -57,9 +57,9 @@ def test_req001_home_lists_the_exam_areas_with_amateur_radio_as_a_link():
         assert area_id == "amateurfunk"
 
 
-def test_req001_disabled_areas_are_rendered_without_a_link_and_aria_disabled():
+def test_req001_disabled_areas_are_rendered_without_a_link():
     # REQ-001 AC1+AC2 / TST-004 + TST-011 — a click on a greyed-out area must do
-    # nothing: it is rendered without an anchor and marked aria-disabled.
+    # nothing: it is rendered without an anchor and carries the "disabled" style.
     # Property-based: every area flagged disabled in the data must obey this.
     for lang in ("de", "fr"):
         html = client.get(f"/?lang={lang}").text
@@ -69,7 +69,7 @@ def test_req001_disabled_areas_are_rendered_without_a_link_and_aria_disabled():
             matching = [b for b in blocks if label in b]
             assert matching, f"no home list entry for the disabled area {label!r} ({lang})"
             for block in matching:
-                assert "aria-disabled" in block, f"{label!r} is not marked aria-disabled"
+                assert 'class="area disabled"' in block, f"{label!r} is not marked disabled"
                 assert "<a " not in block, f"{label!r} is rendered as a link but must be inert"
 
 

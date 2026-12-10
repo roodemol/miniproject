@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ t('app.name', lang) }}</title>
+  <title>{% block title %}{{ t('app.name', lang) }}{% endblock %}</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -13,11 +13,11 @@
       <span class="brand-name">{{ t('app.name', lang) }}</span>
     </a>
     <nav>
-      <a href="/?lang={{ lang }}">{{ t('nav.home', lang) }}</a>
-      <a href="/about?lang={{ lang }}">{{ t('about.title', lang) }}</a>
-      <span class="lang-switch" aria-label="Language">
-        <a href="{{ request.url.path }}?lang=fr" {% if lang == 'fr' %}class="active"{% endif %}>FR</a>
-        <a href="{{ request.url.path }}?lang=de" {% if lang == 'de' %}class="active"{% endif %}>DE</a>
+      <a href="/?lang={{ lang }}" {% if request.url.path == '/' %}aria-current="page"{% endif %}>{{ t('nav.home', lang) }}</a>
+      <a href="/about?lang={{ lang }}" {% if request.url.path == '/about' %}aria-current="page"{% endif %}>{{ t('about.title', lang) }}</a>
+      <span class="lang-switch" role="group" aria-label="{{ t('nav.language', lang) }}">
+        <a href="{{ request.url.path }}?lang=fr" {% if lang == 'fr' %}class="active" aria-current="true"{% endif %}>FR</a>
+        <a href="{{ request.url.path }}?lang=de" {% if lang == 'de' %}class="active" aria-current="true"{% endif %}>DE</a>
       </span>
     </nav>
   </header>

@@ -1,17 +1,18 @@
 {% extends "base.html" %}
+{% block title %}{{ t('home.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
 {% block content %}
 <!-- Home screen listing the exam areas (REQ-001): only the enabled area is a link
-     (to the licence-level selection); disabled areas are inert and aria-disabled. -->
+     (to the licence-level selection); disabled areas are inert (no anchor). -->
 <h1>{{ t('home.title', lang) }}</h1>
 <p class="muted">{{ t('home.subtitle', lang) }}</p>
-<ul class="area-list">
+<ul class="area-list" role="list">
   {% for area in areas %}
     {% if area.enabled %}
       <li class="area enabled">
         <a href="/{{ area.id }}?lang={{ lang }}">{{ t('area.' ~ area.id, lang) }}</a>
       </li>
     {% else %}
-      <li class="area disabled" aria-disabled="true">{{ t('area.' ~ area.id, lang) }} <span class="soon">{{ t('area.soon', lang) }}</span></li>
+      <li class="area disabled">{{ t('area.' ~ area.id, lang) }} <span class="soon">{{ t('area.soon', lang) }}</span></li>
     {% endif %}
   {% endfor %}
 </ul>

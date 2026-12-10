@@ -1,11 +1,10 @@
 {% extends "base.html" %}
+{% block title %}{{ t('training.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
 {% block content %}
-<!-- Training page (REQ-002 / REQ-003) with the RL logo in the header; study modes land in sprint 2. -->
+<!-- Training page (REQ-002 / REQ-003). The study modes and the question sidebar
+     arrive in sprint 2 (TASK-005); this page is a placeholder, not clickable. -->
 <h1>{{ t('training.title', lang) }}</h1>
 <p>{{ t('level', lang) }}: {{ level }}</p>
-<div class="sidebar-preview" aria-label="{{ t('training.sidebar', lang) }}">
-  {% for n in range(1, 7) %}
-    <span class="q-btn {% if n == 1 %}current{% endif %}">{{ n }}</span>
-  {% endfor %}
-</div>
+<p class="muted">{{ t('training.placeholder', lang) }}</p>
+<p><a href="/amateurfunk?lang={{ lang }}">{{ t('training.back', lang) }}</a></p>
 {% endblock %}

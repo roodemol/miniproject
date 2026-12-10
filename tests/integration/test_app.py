@@ -23,7 +23,9 @@ def test_home_page_renders():
     resp = client.get("/")
     assert resp.status_code == 200
     assert "Amateurfunk" in resp.text
-    assert 'aria-disabled="true"' in resp.text
+    # A disabled area is rendered inert (no anchor) with the "disabled" style (RVW-024:
+    # `aria-disabled` on a plain <li> has no assistive-tech effect, so it is dropped).
+    assert 'class="area disabled"' in resp.text
 
 
 def test_about_page_shows_identity_and_licences():

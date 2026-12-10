@@ -7,7 +7,7 @@ version: 1
 id: "PLN-004"                             # PLN-NNN — artefact ID for traceability
 sprint: 4                                 # Sprint number (integer, 1+)
 mode: full                                # full | lightweight (micro has no plan.yaml)
-status: active                            # active | completed | abandoned (draft = awaiting approval)
+status: completed                         # active | completed | abandoned (draft = awaiting approval)
 goal: >-                                  # Short sprint goal (user-provided)
   Add the match-text and open-text question types, and introduce the study-mode selection
   screen that becomes the entry point to the study modes.
@@ -80,4 +80,4 @@ risks:
     mitigation: "Keep each task showable; the review flags the over-budget effect; return to the 3-point shape in the next sprint"
 
 created: "2026-12-10T21:50:38Z"           # ISO 8601
-updated: "2026-12-10T23:15:00Z"           # ISO 8601
+updated: "2026-12-11T00:00:00Z"           # ISO 8601

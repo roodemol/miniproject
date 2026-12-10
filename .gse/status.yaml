@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
 current_sprint: 4                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 8.5                           # Composite score 0-10 (mean of the 8 dimensions; post-fix snapshot)
+  score: 8.6                           # Composite score 0-10 (mean of the 8 dimensions; delivery snapshot)
   dimensions:
     requirements_coverage: 10          # 0-10: % of REQ with linked passing tests
     test_pass_rate: 10                 # 0-10: % of tests passing
     design_debt: 9                     # 0-10: inverse of known shortcuts
     review_findings: 9                 # 0-10: ratio of resolved findings (14 MEDIUM fixed; 23 LOW open, non-blocking)
     complexity_budget: 4               # 0-10: budget consumption ratio (6/3 — over budget, DEC-019)
-    traceability: 9                    # 0-10: % of artefacts with traces
-    git_hygiene: 9                     # 0-10: branch health (features on branches, main untouched)
+    traceability: 10                   # 0-10: % of artefacts with traces (REQ matrix rebuilt in FIX)
+    git_hygiene: 9                     # 0-10: branch health (delivered, cleaned up)
     ai_integrity: 8                    # 0-10: unverified assertions caught by the devil's advocate and corrected
-  last_computed: "2026-12-10T23:15:00Z"  # ISO 8601 timestamp
+  last_computed: "2026-12-11T00:00:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -671,8 +671,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:fix"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T23:15:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:deliver"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T00:00:00Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   # Sprint 4 history — reset at PLAN promotion (sprint 3's history is archived in docs/sprints/sprint-03/plan-summary.md).
@@ -716,6 +716,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T23:15:00Z"
     sprint: 4
     notes: "All 14 MEDIUM findings fixed (13 commits, branch gse/sprint-04/fix/rvw-medium merged back); 114 pytest + 41 node green; DEC-022 (catalogue order); RVW-160 counter reconciled; TASK-004/022 → done"
+  - activity: /gse:deliver
+    completed_at: "2026-12-11T00:00:00Z"
+    sprint: 4
+    notes: "Sprint 4 delivered: main @ 1fdff96, tag v0.4.0; TASK-004/022 delivered; branches cleaned; LC02→LC03"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: done

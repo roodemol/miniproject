@@ -1,13 +1,13 @@
 # Exam Navigator — FastAPI application (DES-001, DEC-003).
-# One FastAPI app serves the Jinja2 pages (home, training, about) and the JSON
-# catalogue API. Page behaviour is refined in TASK-003; the catalogue is loaded
-# by src/catalogue.py.
+# One FastAPI app serves the Jinja2 pages (home, licence levels, training, about) and the
+# JSON catalogue API. The catalogue is loaded by src/catalogue.py.
 from pathlib import Path
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from src import catalogue
 from src.i18n import t
@@ -27,6 +27,13 @@ AUTHOR = "Gilles Risch - LX3GR"
 RL_LOGO_SMALL = "rl_logo_26x60.gif"
 RL_LOGO_LARGE = "RL_Logo_WhiteBorder_131x300.gif"
 DEFAULT_LANG = "de"  # the app starts in German (user preference)
+SUPPORTED_LANGS = ("fr", "de")
+
+
+def _lang(lang: str) -> str:
+    """Return a supported UI language code, falling back to the default (RVW-002)."""
+    return lang if lang in SUPPORTED_LANGS else DEFAULT_LANG
+
 
 # Licence levels offered inside the amateur-radio area (REQ-002). The question
 # count shown for each level is derived from the catalogue (never hard-coded).
@@ -60,7 +67,8 @@ EXAM_AREAS = [
 
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request, lang: str = DEFAULT_LANG):
-    # Home screen listing the exam areas (REQ-001); detailed behaviour in TASK-003.
+    """Home screen listing the exam areas (REQ-001)."""
+    lang = _lang(lang)
     return templates.TemplateResponse(
         request,
         "home.html",
@@ -70,8 +78,11 @@ async def home(request: Request, lang: str = DEFAULT_LANG):
 
 @app.get("/amateurfunk", response_class=HTMLResponse)
 async def area_levels(request: Request, lang: str = DEFAULT_LANG):
-    # Licence-level selection inside the amateur-radio area (REQ-002, DEC-005).
-    # Each level links to its training page and shows its derived question count.
+    """Licence-level selection inside the amateur-radio area (REQ-002, DEC-005).
+
+    Each level links to its training page and shows its derived question count.
+    """
+    lang = _lang(lang)
     return templates.TemplateResponse(
         request,
         "levels.html",
@@ -82,7 +93,8 @@ async def area_levels(request: Request, lang: str = DEFAULT_LANG):
 
 @app.get("/about", response_class=HTMLResponse)
 async def about(request: Request, lang: str = DEFAULT_LANG):
-    # About page — name, author, explanation, RL logo, licences, repo link (REQ-003).
+    """About page — name, author, explanation, RL logo, licences, repo link (REQ-003)."""
+    lang = _lang(lang)
     return templates.TemplateResponse(
         request,
         "about.html",
@@ -93,15 +105,33 @@ async def about(request: Request, lang: str = DEFAULT_LANG):
 
 @app.get("/amateurfunk/{level}/training", response_class=HTMLResponse)
 async def training(request: Request, level: str, lang: str = DEFAULT_LANG):
-    # Training page with the RL logo in the header (REQ-002 / REQ-003).
+    """Training page for the chosen licence level (REQ-002 / REQ-003).
+
+    An unknown level is rejected with 404 (RVW-002).
+    """
+    lang = _lang(lang)
+    level_code = level.upper()
+    if level_code not in AMATEURFUNK_LEVELS:
+        raise HTTPException(status_code=404, detail="Unknown licence level")
     return templates.TemplateResponse(
         request,
         "training.html",
-        {"level": level.upper(), "lang": lang, "logo": RL_LOGO_SMALL},
+        {"level": level_code, "lang": lang, "logo": RL_LOGO_SMALL},
     )
 
 
 @app.get("/api/catalogue")
 async def catalogue_api():
-    # JSON catalogue API (REQ-004); real loading lands in TASK-002.
+    """JSON catalogue API returning the per-licence question counts (REQ-004)."""
     return {"levels": catalogue.counts()}
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    """Render a styled 404 page for unknown URLs (RVW-027); other HTTP errors stay JSON."""
+    if exc.status_code == 404:
+        lang = _lang(request.query_params.get("lang", DEFAULT_LANG))
+        return templates.TemplateResponse(
+            request, "404.html", {"lang": lang, "logo": None}, status_code=404
+        )
+    return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)

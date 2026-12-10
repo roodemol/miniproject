@@ -13,5 +13,7 @@
   "training.sidebar": "Fragenuebersicht",
   "level": "Stufe",
   "levels.title": "Wählen Sie Ihre Lizenzstufe",
-  "levels.questions": "Fragen"
+  "levels.questions": "Fragen",
+  "error.notfound.title": "Seite nicht gefunden",
+  "error.notfound.text": "Die angeforderte Seite existiert nicht."
 }

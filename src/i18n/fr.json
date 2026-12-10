@@ -13,5 +13,7 @@
   "training.sidebar": "Apercu des questions",
   "level": "Niveau",
   "levels.title": "Choisissez votre niveau de licence",
-  "levels.questions": "questions"
+  "levels.questions": "questions",
+  "error.notfound.title": "Page introuvable",
+  "error.notfound.text": "La page demandée n'existe pas."
 }

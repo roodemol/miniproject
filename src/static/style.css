@@ -24,7 +24,6 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.5rem 1rem;
   padding: 0.4rem 1rem;
   background: var(--surface);
@@ -46,13 +45,25 @@ body {
 }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--accent-ink); }
 
-.lang-switch { display: inline-flex; align-items: center; gap: 0.75rem; margin-left: 0.75rem; }
+/* The header menu sits left, next to the brand (TASK-018). */
+.site-header .main-menu { margin-left: 0.25rem; }
+.site-header .main-menu a { border-radius: 6px; }
+.site-header .main-menu a:hover { background: #eef3f8; }
+
+/* The language control reads as a switch: a segmented pill, the active side highlighted. */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  margin-left: auto;                 /* keep the menu on the left, the switch on the right */
+  padding: 2px;
+  border: 1px solid var(--line); border-radius: 999px; background: #eef3f8;
+}
 .lang-switch a {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; min-width: 44px;
-  color: var(--muted);
+  min-height: 44px; min-width: 44px; padding: 0 0.5rem;
+  border-radius: 999px; color: var(--muted); text-decoration: none;
 }
-.lang-switch a.active { color: var(--accent-ink); font-weight: 700; }
+.lang-switch a:hover { color: var(--accent-ink); }
+.lang-switch a.active { background: var(--accent-ink); color: #ffffff; font-weight: 700; }
 
 .site-main {
   max-width: 720px;
@@ -79,8 +90,14 @@ body {
 .about-intro { display: flex; gap: 1rem; align-items: flex-start; margin: 1rem 0; }
 .about-intro .about-logo { height: 120px; width: auto; flex: 0 0 auto; }
 
+.not-found-figure { max-width: 100%; height: auto; border-radius: 8px; }
+
 /* Training session (REQ-005) — the question, its answer rows and the feedback line. */
 .question-text { font-weight: 600; margin: 0.25rem 0 0.75rem; }
+/* The question heading is focused programmatically to move the reading position (S2-010); it is
+   not an interactive control, so it must not draw the focus ring (which looked like a black box
+   around the whole question). Interactive controls keep their ring (RVW-009). */
+.question-text:focus { outline: none; }
 .question-figure { max-width: 100%; height: auto; margin: 0.5rem 0; }
 #answers { display: grid; gap: 0.5rem; margin: 0.5rem 0; }
 .answer-row {
@@ -89,6 +106,8 @@ body {
   background: var(--surface); cursor: pointer;
 }
 .answer-row input { margin-top: 0.25rem; }
+/* Picture answers (REQ-005, TASK-015): show the image in place of the text. */
+.answer-figure { max-width: 140px; height: auto; display: block; background: #ffffff; border: 1px solid var(--line); border-radius: 4px; }
 /* Green/red apply to the row background; the row text keeps the accessible ink colour
    and the result also carries a text label, so the state is never colour-only (REQ-103). */
 .answer-row.correct { background: #d8f0d8; border-color: #2f7d32; }
@@ -103,6 +122,48 @@ body {
   font: inherit; font-weight: 600; cursor: pointer;
 }
 .training-actions button[disabled] { opacity: 0.6; cursor: default; }
+
+/* Question sidebar (REQ-006) — one numbered button per session question.
+   DOM order is question-first, sidebar-second, so the question is read and rendered first;
+   the layout is reversed on wide screens to keep the sidebar on the left (RVW-041). */
+.training-layout { display: flex; flex-direction: row-reverse; gap: 1.25rem; align-items: flex-start; }
+.training-main { flex: 1 1 auto; min-width: 0; }
+.question-sidebar {
+  display: flex; flex-wrap: wrap; gap: 0.35rem;
+  flex: 0 0 auto; max-width: 12rem;
+  padding: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+}
+/* Comfortable hit areas (>= 44px) on every sidebar button, like the other controls (RVW-010, RVW-040). */
+.sidebar-item {
+  min-width: 44px; min-height: 44px; padding: 0 0.4rem;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+}
+/* The answered state also carries a visible mark (✓/✗), so it is never colour-only (RVW-038). */
+.sidebar-item .sidebar-mark { margin-left: 0.15rem; font-weight: 700; }
+.sidebar-item.is-correct { background: #d8f0d8; border-color: #2f7d32; }
+.sidebar-item.is-correct .sidebar-mark { color: #2f7d32; }
+.sidebar-item.is-wrong { background: #f8d7da; border-color: #a12622; }
+.sidebar-item.is-wrong .sidebar-mark { color: #a12622; }
+.sidebar-item.is-current { outline: 3px solid var(--accent-ink); outline-offset: 1px; font-weight: 700; }
+
+/* On small screens the question comes first, the (possibly long) grid of buttons below it (RVW-041). */
+@media (max-width: 600px) {
+  .training-layout { flex-direction: column; }
+  .question-sidebar { max-width: none; }
+}
+
+/* Topic selection (REQ-006). */
+.topic-list { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.5rem; }
+.topic label {
+  display: flex; align-items: center; gap: 0.6rem;
+  border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.75rem;
+  background: var(--surface); cursor: pointer;
+}
+.topic .topic-id { font-weight: 600; color: var(--accent-ink); }
+.topic .topic-name { flex: 1 1 auto; }
+.topic .count { color: var(--muted); }
+.level-topics { display: inline-block; margin-top: 0.25rem; font-size: 0.9rem; }
 
 /* Focus ring uses a colour distinct from the page background (RVW-009). */
 :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }

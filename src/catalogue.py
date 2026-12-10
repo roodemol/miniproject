@@ -25,6 +25,9 @@ _CACHE: dict | None = None
 _BY_NUMBER: dict[int, dict] | None = None
 # Resolved figure URLs, cached per question to avoid a filesystem stat per request (S2-007).
 _FIGURE_URLS: dict[int, str | None] = {}
+# Resolved answer-picture URLs, cached per (question, file) (RVW-047): the mcsa answers are on
+# the /api/questions hot path, so they get the same shielding as the figures (S2-007).
+_ANSWER_IMAGE_URLS: dict[tuple[int, str], str | None] = {}
 
 
 class CatalogueError(Exception):
@@ -65,7 +68,8 @@ def _validate(data: dict) -> dict:
 
     Checks that ``categories`` is a list of objects with a ``catid`` and a ``questions``
     list, that every question is an object carrying ``qn``, ``cat`` and an object ``L``,
-    and that no question number repeats.
+    that each question's ``cat`` matches its enclosing ``catid`` (single membership rule,
+    RVW-045), and that no question number repeats.
 
     :raises CatalogueMalformed: any of the above invariants is violated.
     """
@@ -89,6 +93,11 @@ def _validate(data: dict) -> dict:
                     raise CatalogueMalformed(f"question missing '{field}'")
             if not isinstance(question["L"], dict):
                 raise CatalogueMalformed(f"question {question['qn']} 'L' must be an object")
+            if question["cat"] != category.get("catid"):
+                raise CatalogueMalformed(
+                    f"question {question['qn']} 'cat' {question['cat']!r} does not match "
+                    f"category {category.get('catid')!r}"
+                )
             qn = question["qn"]
             if qn in seen:
                 raise CatalogueMalformed(f"duplicate question number {qn}")
@@ -119,6 +128,7 @@ def reset_cache() -> None:
     _CACHE = None
     _BY_NUMBER = None
     _FIGURE_URLS.clear()
+    _ANSWER_IMAGE_URLS.clear()
 
 
 def questions() -> list[dict]:
@@ -151,6 +161,19 @@ def counts() -> dict:
             if levels.get(licence):
                 tally[licence] += 1
     return tally
+
+
+def _asset_url(question_number: int, filename: str) -> str:
+    """Build the serving URL for a file in a question's folder (single URL contract, RVW-052).
+
+    Both the figure and the answer-picture resolvers delegate here, so the mount/URL shape is
+    written once. The file name is always a basename (never a path).
+
+    :param question_number: the question number (``qn``).
+    :param filename: the file's basename (e.g. ``figure.png``).
+    :returns: a URL such as ``/area/amateurfunk/questions/q034/figure.png``.
+    """
+    return f"{AREA_URL_PREFIX}/q{question_number:03d}/{filename}"
 
 
 def figure_path(question_number: int) -> str | None:
@@ -187,14 +210,55 @@ def figure_url(question_number: int) -> str | None:
     if question_number not in _FIGURE_URLS:
         path = figure_path(question_number)
         _FIGURE_URLS[question_number] = (
-            None
-            if path is None
-            else f"{AREA_URL_PREFIX}/q{question_number:03d}/{Path(path).name}"
+            None if path is None else _asset_url(question_number, Path(path).name)
         )
     return _FIGURE_URLS[question_number]
 
 
-def questions_for(level: str, question_type: str) -> list[dict]:
+def answer_image_url(question_number: int, image: str | None) -> str | None:
+    """Return the serving URL for one answer's picture (REQ-005, TASK-015).
+
+    The picture lives in the question's own folder; the URL is relative to the application
+    mount (:data:`AREA_URL_PREFIX`). Only a plain file name is accepted (RVW-053): a value
+    that is not a basename (contains ``/`` or ``\\``, or is ``.``/``..``) is rejected, so the
+    catalogue's external data can never shape a traversal-like path. The result is cached per
+    ``(question, file)`` (RVW-047), so the answers API does not stat the filesystem per request.
+
+    :param question_number: the question number (``qn``).
+    :param image: the catalogue answer's ``image`` file name (e.g. ``a.png``), or ``None``.
+    :returns: a URL such as ``/area/amateurfunk/questions/q065/a.png``, or ``None``.
+    """
+    if not image:
+        return None
+    name = Path(image).name
+    if name != image or name in (".", ".."):
+        return None  # not a plain file name — refuse rather than build a traversal-shaped URL
+    key = (question_number, name)
+    if key not in _ANSWER_IMAGE_URLS:
+        candidate = QUESTION_DIR / f"q{question_number:03d}" / name
+        _ANSWER_IMAGE_URLS[key] = _asset_url(question_number, name) if candidate.exists() else None
+    return _ANSWER_IMAGE_URLS[key]
+
+
+def _questions_of(code: str, question_type: str) -> list[dict]:
+    """Return a level's questions of one type, in catalogue order (the shared domain predicate).
+
+    The ``type`` + licence-level rule is written once here and reused by :func:`questions_for`
+    and :func:`categories_for`, so the reader holds a single definition of "this level's
+    questions of this type" (RVW-045).
+
+    :param code: the upper-case licence code (BASE / NOVICE / HAREC).
+    :param question_type: the catalogue ``type`` value (mcsa / match-text / open-text).
+    :returns: the matching question entries (empty when none match).
+    """
+    return [
+        question
+        for question in questions()
+        if question.get("type") == question_type and question.get("L", {}).get(code)
+    ]
+
+
+def questions_for(level: str, question_type: str, categories: list[str] | None = None) -> list[dict]:
     """Return a level's questions of one type, in catalogue order (the domain rule, S2-008).
 
     This is the filter the JSON API and any future caller share; keeping it here means the
@@ -202,11 +266,46 @@ def questions_for(level: str, question_type: str) -> list[dict]:
 
     :param level: the licence code (BASE / NOVICE / HAREC), case-insensitive.
     :param question_type: the catalogue ``type`` value (mcsa / match-text / open-text).
+    :param categories: an optional set of ``catid`` values; when given, only questions whose
+        ``cat`` is in the set are returned (REQ-006 topic filtering). ``None`` means all.
     :returns: the matching question entries (empty when none match).
     """
     code = level.upper()
+    wanted = set(categories) if categories else None
     return [
         question
-        for question in questions()
-        if question.get("type") == question_type and question.get("L", {}).get(code)
+        for question in _questions_of(code, question_type)
+        if wanted is None or question.get("cat") in wanted
     ]
+
+
+def categories_for(level: str, question_type: str = "mcsa") -> list[dict]:
+    """Return the level's topic categories that hold questions of the given type (REQ-006).
+
+    A category is listed only when it holds at least one question of ``question_type`` for the
+    requested ``level``; the count is that number. Membership is decided by the question's
+    ``cat`` field — the same rule :func:`questions_for` uses — never by the enclosing folder
+    (RVW-045). The names come from the catalogue, never hard-coded here.
+
+    :param level: the licence code (BASE / NOVICE / HAREC), case-insensitive.
+    :param question_type: the catalogue ``type`` value (default ``mcsa``).
+    :returns: a list of ``{catid, text_fr, text_de, count}`` dicts, in catalogue order.
+    """
+    code = level.upper()
+    by_cat: dict[str, int] = {}
+    for question in _questions_of(code, question_type):
+        cat = question.get("cat")
+        by_cat[cat] = by_cat.get(cat, 0) + 1
+    listed: list[dict] = []
+    for category in load()["categories"]:
+        count = by_cat.get(category["catid"], 0)
+        if count:
+            listed.append(
+                {
+                    "catid": category["catid"],
+                    "text_fr": category.get("fr"),
+                    "text_de": category.get("de"),
+                    "count": count,
+                }
+            )
+    return listed

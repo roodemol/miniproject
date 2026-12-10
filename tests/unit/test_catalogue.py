@@ -66,3 +66,43 @@ def test_figure_url_none_when_no_figure():
     # RVW-023 — a question without a figure has no serving URL.
     qn = next(q["qn"] for q in catalogue.questions() if "image" not in q)
     assert catalogue.figure_url(qn) is None
+
+
+def test_answer_image_url_resolves_a_picture_answer():
+    # RVW-052/RVW-053 — a plain file name resolves through the single URL contract.
+    assert catalogue.answer_image_url(65, "a.png") == "/area/amateurfunk/questions/q065/a.png"
+
+
+def test_answer_image_url_rejects_a_non_basename():
+    # RVW-053 — external catalogue data can never shape a traversal-like path.
+    assert catalogue.answer_image_url(65, "../q066/a.png") is None
+    assert catalogue.answer_image_url(65, "sub/a.png") is None
+    assert catalogue.answer_image_url(65, None) is None
+
+
+def test_answer_image_url_is_cached():
+    # RVW-047 — the picture URL is resolved once and then served from the cache.
+    catalogue.reset_cache()
+    catalogue.answer_image_url(65, "a.png")
+    assert (65, "a.png") in catalogue._ANSWER_IMAGE_URLS
+
+
+def test_validate_rejects_a_question_whose_cat_does_not_match_its_category(tmp_path):
+    # RVW-045 — the single membership rule is enforced at load time.
+    import json
+
+    bad = {
+        "categories": [
+            {"catid": "1.1", "questions": [
+                {"qn": 1, "cat": "1.2", "L": {"HAREC": True}, "type": "mcsa"}
+            ]}
+        ]
+    }
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(bad), encoding="utf-8")
+    try:
+        catalogue.load(path)
+    except catalogue.CatalogueMalformed:
+        pass
+    else:  # pragma: no cover - the load must fail
+        raise AssertionError("a question whose cat does not match its category must be rejected")

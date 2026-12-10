@@ -332,3 +332,118 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-014 — Advisor ticket #4 accepted: picture answers are shown
+
+- **Sprint:** 3
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Decision:** the questions API sends each mcsa answer's **picture URL** when its text is empty, and the training page **shows the picture** (alt text „Antwort A"…„D"), keeping the shuffle; a catalogue test ensures no mcsa answer is served with neither text nor picture.
+- **Context:** advisor ticket #4 — ~30 mcsa questions answer with pictures (`a.png`…`d.png`), and the page showed empty rows.
+- **Options considered:** (1) accept and fix; (2) keep in the pool; (3) decline.
+- **Chosen:** Option 1 (TASK-015).
+- **Rationale:** a candidate meets one such question in every 15 and cannot answer it — a correctness defect in the delivered slice.
+- **Consequence horizon:** Now: picture answers are answerable; 3 months: the topic statistics are correct for graph topics; 1 year: the same answer model extends to the other types.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: ["https://github.com/roodemol/miniproject/issues/4"]
+  - impacts: [TASK-015, REQ-005]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-015 — Advisor ticket #3 deferred: deploy after sprint 3
+
+- **Sprint:** 3
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Decision:** defer the v0.2.0 deployment until **after sprint 3** (the user's choice); the demo will then run on the deployed app.
+- **Context:** advisor ticket #3 — the demo is presented "on the deployed app", but the container has never been built (TST-009 deferred, DEC-009).
+- **Options considered:** (1) deploy now; (2) deploy after sprint 3 (chosen).
+- **Chosen:** Option 2.
+- **Rationale:** the user prefers to deploy once sprint 3 is delivered; the deploy step is an activity (`/gse:deploy`), not a sprint task.
+- **Consequence horizon:** Now: still no public app; 3 months: deploy after sprint 3; 1 year: routine deploy per delivery.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: ["https://github.com/roodemol/miniproject/issues/3"]
+  - impacts: []
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-016 — Sprint 3 accepted over budget (5/3)
+
+- **Sprint:** 3
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Decision:** accept sprint 3 at **5 points** against the 3-point budget (TASK-005 3 + TASK-015 2).
+- **Context:** the user wants both the picture-answer fix (ticket #4) and topic training in sprint 3 (PLAN Step 4 — over-budget guardrail).
+- **Options considered:** (1) defer one task; (2) split; (3) accept over budget (chosen).
+- **Chosen:** Option 3.
+- **Rationale:** the user's explicit choice; the increment remains small in absolute terms (5 pts) though it exceeds the advised sprint size.
+- **Consequence horizon:** Now: slightly higher risk; REVIEW will flag it; 3 months: back to the 3-point shape; 1 year: budget discipline maintained.
+- **Reversibility:** Low cost (defer one task)
+- **Traces:**
+  - derives_from: [DEC-011]
+  - impacts: [TASK-005, TASK-015]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-017 — Categories API, category filter, client-side sidebar
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-03/integration
+- **Decision:** add `GET /api/categories?level=<code>` (the level's topic categories with FR/DE names and question counts) and a `category` filter on `GET /api/questions`; the question sidebar is rendered **client-side** from the session state (per-question status: neutral / correct / wrong).
+- **Context:** REQ-006 needs topic training (choose categories) with a question sidebar; the session is already client-side (DES-005).
+- **Options considered:** (1) a categories endpoint + a category filter, sidebar client-side (chosen); (2) derive the categories client-side from the fetched questions.
+- **Chosen:** Option 1.
+- **Excluded alternative:** client-side category derivation — excluded because the page would fetch every question to know the categories (heavy), whereas the server already knows them (P8).
+- **Rationale:** keeps the server stateless and the page light, mirrors the existing questions API, reuses the client session state.
+- **Consequence horizon:**
+  - **Now:** one new endpoint; the sidebar lives in the client.
+  - **3 months:** other study modes reuse the categories endpoint.
+  - **1 year:** a new exam area brings its own categories unchanged.
+- **Reversibility:** Medium cost
+- **Traces:**
+  - derives_from: [REQ-006]
+  - impacts: [DES-006, TASK-005]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-018 — Post-DEC-016 ad-hoc additions covered by one budget decision (8/3)
+
+- **Sprint:** 3
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-03/fix/rvw-037-061
+- **Decision:** accept, under a single retrospective budget decision, the three ad-hoc additions made after DEC-016 — TASK-016 +1, TASK-017 +1, TASK-018 +1 — taking sprint 3 to **8 points** against the 3-point cap (TASK-005 3 + TASK-015 2 + TASK-016/017/018 1 each).
+- **Context:** RVW-051 — after DEC-016 gated 5/3, three small user-requested tasks were added without a fresh budget Gate, and the plan ledger / risks / alerts still read 5/3.
+- **Options considered:** (1) defer the cosmetic TASK-018 to the pool; (2) accept all three additions and record one covering Gate decision (chosen).
+- **Chosen:** Option 2.
+- **Excluded alternative:** deferring TASK-018 — excluded because it is already produced and merged on the sprint line and its cost is 1 point, so deferring it now would cost more than it saves (P8).
+- **Rationale:** the additions are small, individually requested by the user, and already implemented; recording them keeps the sprint ledger honest and the over-budget state visible.
+- **Consequence horizon:**
+  - **Now:** sprint 3 stands at 8/3 (over cap), visible in the ledger and the health dashboard.
+  - **3 months:** a one-off increment; the sprint shape returns to the 3-point budget next sprint.
+  - **1 year:** the item to watch is the ad-hoc pattern, not the total; PLAN should gate additions earlier.
+- **Reversibility:** Low cost (defer TASK-018)
+- **Traces:**
+  - derives_from: [DEC-016]
+  - impacts: [TASK-016, TASK-017, TASK-018]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

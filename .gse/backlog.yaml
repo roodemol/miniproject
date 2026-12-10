@@ -44,28 +44,34 @@ items:
       button (neutral / green / red / highlighted current); clicking jumps to that question. The
       repeat-wrong-answers and single-question-by-number modes are split out to TASK-013.
     artefact_type: code
-    sprint: null
+    sprint: 3
     priority: must
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-006]
       derives_from: []
     acceptance_criteria: >-
-      Topic training on category 1.1 yields 21 (BASE) / 69 (NOVICE) / 108 (HAREC) questions;
-      after 3 wrong answers "repeat wrong answers" builds a 3-question session; sidebar colours
-      reflect status and navigation works.
-    status: open
+      Topic training on category 1.1 yields 21 (BASE) / 69 (NOVICE) / 108 (HAREC) questions; the
+      sidebar lists every session question with its status (neutral / correct / wrong) and marks the
+      current one; clicking a sidebar button jumps to that question.
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T20:15:00Z"
+    review_findings_fixed: 19
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-03/test-reports/campaign-006-TASK-005.md"
+      timestamp: "2026-12-10T19:00:00Z"
+      pass_rate: 100
     origin: assess
     origin_ref: GAP-05
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-03/feat/topic-training"
+      branch_status: committed
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: "3413685"
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-10T09:44:17Z"
@@ -234,41 +240,6 @@ items:
     created: "2026-12-10T14:20:00Z"
     updated: "2026-12-10T14:20:00Z"
 
-  - id: TASK-012
-    title: "R2 (slice) — answer mcsa questions in random mode with immediate feedback"
-    description: >-
-      Thinnest end-to-end slice (advisor ticket #1): within one licence level, serve the mcsa questions
-      one after another in random order, with shuffled answers and immediate correct/incorrect feedback.
-      88 % of the catalogue is mcsa.
-    artefact_type: code
-    sprint: 2
-    priority: must
-    complexity: 3
-    traces:
-      implements: [REQ-005]
-      derives_from: []
-    acceptance_criteria: >-
-      In a chosen level, the app serves the mcsa questions in random order with shuffled answers;
-      the candidate selects an answer, submits it, sees green (correct) or red (wrong, plus the
-      correct answer in green) feedback, then moves to the next question.
-    status: delivered
-    requires_review: true
-    delivered_at: "2026-12-10T16:30:00Z"
-    completed_at: "2026-12-10T16:15:00Z"
-    origin: advisor
-    origin_ref: "https://github.com/roodemol/miniproject/issues/1"
-    git: {branch: "gse/sprint-02/feat/mcsa-random", branch_status: deleted, worktree: null, worktree_status: null, last_commit: c2148632d4410849ee5ca7c541cf46c1c0cecc2d, uncommitted_changes: 0}
-    test_evidence:
-      status: pass
-      campaign_ref: "docs/sprints/sprint-02/test-reports/campaign-005-TASK-012.md"
-      timestamp: "2026-12-10T16:10:00Z"
-      pass_rate: 100
-      code_coverage: 95
-      summary: "58 passed / 0 failed (19 unit, 30 integration, 9 policy); 95% coverage (target 80%); TST-021 browser E2E deferred (no browser)"
-    github_issue: 1
-    created: "2026-12-10T14:30:00Z"
-    updated: "2026-12-10T16:10:00Z"
-
   - id: TASK-013
     title: "R3 (slice) — repeat wrong answers and single-question-by-number"
     description: >-
@@ -294,3 +265,111 @@ items:
     github_issue: null
     created: "2026-12-10T14:30:00Z"
     updated: "2026-12-10T14:30:00Z"
+
+  - id: TASK-015
+    title: "Show picture answers when an mcsa answer has no text"
+    description: >-
+      Some mcsa questions answer with pictures, not text (README answers a.png..d.png; ~30 questions
+      have empty answer texts). The endpoint must send each answer's picture URL when its text is
+      empty, and the training page must show the picture (alt "Answer A".."D"), keeping the shuffle.
+      Advisor ticket #4.
+    artefact_type: code
+    sprint: 3
+    priority: must
+    complexity: 2
+    traces:
+      implements: [REQ-005]
+      derives_from: []
+    acceptance_criteria: >-
+      A question whose answers are pictures shows the four pictures (with alt text) and can be
+      answered; a test ensures no mcsa answer is served with neither text nor picture.
+    status: done
+    requires_review: true
+    delivered_at: null
+    completed_at: "2026-12-10T20:15:00Z"
+    review_findings_fixed: 6
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-03/test-reports/campaign-007-TASK-015.md"
+      timestamp: "2026-12-10T19:30:00Z"
+      pass_rate: 100
+    origin: advisor
+    origin_ref: "https://github.com/roodemol/miniproject/issues/4"
+    git: {branch: "gse/sprint-03/fix/picture-answers", branch_status: committed, worktree: null, worktree_status: null, last_commit: "014f74c", uncommitted_changes: 0}
+    github_issue: 4
+    created: "2026-12-10T17:25:00Z"
+    updated: "2026-12-10T17:25:00Z"
+
+  - id: TASK-016
+    title: "Fix the About version display and the founder-line layout"
+    description: >-
+      The About page showed the app version as 0.1.0 (it must keep step with the release tag, now
+      0.2.0), and the founder note sat in a second flex column beside the intro text instead of on
+      the line below it.
+    artefact_type: code
+    sprint: 3
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-003]
+      derives_from: []
+    acceptance_criteria: "About shows the current version (0.2.0); the founder note appears on its own line below the intro, one line apart."
+    status: done
+    requires_review: false
+    delivered_at: null
+    completed_at: "2026-12-10T18:15:00Z"
+    origin: user
+    origin_ref: null
+    git: {branch: "gse/sprint-03/fix/about", branch_status: committed, worktree: null, worktree_status: null, last_commit: "c054f2b", uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T18:05:00Z"
+    updated: "2026-12-10T18:05:00Z"
+
+  - id: TASK-017
+    title: "Remove the black focus box around the question heading"
+    description: >-
+      When a new question was displayed, the question text showed a black border: the client
+      script focuses the heading each render (S2-010) and the global :focus-visible ring
+      (near-black --ring) drew a box around it. The heading is not an interactive control.
+    artefact_type: code
+    sprint: 3
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-005, REQ-103]
+      derives_from: []
+    acceptance_criteria: "A newly displayed question has no focus outline; buttons and answer rows keep their visible focus ring."
+    status: done
+    requires_review: false
+    delivered_at: null
+    completed_at: "2026-12-10T18:45:00Z"
+    origin: user
+    origin_ref: null
+    git: {branch: "gse/sprint-03/fix/focus-ring", branch_status: committed, worktree: null, worktree_status: null, last_commit: "84f12c7", uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T18:40:00Z"
+    updated: "2026-12-10T18:45:00Z"
+
+  - id: TASK-018
+    title: "Left-aligned header menu and a language switch that reads as a toggle"
+    description: >-
+      The header showed Home/About pushed to the right; they now sit next to the brand like an
+      app menu bar, and the FR/DE control is a segmented pill with the active side highlighted.
+    artefact_type: code
+    sprint: 3
+    priority: could
+    complexity: 1
+    traces:
+      implements: [REQ-003, REQ-103]
+      derives_from: []
+    acceptance_criteria: "Home/About appear left next to the brand; the FR/DE control is a highlighted segmented toggle; every header control keeps a >= 44px hit area."
+    status: done
+    requires_review: false
+    delivered_at: null
+    completed_at: "2026-12-10T19:10:00Z"
+    origin: user
+    origin_ref: null
+    git: {branch: "gse/sprint-03/feat/header-menu", branch_status: committed, worktree: null, worktree_status: null, last_commit: "a86390e", uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T19:00:00Z"
+    updated: "2026-12-10T19:10:00Z"

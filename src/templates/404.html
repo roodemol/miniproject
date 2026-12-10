@@ -1,7 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
-<!-- Styled 404 page for unknown URLs (RVW-027). -->
+<!-- Styled 404 page for unknown URLs (RVW-027); the RL "Error 404 — Frequency not found"
+     cartoon makes the dead end a friendly one (quick-path change, TASK-014). -->
 <h1>{{ t('error.notfound.title', lang) }}</h1>
 <p>{{ t('error.notfound.text', lang) }}</p>
+<p>
+  <img class="not-found-figure"
+       src="/area/amateurfunk/rl/img/Error%20404.jpeg"
+       alt="{{ t('error.notfound.alt', lang) }}"
+       width="520">
+</p>
 <p><a href="/?lang={{ lang }}">{{ t('nav.home', lang) }}</a></p>
 {% endblock %}

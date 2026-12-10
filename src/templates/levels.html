@@ -12,6 +12,7 @@
         <span class="level-name">{{ level }}</span>
         <span class="count">{{ counts[level] }} {{ t('levels.questions', lang) }}</span>
       </a>
+      <a class="level-topics" href="/amateurfunk/{{ level|lower }}/topics?lang={{ lang }}">{{ t('topics.title', lang) }}</a>
     </li>
   {% endfor %}
 </ul>

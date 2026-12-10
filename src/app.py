@@ -4,7 +4,7 @@
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -18,7 +18,7 @@ DATA_DIR = catalogue.DATA_DIR  # single source for the data location (RVW-022)
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 templates.env.globals["t"] = t
 
-app = FastAPI(title="Exam Navigator", version="0.1.0")
+app = FastAPI(title="Exam Navigator", version="0.3.0")  # keep in step with the release tag (DELIVER)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 # Only the needed data subdirectories are served (RVW-003): the RL logos and the
 # per-question figures. The raw catalogue, the index files and the source PDFs stay private.
@@ -63,6 +63,11 @@ TRAINING_LABELS = (
     "training.retry",
     "training.figure_alt",
     "training.noscript",
+    "training.sidebar",
+    "training.status_neutral",
+    "training.status_correct",
+    "training.status_wrong",
+    "training.answer_word",
 )
 
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible
@@ -112,12 +117,37 @@ async def about(request: Request, lang: str = DEFAULT_LANG):
     )
 
 
+@app.get("/amateurfunk/{level}/topics", response_class=HTMLResponse)
+async def topics(request: Request, level: str, lang: str = DEFAULT_LANG):
+    """Topic selection page for a licence level (REQ-006, DES-006).
+
+    Lists the level's topic categories (with their question counts) as checkboxes; submitting
+    the form starts a training session restricted to the chosen categories.
+    """
+    lang = _lang(lang)
+    level_code = level.upper()
+    if level_code not in AMATEURFUNK_LEVELS:
+        raise HTTPException(status_code=404, detail="Unknown licence level")
+    return templates.TemplateResponse(
+        request,
+        "topics.html",
+        {"level": level_code, "lang": lang, "logo": RL_LOGO_SMALL,
+         "categories": catalogue.categories_for(level_code)},
+    )
+
+
 @app.get("/amateurfunk/{level}/training", response_class=HTMLResponse)
-async def training(request: Request, level: str, lang: str = DEFAULT_LANG):
-    """Training page for the chosen licence level (REQ-002 / REQ-003 / REQ-005).
+async def training(
+    request: Request,
+    level: str,
+    lang: str = DEFAULT_LANG,
+    category: list[str] | None = Query(None),
+):
+    """Training page for the chosen licence level (REQ-002 / REQ-003 / REQ-005 / REQ-006).
 
     Renders the mcsa session shell (DES-005): the client script fetches the level's
-    questions from the questions API. An unknown level is rejected with 404 (RVW-002).
+    questions from the questions API, optionally restricted to the chosen topic
+    ``category`` values (REQ-006). An unknown level is rejected with 404 (RVW-002).
     """
     lang = _lang(lang)
     level_code = level.upper()
@@ -127,6 +157,7 @@ async def training(request: Request, level: str, lang: str = DEFAULT_LANG):
         request,
         "training.html",
         {"level": level_code, "lang": lang, "logo": RL_LOGO_SMALL,
+         "categories": category or [],
          # The client script reads short keys (labels.correct, …), so strip the
          # "training." prefix when building the dict (S2-001).
          "labels": {key.split(".")[-1]: t(key, lang) for key in TRAINING_LABELS}},
@@ -139,36 +170,59 @@ async def catalogue_api():
     return {"levels": catalogue.counts()}
 
 
+@app.get("/api/categories")
+async def categories_api(level: str):
+    """JSON categories API — a level's topic categories (REQ-006, DES-006).
+
+    The categories that hold at least one ``mcsa`` question for the requested ``level``, each
+    with its ``catid``, its FR/DE name and its question count. An unknown level is rejected
+    with 404 (mirrors the questions API).
+    """
+    level_code = level.upper()
+    if level_code not in AMATEURFUNK_LEVELS:
+        raise HTTPException(status_code=404, detail="Unknown licence level")
+    listed = catalogue.categories_for(level_code)
+    return {"level": level_code, "count": len(listed), "categories": listed}
+
+
 @app.get("/api/questions")
-async def questions_api(level: str, qtype: str = Query("mcsa", alias="type")):
-    """JSON questions API — a level's questions of a given type (REQ-005, DES-005).
+async def questions_api(
+    level: str,
+    qtype: str = Query("mcsa", alias="type"),
+    category: list[str] | None = Query(None),
+):
+    """JSON questions API — a level's questions of a given type (REQ-005, REQ-006, DES-005).
 
     Type-aware endpoint feeding the client-side training session: the questions of the
     requested ``type`` (optional, default ``mcsa``) that belong to the requested licence
-    ``level``. An unknown level or type is rejected with 404 (RVW-002 / S2-016). mcsa
-    questions carry their ``answers`` (each with a ``correct`` flag); the other types carry
-    their answer in ``solution`` (S2-003). The answers keep their catalogue order (the client
-    shuffles); a question contributes its figure URL when it has one.
+    ``level``, optionally restricted to one or more ``category`` ``catid`` values (REQ-006).
+    An unknown level or type is rejected with 404 (RVW-002 / S2-016); an unknown category
+    simply yields an empty session. mcsa questions carry their ``answers`` (each with a
+    ``correct`` flag); the other types carry their answer in ``solution`` (S2-003). The answers
+    keep their catalogue order (the client shuffles); a question contributes its figure URL
+    when it has one.
     """
     level_code = level.upper()
     if level_code not in AMATEURFUNK_LEVELS:
         raise HTTPException(status_code=404, detail="Unknown licence level")
     if qtype not in KNOWN_QUESTION_TYPES:
         raise HTTPException(status_code=404, detail="Unknown question type")
-    selected = catalogue.questions_for(level_code, qtype)
+    selected = catalogue.questions_for(level_code, qtype, category)
     return {
         "level": level_code,
         "type": qtype,
+        "categories": category or [],
         "count": len(selected),
         "questions": [_question_payload(question) for question in selected],
     }
 
 
 def _question_payload(question: dict) -> dict:
-    """Shape one catalogue question for the JSON questions API (REQ-005, DES-005, S2-003).
+    """Shape one catalogue question for the JSON questions API (REQ-005, DES-005, S2-003, TASK-015).
 
-    mcsa questions expose their ``answers`` (each with a ``correct`` flag); the match-text and
-    open-text questions expose their answer in ``solution`` instead.
+    mcsa questions expose their ``answers`` (each with a ``correct`` flag and, when the answer
+    is a picture rather than text, an ``image_url``); the match-text and open-text questions
+    expose their answer in ``solution`` instead.
     """
     payload = {
         "number": question["qn"],
@@ -179,6 +233,7 @@ def _question_payload(question: dict) -> dict:
             {
                 "text_fr": answer.get("fr"),
                 "text_de": answer.get("de"),
+                "image_url": catalogue.answer_image_url(question["qn"], answer.get("image")),
                 "correct": bool(answer.get("correct")),
             }
             for answer in question.get("answers", [])
@@ -193,8 +248,18 @@ def _question_payload(question: dict) -> dict:
 
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next):
-    """Add baseline security headers to every response (S2-015)."""
-    response = await call_next(request)
+    """Add baseline security headers to every response, and withhold the marked-answer images.
+
+    The questions directory is served with ``StaticFiles`` for the figures and answer pictures,
+    but each question folder also holds ``question.png`` — the marked solution, which the app
+    never references and must not expose (RVW-050). Any request for it is answered 404 here,
+    before the static mount, so the withheld file is never served.
+    """
+    path = request.url.path
+    if path.startswith("/area/amateurfunk/questions/") and path.rsplit("/", 1)[-1] == "question.png":
+        response = Response(status_code=404)
+    else:
+        response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "same-origin"

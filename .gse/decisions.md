@@ -395,3 +395,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-017 — Categories API, category filter, client-side sidebar
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-03/integration
+- **Decision:** add `GET /api/categories?level=<code>` (the level's topic categories with FR/DE names and question counts) and a `category` filter on `GET /api/questions`; the question sidebar is rendered **client-side** from the session state (per-question status: neutral / correct / wrong).
+- **Context:** REQ-006 needs topic training (choose categories) with a question sidebar; the session is already client-side (DES-005).
+- **Options considered:** (1) a categories endpoint + a category filter, sidebar client-side (chosen); (2) derive the categories client-side from the fetched questions.
+- **Chosen:** Option 1.
+- **Excluded alternative:** client-side category derivation — excluded because the page would fetch every question to know the categories (heavy), whereas the server already knows them (P8).
+- **Rationale:** keeps the server stateless and the page light, mirrors the existing questions API, reuses the client session state.
+- **Consequence horizon:**
+  - **Now:** one new endpoint; the sidebar lives in the client.
+  - **3 months:** other study modes reuse the categories endpoint.
+  - **1 year:** a new exam area brings its own categories unchanged.
+- **Reversibility:** Medium cost
+- **Traces:**
+  - derives_from: [REQ-006]
+  - impacts: [DES-006, TASK-005]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

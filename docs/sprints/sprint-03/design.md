@@ -5,10 +5,10 @@ gse:
   branch: gse/sprint-03/integration
   traces:
     derives_from: []
-    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-101, REQ-102, REQ-103]
+    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-101, REQ-102, REQ-103]
     tested_by: []
-    decided_by: [DEC-012]
-  status: seeded
+    decided_by: [DEC-012, DEC-017]
+  status: approved
   carried_from: 2
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -38,6 +38,22 @@ Static assets (CSS, the RL logos) and the ILR figures are served from the data f
 server is **stateless** in this increment: the selected exam area and licence level travel in
 the URL, and per-user progress will live in the browser (sprint 2).
 
+## Design Decisions
+
+_Per sprint — the DES- decisions taken in this sprint (not carried to the next sprint)._
+
+### DES-006 — Categories API, category filter, client-side sidebar
+
+- **Context:** REQ-006 needs topic training (choose categories) with a question sidebar; REQ-005 gains picture answers. The session is already client-side (DES-005).
+- **Options Considered:**
+  1. A `GET /api/categories?level=<code>` endpoint plus a `category` filter on `GET /api/questions`, with the sidebar rendered **client-side** from the session state. *(chosen)*
+  2. Derive the categories client-side from the fetched questions — no new endpoint, but the page must fetch every question to know the categories.
+- **Decision:** Option 1.
+- **Rationale:** keeps the server stateless and the page light, mirrors the existing questions API, and reuses the client session state for the sidebar.
+- **Trade-offs:** one more endpoint; the sidebar status lives in the client.
+- **Implements:** REQ-005, REQ-006
+- **Status:** accepted
+
 ## Component Diagram
 
 _Carried over sprint to sprint._
@@ -49,7 +65,8 @@ Browser (HTML / CSS / small JS)
 WebApp (FastAPI)
    ├── PageRoutes          (Jinja2: home, licence levels, training, about)
    ├── CatalogueAPI        (GET /api/catalogue)
-   ├── QuestionsAPI        (GET /api/questions?level=<code>&type=<type> — default type mcsa)
+   ├── QuestionsAPI        (GET /api/questions?level=<code>&type=<type>&category=<catid> — default type mcsa)
+   ├── CategoriesAPI       (GET /api/categories?level=<code> — the level's topic categories)
    ├── CatalogueReader  ──▶ data/amateurfunk-ilr/ilr-questions.data.json
    ├── I18n             ──▶ src/i18n/fr.json, src/i18n/de.json
    └── Static           ──▶ src/static (CSS),
@@ -104,10 +121,21 @@ _Carried over sprint to sprint._
 - **Provider:** WebApp (PageRoutes / JSON API)
 - **Consumer:** the training page's client-side JavaScript
 - **Contract:**
-  - Input: query `level` (BASE / NOVICE / HAREC) and an optional `type` (default `mcsa`); an unknown level is rejected with 404.
+  - Input: query `level` (BASE / NOVICE / HAREC), an optional `type` (default `mcsa`) and an optional `category` (a catalogue `catid`, e.g. `1.1`); an unknown level/type is rejected with 404. When `category` is given, only that category's questions are returned (REQ-006).
   - Output: JSON — the level's questions of the requested type, each with its number, type and FR/DE text, its figure URL when present (`figure_url`), and its answer model: `answers` (each with FR/DE text and a `correct` flag) for `mcsa`, or `solution` (FR/DE text) for `match-text` / `open-text` (S2-003).
   - Errors: 404 for an unknown level; the catalogue error types surface as 500 if the data is unreadable.
   - Invariants: only questions of the requested type (default `mcsa`); the `correct` flag is present; answers keep their catalogue order (the client shuffles). Additional types (match-text, open-text) reuse the same endpoint with their own `type` value — TST-019 stays valid.
+  - Side effects: none (read-only).
+
+### Interface: CategoriesAPI
+
+- **Provider:** WebApp (JSON API)
+- **Consumer:** the training page's client-side JavaScript
+- **Contract:**
+  - Input: query `level` (BASE / NOVICE / HAREC); an unknown level → 404.
+  - Output: JSON — the level's topic categories, each with its `catid`, its FR/DE name (`text_fr`, `text_de`) and the number of the level's `mcsa` questions it contains.
+  - Errors: 404 for an unknown level.
+  - Invariants: only categories that hold at least one question **for that level**; names come from the catalogue.
   - Side effects: none (read-only).
 
 ### Interface: I18n.t
@@ -130,7 +158,8 @@ _Carried over sprint to sprint._
 |---|---|---|
 | ExamArea | id, enabled, levels (visible label via i18n key `area.<id>`) | has many LicenceLevel |
 | LicenceLevel | code (BASE/NOVICE/HAREC), question_count | has many Question |
-| Question | number, topic_category, licence_levels, type (mcsa/match-text/open-text), text_fr, text_de, answers, solution, folder (`data/amateurfunk-ilr/questions/qNNN/`) | belongs to a LicenceLevel, belongs to a topic_category; its materials live in its folder (DEC-007) |
+| Question | number, topic_category, licence_levels, type (mcsa/match-text/open-text), text_fr, text_de, answers (text or picture), solution, folder (`data/amateurfunk-ilr/questions/qNNN/`) | belongs to a LicenceLevel, belongs to a topic_category; its materials live in its folder (DEC-007) |
+| Category | catid (e.g. `1.1`), text_fr, text_de, part | has many Question |
 | Progress (sprint 2) | question_number, answered, correct, last_answered_at | per exam area, stored in the browser |
 
 ## Shared State
@@ -145,6 +174,8 @@ _Carried over sprint to sprint._
 | `session_questions` | training page, client JS | in-page JavaScript: the level's mcsa questions, shuffled **once** at session start | the session order must be fixed once and stay stable | REQ-005 |
 | `session_index` | training page, client JS | in-page JavaScript: the current question index and the feedback state | the current question + its result drive what is displayed | REQ-005 |
 | `session_selection` | training page, client JS | in-page JavaScript: the answer the candidate selected and whether it has been submitted | the submit step reveals the feedback before the next question | REQ-005 |
+| `session_categories` | home→training flow, client JS | the chosen topic categories (from `GET /api/categories`), passed to the session | the session is built from the chosen categories | REQ-006 |
+| `session_statuses` | training page, client JS + sidebar | in-page JavaScript: per-question status (neutral / correct / wrong) | the sidebar colours must reflect each question's result | REQ-006 |
 
 ## Technology Choices
 

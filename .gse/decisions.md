@@ -304,3 +304,28 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-013 — Training button contrast accepted as a known exception
+
+- **Sprint:** 2
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-02/fix/review-fixes
+- **Decision:** keep the Submit/Next button style (white text on `#6599cd`, ≈ **3.0:1**) for this increment instead of darkening it; the user reviewed it and finds it acceptable.
+- **Context:** finding S2-004 — REQ-103 targets ≥ 4.5:1 for body/link text; these two control texts fall short (a WCAG SC 1.4.11 / AA text constraint).
+- **Options considered:** (1) darken the button background to `--accent-ink` (`#2f5e91`, white ≈ 6.7:1); (2) accept the exception and record it.
+- **Chosen:** Option 2 (accept the exception).
+- **Rationale:** the user's explicit decision after reviewing the rendered buttons; the text remains legible in context; the change is a CSS value away if the palette is revisited.
+- **Consequence horizon:**
+  - **Now:** the two buttons sit at ≈ 3:1.
+  - **3 months:** revisit if the palette or control set changes.
+  - **1 year:** align with a design-token refresh (the `--accent-ink` value is ready).
+- **Reversibility:** Low cost (one CSS value)
+- **Traces:**
+  - derives_from: [S2-004]
+  - impacts: [TASK-012]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

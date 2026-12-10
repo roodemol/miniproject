@@ -111,7 +111,7 @@ gse:
 - **Changed:** sprint 2 — select-then-submit feedback (preview feedback)
 - **Type:** functional
 - **Actor:** course participant (candidate)
-- **Capability:** within a chosen licence level, be served the mcsa questions one after another in a random order; each question shows its text and its answers in a shuffled order; choosing an answer gives an immediate correct/incorrect result and, when wrong, reveals the correct answer; the candidate then moves to the next question
+- **Capability:** within a chosen licence level, be served the mcsa questions one after another in a random order; each question shows its text and its answers in a shuffled order; the candidate **selects an answer and submits it** to get the result — a correct choice highlighted green, or a wrong choice highlighted red with the correct answer highlighted green; the candidate then moves to the next question
 - **Rationale:** the core purpose — practise the questions; today nothing can be answered after choosing a level (advisor ticket #1)
 - **Priority:** Must
 - **Acceptance Criteria:**
@@ -119,7 +119,7 @@ gse:
   2. Given a question is displayed, when I look at its answers, then the answer options appear in a shuffled order (not necessarily the catalogue order).
   3. Given I select an answer and submit it, when it is correct, then its answer row is highlighted green; when it is wrong, then its row is highlighted red and the correct answer's row is highlighted green.
   4. Given the result is shown, when I continue, then the next question is displayed.
-- **Traces:** derives_from (TASK-012) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-012) | tested_by (TST-019, TST-020, TST-021 — deferred, TST-022) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -183,7 +183,7 @@ _None yet._
 | REQ-101 | app-maintainability| sprint 1 | —                 | TST-014                                      | approved | —             |
 | REQ-102 | app-deployment     | sprint 1 | —                 | TST-009 (deferred, DEC-009)                  | approved | —             |
 | REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018                                      | approved | —             |
-| REQ-005 | training-session   | sprint 2 |                   |                                              | approved | —             |
+| REQ-005 | training-session   | sprint 2 | DES-005           | TST-019, TST-020, TST-022 (TST-021 deferred)  | approved | —             |
 
 > The `Design` column references the sprint-1 DES- decisions (sprint-1 `design.md`); the `Tests`
 > column references the sprint-1 TSTs (sprint-1 `test-strategy.md`). Both remain readable in

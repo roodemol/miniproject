@@ -105,7 +105,7 @@ _Carried over sprint to sprint._
 - **Consumer:** the training page's client-side JavaScript
 - **Contract:**
   - Input: query `level` (BASE / NOVICE / HAREC) and an optional `type` (default `mcsa`); an unknown level is rejected with 404.
-  - Output: JSON — the level's questions of the requested type, each with its number, FR/DE text, answers (each with FR/DE text and the `correct` flag) and, when present, its figure URL (`figure_url`).
+  - Output: JSON — the level's questions of the requested type, each with its number, type and FR/DE text, its figure URL when present (`figure_url`), and its answer model: `answers` (each with FR/DE text and a `correct` flag) for `mcsa`, or `solution` (FR/DE text) for `match-text` / `open-text` (S2-003).
   - Errors: 404 for an unknown level; the catalogue error types surface as 500 if the data is unreadable.
   - Invariants: only questions of the requested type (default `mcsa`); the `correct` flag is present; answers keep their catalogue order (the client shuffles). Additional types (match-text, open-text) reuse the same endpoint with their own `type` value — TST-019 stays valid.
   - Side effects: none (read-only).

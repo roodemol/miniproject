@@ -146,7 +146,7 @@ gse:
   3. Given I have answered a question, when I look at the sidebar, then its button is green when correct and red when wrong, and it carries a visible ✓/✗ mark (never colour alone); the current question's button is highlighted.
   4. Given the sidebar, when I click a question's button, then that question is displayed, and a question already answered shows its recorded result rather than a blank reset.
   5. Given several topic categories are selected, when the session starts, then it contains the union of their questions, in catalogue order (RVW-055).
-- **Traces:** derives_from (TASK-005) | tested_by (TST-024, TST-025) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-005) | tested_by (TST-024, TST-025, TST-036, TST-038) | supersedes (—) | superseded_by (—)
 
 ### REQ-007 — Answer match-text and open-text questions
 
@@ -165,7 +165,7 @@ gse:
   3. Given an open-text question, when I submit a free answer, then the expected solution is revealed and I can mark my answer correct / partial / wrong.
   4. Given an open-text self-assessment, then my choice is recorded and shown as feedback; no AI scoring is used.
   5. Given a session that contains more than one question type, when I move to the next question, then each type presents its own answering interaction.
-- **Traces:** derives_from (TASK-004) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-004) | tested_by (TST-028, TST-029, TST-030, TST-031, TST-039) | supersedes (—) | superseded_by (—)
 
 ### REQ-008 — Study-mode selection screen
 
@@ -183,7 +183,7 @@ gse:
   2. Given the mode screen, when I choose Thementraining, then the existing topic-training flow (REQ-006) opens.
   3. Given the mode screen, when I click a mode not yet implemented, then nothing happens (no navigation, no error); the tile carries a non-colour cue (`aria-disabled="true"` plus a visible "bientôt disponible" / "bald verfügbar" label) besides the greyed styling.
   4. Given the mode screen, when I switch FR/DE, then the tile labels change language.
-- **Traces:** derives_from (TASK-022) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-022) | tested_by (TST-032, TST-033, TST-034, TST-035, TST-037) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -227,7 +227,7 @@ gse:
 - **Target:** every interactive control is reachable by keyboard with a visible focus indicator; body and link text contrast is at least 4.5:1; state is never conveyed by colour alone
 - **Measurement:** policy tests over the stylesheet and the client script plus a manual keyboard pass
 - **Priority:** Should
-- **Traces:** derives_from (TASK-003) | tested_by (TST-018) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (TST-018, TST-037) | supersedes (—) | superseded_by (—)
 
 ## Retired Requirements
 
@@ -246,14 +246,14 @@ _None yet._
 | REQ-004 | catalogue-loading  | sprint 1 | DES-002           | TST-002, TST-007, TST-017                    | approved | —             |
 | REQ-101 | app-maintainability| sprint 1 | —                 | TST-014                                      | approved | —             |
 | REQ-102 | app-deployment     | sprint 1 | —                 | TST-009 (deferred, DEC-009)                  | approved | —             |
-| REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018                                      | approved | —             |
+| REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018, TST-037                             | approved | —             |
 | REQ-005 | training-session   | sprint 2 | DES-005           | TST-019, TST-020, TST-022, TST-023, TST-026 (TST-021 deferred) | approved | —             |
-| REQ-006 | study-modes        | sprint 3 | DES-006           | TST-024, TST-025                             | approved | —             |
-| REQ-007 | question-types     | sprint 4 | —                 | —                                            | approved | —             |
-| REQ-008 | study-modes        | sprint 4 | —                 | —                                            | approved | —             |
+| REQ-006 | study-modes        | sprint 3 | DES-006           | TST-024, TST-025, TST-036, TST-038           | approved | —             |
+| REQ-007 | question-types     | sprint 4 | DES-008           | TST-028, TST-029, TST-030, TST-031, TST-039 | approved | —             |
+| REQ-008 | study-modes        | sprint 4 | DES-007           | TST-032, TST-033, TST-034, TST-035, TST-037 | approved | —             |
 
-> The `Design` column references the DES- decisions of the sprint that introduced the REQ; the
-> `Tests` column references the sprint's TSTs (`docs/sprints/sprint-01/..3/`).
+> The `Design` column references the DES- decisions that shape the REQ (sprint 4 for REQ-007/REQ-008);
+> the `Tests` column references the TSTs (`docs/sprints/sprint-01/..4/`).
 
 ## Quality Coverage Matrix
 

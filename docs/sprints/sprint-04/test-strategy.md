@@ -117,3 +117,16 @@ gse:
 - **Enforces:** DES-007, DES-008, RVW-119, RVW-122, RVW-123, RVW-124, RVW-125
 - **Scenario:** static scan of the stylesheet and the new templates/scripts: inactive mode tiles carry a non-anchor marker + `aria-disabled`; a `:focus-visible` rule exists; text tokens used on `--bg` and on muted tiles reach the contrast target; sidebar targets are ≥ 44 px; the self-assessment exposes `aria-pressed`.
 - **File:** `tests/policy/test_accessibility_policy.py`, `tests/policy/test_structure.py`
+
+### TST-038 — the training.js DOM wiring (union, per-type render, submit/reveal, revisit)
+- **Level:** unit (DOM harness)
+- **Validates:** REQ-006, REQ-007
+- **Scenario:** Given the level's three question types served by the API, when training.js loads against a minimal DOM harness, then it requests all three types, unions them into the sidebar, renders each type's own interaction, drives the match-text submit/reveal and the open-text reveal + self-assessment, and re-renders an answered question read-only on revisit — including the partial sidebar mark.
+- **File:** `tests/js/training.test.js` (+ `tests/js/dom-stub.js`)
+- **Note:** a lightweight substitute for the still-deferred E2E layer (**TASK-010**); it asserts the rendered DOM, not real-browser layout, focus or live-region behaviour (RVW-134).
+
+### TST-039 — DOM-free session helpers for the moved match-text / open-text decisions
+- **Level:** unit
+- **Validates:** REQ-006 AC1, REQ-007 AC2/AC3/AC4/AC5
+- **Scenario:** Given a question's solution in FR/DE (or none), when the solution text is resolved, then the language with fallback and an em dash are returned; the match verdict and the self-assessment feedback label are derived; the three per-type lists are unioned with no type dropped and each type maps to its renderer.
+- **File:** `tests/js/session.test.js`

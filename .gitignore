@@ -10,3 +10,5 @@ docs/dashboard.html
 __pycache__/
 # GSE-One machine-specific state
 .gse/local/
+.coverage
+.pytest_cache/

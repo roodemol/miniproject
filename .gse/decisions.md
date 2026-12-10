@@ -447,3 +447,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-019 — Sprint 4 accepted over the 3-point budget (6/3)
+
+- **Sprint:** 4
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:plan
+- **Branch:** gse/sprint-04/integration
+- **Decision:** accept sprint 4 at **6 points** against the 3-point cap — TASK-004 (match-text + open-text question types, 3) and TASK-022 (study-mode selection screen, 3).
+- **Context:** the PLAN --strategic budget Gate ran with the user's chosen scope (TASK-004 + TASK-022) at 6/3; the user knowingly accepted the over-budget option.
+- **Options considered:** (1) defer TASK-022 to a later sprint; (2) split the sprint into two smaller ones; (3) accept over-budget (chosen).
+- **Chosen:** Option 3.
+- **Excluded alternative:** splitting into two sub-sprints — excluded because the two tasks have disjoint surfaces (question-type handling vs a new mode-selection screen) and the user wants R2 completed plus the R3 entry point in one increment; deferring TASK-022 would delay the study-mode entry for no integration benefit (P8).
+- **Rationale:** TASK-004 closes goal R2 entirely; TASK-022 opens R3 and, once built, lets the not-yet-implemented modes show as greyed tiles. Both are user-chosen; the over-budget state stays visible in the ledger and the health dashboard.
+- **Consequence horizon:**
+  - **Now:** sprint 4 stands at 6/3 (over cap); review will flag the over-budget effect.
+  - **3 months:** second consecutive over-cap sprint (sprint 3: 8/3) — the 3-point shape is at risk if the pattern repeats.
+  - **1 year:** the item to watch is the recurring over-budget pattern (sprints 3 and 4), not this increment; PLAN should keep gating additions earlier.
+- **Reversibility:** Low cost (defer TASK-022 to the pool)
+- **Traces:**
+  - derives_from: [DEC-016, DEC-018]
+  - impacts: [TASK-004, TASK-022]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

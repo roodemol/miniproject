@@ -3,12 +3,12 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 3                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
+current_sprint: 4                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-10-1658.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -471,74 +471,130 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 3
     summarized: false
     decision: skip
+  # --- Sprint 4 opening (coach, moment /gse:go after recovery check) ---
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    observation: "No declared-vs-observed mismatch — beginner / de / collaborative / contextual_tips held; scope steering is consistent with a collaborative, hands-on beginner."
+    evidence: "profile.yaml dimensions unchanged; profile_drift_signals: {}."
+    severity: info
+    timestamp: "2026-12-10T21:20:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    observation: "No new advice — over-cap trend already advised at /gse:pause; sprint-4 selection (6 pts) recurs the same pattern (9→3→8→6) and the PLAN --strategic budget Gate surfaces it anyway."
+    evidence: "prior /gse:pause sprint_velocity advise; config complexity.budget_per_sprint = 3; sprint-4 scope 6 pts."
+    severity: info
+    timestamp: "2026-12-10T21:20:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "No signal — sprint 3 closed cleanly (deliver → compound → integrate); sprint-4 opening (COLLECT/ASSESS inline, gaps all mapped to existing pool TASKs) followed the standard sequence; earlier deploy blockage resolved."
+    evidence: "activity_history sprint 3; config review.custom_checks[0]; deploy healthy v0.3.0."
+    severity: info
+    timestamp: "2026-12-10T21:20:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    observation: "No signal — quality holds/improves (findings 36→30→25; coverage 96%→97%; suite green 96 Python + 17 JS); already reported at /gse:pause."
+    evidence: "review.md sprint 1-3 summaries; campaign-008."
+    severity: info
+    timestamp: "2026-12-10T21:20:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    observation: "No signal — consecutive_acceptances 0 and pushback_dismissed 0; observed behaviour is the opposite of passive (user set the sprint-4 scope, added TASK-019..023, ran COLLECT/ASSESS)."
+    evidence: "status.yaml P16 counters; backlog.yaml TASK-019..023 created 2026-12-10T21:10."
+    severity: info
+    timestamp: "2026-12-10T21:20:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    observation: "No signal — sprint-3 ad-hoc additions (DEC-016/DEC-018) are one-off gated overrides already capitalized as a REVIEW custom-check; no activity bypassed in the sprint-4 opening."
+    evidence: "RVW-051, DEC-016, DEC-018, config review.custom_checks[1]."
+    severity: info
+    timestamp: "2026-12-10T21:20:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    observation: "No new advice — single-calendar-day cadence already advised at /gse:pause (escalated to medium at project close); nothing changed since."
+    evidence: "prior /gse:pause sustainability advises; activity_history all 2026-12-10."
+    severity: info
+    timestamp: "2026-12-10T21:20:00Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  # --- Sprint 4 promotion (coach, moment /gse:plan --strategic) ---
+  - axis: quality_trends
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "NEW cross-sprint signal: in all three sprints the automated campaign was green before review, yet review found HIGH-severity defects every time (1 → 3 → 1 = 5 HIGH; fix round inserted 3/3). The recurring HIGHs sit in the client/interaction layer the suite barely exercises (96 Python vs 17 JS)."
+    evidence: "plan-summary 01/02/03 HIGH counts; TCP-008 (96 Python + 17 JS); TASK-010 (E2E browser layer) still in the pool (DEC-008)."
+    severity: low
+    timestamp: "2026-12-10T21:50:38Z"
+    sprint: 4
+    summarized: false
+    decision: advise
+    recommended_action: "Consider TASK-010 (E2E browser layer, 2 pts) or a client-layer TESTS pass to move HIGH detection left of review — optional, not a blocker."
+    dismissible: true
+  - axis: sprint_velocity
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "No new advice — cost line 9 → 3 → 8 → 6 planned is the same over-cap pattern already advised twice; sprint 4 chose 6 against the cap and the budget Gate surfaced it (DEC-019)."
+    evidence: "prior advises; plan-summary budgets; DEC-019."
+    severity: info
+    timestamp: "2026-12-10T21:50:38Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: workflow_health
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "No new advice — no activity ever skipped across sprints 1-3; fix inserted 3/3 by the expected rule; the two sprint-3 deviations are already capitalized as REVIEW custom-checks, not a cross-sprint trend."
+    evidence: "plan-summary 01/02/03 'Skipped: none'; config review.custom_checks[0..1]."
+    severity: info
+    timestamp: "2026-12-10T21:50:38Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  - axis: sustainability
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "No new advice — single-calendar-day cadence confirmed for all three closed sprints already advised twice; cross-sprint view adds nothing."
+    evidence: "workflow_observations sustainability summaries; plan-summary periods all 2026-12-10."
+    severity: info
+    timestamp: "2026-12-10T21:50:38Z"
+    sprint: 4
+    summarized: false
+    decision: skip
 
-last_activity: "/gse:deploy"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T15:34:33Z"  # ISO 8601 timestamp
+last_activity: "/gse:plan"              # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T21:50:38Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
+  # Sprint 4 history — reset at PLAN promotion (sprint 3's history is archived in docs/sprints/sprint-03/plan-summary.md).
+  - activity: /gse:collect
+    completed_at: "2026-12-10T21:16:00Z"
+    sprint: 4
+    notes: "Sprint 4 opening inventory — code/tests/data/docs complete; sprints 1-3 full, sprint 4 seeded"
+  - activity: /gse:assess
+    completed_at: "2026-12-10T21:20:00Z"
+    sprint: 4
+    notes: "R2 partial (TASK-004), R3 partial (TASK-022/023/013), R4 partial (TASK-006); all gaps already in the pool"
   - activity: /gse:plan
-    completed_at: "2026-12-10T17:30:00Z"
-    sprint: 3
-    notes: "Sprint 3 planned: TASK-005 (3) + TASK-015 (2) = 5 pts (over budget, DEC-016)"
-  - activity: /gse:reqs
-    completed_at: "2026-12-10T17:45:00Z"
-    sprint: 3
-    notes: "REQ-006 approved; REQ-005 extended (picture answers)"
-  - activity: /gse:design
-    completed_at: "2026-12-10T17:55:00Z"
-    sprint: 3
-    notes: "DES-006 approved: categories API + filter + client sidebar (DEC-017)"
-  - activity: /gse:preview
-    completed_at: "2026-12-10T18:20:00Z"
-    sprint: 3
-    notes: "Static preview approved (topic selection + question sidebar + picture answers)"
-  - activity: /gse:task
-    completed_at: "2026-12-10T18:15:00Z"
-    sprint: 3
-    notes: "TASK-016 (About version + founder line) fixed on branch (done)"
-  - activity: /gse:tests
-    completed_at: "2026-12-10T18:30:00Z"
-    sprint: 3
-    notes: "Test strategy approved: TST-023..027"
-  - activity: /gse:task
-    completed_at: "2026-12-10T18:45:00Z"
-    sprint: 3
-    notes: "TASK-017 (question focus ring) fixed"
-  - activity: /gse:task
-    completed_at: "2026-12-10T19:10:00Z"
-    sprint: 3
-    notes: "TASK-018 (header menu + language toggle) done"
-  - activity: /gse:produce
-    completed_at: "2026-12-10T19:30:00Z"
-    sprint: 3
-    notes: "Produced TASK-005 (topic sidebar), TASK-015 (picture answers); all sprint tasks produced"
-  - activity: /gse:review
-    completed_at: "2026-12-10T19:50:00Z"
-    sprint: 3
-    notes: "7-perspective review: 25 findings (1 HIGH, 14 MEDIUM, 10 LOW); TASK-005/015 → fixing"
-  - activity: /gse:fix
-    completed_at: "2026-12-10T20:20:00Z"
-    sprint: 3
-    notes: "All 25 findings fixed (RVW-037..061); TASK-005/015 → done; DEC-018; TCP-008 (96 Python + 17 JS)"
-  - activity: /gse:deliver
-    completed_at: "2026-12-10T20:35:00Z"
-    sprint: 3
-    notes: "Sprint 3 delivered: main @ 043128b, tag v0.3.0; 5 tasks; branches cleaned; LC02→LC03"
-  - activity: /gse:compound
-    completed_at: "2026-12-10T20:45:00Z"
-    sprint: 3
-    notes: "Capitalized sprint 3 (3 axes); seeded sprint-04 files; backlog compacted; alignment.md (REQ-101 AUD-001 false positive)"
-  - activity: /gse:integrate
-    completed_at: "2026-12-10T20:50:00Z"
-    sprint: 3
-    notes: "Axe 1: 2 review custom-checks added to config; Axe 2: local export only (no tickets); Axe 3: LRN-001 + git-competency practising"
-  - activity: /gse:deploy
-    completed_at: "2026-12-10T15:34:33Z"
-    sprint: 3
-    notes: "Deployed to shared training server (app-only mode). Dockerfile ARG SOURCE_COMMIT added (commit 0411654) then pushed; app healthy at https://miniproject-v03.gse.streamtex.org (HTTP 200); version check OK (0.3.0)"
+    completed_at: "2026-12-10T21:50:38Z"
+    sprint: 4
+    notes: "Sprint 4 planned: TASK-004 (3) + TASK-022 (3) = 6 pts; over budget accepted (DEC-019)"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
-  TASK-004: open
+  TASK-004: planned
   TASK-005: delivered
   TASK-006: open
   TASK-007: open
@@ -551,6 +607,11 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-016: delivered
   TASK-017: delivered
   TASK-018: delivered
+  TASK-019: open
+  TASK-020: open
+  TASK-021: open
+  TASK-022: planned
+  TASK-023: open
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

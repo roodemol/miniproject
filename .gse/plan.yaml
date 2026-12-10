@@ -4,111 +4,55 @@
 # This is the AUTHORITATIVE schema — plan.md and spec reference this template.
 
 version: 1
-id: "PLN-003"                             # PLN-NNN — artefact ID for traceability
-sprint: 3                                 # Sprint number (integer, 1+)
+id: "PLN-004"                             # PLN-NNN — artefact ID for traceability
+sprint: 4                                 # Sprint number (integer, 1+)
 mode: full                                # full | lightweight (micro has no plan.yaml)
-status: completed                         # active | completed | abandoned (draft = awaiting approval)
+status: active                            # active | completed | abandoned (draft = awaiting approval)
 goal: >-                                  # Short sprint goal (user-provided)
-  Train by topic with a question sidebar, and show picture answers when an mcsa answer
-  has no text.
+  Add the match-text and open-text question types, and introduce the study-mode selection
+  screen that becomes the entry point to the study modes.
 
 tasks:
-  - id: TASK-005
+  - id: TASK-004
     order: 1
     complexity: 3
-    branch: "gse/sprint-03/feat/topic-training"
-  - id: TASK-015
+    branch: "gse/sprint-04/feat/match-open-text"
+  - id: TASK-022
     order: 2
-    complexity: 2
-    branch: "gse/sprint-03/fix/picture-answers"
-  - id: TASK-016
-    order: 3
-    complexity: 1
-    branch: "gse/sprint-03/fix/about"
-  - id: TASK-017
-    order: 4
-    complexity: 1
-    branch: "gse/sprint-03/fix/focus-ring"
-  - id: TASK-018
-    order: 5
-    complexity: 1
-    branch: "gse/sprint-03/feat/header-menu"
+    complexity: 3
+    branch: "gse/sprint-04/feat/mode-selection"
 
 budget:
-  total: 8                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
-  consumed: 8                             # sum of completed task complexity (all sprint-3 tasks produced)
-  remaining: 0                            # total - consumed
+  total: 6                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
+  consumed: 0                             # sum of completed task complexity
+  remaining: 6                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
     - activity: collect
-      completed_at: "2026-12-10T17:20:00Z"
-      notes: "Sprint 3 seed from COMPOUND consolidation; inventory unchanged since sprint 2"
+      completed_at: "2026-12-10T21:16:00Z"
+      notes: "Sprint 4 opening — internal inventory: code/tests/data/docs complete; sprints 1-3 full, sprint 4 seeded"
     - activity: assess
-      completed_at: "2026-12-10T17:20:00Z"
-      notes: "Gaps remain: R2 types, R3 modes, R4 progress; two new advisor tickets (picture answers; deploy)"
+      completed_at: "2026-12-10T21:20:00Z"
+      notes: "Gap map: R2 partial (TASK-004), R3 partial (TASK-022/023/013), R4 partial (TASK-006); all gaps already in the pool"
     - activity: plan
-      completed_at: "2026-12-10T17:30:00Z"
-      notes: "Sprint 3 planned: TASK-005 (3) + TASK-015 (2) = 5 pts; over budget accepted (DEC-016)"
-    - activity: reqs
-      completed_at: "2026-12-10T17:45:00Z"
-      notes: "REQ-006 approved (topic training + sidebar); REQ-005 extended (picture answers)"
-    - activity: design
-      completed_at: "2026-12-10T17:55:00Z"
-      notes: "DES-006 approved: categories API + category filter + client sidebar (DEC-017)"
-    - activity: task
-      completed_at: "2026-12-10T18:15:00Z"
-      notes: "TASK-016 (About version + founder line) fixed on a branch off the sprint line (done)"
-    - activity: preview
-      completed_at: "2026-12-10T18:20:00Z"
-      notes: "Static preview (topic selection + question sidebar + picture answers) approved"
-    - activity: tests
-      completed_at: "2026-12-10T18:30:00Z"
-      notes: "Test strategy approved: TST-023..027 (picture answers, session model, categories API, policy, About)"
-    - activity: produce
-      completed_at: "2026-12-10T19:30:00Z"
-      notes: "Produced TASK-005 (topic sidebar, TCP-006), TASK-015 (picture answers), TASK-016/017/018 (quick fixes); all on the integration line"
-    - activity: review
-      completed_at: "2026-12-10T19:50:00Z"
-      notes: "7-perspective review: 25 findings (1 HIGH, 14 MEDIUM, 10 LOW) → TASK-005/015 move to fixing; fix inserted"
-    - activity: fix
-      completed_at: "2026-12-10T20:20:00Z"
-      notes: "All 25 findings fixed (RVW-037..061); TASK-005/015 → done; DEC-018 records the budget additions; TCP-008 evidence (96 Python + 17 JS)"
-  active: deliver
-  pending: []
+      completed_at: "2026-12-10T21:50:38Z"
+      notes: "Sprint 4 planned: TASK-004 (3) + TASK-022 (3) = 6 pts; over budget accepted (DEC-019)"
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T20:20:00Z"
-  scope_changes:
-    - timestamp: "2026-12-10T17:30:00Z"
-      trigger: advisor-tickets
-      description: "Ticket #4 accepted (TASK-015 picture answers); ticket #3 deferred (deploy after sprint 3)"
-      budget_impact: "+2 pts (over the 3-point cap)"
-    - timestamp: "2026-12-10T18:05:00Z"
-      trigger: user-request
-      description: "About-page fixes (version display 0.1.0→0.2.0; founder line below the intro) → TASK-016 added"
-      budget_impact: "+1 pt"
-    - timestamp: "2026-12-10T18:45:00Z"
-      trigger: user-request
-      description: "Black focus box around the question heading → TASK-017 added (fix, 1 pt)"
-      budget_impact: "+1 pt"
-    - timestamp: "2026-12-10T19:10:00Z"
-      trigger: user-request
-      description: "Header menu on the left + language switch as a toggle → TASK-018 added (1 pt)"
-      budget_impact: "+1 pt (now 8/3, over budget; retrospective Gate DEC-018 — see RVW-051)"
-    - timestamp: "2026-12-10T19:50:00Z"
-      trigger: review
-      description: "25 review findings (1 HIGH, 14 MEDIUM, 10 LOW) → fix inserted before deliver"
-      budget_impact: "0 pts (fix work, no new scope)"
+  last_evaluated: "2026-12-10T21:50:38Z"
+  scope_changes: []
   alerts:
-    - budget_pressure   # accepted over budget (8/3; DEC-016 gated 5/3, later additions see RVW-051)
+    - budget_pressure   # 6/3, accepted by the user (DEC-019)
 
 risks:
-  - description: "Sprint 3 exceeds the advised 3-point budget (8 pts) — budget pressure; DEC-016 gated 5/3 and DEC-018 retrospectively gated the TASK-016/017/018 additions (RVW-051)"
+  - description: "Sprint 4 exceeds the advised 3-point budget (6 pts) — second consecutive over-cap sprint (sprint 3 was 8/3)"
     likelihood: medium
-    mitigation: "Keep each task small and showable; the review flags the over-budget effect (RVW-051); return to the 3-point shape next sprint"
+    mitigation: "Keep each task showable; the review flags the over-budget effect; return to the 3-point shape in the next sprint"
 
-created: "2026-12-10T17:30:00Z"           # ISO 8601
-updated: "2026-12-10T20:30:00Z"           # ISO 8601
+created: "2026-12-10T21:50:38Z"           # ISO 8601
+updated: "2026-12-10T21:50:38Z"           # ISO 8601

@@ -187,70 +187,88 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-10T17:05:00Z"
     summarized: true
     decision: summarize
-  # --- Sprint 3 / fix closure (coach, moment activity_closure:/gse:fix) ---
+  # --- Sprint 3 summaries (Step 2.7) ---
   - axis: sprint_velocity
-    moment: "activity_closure:/gse:fix"
-    observation: "Sprint 3 consumed 8 pts against the 3-pt cap — the widest overrun yet (sprint 1 9/7, sprint 2 3/3)."
-    evidence: "DEC-016 gated 5/3; DEC-018 covered the TASK-016/017/018 additions (RVW-051); plan budget 8/8."
-    severity: medium
-    timestamp: "2026-12-10T20:20:00Z"
+    summary_text: >-
+      Sprint 3 consumed 8 pts against the 3-pt cap (over-cap; DEC-016 gated 5/3 and DEC-018 the
+      later additions). Third sprint with a full velocity sample: 9/7 (sprint 1), 3/3 (sprint 2),
+      8/3 (sprint 3) — the trend is above-cap and should return to the 3-pt shape.
+    key_observations: ["plan.yaml budget 8/8", "DEC-016, DEC-018"]
+    severity_trend: degrading
+    count_raw_entries: 1
     sprint: 3
-    summarized: false
-    decision: advise
+    timestamp: "2026-12-10T20:35:00Z"
+    summarized: true
+    decision: summarize
   - axis: workflow_health
-    moment: "activity_closure:/gse:fix"
-    observation: "Sprint-3 record commits landed on main while the code lived on the integration branch; the split confused the review and required a reconcile."
-    evidence: "review.md §P16 retracted two DA claims because of the split; main reset to origin/main (v0.2.0); work consolidated on gse/sprint-03/integration."
-    severity: medium
-    timestamp: "2026-12-10T20:20:00Z"
+    summary_text: >-
+      The sprint shipped but required a mid-sprint repository reconciliation: record commits had
+      landed on `main` while the code lived on the integration branch, which made two devil's-advocate
+      claims unreproducible. `fix` was conditionally inserted after `review` (25 findings). Reconciled
+      before delivery with zero loss.
+    key_observations: ["review.md §P16", "gse-backup/main-before-reconcile-2026-12-10"]
+    severity_trend: degrading
+    count_raw_entries: 1
     sprint: 3
-    summarized: false
-    decision: advise
-  - axis: sustainability
-    moment: "activity_closure:/gse:fix"
-    observation: "The whole project (HUG, adopt, three sprints) ran on one calendar day; sprint 3 packed 8 activities + a 25-finding review + fix into ~3 hours."
-    evidence: "status.yaml.activity_history all dated 2026-12-10; sprint 3 17:20→20:20."
-    severity: medium
-    timestamp: "2026-12-10T20:20:00Z"
-    sprint: 3
-    summarized: false
-    decision: advise
+    timestamp: "2026-12-10T20:35:00Z"
+    summarized: true
+    decision: summarize
   - axis: quality_trends
-    moment: "activity_closure:/gse:fix"
-    observation: "No degradation — findings 36→30→25, coverage 96%→97%, suite all green in one fix pass."
-    evidence: "review.md summaries; campaign-008 (96 Python + 17 JS)."
-    severity: info
-    timestamp: "2026-12-10T20:20:00Z"
+    summary_text: >-
+      Quality held strong and improved: findings 36 → 30 → 25 across the three sprints, coverage
+      96% → 97%, and all 25 sprint-3 findings (1 HIGH, 14 MEDIUM, 10 LOW) fixed in one pass; suite
+      grew to 96 Python + 17 JS, all green.
+    key_observations: ["campaign-008-fix-pass.md", "review.md summary"]
+    severity_trend: improving
+    count_raw_entries: 1
     sprint: 3
-    summarized: false
-    decision: skip
-  - axis: engagement_pattern
-    moment: "activity_closure:/gse:fix"
-    observation: "No acceptance-streak or dismissal signal."
-    evidence: "consecutive_acceptances: 0; pushback_dismissed: 0."
-    severity: info
-    timestamp: "2026-12-10T20:20:00Z"
-    sprint: 3
-    summarized: false
-    decision: skip
+    timestamp: "2026-12-10T20:35:00Z"
+    summarized: true
+    decision: summarize
   - axis: process_deviation
-    moment: "activity_closure:/gse:fix"
-    observation: "Mid-sprint ad-hoc additions (TASK-016/017/018) lacked a fresh budget Gate at the time; DEC-018 covered them retrospectively (RVW-051)."
-    evidence: "DEC-016 gated 5/3, later additions ungated; RVW-051."
-    severity: info
-    timestamp: "2026-12-10T20:20:00Z"
+    summary_text: >-
+      Mid-sprint ad-hoc additions (TASK-016/017/018) were made without a fresh budget Gate; DEC-018
+      recorded them retrospectively (RVW-051). No activity was skipped.
+    key_observations: ["RVW-051", "DEC-018"]
+    severity_trend: stable
+    count_raw_entries: 1
     sprint: 3
-    summarized: false
-    decision: skip
+    timestamp: "2026-12-10T20:35:00Z"
+    summarized: true
+    decision: summarize
+  - axis: sustainability
+    summary_text: >-
+      The whole project (HUG, adopt, three sprints) ran on a single calendar day; sprint 3 packed
+      eight activities plus a 25-finding review and fix into ~3 hours. State stayed consistent and
+      deliverable, but the pace is high.
+    key_observations: ["status.yaml.activity_history all dated 2026-12-10"]
+    severity_trend: stable
+    count_raw_entries: 1
+    sprint: 3
+    timestamp: "2026-12-10T20:35:00Z"
+    summarized: true
+    decision: summarize
+  - axis: engagement_pattern
+    summary_text: >-
+      No acceptance-streak or dismissal signal this sprint (consecutive_acceptances 0,
+      pushback_dismissed 0).
+    key_observations: []
+    severity_trend: stable
+    count_raw_entries: 1
+    sprint: 3
+    timestamp: "2026-12-10T20:35:00Z"
+    summarized: true
+    decision: summarize
   - axis: profile_calibration
-    moment: "activity_closure:/gse:fix"
-    observation: "No declared-vs-observed mismatch."
-    evidence: "profile_drift_signals: {} (empty)."
-    severity: info
-    timestamp: "2026-12-10T20:20:00Z"
+    summary_text: >-
+      No declared-vs-observed mismatch; profile_drift_signals empty.
+    key_observations: []
+    severity_trend: stable
+    count_raw_entries: 1
     sprint: 3
-    summarized: false
-    decision: skip
+    timestamp: "2026-12-10T20:35:00Z"
+    summarized: true
+    decision: summarize
 
 last_activity: "/gse:deliver"            # e.g., /gse:produce
 last_activity_timestamp: "2026-12-10T20:35:00Z"  # ISO 8601 timestamp

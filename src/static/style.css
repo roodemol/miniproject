@@ -123,23 +123,31 @@ body {
 }
 .training-actions button[disabled] { opacity: 0.6; cursor: default; }
 
-/* Question sidebar (REQ-006) — one numbered button per session question. */
-.training-layout { display: flex; gap: 1.25rem; align-items: flex-start; }
+/* Question sidebar (REQ-006) — one numbered button per session question.
+   DOM order is question-first, sidebar-second, so the question is read and rendered first;
+   the layout is reversed on wide screens to keep the sidebar on the left (RVW-041). */
+.training-layout { display: flex; flex-direction: row-reverse; gap: 1.25rem; align-items: flex-start; }
 .training-main { flex: 1 1 auto; min-width: 0; }
 .question-sidebar {
   display: flex; flex-wrap: wrap; gap: 0.35rem;
   flex: 0 0 auto; max-width: 12rem;
   padding: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
 }
+/* Comfortable hit areas (>= 44px) on every sidebar button, like the other controls (RVW-010, RVW-040). */
 .sidebar-item {
-  min-width: 2rem; min-height: 2rem; padding: 0 0.4rem;
+  min-width: 44px; min-height: 44px; padding: 0 0.4rem;
   border: 1px solid var(--line); border-radius: 6px;
   background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
 }
+/* The answered state also carries a visible mark (✓/✗), so it is never colour-only (RVW-038). */
+.sidebar-item .sidebar-mark { margin-left: 0.15rem; font-weight: 700; }
 .sidebar-item.is-correct { background: #d8f0d8; border-color: #2f7d32; }
+.sidebar-item.is-correct .sidebar-mark { color: #2f7d32; }
 .sidebar-item.is-wrong { background: #f8d7da; border-color: #a12622; }
+.sidebar-item.is-wrong .sidebar-mark { color: #a12622; }
 .sidebar-item.is-current { outline: 3px solid var(--accent-ink); outline-offset: 1px; font-weight: 700; }
 
+/* On small screens the question comes first, the (possibly long) grid of buttons below it (RVW-041). */
 @media (max-width: 600px) {
   .training-layout { flex-direction: column; }
   .question-sidebar { max-width: none; }

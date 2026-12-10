@@ -17,8 +17,8 @@
       <a href="/about?lang={{ lang }}" {% if request.url.path == '/about' %}aria-current="page"{% endif %}>{{ t('about.title', lang) }}</a>
     </nav>
     <span class="lang-switch" role="group" aria-label="{{ t('nav.language', lang) }}">
-      <a href="{{ request.url.path }}?lang=fr" {% if lang == 'fr' %}class="active" aria-current="true"{% endif %}>FR</a>
-      <a href="{{ request.url.path }}?lang=de" {% if lang == 'de' %}class="active" aria-current="true"{% endif %}>DE</a>
+      <a href="{{ request.url.include_query_params(lang='fr') }}" {% if lang == 'fr' %}class="active" aria-current="true"{% endif %}>FR</a>
+      <a href="{{ request.url.include_query_params(lang='de') }}" {% if lang == 'de' %}class="active" aria-current="true"{% endif %}>DE</a>
     </span>
   </header>
   <main class="site-main">

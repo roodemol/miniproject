@@ -14,7 +14,6 @@
          data-api="/api/questions"
          data-categories="{{ categories|join(',') }}">
   <div class="training-layout">
-    <nav id="question-sidebar" class="question-sidebar" aria-label="{{ t('training.sidebar', lang) }}"></nav>
     <div class="training-main">
       <p id="progress" class="muted" aria-live="polite"></p>
       <div id="question-container"></div>
@@ -27,6 +26,7 @@
         <button id="retry-btn" type="button" hidden>{{ t('training.retry', lang) }}</button>
       </div>
     </div>
+    <nav id="question-sidebar" class="question-sidebar" aria-label="{{ t('training.sidebar', lang) }}"></nav>
   </div>
 </section>
 

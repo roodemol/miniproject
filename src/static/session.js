@@ -99,7 +99,31 @@
     return { questions: state.questions, index: target, statuses: state.statuses };
   }
 
-  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, jumpTo: jumpTo };
+  /**
+   * The letter shown for an answer by its position: 0 → "A", 1 → "B", … (REQ-005).
+   * Used for the picture-answer alternative text ("Antwort A") and the feedback line, so the
+   * "which answer" mapping is defined once (RVW-046).
+   * @param {number} index — the answer's position in the question
+   * @returns {string} the upper-case letter
+   */
+  function answerLetter(index) {
+    return String.fromCharCode(65 + index);
+  }
+
+  /**
+   * The visible non-colour marker for a sidebar/status value (REQ-103, RVW-038): a tick for a
+   * correct answer, a cross for a wrong one, and nothing while neutral — so an answered button
+   * is distinguishable without relying on its colour.
+   * @param {string} status — "neutral" | "correct" | "wrong"
+   * @returns {string} "\u2713", "\u2717" or ""
+   */
+  function statusMark(status) {
+    if (status === "correct") return "\u2713";
+    if (status === "wrong") return "\u2717";
+    return "";
+  }
+
+  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api; // Node (unit tests)
   }

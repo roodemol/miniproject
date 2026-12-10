@@ -88,3 +88,36 @@ test("jumpTo clamps out-of-range targets", () => {
   assert.strictEqual(session.jumpTo(s, -5).index, 0);
   assert.strictEqual(session.jumpTo(s, 99).index, 2);
 });
+
+// --- TST-024 edge cases and the shared helpers (RVW-057, RVW-038, RVW-046) ---
+
+test("createSession handles an empty question list (TST-024 edge case)", () => {
+  const s = session.createSession([]);
+  assert.strictEqual(s.index, 0);
+  assert.deepStrictEqual(s.statuses, []);
+});
+
+test("jumpTo the current index leaves the state unchanged (TST-024 edge case)", () => {
+  const s = session.createSession([{}, {}, {}]);
+  const after = session.jumpTo(s, 0);
+  assert.strictEqual(after.index, 0);
+  assert.deepStrictEqual(after.statuses, ["neutral", "neutral", "neutral"]);
+});
+
+test("recordAnswer twice on the same index keeps the last status (TST-024 edge case)", () => {
+  let s = session.createSession([{}, {}, {}]);
+  s = session.recordAnswer(s, 1, false);
+  s = session.recordAnswer(s, 1, true);
+  assert.strictEqual(s.statuses[1], "correct");
+});
+
+test("answerLetter maps an answer position to its A–D letter (RVW-046)", () => {
+  assert.strictEqual(session.answerLetter(0), "A");
+  assert.strictEqual(session.answerLetter(3), "D");
+});
+
+test("statusMark gives a non-colour mark for an answered question (RVW-038)", () => {
+  assert.strictEqual(session.statusMark("correct"), "\u2713");
+  assert.strictEqual(session.statusMark("wrong"), "\u2717");
+  assert.strictEqual(session.statusMark("neutral"), "");
+});

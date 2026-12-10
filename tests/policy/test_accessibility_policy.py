@@ -27,3 +27,15 @@ def test_text_uses_an_accessible_ink_token():
     # TST-018 — body/link text uses --accent-ink (the darker, >= 4.5:1 token).
     assert _token("accent-ink"), "an accessible text ink token must be defined"
     assert "var(--accent-ink)" in CSS
+
+
+def test_the_global_focus_visible_indicator_remains():
+    # RVW-060 — the header/focus changes must not remove the global focus indicator.
+    assert ":focus-visible" in CSS
+    assert "outline" in CSS
+
+
+def test_the_sidebar_status_is_not_colour_only():
+    # RVW-038 — the answered sidebar buttons carry a visible mark, not only a background colour.
+    assert ".sidebar-item .sidebar-mark" in CSS
+    assert ".sidebar-item.is-correct" in CSS and ".sidebar-item.is-wrong" in CSS

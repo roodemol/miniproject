@@ -4,7 +4,7 @@
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -248,8 +248,18 @@ def _question_payload(question: dict) -> dict:
 
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next):
-    """Add baseline security headers to every response (S2-015)."""
-    response = await call_next(request)
+    """Add baseline security headers to every response, and withhold the marked-answer images.
+
+    The questions directory is served with ``StaticFiles`` for the figures and answer pictures,
+    but each question folder also holds ``question.png`` — the marked solution, which the app
+    never references and must not expose (RVW-050). Any request for it is answered 404 here,
+    before the static mount, so the withheld file is never served.
+    """
+    path = request.url.path
+    if path.startswith("/area/amateurfunk/questions/") and path.rsplit("/", 1)[-1] == "question.png":
+        response = Response(status_code=404)
+    else:
+        response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "same-origin"

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ t('training.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
 {% block content %}
-<!-- Training page — mcsa session (REQ-005, DES-005) with the question sidebar (REQ-006, DES-006).
-     The client script fetches the level's mcsa questions (optionally restricted to the chosen
-     topic categories), shuffles them once, and drives select → submit → feedback → next.
+<!-- Training page — the question session (REQ-005, DES-005) with the question sidebar (REQ-006, DES-006).
+     The client script fetches the level's questions of every type (optionally restricted to the
+     chosen topic categories), keeps them in catalogue order, and drives one question at a time
+     (mcsa select → submit → feedback, match-text input, open-text reveal + self-assessment).
      The page keeps the existing shell (DEC-006); the sidebar lists every session question. -->
 <h1>{{ t('training.title', lang) }} · {{ level }}</h1>
 <p class="muted" id="training-status" role="status">{{ t('training.loading', lang) }}</p>

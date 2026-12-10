@@ -137,7 +137,7 @@ _Carried over sprint to sprint._
 | `selected_area` | PageRoutes, CatalogueAPI | URL path segment | every area page must know which exam is active | REQ-001 |
 | `selected_level` | PageRoutes, CatalogueAPI, QuestionsAPI (and the training client via `data-level`) | URL path segment (pages) / query parameter (API) | drives which questions are offered | REQ-002, REQ-005 |
 | `ui_language` | PageRoutes, templates | German (DE) by default; FR/DE switcher via `?lang=`, preserving the rest of the query string | FR/DE text selection | REQ-003 |
-| `session_questions` | training page, client JS | in-page JavaScript: the scope's questions (whatever their type), shuffled **once** at session start | the session order must be fixed once and stay stable | REQ-005, REQ-007 |
+| `session_questions` | training page, client JS | in-page JavaScript: the scope's questions (whatever their type), in catalogue order — the session is not shuffled; only the answer options are shuffled once (REQ-005 AC1/AC2, RVW-161) | the session order must be fixed once and stay stable | REQ-005, REQ-007 |
 | `session_index` | training page, client JS | in-page JavaScript: the current question index and the feedback state | the current question + its result drive what is displayed | REQ-005 |
 | `session_selection` | training page, client JS | in-page JavaScript: the answer the candidate selected/typed and whether it has been submitted | the submit step reveals the feedback before the next question | REQ-005, REQ-007 |
 | `session_categories` | home→training flow, client JS | the chosen topic categories, carried in the training-page URL (`?category=` repeated) and preserved by the language switch | the session is built from the chosen categories | REQ-006 |

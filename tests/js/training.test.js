@@ -160,6 +160,17 @@ test("TST-038 load requests all three types and unions them into the sidebar", a
   assert.strictEqual(buttons(el).length, 3, "the union of the three lists builds the sidebar");
 });
 
+test("TST-038 a topic session keeps the fetch (catalogue) order — not shuffled", async () => {
+  // REQ-005 AC1 (amended, RVW-161): topic training shows the questions in catalogue order; only
+  // the answer options are shuffled (AC2). The union is mcsa → match-text → open-text.
+  const { el } = await load(questionFixtures());
+  const order = buttons(el).map((button) => {
+    button.fire("click");
+    return heading(el);
+  });
+  assert.deepStrictEqual(order, ["Question DE", "Match DE", "Open DE"]);
+});
+
 test("TST-038 each question type renders its own answering interaction", async () => {
   const { el } = await load(questionFixtures());
   assert.ok(gotoText(el, "Question DE"), "the mcsa question was not found in the session");

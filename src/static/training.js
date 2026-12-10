@@ -1,7 +1,8 @@
 // Exam Navigator — client-side training session (REQ-005, REQ-006, REQ-007, DES-005, DES-008).
 //
 // Fetches the level's questions of every type (mcsa, match-text, open-text — REQ-006 AC1) from
-// the JSON questions API, shuffles the session once, renders one question at a time, and drives
+// the JSON questions API, keeps them in catalogue order (only the answer options are shuffled,
+// REQ-005 AC2), renders one question at a time, and drives
 // each type's answering interaction: mcsa select → submit → green/red feedback; match-text a
 // typed answer compared to the solution after normalisation (DES-008); open-text a free answer,
 // then the solution revealed and self-assessed correct / partial / wrong (no AI scoring). The
@@ -82,11 +83,13 @@
 
   /**
    * Order the fetched questions and their answers: reuse the stored session (question order,
-   * index, answer order, sidebar statuses) when it is complete, otherwise shuffle once. The
-   * session order and the per-question answer order must stay stable across a reload / language
-   * switch (S2-005), so the stored permutation is reapplied rather than re-shuffled (RVW-042).
-   * @param {Array} fetched — the questions returned by the API (answers in catalogue order)
-   * @returns {Array} the ordered questions, with their answers shuffled/restored
+   * index, answer order, sidebar statuses) when it is complete, otherwise keep the fetched
+   * catalogue order (REQ-005 AC1, RVW-161 — "random questions" is a later mode, pool TASK-023).
+   * The session order and the per-question answer order must stay stable across a reload /
+   * language switch (S2-005), so the stored permutation is reapplied rather than recomputed
+   * (RVW-042). Only the answer options are shuffled, once (REQ-005 AC2).
+   * @param {Array} fetched — the questions returned by the API (in catalogue order)
+   * @returns {Array} the ordered questions, with their answer options shuffled/restored
    */
   function orderSession(fetched) {
     var saved = null;
@@ -108,7 +111,9 @@
       index = Math.max(0, Math.min(saved.index || 0, ordered.length - 1));
     } else {
       index = 0;
-      ordered = session.shuffle(fetched);
+      // Keep the fetched (catalogue) order — topic training is not shuffled (REQ-005 AC1,
+      // RVW-161). Only the answer options below are shuffled, once (REQ-005 AC2).
+      ordered = fetched.slice();
     }
 
     // Shuffle each question's answers once at session start, or reapply the stored order.

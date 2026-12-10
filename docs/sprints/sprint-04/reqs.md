@@ -115,14 +115,14 @@ gse:
 - **Feature:** training-session
 - **Status:** approved
 - **Since:** sprint 2
-- **Changed:** sprint 3 — picture answers (ticket #4); was "select-then-submit feedback" in sprint 2
+- **Changed:** sprint 3 — picture answers (ticket #4); was "select-then-submit feedback" in sprint 2; sprint 4 — question order is catalogue order, not random (RVW-161; "random questions" is the later pool TASK-023)
 - **Type:** functional
 - **Actor:** course participant (candidate)
-- **Capability:** within a chosen licence level, be served the mcsa questions one after another in a random order; each question shows its text and its answers in a shuffled order; the candidate **selects an answer and submits it** to get the result — a correct choice highlighted green, or a wrong choice highlighted red with the correct answer highlighted green; the candidate then moves to the next question
+- **Capability:** within a chosen licence level, be served the mcsa questions one after another in catalogue order; each question shows its text and its answers in a shuffled order; the candidate **selects an answer and submits it** to get the result — a correct choice highlighted green, or a wrong choice highlighted red with the correct answer highlighted green; the candidate then moves to the next question
 - **Rationale:** the core purpose — practise the questions; today nothing can be answered after choosing a level (advisor ticket #1)
 - **Priority:** Must
 - **Acceptance Criteria:**
-  1. Given a chosen licence level that has mcsa questions, when I start a session, then the questions are presented one at a time in a random order.
+  1. Given a chosen licence level that has mcsa questions, when I start a session, then the questions are presented one at a time in catalogue order (not shuffled — RVW-161).
   2. Given a question is displayed, when I look at its answers, then the answer options appear in a shuffled order (not necessarily the catalogue order).
   3. Given I select an answer and submit it, when it is correct, then its answer row is highlighted green; when it is wrong, then its row is highlighted red and the correct answer's row is highlighted green.
   4. Given the result is shown, when I continue, then the next question is displayed.
@@ -134,7 +134,7 @@ gse:
 - **Feature:** study-modes
 - **Status:** approved
 - **Since:** sprint 3
-- **Changed:** sprint 3 (post-review: AC3/AC4 clarified, AC5 multi-select added — RVW-055); sprint 4 — the session also contains the category's match-text and open-text questions (REQ-007, RVW-103)
+- **Changed:** sprint 3 (post-review: AC3/AC4 clarified, AC5 multi-select added — RVW-055); sprint 4 — the session also contains the category's match-text and open-text questions (REQ-007, RVW-103); sprint 4 (FIX) — AC5 order stated as catalogue order (not shuffled), agreeing with REQ-005 (RVW-161)
 - **Type:** functional
 - **Actor:** course participant (candidate)
 - **Capability:** start a topic-training session by choosing one or more topic categories within a licence level; every question of the session is listed in a sidebar as a numbered button showing its status — neutral (not answered), green (correct), red (wrong) and highlighted (the current question); clicking a button jumps to that question
@@ -145,7 +145,7 @@ gse:
   2. Given a session is running, when I look at the sidebar, then every question of the session appears as a numbered button.
   3. Given I have answered a question, when I look at the sidebar, then its button is green when correct and red when wrong, and it carries a visible ✓/✗ mark (never colour alone); the current question's button is highlighted.
   4. Given the sidebar, when I click a question's button, then that question is displayed, and a question already answered shows its recorded result rather than a blank reset.
-  5. Given several topic categories are selected, when the session starts, then it contains the union of their questions, in catalogue order (RVW-055).
+  5. Given several topic categories are selected, when the session starts, then it contains the union of their questions, each type in catalogue order, and the session is not shuffled (REQ-005 AC1, RVW-161).
 - **Traces:** derives_from (TASK-005) | tested_by (TST-024, TST-025, TST-036, TST-038) | supersedes (—) | superseded_by (—)
 
 ### REQ-007 — Answer match-text and open-text questions

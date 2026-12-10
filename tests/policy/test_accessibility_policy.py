@@ -101,18 +101,39 @@ def test_tst_037_inactive_tile_text_meets_the_contrast_target():
     assert _contrast_ratio(muted, surface) >= 4.5, _contrast_ratio(muted, surface)
 
 
-def test_tst_037_focus_indicator_is_visible_and_has_offset():
-    # RVW-122 — a :focus-visible outline with an offset, distinct from the current-question ring.
-    assert ":focus-visible" in CSS
-    assert re.search(r":focus-visible\s*\{[^}]*outline[^}]*outline-offset", CSS, re.DOTALL)
+def test_tst_037_focus_indicator_is_distinct_from_the_current_question_ring():
+    # RVW-122 / RVW-158 — the keyboard focus ring on a sidebar button must be a colour distinct
+    # from the current-question highlight, and its rule must come after .is-current so it wins the
+    # tie. The old assertion (a bare `:focus-visible` scan) was already green before the sprint and
+    # never guarded the new screen, so RVW-122's real requirement had no test.
+    ring = _token("ring")
+    accent_ink = _token("accent-ink")
+    assert ring and accent_ink, "the ring and accent-ink tokens must be defined"
+    assert ring != accent_ink, "the focus ring must not be the current-question colour"
+
+    focus = re.search(r"\.sidebar-item:focus-visible\s*\{[^}]*\}", CSS, re.DOTALL)
+    assert focus, "the .sidebar-item:focus-visible rule is missing"
+    assert "outline" in focus.group(0) and "outline-offset" in focus.group(0)
+    assert "var(--ring)" in focus.group(0), "the sidebar focus ring must use --ring"
+
+    current = re.search(r"\.sidebar-item\.is-current\s*\{[^}]*\}", CSS, re.DOTALL)
+    assert current, "the .sidebar-item.is-current rule is missing"
+    assert "var(--accent-ink)" in current.group(0), "the current-question highlight uses --accent-ink"
+    # Declared after .is-current, so a focused current button still shows the focus ring.
+    assert CSS.index(".sidebar-item:focus-visible") > CSS.index(".sidebar-item.is-current")
 
 
-def test_tst_037_sidebar_targets_are_at_least_44px():
-    # RVW-124 — the sidebar question buttons keep the >= 44px touch target.
-    match = re.search(r"\.sidebar-item\s*\{[^}]*\}", CSS, re.DOTALL)
-    assert match, "the .sidebar-item rule is missing"
-    assert "min-height: 44px" in match.group(0)
-    assert "min-width: 44px" in match.group(0)
+def test_tst_037_mode_tiles_and_sidebar_keep_the_44px_target():
+    # RVW-124 / RVW-158 — the >= 44px touch target must hold for the NEW mode tiles, not only for
+    # the pre-sprint training sidebar the old test happened to scan.
+    mode_tile = re.search(r"\.mode-tile\s*\{[^}]*\}", CSS, re.DOTALL)
+    assert mode_tile, "the .mode-tile rule is missing"
+    assert "min-height: 44px" in mode_tile.group(0), "the mode tile loses the 44px target"
+
+    sidebar = re.search(r"\.sidebar-item\s*\{[^}]*\}", CSS, re.DOTALL)
+    assert sidebar, "the .sidebar-item rule is missing"
+    assert "min-height: 44px" in sidebar.group(0)
+    assert "min-width: 44px" in sidebar.group(0)
 
 
 def test_tst_037_open_text_self_assessment_exposes_aria_pressed():

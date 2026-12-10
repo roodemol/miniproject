@@ -302,13 +302,13 @@ items:
       implements: [REQ-003]
       derives_from: []
     acceptance_criteria: "About shows the current version (0.2.0); the founder note appears on its own line below the intro, one line apart."
-    status: planned
+    status: done
     requires_review: false
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-10T18:15:00Z"
     origin: user
     origin_ref: null
-    git: {branch: "gse/sprint-03/fix/about", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    git: {branch: "gse/sprint-03/fix/about", branch_status: committed, worktree: null, worktree_status: null, last_commit: "c054f2b", uncommitted_changes: 0}
     github_issue: null
     created: "2026-12-10T18:05:00Z"
     updated: "2026-12-10T18:05:00Z"

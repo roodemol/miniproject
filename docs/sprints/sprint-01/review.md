@@ -21,9 +21,9 @@ DA execution: isolated.
 |----------|-------|----------|-----------|
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 1     | 1        | 0         |
-| MEDIUM   | 12    | 1        | 11        |
+| MEDIUM   | 12    | 2        | 10        |
 | LOW      | 22    | 1        | 21        |
-| **Total**| **35**| 2        | 33        |
+| **Total**| **35**| 3        | 32        |
 
 **HIGH or MEDIUM findings exist → the three sprint tasks move to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -62,7 +62,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: `StaticFiles(directory=data/amateurfunk-ilr)` serves everything beneath it — the master catalogue (with `correct` flags), the internal index/review JSONs, both source PDFs, and hidden dirs — far beyond the designed "figures + logos".
 - suggestion: Mount only `data/amateurfunk-ilr/questions` and `data/amateurfunk-ilr/rl/img`.
 - task: TASK-001 / TASK-002
-- status: open
+- status: fixed
+- fixed_by_commit: 38a40e1
 
 ### RVW-004 [MEDIUM] — Catalogue validation and error paths are untested
 - severity: MEDIUM

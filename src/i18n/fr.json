@@ -11,5 +11,7 @@
   "about.founder": "Developpe initialement pour le RL - Reseau Luxembourgeois.",
   "training.title": "Entrainement",
   "training.sidebar": "Apercu des questions",
-  "level": "Niveau"
+  "level": "Niveau",
+  "levels.title": "Choisissez votre niveau de licence",
+  "levels.questions": "questions"
 }

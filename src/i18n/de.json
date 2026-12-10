@@ -11,5 +11,7 @@
   "about.founder": "Ursprünglich entwickelt für den RL – Réseau Luxembourgeois.",
   "training.title": "Training",
   "training.sidebar": "Fragenuebersicht",
-  "level": "Stufe"
+  "level": "Stufe",
+  "levels.title": "Wählen Sie Ihre Lizenzstufe",
+  "levels.questions": "Fragen"
 }

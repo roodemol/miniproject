@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
-<!-- Home screen listing the exam areas (REQ-001). Detailed behaviour is finalised in TASK-003. -->
+<!-- Home screen listing the exam areas (REQ-001): only the enabled area is a link
+     (to the licence-level selection); disabled areas are inert and aria-disabled. -->
 <h1>{{ t('home.title', lang) }}</h1>
 <p class="muted">{{ t('home.subtitle', lang) }}</p>
 <ul class="area-list">
   {% for area in areas %}
     {% if area.enabled %}
       <li class="area enabled">
-        <a href="/{{ area.id }}/{{ area.levels[0]|lower }}/training?lang={{ lang }}">{{ area['label_' ~ lang] }}</a>
+        <a href="/{{ area.id }}?lang={{ lang }}">{{ area['label_' ~ lang] }}</a>
       </li>
     {% else %}
       <li class="area disabled" aria-disabled="true">{{ area['label_' ~ lang] }} <span class="soon">{{ t('area.soon', lang) }}</span></li>

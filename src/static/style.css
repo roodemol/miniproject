@@ -56,6 +56,11 @@ body {
 .area.disabled { color: var(--muted); cursor: not-allowed; background: #fafafa; }
 .area .soon { font-size: 0.8rem; }
 
+.level-list { list-style: none; padding: 0; }
+.level { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; background: #f7fafd; }
+.level a { display: flex; justify-content: space-between; align-items: baseline; color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+.level .count { color: var(--muted); font-weight: 400; }
+
 .about-intro { display: flex; gap: 1rem; align-items: flex-start; margin: 1rem 0; }
 .about-intro .about-logo { height: 120px; width: auto; flex: 0 0 auto; }
 

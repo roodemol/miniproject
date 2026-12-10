@@ -28,6 +28,10 @@ RL_LOGO_SMALL = "rl_logo_26x60.gif"
 RL_LOGO_LARGE = "RL_Logo_WhiteBorder_131x300.gif"
 DEFAULT_LANG = "de"  # the app starts in German (user preference)
 
+# Licence levels offered inside the amateur-radio area (REQ-002). The question
+# count shown for each level is derived from the catalogue (never hard-coded).
+AMATEURFUNK_LEVELS = ["BASE", "NOVICE", "HAREC"]
+
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001).
 EXAM_AREAS = [
     {
@@ -61,6 +65,18 @@ async def home(request: Request, lang: str = DEFAULT_LANG):
         request,
         "home.html",
         {"areas": EXAM_AREAS, "lang": lang, "logo": None},
+    )
+
+
+@app.get("/amateurfunk", response_class=HTMLResponse)
+async def area_levels(request: Request, lang: str = DEFAULT_LANG):
+    # Licence-level selection inside the amateur-radio area (REQ-002, DEC-005).
+    # Each level links to its training page and shows its derived question count.
+    return templates.TemplateResponse(
+        request,
+        "levels.html",
+        {"levels": AMATEURFUNK_LEVELS, "counts": catalogue.counts(), "lang": lang,
+         "logo": RL_LOGO_SMALL},
     )
 
 

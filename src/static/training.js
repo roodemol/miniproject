@@ -109,7 +109,7 @@
       var figure = document.createElement("img");
       figure.className = "question-figure";
       figure.src = question.figure_url;
-      figure.alt = "";
+      figure.alt = labels.figure_alt;
       questionEl.appendChild(figure);
     }
 

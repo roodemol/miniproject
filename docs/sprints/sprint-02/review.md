@@ -22,8 +22,8 @@ DA execution: isolated. Plus **3 findings reported by the user during their own 
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 3     | 3        | 0         |
 | MEDIUM   | 11    | 11       | 0         |
-| LOW      | 16    | 1        | 15        |
-| **Total**| **30**| 15       | 15        |
+| LOW      | 16    | 16       | 0         |
+| **Total**| **30**| 30       | 0         |
 
 **HIGH or MEDIUM findings exist → TASK-012 moves to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -129,22 +129,22 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 
 ## LOW
 
-- **S2-015** [LOW] No security response headers (CSP / nosniff / frame-options): `src/app.py` — add a small header middleware. *(security-auditor)*
+- **S2-015** [LOW] No security response headers (CSP / nosniff / frame-options): `src/app.py` — add a small header middleware. *(security-auditor)* — status: fixed
 - **S2-016** [LOW] `type` query parameter not validated against an allow-list (no exploit, hygiene): `src/app.py` — validate against `{mcsa, match-text, open-text}` (or document the empty-list degradation). *(security-auditor, architect, code-reviewer)* — status: fixed (unknown type → 404)
-- **S2-017** [LOW] No rate limiting on the public questions endpoint — hardening note only.
-- **S2-018** [LOW] `role="status"` + `aria-live="assertive"` is contradictory: `training.html` — use `role="status"` alone or `role="alert"`.
-- **S2-019** [LOW] Question figures use `alt=""` although a figure can carry needed information: `training.js`.
-- **S2-020** [LOW] `type` parameter shadows the Python builtin; no `<noscript>` fallback on the page.
-- **S2-021** [LOW] Dead i18n keys `training.placeholder`, `training.sidebar` still in `fr.json`/`de.json` but unused.
-- **S2-022** [LOW] Fetch error discards the failure detail (no `console.error`) — undiagnosable.
-- **S2-023** [LOW] TST-020 asserts markup strings only (smoke); strengthen by asserting the labels JSON parses with the expected keys.
-- **S2-024** [LOW] API edge cases not pinned: unknown `type`, `type=match-text`, missing `level` (422).
-- **S2-025** [LOW] Campaign coverage metric not labelled "Python-only" (needs no code change once S2-002 is addressed).
-- **S2-026** [LOW] `Excluded alternative:` line absent from the sprint-2 Gate DECs (DEC-010/011/012) — P8 anti-framing.
-- **S2-027** [LOW] The sprint-2 planning commits sit on `main` before DELIVER (record-only files, sanctioned by the protect-main hook) — confirm the intended branch model.
-- **S2-028** [LOW] `figure_url` boundary (question with no figure) not asserted in the API tests.
-- **S2-029** [LOW] `pathlib.Path.exists()` per request also blocks the event loop in the async handler (subset of S2-007).
-- **S2-030** [LOW] Component Diagram omits the `type` parameter (subset of S2-014).
+- **S2-017** [LOW] No rate limiting on the public questions endpoint — hardening note only. — status: accepted (public ILR data; endpoint is cheap — no action)
+- **S2-018** [LOW] `role="status"` + `aria-live="assertive"` is contradictory: `training.html` — use `role="status"` alone or `role="alert"`. — status: fixed
+- **S2-019** [LOW] Question figures use `alt=""` although a figure can carry needed information: `training.js`. — status: fixed
+- **S2-020** [LOW] `type` parameter shadows the Python builtin; no `<noscript>` fallback on the page. — status: fixed
+- **S2-021** [LOW] Dead i18n keys `training.placeholder`, `training.sidebar` still in `fr.json`/`de.json` but unused. — status: fixed
+- **S2-022** [LOW] Fetch error discards the failure detail (no `console.error`) — undiagnosable. — status: fixed
+- **S2-023** [LOW] TST-020 asserts markup strings only (smoke); strengthen by asserting the labels JSON parses with the expected keys. — status: fixed
+- **S2-024** [LOW] API edge cases not pinned: unknown `type`, `type=match-text`, missing `level` (422). — status: fixed
+- **S2-025** [LOW] Campaign coverage metric not labelled "Python-only" (needs no code change once S2-002 is addressed). — status: fixed
+- **S2-026** [LOW] `Excluded alternative:` line absent from the sprint-2 Gate DECs (DEC-010/011/012) — P8 anti-framing. — status: fixed
+- **S2-027** [LOW] The sprint-2 planning commits sit on `main` before DELIVER (record-only files, sanctioned by the protect-main hook) — confirm the intended branch model. — status: fixed
+- **S2-028** [LOW] `figure_url` boundary (question with no figure) not asserted in the API tests. — status: fixed
+- **S2-029** [LOW] `pathlib.Path.exists()` per request also blocks the event loop in the async handler (subset of S2-007). — status: fixed
+- **S2-030** [LOW] Component Diagram omits the `type` parameter (subset of S2-014). — status: fixed
 
 ---
 

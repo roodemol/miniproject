@@ -22,6 +22,7 @@ CLIENT_LABEL_KEYS = (
     "empty",
     "retry",
     "loading",
+    "figure_alt",
 )
 
 

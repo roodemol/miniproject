@@ -3,7 +3,7 @@
 # JSON catalogue API. The catalogue is loaded by src/catalogue.py.
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -61,6 +61,8 @@ TRAINING_LABELS = (
     "training.finished",
     "training.empty",
     "training.retry",
+    "training.figure_alt",
+    "training.noscript",
 )
 
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible
@@ -138,7 +140,7 @@ async def catalogue_api():
 
 
 @app.get("/api/questions")
-async def questions_api(level: str, type: str = "mcsa"):
+async def questions_api(level: str, qtype: str = Query("mcsa", alias="type")):
     """JSON questions API — a level's questions of a given type (REQ-005, DES-005).
 
     Type-aware endpoint feeding the client-side training session: the questions of the
@@ -151,12 +153,12 @@ async def questions_api(level: str, type: str = "mcsa"):
     level_code = level.upper()
     if level_code not in AMATEURFUNK_LEVELS:
         raise HTTPException(status_code=404, detail="Unknown licence level")
-    if type not in KNOWN_QUESTION_TYPES:
+    if qtype not in KNOWN_QUESTION_TYPES:
         raise HTTPException(status_code=404, detail="Unknown question type")
-    selected = catalogue.questions_for(level_code, type)
+    selected = catalogue.questions_for(level_code, qtype)
     return {
         "level": level_code,
-        "type": type,
+        "type": qtype,
         "count": len(selected),
         "questions": [_question_payload(question) for question in selected],
     }
@@ -187,6 +189,20 @@ def _question_payload(question: dict) -> dict:
     if solution:
         payload["solution"] = {"text_fr": solution.get("fr"), "text_de": solution.get("de")}
     return payload
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    """Add baseline security headers to every response (S2-015)."""
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "same-origin"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; img-src 'self' data:; object-src 'none'; "
+        "frame-ancestors 'none'; base-uri 'self'"
+    )
+    return response
 
 
 @app.exception_handler(StarletteHTTPException)

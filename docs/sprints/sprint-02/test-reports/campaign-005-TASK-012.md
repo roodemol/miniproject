@@ -107,3 +107,7 @@ data is already correct — kept as a regression guard.
 - The mcsa slice is 447 of the 509 questions (BASE 53 / NOVICE 173 / HAREC 447 are the mcsa
   subsets of 77 / 235 / 509).
 - One deprecation warning from `starlette.testclient` (`httpx` usage) — harmless.
+
+**Coverage note (S2-025):** the 95 % figure above is **Python-only**. The client session
+logic (`src/static/session.js`) is covered separately by `tests/js/session.test.js`
+(`node --test`, 7 tests).

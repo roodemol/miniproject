@@ -14,7 +14,8 @@
   <p id="progress" class="muted" aria-live="polite"></p>
   <div id="question-container"></div>
   <div id="answers" role="radiogroup" aria-label="{{ t('training.answers', lang) }}"></div>
-  <p id="feedback" class="feedback" role="status" aria-live="assertive"></p>
+  <p id="feedback" class="feedback" role="status"></p>
+  <noscript><p class="muted">{{ t('training.noscript', lang) }}</p></noscript>
   <div class="training-actions">
     <button id="submit-btn" type="button" disabled>{{ t('training.submit', lang) }}</button>
     <button id="next-btn" type="button" hidden>{{ t('training.next', lang) }}</button>

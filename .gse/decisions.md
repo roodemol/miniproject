@@ -243,6 +243,7 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Context:** Advisor ticket #1 observed that after sprint 1 a visitor could pick a level and then do nothing — no route serves a question, so the demo needs a candidate who answers.
 - **Options considered:** (1) accept the thin slice; (2) keep the original larger R2+R3 scope; (3) discuss.
 - **Chosen:** Option 1.
+- **Excluded alternative:** the larger R2+R3 scope (the original TASK-004 + TASK-005) — excluded because the closure would still have nothing answerable and the course budget is 3 points (§P8).
 - **Rationale:** makes `main` demoable (a candidate answers a question); mcsa is 88 % of the catalogue; small sprints keep each deliverable showable.
 - **Consequence horizon:**
   - **Now:** one answerable question flow; the other types/modes remain in the pool.
@@ -267,6 +268,7 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Context:** Advisor ticket #2 — sprint 1 consumed 9 points in one sitting; the four open tasks had `complexity: null`; each of TASK-004/005/006 covered a whole requirement.
 - **Options considered:** (1) lower the budget and split; (2) keep 10; (3) discuss.
 - **Chosen:** Option 1.
+- **Excluded alternative:** keep the 10-point budget — excluded because small sprints deliver ~3× more often and keep `main` demoable at any moment (§P8).
 - **Rationale:** 3-point sprints deliver about three times more often, each with something showable, and keep `main` demoable; a late task then costs one small sprint instead of the whole increment.
 - **Consequence horizon:**
   - **Now:** budget 3; sized pool; the thin slice fits exactly.
@@ -292,6 +294,7 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Context:** REQ-005 needs a session (random order, shuffled answers, immediate feedback) while the server stays stateless (DEC-005).
 - **Options considered:** (1) client session over a JSON API — chosen; (2) server-rendered page with the questions embedded; (3) server round-trips per answer.
 - **Chosen:** Option 1.
+- **Excluded alternative:** server-rendered page with the questions embedded — excluded because it bloats the page and re-introduces the server-side session state DEC-005 avoids (§P8).
 - **Rationale:** keeps the server stateless and the pages small, reuses the existing JSON-API pattern, and prepares the browser-stored progress (R4).
 - **Consequence horizon:**
   - **Now:** a small client script; one new JSON endpoint.

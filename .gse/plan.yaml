@@ -7,7 +7,7 @@ version: 1
 id: "PLN-003"                             # PLN-NNN — artefact ID for traceability
 sprint: 3                                 # Sprint number (integer, 1+)
 mode: full                                # full | lightweight (micro has no plan.yaml)
-status: draft                             # active | completed | abandoned (draft = awaiting approval)
+status: active                            # active | completed | abandoned (draft = awaiting approval)
 goal: >-                                  # Short sprint goal (user-provided)
   Train by topic with a question sidebar, and show picture answers when an mcsa answer
   has no text.

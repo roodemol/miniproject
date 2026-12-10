@@ -238,7 +238,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - suggestion: Add a line to About (DE/FR) stating the app was built with AI assistance ("vibe coding"), and reflect it in REQ-003.
 - task: TASK-003
 - status: fixed
-- fixed_by_commit: (this fix commit)
+- fixed_by_commit: 891cd61
 
 ---
 

@@ -613,8 +613,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:reqs"              # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T22:01:58Z"  # ISO 8601 timestamp
+last_activity: "/gse:design"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T22:07:39Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   # Sprint 4 history — reset at PLAN promotion (sprint 3's history is archived in docs/sprints/sprint-03/plan-summary.md).
@@ -634,6 +634,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T22:01:58Z"
     sprint: 4
     notes: "REQ-003 reworked (About: heading, merged intro, EUPL link, AI note removed); REQ-007 (match-text/open-text) + REQ-008 (mode screen) added; REQ-006 extended (all types in a session); DEC-020 (R3 phased); requirements-analyst pass RVW-101..113 resolved"
+  - activity: /gse:design
+    completed_at: "2026-12-10T22:07:39Z"
+    sprint: 4
+    notes: "DES-007 (mode screen, own page /amateurfunk/{level}/modes) + DES-008 (match-text/open-text answering); DEC-021; REQ-003 About change rolled back (belongs to TASK-019); OQ-003/OQ-004 resolved; security pass RVW-114..118"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: planned

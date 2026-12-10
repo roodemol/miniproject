@@ -80,19 +80,19 @@ gse:
 - **Feature:** app-navigation
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** sprint 1 — About discloses AI-assisted creation (RVW-036); language switch added as AC3 (RVW-012); sprint 3 — header/menu polish (TASK-018); sprint 4 — About reworked: new heading, merged intro, AI-assistance note removed, clickable EUPL licence link (TASK-019; RVW-101/RVW-106/RVW-107/RVW-110/RVW-111)
+- **Changed:** sprint 1 — About discloses AI-assisted creation (RVW-036); language switch added as AC3 (RVW-012); sprint 3 — header/menu polish (TASK-018)
 - **Type:** functional
 - **Actor:** course participant (candidate)
-- **Capability:** navigate to the Training area and to an About page; the About page shows the heading "Exam Navigator — Version MAJOR.MINOR.PATCH" (the version comes from the application, rendered "Version MAJOR.MINOR.PATCH") in a larger font, followed by the merged intro paragraph — DE: "Exam Navigator ist eine mehrsprachige Lernplattform zur Prüfungsvorbereitung. Das erste Thema ist der luxemburgische Amateurfunk (BASE, NOVICE, HAREC). Entwickelt für den RL (Radioamateurs du Luxembourg)."; FR: "Exam Navigator est une plateforme d'apprentissage multilingue pour la préparation d'examens. La première matière est la radio amateur luxembourgeoise (BASE, NOVICE, HAREC). Développé pour le RL (Radioamateurs du Luxembourg)." — then the line DE "Diese Software steht unter der EUPL v1.2" / FR "Ce logiciel est publié sous la licence EUPL v1.2", where "EUPL v1.2" links to the EUPL text page `https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12` and opens in a new window/tab, then the © ILR notice for the question catalogue, and the repository link `https://github.com/roodemol/miniproject`. The former AI-assistance ("vibe coding") note is removed.
-- **Rationale:** reach the training area, and understand what the app is and under which licences it is published
+- **Capability:** navigate to the Training area and to an About page; the About page shows the app name and version, EUPL v1.2 for the software, © ILR for the question catalogue, the repository link, and a note that the application was created with AI assistance (vibe coding)
+- **Rationale:** reach the training area and understand what the app is, under which licences it is published, and how it was produced
 - **Priority:** Must
 - **Acceptance Criteria:**
-  1. Given the home screen, when I open About, then I see the heading "Exam Navigator — Version MAJOR.MINOR.PATCH" in a larger font, the merged intro paragraph, the licence line with a clickable "EUPL v1.2", the © ILR notice and the repository link — in both FR and DE.
-  2. Given the About page, when I click "EUPL v1.2", then `https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12` opens in a new browser window/tab; the repository link likewise opens the repository in a new window/tab.
-  3. Given the About page, then no AI-assistance / "vibe coding" / GSE-One mention is shown.
-  4. Given the home screen, when I start training, then I reach the licence-level choice (REQ-002) and, after choosing a level, the study-mode screen (REQ-008); choosing Thementraining there opens the Training page (REQ-006).
-  5. Given the home screen, when I switch FR/DE, then the UI text changes to the chosen language.
-- **Traces:** derives_from (TASK-003, TASK-019) | tested_by (TST-003, TST-005, TST-006, TST-012, TST-013, TST-027) | supersedes (—) | superseded_by (—)
+  1. Given the home screen, when I open About, then I see the app name and version, the EUPL v1.2 notice, the © ILR notice, the repository link, and a note that the app was built with AI assistance.
+  2. Given the home screen, when I start training, then the Training page is reached.
+  3. Given the home screen, when I switch FR/DE, then the UI text changes to the chosen language.
+- **Traces:** derives_from (TASK-003) | tested_by (TST-003, TST-005, TST-006, TST-012, TST-013, TST-027) | supersedes (—) | superseded_by (—)
+
+> **Deferred (sprint 4, DESIGN):** the About-page rework (new heading, merged intro, AI-assistance note removed, clickable EUPL link) belongs to TASK-019, which was **not** selected into sprint 4. The change to this REQ was therefore rolled back on 2026-12-10 so the requirement keeps matching the shipped app; it will be re-applied in the REQS step of the sprint that plans TASK-019. Security note for that change: the new external links must render `rel="noopener noreferrer"` (RVW-114).
 
 ### REQ-004 — Question catalogue is loaded and served
 
@@ -275,30 +275,30 @@ _Questions that need resolution before requirements are finalized. Structured en
 
 ### OQ-003 — Match-text: are accented letters also folded?
 
-- **status:** pending
+- **status:** resolved
 - **resolves_in:** DESIGN
 - **impact:** behavioral
 - **raised_at:** sprint 4 (REQS, REQ-007 — RVW-113)
 - **question:** The comparison ignores case, whitespace and hyphens. Should accented/composed letters (é → e, ç → c) also be folded for match-text answers?
-- **resolved_at:** —
-- **resolved_in:** —
-- **answer:** —
-- **answered_by:** —
-- **confidence:** —
-- **traces:** []
+- **resolved_at:** "2026-12-10"
+- **resolved_in:** DESIGN
+- **answer:** Yes — fold diacritics as well (NFD normalise + strip combining marks), in addition to case, whitespace and hyphens. Bound the input with a maxlength and keep the comparison linear / non-backtracking (RVW-117).
+- **answered_by:** user
+- **confidence:** High
+- **traces:** [DES-008]
 
 ### OQ-004 — Where does the study-mode selection screen live?
 
-- **status:** pending
+- **status:** resolved
 - **resolves_in:** DESIGN
 - **impact:** architectural
 - **raised_at:** sprint 4 (REQS, REQ-008)
 - **question:** Should the mode-selection screen be its own page with its own URL (linkable, natural Back behaviour), or is it rendered inline above the session?
-- **resolved_at:** —
-- **resolved_in:** —
-- **answer:** —
-- **answered_by:** —
-- **confidence:** —
-- **traces:** []
+- **resolved_at:** "2026-12-10"
+- **resolved_in:** DESIGN
+- **answer:** Its own server-rendered page at `/amateurfunk/{level}/modes`, with `{level}` validated against the known levels (404 otherwise) exactly like the topics and training routes.
+- **answered_by:** user
+- **confidence:** High
+- **traces:** [DEC-021, DES-007]
 
 _OQ-001 (visual identity) and OQ-002 (accessibility target) were resolved in sprint 1 (see `docs/sprints/sprint-01/reqs.md`)._

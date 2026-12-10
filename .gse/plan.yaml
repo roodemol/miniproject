@@ -41,13 +41,16 @@ workflow:
       notes: "Sprint 4 planned: TASK-004 (3) + TASK-022 (3) = 6 pts; over budget accepted (DEC-019)"
     - activity: reqs
       completed_at: "2026-12-10T22:01:58Z"
-      notes: "REQ-003 reworked (About); REQ-007 (match-text/open-text) + REQ-008 (mode screen) added; REQ-006 extended; DEC-020 (R3 phased); quality pass resolved"
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+      notes: "REQ-007 (match-text/open-text) + REQ-008 (mode screen) added; REQ-006 extended (all types in a session); REQ-003 About rework deferred to TASK-019 (rolled back); DEC-020 (R3 phased); requirements-analyst pass RVW-101..113 resolved"
+    - activity: design
+      completed_at: "2026-12-10T22:07:39Z"
+      notes: "DES-007 (mode screen at /amateurfunk/{level}/modes) + DES-008 (match-text/open-text answering); DEC-021; OQ-003/OQ-004 resolved; security pass RVW-114..118"
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T22:01:58Z"
+  last_evaluated: "2026-12-10T22:07:39Z"
   scope_changes: []
   alerts:
     - budget_pressure   # 6/3, accepted by the user (DEC-019)
@@ -58,4 +61,4 @@ risks:
     mitigation: "Keep each task showable; the review flags the over-budget effect; return to the 3-point shape in the next sprint"
 
 created: "2026-12-10T21:50:38Z"           # ISO 8601
-updated: "2026-12-10T22:01:58Z"           # ISO 8601
+updated: "2026-12-10T22:07:39Z"           # ISO 8601

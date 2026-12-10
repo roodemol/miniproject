@@ -499,3 +499,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-021 — The study-mode selection is its own page at /amateurfunk/{level}/modes
+
+- **Sprint:** 4
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-04/integration
+- **Decision:** the study-mode selection screen is a **server-rendered page with its own URL** (`GET /amateurfunk/{level}/modes`), not an inline block. `{level}` is validated against the known levels (404 otherwise, like the `topics`/`training` routes); the six tiles reuse the licence-level styling; Thementraining links to `/amateurfunk/{level}/topics` and the five not-yet-built modes are inert non-anchor tiles.
+- **Context:** OQ-004 asked where the mode screen lives. It is the single route to a session (REQ-008 Must), so its shape affects navigation, linking and the Back behaviour.
+- **Options considered:** (1) its own page with its own URL; (2) an inline block inside an existing page.
+- **Chosen:** Option 1.
+- **Excluded alternative:** the inline block — excluded because it would leave the entry screen without a stable address, break the browser Back button's natural behaviour, and force the tile markup into a page with a different purpose (P8).
+- **Rationale:** matches the existing server-rendered routing pattern, keeps the server stateless, makes the screen linkable and testable, and mirrors the security boundary already used by the sibling routes (RVW-115).
+- **Consequence horizon:**
+  - **Now:** one new route + template; the licence-level page links to it.
+  - **3 months:** the later modes light up their tiles without a routing change.
+  - **1 year:** further exam areas reuse the same `/area/{id}/{level}/modes` shape.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [OQ-004, REQ-008]
+  - impacts: [DES-007, TASK-022]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

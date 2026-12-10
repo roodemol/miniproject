@@ -1173,7 +1173,7 @@
      },
      "fr": "Dans le circuit ci-dessous circule un courant de I=1.7mA. Quelle valeur a la tension U aux bornes du circuit ?",
      "de": "In dem untenstehenden Schaltkreis fliesst ein Strom von I = 1.7mA. Wie groß ist U an den Klemmen?",
-     "image": "images/34/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "20,7V",
@@ -1268,7 +1268,7 @@
      ],
      "part": "technique",
      "cat": "1.1",
-     "image": "images/36/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 37,
@@ -1630,7 +1630,7 @@
      },
      "fr": "Selon le schéma, 2 conducteurs parallèles sont reliés chacun aux bornes d’une batterie de U = 1V. Dans le schéma a), le champ électrique est de E = 1V/m. Quelle valeur a le champ électrique dans le schéma b)?",
      "de": "Gemäss Skizze sind 2 parallele Leiter mit den Klemmen einer Batterie von U = 1V verbunden. Bei der Skizze a) beträgt die elektrische Feldstärke E = 1V/m. Wie groß ist die Feldstärke bei Skizze b)?",
-     "image": "images/47/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "1V/m",
@@ -1666,7 +1666,7 @@
      },
      "fr": "Selon le schéma, 2 conducteurs parallèles sont reliés chacun aux bornes d’une batterie de UB = 1V. L'écart entre les deux conducteurs est de d = 1.0m. Le champ électrique en résultant s'élève à 1V/m. Quelle valeur a le champ électrique lorsque l'écart d entre les conducteurs est réduit à 0.5m?",
      "de": "Gemäss Skizze sind 2 parallele Leiter mit den Klemmen einer Batterie mit einer Spannung von UB = 1V verbunden. Der Abstand zwischen den Leitern beträgt d = 1.0m. Die resultierende Feldstärke beträgt 1V/m. Welchen Wert hat die Feldstärke wenn der Abstand d zwischen den Leitern auf 0.5m reduziert wird?",
-     "image": "images/48/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "0.5V/m",
@@ -1831,7 +1831,7 @@
      ],
      "part": "technique",
      "cat": "1.1",
-     "image": "images/52/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 53,
@@ -2267,25 +2267,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/65/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/65/b.png",
+       "image": "b.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/65/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/65/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -2326,7 +2326,7 @@
      ],
      "part": "technique",
      "cat": "1.1",
-     "image": "images/66/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 67,
@@ -2828,7 +2828,7 @@
      },
      "fr": "Quelles sont la tension efficace et la fréquence du signal sur le graphique?",
      "de": "Welches ist die Effektivspannung und die Frequenz des abgebildeten Signals?",
-     "image": "images/81/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "Ueff = 80mV, f = 53.40kHz",
@@ -3319,7 +3319,7 @@
      },
      "fr": "Quel est le taux de modulation d’amplitude (A3E) dessiné?",
      "de": "Wie groß ist der Modulationsgrad der gezeichneten Amplitudenmodulation (A3E)?",
-     "image": "images/95/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "1",
@@ -3355,7 +3355,7 @@
      },
      "fr": "Quelle modulation est représentée par cet oscillogramme?",
      "de": "Welche Modulationsart stellt das KO-Bild dar?",
-     "image": "images/96/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "Modulation SSB à deux fréquences BF (J3E).",
@@ -3461,7 +3461,7 @@
      },
      "fr": "Quelle est la tension de sortie Uout sur le circuit suivant? Uin = 316mV, a1 = 3dB, a2 = 7dB, Zin = Zout",
      "de": "Wie groß ist die Ausgangsspannung Uout bei dem untenstehenden Schaltkreis? Uin = 316mV, a1 = 3dB, a2 = 7dB, Zin = Zout",
-     "image": "images/99/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "1V",
@@ -4104,25 +4104,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/117/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/117/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/117/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/117/d.png",
+       "image": "d.png",
        "correct": true
       }
      ],
@@ -4473,7 +4473,7 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/127/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -4595,7 +4595,7 @@
      },
      "fr": "Quelle valeur a Isek dans le circuit ci-dessous ? Uprim = 200V, Usek = 100V, Iprim = 10A",
      "de": "Wie groß ist Isek im gezeichneten Schaltkreis (verlustfrei)? Uprim = 200V, Usek = 100V, Iprim = 10A.",
-     "image": "images/131/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "5A",
@@ -4655,7 +4655,7 @@
      ],
      "part": "technique",
      "cat": "1.2",
-     "image": "images/132/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 133,
@@ -4702,7 +4702,7 @@
      },
      "fr": "Ce graphique représente la caractéristique :",
      "de": "Die dargestellte Charakteristik entspricht:",
-     "image": "images/134/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "D’une diode au silicium.",
@@ -4762,7 +4762,7 @@
      ],
      "part": "technique",
      "cat": "1.2",
-     "image": "images/135/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 136,
@@ -5023,25 +5023,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/143/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/143/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/143/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/143/d.png",
+       "image": "d.png",
        "correct": true
       }
      ],
@@ -5117,7 +5117,7 @@
      ],
      "part": "technique",
      "cat": "1.2",
-     "image": "images/145/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 146,
@@ -5538,7 +5538,7 @@
      ],
      "part": "technique",
      "cat": "1.2",
-     "image": "images/157/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 158,
@@ -5574,7 +5574,7 @@
      ],
      "part": "technique",
      "cat": "1.2",
-     "image": "images/158/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 159,
@@ -5610,7 +5610,7 @@
      ],
      "part": "technique",
      "cat": "1.2",
-     "image": "images/159/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 160,
@@ -5646,7 +5646,7 @@
      ],
      "part": "technique",
      "cat": "1.2",
-     "image": "images/160/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 161,
@@ -5682,7 +5682,7 @@
      ],
      "part": "technique",
      "cat": "1.2",
-     "image": "images/161/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 162,
@@ -5737,7 +5737,7 @@
      },
      "fr": "A quelle tension UC se charge le condensateur C du circuit suivant ? UB = 12V, R1 = 20kΩ, R2 = 54kΩ, R3 = 30kΩ.",
      "de": "Auf welche Spannung UC lädt sich der Kondensator C in untenstehendem Schaltkreis auf? UB = 12V, R1 = 20kΩ, R2 = 54kΩ, R3 = 30kΩ.",
-     "image": "images/163/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "9.2V",
@@ -6287,7 +6287,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/178/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 179,
@@ -6323,7 +6323,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/179/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 180,
@@ -6335,7 +6335,7 @@
      },
      "fr": "Pour quelle tension minimale le condensateur ci-dessous doit-il être dimensionné lorsque Uin = 230V, 50Hz ?",
      "de": "Welche Spannungsfestigkeit muss dieser Kondensator mindestens aufweisen wenn U in = 230V, 50Hz ist?",
-     "image": "images/180/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "326V",
@@ -6371,30 +6371,30 @@
      },
      "fr": "Le schéma suivant représente un quadripôle passif. Lequel des 4 diagrammes suivants représente la caractéristique de la tension de sortie Uout en fonction de la fréquence f ?",
      "de": "Im folgenden Schaltbild ist ein passiver Vierpol dargestellt. Welches der 4 Diagramme zeigt den charakteristischen Verlauf der Ausgangsspannung Uout in Abhängigkeit der Frequenz f?",
-     "image": "images/181/stem.png",
+     "image": "stem.png",
      "answers": [
       {
        "fr": "",
        "de": "",
-       "image": "images/181/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/181/b.png",
+       "image": "b.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/181/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/181/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -6610,7 +6610,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/187/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 188,
@@ -6622,30 +6622,30 @@
      },
      "fr": "Le schéma suivant représente un quadripôle passif. Lequel des quatre diagrammes suivants représente la caractéristique de la tension de sortie Uout en fonction de la fréquence f ?",
      "de": "Im folgenden Schaltbild ist ein passiver Vierpol dargestellt. Welches der vier Diagramme zeigt den charakteristischen Verlauf der Ausgangsspannung Uout in Abhängigkeit der Frequenz f?",
-     "image": "images/188/stem.png",
+     "image": "stem.png",
      "answers": [
       {
        "fr": "",
        "de": "",
-       "image": "images/188/a.png",
+       "image": "a.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/188/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/188/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/188/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -6666,25 +6666,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/189/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/189/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/189/c.png",
+       "image": "c.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/189/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -6701,30 +6701,30 @@
      },
      "fr": "Lequel de ces quatre diagrammes représente la courbe d’une résonance parallèle ?",
      "de": "Welches der vier Diagramme zeigt die Resonanzkurve eines Parallelschwingkreises?",
-     "image": "images/190/stem.png",
+     "image": "stem.png",
      "answers": [
       {
        "fr": "",
        "de": "",
-       "image": "images/190/a.png",
+       "image": "a.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/190/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/190/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/190/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -6765,7 +6765,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/191/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 192,
@@ -6871,7 +6871,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/194/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 195,
@@ -6907,7 +6907,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/195/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 196,
@@ -6943,7 +6943,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/196/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 197,
@@ -6955,7 +6955,7 @@
      },
      "fr": "Que vaut le condensateur C, si la fréquence de résonance est de f0 = 145.250MHz, R = 52Ω, L = 0.2µH ?",
      "de": "Wie groß ist in untenstehendem Schaltkreis der Kondensator C? Resonanzfrequenz f0 = 145.250MHz, R = 52Ω, L = 0.2µH.",
-     "image": "images/197/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "100pF",
@@ -7015,7 +7015,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/198/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 199,
@@ -7086,7 +7086,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/200/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 201,
@@ -7207,25 +7207,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/204/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/204/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/204/c.png",
+       "image": "c.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/204/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -7266,7 +7266,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/205/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 206,
@@ -7337,7 +7337,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/207/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 208,
@@ -7373,7 +7373,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/208/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 209,
@@ -7409,7 +7409,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/209/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 210,
@@ -7421,30 +7421,30 @@
      },
      "fr": "Quelle forme a la tension Uout ?",
      "de": "Welche Kurvenform hat die Spannung Uout?",
-     "image": "images/210/stem.png",
+     "image": "stem.png",
      "answers": [
       {
        "fr": "",
        "de": "",
-       "image": "images/210/a.png",
+       "image": "a.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/210/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/210/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/210/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -7485,7 +7485,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/211/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 212,
@@ -7521,7 +7521,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/212/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 213,
@@ -7533,7 +7533,7 @@
      },
      "fr": "Le schéma suivant représente:",
      "de": "Bei diesem Schaltbild handelt es sich um?",
-     "image": "images/213/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "Un circuit redresseur.",
@@ -7569,7 +7569,7 @@
      },
      "fr": "Quelle est la puissance dissipée dans la diode au silicium dans le circuit ci-dessous ? Uin = 5V, UF = 0.6V, R1 = 1kΩ",
      "de": "Wie groß ist die Verlustleistung an der Silizium-Diode in untenstehendem Schaltkreis? Uin = 5V, UF = 0.6V, R1 = 1kΩ.",
-     "image": "images/214/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "1.50mW",
@@ -7605,7 +7605,7 @@
      },
      "fr": "Dans le circuit ci-dessous, les diodes ont : UF = 0.7V. Que vaut le courant I1 si Uin = 5V et R1 = 100Ω ?",
      "de": "Im untenstehenden Schaltkreis weisen die Dioden. folgende Daten auf: U F = 0.7V, Uin = 5V, R1 = 100Ω. Wie groß ist der Strom I1?",
-     "image": "images/215/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "43mA",
@@ -7641,7 +7641,7 @@
      },
      "fr": "La diode luminescente LED dans le schéma suivant doit être alimentée avec un courant de 12mA, U = 12V, Uf = 2V. Quelle doit être la valeur de la résistance R ?",
      "de": "Die Leuchtdiode im folgenden Schema soll mit einem Strom von 12mA betrieben werden, U = 12V, Uf = 2V. Welchen Wert muss der Vorwiderstand R haben?",
-     "image": "images/216/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "75Ω",
@@ -7701,7 +7701,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/217/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 218,
@@ -7713,7 +7713,7 @@
      },
      "fr": "Dans le schéma donné, on utilise une diode Zener de UZ = 6V et UF = 0.7V. La tension d’entrée est de Uin= 15V. Quelle est la valeur de Uout ?",
      "de": "Im angegebenen Schaltkreis wird eine Zener-Diode mit einer Z-Spannung U Z = 6 V, UF = 0.7V verwendet. Uin = 15V. Wie groß ist die Ausgangsspannung Uout?",
-     "image": "images/218/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "0.7V",
@@ -7773,7 +7773,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/219/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 220,
@@ -7879,7 +7879,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/222/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 223,
@@ -7895,19 +7895,19 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/223/a.png",
+       "image": "a.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/223/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/223/c.png",
+       "image": "c.png",
        "correct": false
       }
      ],
@@ -7959,7 +7959,7 @@
      },
      "fr": "Dans le circuit ci-dessous, on diminue la valeur de R1. Quelle en est la conséquence ?",
      "de": "In dem untenstehenden Schaltkreis wird der Wert von R1 verkleinert. Welche Aussage trifft zu?",
-     "image": "images/225/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "IC diminue.",
@@ -7995,7 +7995,7 @@
      },
      "fr": "Ce schéma montre un étage d’amplification. Le point de travail de ce montage en émetteur commun est fixé par un diviseur de tension sur la base. Le courant de repos est IC = 8mA. U = 12V, RC = 1kΩ. Quelle est la puissance Pd dissipée par le transistor ?",
      "de": "Das Schaltbild zeigt eine Verstärkerstufe. Der Arbeitspunkt dieser Emitterschaltung ist durch einen Basisspannungsteiler festgelegt. Es fliesst ein Ruhestrom von IC = 8mA. U = 12V, RC = 1kΩ. Wie groß ist die Verlustleistung PV am Transistor?",
-     "image": "images/226/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "32mW",
@@ -8035,25 +8035,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/227/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/227/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/227/c.png",
+       "image": "c.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/227/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -8144,25 +8144,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/230/a.png",
+       "image": "a.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/230/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/230/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/230/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -8183,25 +8183,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/231/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/231/b.png",
+       "image": "b.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/231/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/231/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -8257,25 +8257,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/233/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/233/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/233/c.png",
+       "image": "c.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/233/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -8362,7 +8362,7 @@
      },
      "fr": "Quel composant ce schéma de remplacement représente-t-il ?",
      "de": "Dieses Ersatzschema stellt welchen Bauteil dar?",
-     "image": "images/236/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "Une bobine.",
@@ -8402,19 +8402,19 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/237/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/237/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/237/c.png",
+       "image": "c.png",
        "correct": true
       }
      ],
@@ -8455,7 +8455,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/238/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 239,
@@ -8537,7 +8537,7 @@
      },
      "fr": "Le schéma suivant représente un circuit PLL. Quelle est la fonction de la \"blackbox\" ?",
      "de": "In der folgenden Zeichnung ist ein PLL-Schaltkreis dargestellt. Welche Funktion erfüllt die mit „?“ bezeichnete „Blackbox“?",
-     "image": "images/241/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "Un multiplicateur de fréquence.",
@@ -8632,7 +8632,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/243/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 244,
@@ -8668,7 +8668,7 @@
      ],
      "part": "technique",
      "cat": "1.3",
-     "image": "images/244/figure.png"
+     "image": "figure.png"
     }
    ]
   },
@@ -8758,7 +8758,7 @@
      },
      "fr": "Quel est le type de récepteur représenté dans le schéma bloc suivant ?",
      "de": "Welchen Empfängertyp zeigt das folgende Schaltbild?",
-     "image": "images/247/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "Récepteur à conversion directe.",
@@ -8794,7 +8794,7 @@
      },
      "fr": "Quelle est la fonction de l’élément \"?\" dans le schéma bloc suivant d’un récepteur à conversion directe ?",
      "de": "Welche Funktion hat die mit „?“ bezeichnete Baugruppe im folgenden Empfänger nach dem Prinzip des Direktmischers?",
-     "image": "images/248/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "Redresseur.",
@@ -8904,25 +8904,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/251/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/251/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/251/c.png",
+       "image": "c.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/251/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -8939,7 +8939,7 @@
      },
      "fr": "Quel est l’élément manquant dans le schéma bloc de ce récepteur à double changement de fréquence ?",
      "de": "Welche Stufe fehlt im Blockschema dieses Doppelsuperhet-Empfängers?",
-     "image": "images/252/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "Un ampli HF.",
@@ -8979,25 +8979,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/253/a.png",
+       "image": "a.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/253/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/253/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/253/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -9773,7 +9773,7 @@
      ],
      "part": "technique",
      "cat": "1.4",
-     "image": "images/275/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 276,
@@ -10132,7 +10132,7 @@
      ],
      "part": "technique",
      "cat": "1.5",
-     "image": "images/285/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 286,
@@ -10148,25 +10148,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/286/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/286/b.png",
+       "image": "b.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/286/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/286/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -10222,25 +10222,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/288/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/288/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/288/c.png",
+       "image": "c.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/288/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -10316,7 +10316,7 @@
      ],
      "part": "technique",
      "cat": "1.5",
-     "image": "images/290/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 291,
@@ -10402,25 +10402,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/293/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/293/b.png",
+       "image": "b.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/293/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/293/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -10756,25 +10756,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/303/a.png",
+       "image": "a.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/303/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/303/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/303/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -11958,25 +11958,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/337/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/337/b.png",
+       "image": "b.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/337/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/337/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -12203,30 +12203,30 @@
      },
      "fr": "Quel est le diagramme de rayonnement de cette antenne dans le plan horizontal ?",
      "de": "Welche Horizontal-Strahlungscharakteristik trifft für die gezeichnete Antenne zu?",
-     "image": "images/344/stem.png",
+     "image": "stem.png",
      "answers": [
       {
        "fr": "",
        "de": "",
-       "image": "images/344/a.png",
+       "image": "a.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/344/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/344/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/344/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -12383,30 +12383,30 @@
      },
      "fr": "Quel diagramme de rayonnement correspond à cette antenne ?",
      "de": "Welches Strahlungsdiagramm trifft für die gezeichnete Antenne zu?",
-     "image": "images/349/stem.png",
+     "image": "stem.png",
      "answers": [
       {
        "fr": "",
        "de": "",
-       "image": "images/349/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/349/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/349/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/349/d.png",
+       "image": "d.png",
        "correct": true
       }
      ],
@@ -14228,19 +14228,19 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/401/a.png",
+       "image": "a.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/401/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/401/c.png",
+       "image": "c.png",
        "correct": false
       }
      ],
@@ -14257,7 +14257,7 @@
      },
      "fr": "Quel est le type de modulation représenté sur ce graphique ?",
      "de": "Welche Modulationsart ist in folgender Grafik dargestellt?",
-     "image": "images/402/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "FM",
@@ -14293,7 +14293,7 @@
      },
      "fr": "Un oscilloscope affiche l’enveloppe suivante pour un émetteur AM. Quel est le taux de modulation ?",
      "de": "An einem Kathodenstrahloszillografen wird die nachstehend abgebildete Hüllkurve eines AM- Senders dargestellt. Wie groß ist der Modulationsgrad?",
-     "image": "images/403/figure.png",
+     "image": "figure.png",
      "answers": [
       {
        "fr": "1",
@@ -14368,25 +14368,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/405/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/405/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/405/c.png",
+       "image": "c.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/405/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -14407,25 +14407,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/406/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/406/b.png",
+       "image": "b.png",
        "correct": true
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/406/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/406/d.png",
+       "image": "d.png",
        "correct": false
       }
      ],
@@ -14944,25 +14944,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/421/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/421/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/421/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/421/d.png",
+       "image": "d.png",
        "correct": true
       }
      ],
@@ -15018,25 +15018,25 @@
       {
        "fr": "",
        "de": "",
-       "image": "images/423/a.png",
+       "image": "a.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/423/b.png",
+       "image": "b.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/423/c.png",
+       "image": "c.png",
        "correct": false
       },
       {
        "fr": "",
        "de": "",
-       "image": "images/423/d.png",
+       "image": "d.png",
        "correct": true
       }
      ],
@@ -15225,7 +15225,7 @@
      ],
      "part": "technique",
      "cat": "1.10",
-     "image": "images/428/figure.png"
+     "image": "figure.png"
     },
     {
      "qn": 429,

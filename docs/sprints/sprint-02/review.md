@@ -49,7 +49,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - suggestion: extract the pure logic (`shuffle`, the chosen-vs-correct decision, next/finish) into importable functions and add `node --test` unit tests (Node is available); qualify the coverage headline as "Python coverage"; and/or record an explicit DEC accepting the client-behaviour gap against REQ-005's ACs.
 - task: TASK-012
 - status: fixed
-- fixed_by_commit: (session.js + node --test; doc comments)
+- fixed_by_commit: c5c7a86 (session.js + node --test; doc comments)
 
 ### S2-003 [HIGH] — The "sibling types reuse the endpoint" contract is hollow; the payload drops `solution`
 - severity: HIGH · perspective: architect + devil-advocate (A02)
@@ -77,7 +77,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - perspective: user (source inspection) · location: `src/static/training.js`
 - finding: the functions (`pick`, `shuffle`, `renderQuestion`, `submit`, `showFinished`, `next`, `load`) carry no doc comments (purpose, parameters, returns) — the same documentation requirement the user raised for the Python code (RVW-035), not yet applied to the JavaScript.
 - suggestion: add concise doc comments to each function and a short file-header contract note.
-- task: TASK-012 · status: open
+- task: TASK-012 · status: fixed (documented in the S2-002 fix)
 
 ### S2-007 [MEDIUM] — `figure_url` stats the filesystem per question per request
 - perspective: code-reviewer + architect · location: `src/app.py` (`_question_payload` → `catalogue.figure_url` → `figure_path` → `exists()`)

@@ -1,0 +1,269 @@
+{
+ "117": {
+  "answers": [
+   "images/117/a.png",
+   "images/117/b.png",
+   "images/117/c.png",
+   "images/117/d.png"
+  ],
+  "stem": null
+ },
+ "127": {
+  "answers": [
+   "images/127/a.png",
+   "images/127/b.png",
+   "images/127/c.png",
+   "images/127/d.png"
+  ],
+  "stem": null
+ },
+ "143": {
+  "answers": [
+   "images/143/a.png",
+   "images/143/b.png",
+   "images/143/c.png",
+   "images/143/d.png"
+  ],
+  "stem": null
+ },
+ "181": {
+  "answers": [
+   "images/181/a.png",
+   "images/181/b.png",
+   "images/181/c.png",
+   "images/181/d.png"
+  ],
+  "stem": "images/181/stem.png"
+ },
+ "188": {
+  "answers": [
+   "images/188/a.png",
+   "images/188/b.png",
+   "images/188/c.png",
+   "images/188/d.png"
+  ],
+  "stem": "images/188/stem.png"
+ },
+ "189": {
+  "answers": [
+   "images/189/a.png",
+   "images/189/b.png",
+   "images/189/c.png",
+   "images/189/d.png"
+  ],
+  "stem": null
+ },
+ "190": {
+  "answers": [
+   "images/190/a.png",
+   "images/190/b.png",
+   "images/190/c.png",
+   "images/190/d.png"
+  ],
+  "stem": "images/190/stem.png"
+ },
+ "204": {
+  "answers": [
+   "images/204/a.png",
+   "images/204/b.png",
+   "images/204/c.png",
+   "images/204/d.png"
+  ],
+  "stem": null
+ },
+ "210": {
+  "answers": [
+   "images/210/a.png",
+   "images/210/b.png",
+   "images/210/c.png",
+   "images/210/d.png"
+  ],
+  "stem": "images/210/stem.png"
+ },
+ "223": {
+  "answers": [
+   "images/223/a.png",
+   "images/223/b.png",
+   "images/223/c.png"
+  ],
+  "stem": null
+ },
+ "227": {
+  "answers": [
+   "images/227/a.png",
+   "images/227/b.png",
+   "images/227/c.png",
+   "images/227/d.png"
+  ],
+  "stem": null
+ },
+ "230": {
+  "answers": [
+   "images/230/a.png",
+   "images/230/b.png",
+   "images/230/c.png",
+   "images/230/d.png"
+  ],
+  "stem": null
+ },
+ "231": {
+  "answers": [
+   "images/231/a.png",
+   "images/231/b.png",
+   "images/231/c.png",
+   "images/231/d.png"
+  ],
+  "stem": null
+ },
+ "233": {
+  "answers": [
+   "images/233/a.png",
+   "images/233/b.png",
+   "images/233/c.png",
+   "images/233/d.png"
+  ],
+  "stem": null
+ },
+ "237": {
+  "answers": [
+   "images/237/a.png",
+   "images/237/b.png",
+   "images/237/c.png"
+  ],
+  "stem": null
+ },
+ "251": {
+  "answers": [
+   "images/251/a.png",
+   "images/251/b.png",
+   "images/251/c.png",
+   "images/251/d.png"
+  ],
+  "stem": null
+ },
+ "253": {
+  "answers": [
+   "images/253/a.png",
+   "images/253/b.png",
+   "images/253/c.png",
+   "images/253/d.png"
+  ],
+  "stem": null
+ },
+ "286": {
+  "answers": [
+   "images/286/a.png",
+   "images/286/b.png",
+   "images/286/c.png",
+   "images/286/d.png"
+  ],
+  "stem": null
+ },
+ "288": {
+  "answers": [
+   "images/288/a.png",
+   "images/288/b.png",
+   "images/288/c.png",
+   "images/288/d.png"
+  ],
+  "stem": null
+ },
+ "293": {
+  "answers": [
+   "images/293/a.png",
+   "images/293/b.png",
+   "images/293/c.png",
+   "images/293/d.png"
+  ],
+  "stem": null
+ },
+ "303": {
+  "answers": [
+   "images/303/a.png",
+   "images/303/b.png",
+   "images/303/c.png",
+   "images/303/d.png"
+  ],
+  "stem": null
+ },
+ "337": {
+  "answers": [
+   "images/337/a.png",
+   "images/337/b.png",
+   "images/337/c.png",
+   "images/337/d.png"
+  ],
+  "stem": null
+ },
+ "344": {
+  "answers": [
+   "images/344/a.png",
+   "images/344/b.png",
+   "images/344/c.png",
+   "images/344/d.png"
+  ],
+  "stem": "images/344/stem.png"
+ },
+ "349": {
+  "answers": [
+   "images/349/a.png",
+   "images/349/b.png",
+   "images/349/c.png",
+   "images/349/d.png"
+  ],
+  "stem": "images/349/stem.png"
+ },
+ "401": {
+  "answers": [
+   "images/401/a.png",
+   "images/401/b.png",
+   "images/401/c.png"
+  ],
+  "stem": null
+ },
+ "405": {
+  "answers": [
+   "images/405/a.png",
+   "images/405/b.png",
+   "images/405/c.png",
+   "images/405/d.png"
+  ],
+  "stem": null
+ },
+ "406": {
+  "answers": [
+   "images/406/a.png",
+   "images/406/b.png",
+   "images/406/c.png",
+   "images/406/d.png"
+  ],
+  "stem": null
+ },
+ "421": {
+  "answers": [
+   "images/421/a.png",
+   "images/421/b.png",
+   "images/421/c.png",
+   "images/421/d.png"
+  ],
+  "stem": null
+ },
+ "423": {
+  "answers": [
+   "images/423/a.png",
+   "images/423/b.png",
+   "images/423/c.png",
+   "images/423/d.png"
+  ],
+  "stem": null
+ },
+ "65": {
+  "answers": [
+   "images/65/a.png",
+   "images/65/b.png",
+   "images/65/c.png",
+   "images/65/d.png"
+  ],
+  "stem": null
+ }
+}

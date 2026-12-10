@@ -1,0 +1,770 @@
+{
+ "34": {
+  "question": "images/34/question.png",
+  "figure": "images/34/figure.png",
+  "pages": [
+   14
+  ],
+  "ink_px": 9786
+ },
+ "36": {
+  "question": "images/36/question.png",
+  "figure": "images/36/figure.png",
+  "pages": [
+   15
+  ],
+  "ink_px": 4079
+ },
+ "47": {
+  "question": "images/47/question.png",
+  "figure": "images/47/figure.png",
+  "pages": [
+   18,
+   19
+  ],
+  "ink_px": 3867
+ },
+ "48": {
+  "question": "images/48/question.png",
+  "figure": "images/48/figure.png",
+  "pages": [
+   19
+  ],
+  "ink_px": 1606
+ },
+ "52": {
+  "question": "images/52/question.png",
+  "figure": "images/52/figure.png",
+  "pages": [
+   20
+  ],
+  "ink_px": 1161
+ },
+ "65": {
+  "question": "images/65/question.png",
+  "figure": "images/65/figure.png",
+  "pages": [
+   23
+  ],
+  "ink_px": 3409
+ },
+ "66": {
+  "question": "images/66/question.png",
+  "figure": "images/66/figure.png",
+  "pages": [
+   23,
+   24
+  ],
+  "ink_px": 2425
+ },
+ "81": {
+  "question": "images/81/question.png",
+  "figure": "images/81/figure.png",
+  "pages": [
+   27,
+   28
+  ],
+  "ink_px": 7456
+ },
+ "95": {
+  "question": "images/95/question.png",
+  "figure": "images/95/figure.png",
+  "pages": [
+   32
+  ],
+  "ink_px": 2661
+ },
+ "96": {
+  "question": "images/96/question.png",
+  "figure": "images/96/figure.png",
+  "pages": [
+   32
+  ],
+  "ink_px": 2905
+ },
+ "99": {
+  "question": "images/99/question.png",
+  "figure": "images/99/figure.png",
+  "pages": [
+   33
+  ],
+  "ink_px": 2887
+ },
+ "117": {
+  "question": "images/117/question.png",
+  "figure": "images/117/figure.png",
+  "pages": [
+   38
+  ],
+  "ink_px": 2551
+ },
+ "127": {
+  "question": "images/127/question.png",
+  "figure": "images/127/figure.png",
+  "pages": [
+   41
+  ],
+  "ink_px": 277
+ },
+ "131": {
+  "question": "images/131/question.png",
+  "figure": "images/131/figure.png",
+  "pages": [
+   42,
+   43
+  ],
+  "ink_px": 2813
+ },
+ "132": {
+  "question": "images/132/question.png",
+  "figure": "images/132/figure.png",
+  "pages": [
+   43
+  ],
+  "ink_px": 4975
+ },
+ "134": {
+  "question": "images/134/question.png",
+  "figure": "images/134/figure.png",
+  "pages": [
+   44
+  ],
+  "ink_px": 1313
+ },
+ "135": {
+  "question": "images/135/question.png",
+  "figure": "images/135/figure.png",
+  "pages": [
+   44
+  ],
+  "ink_px": 470
+ },
+ "143": {
+  "question": "images/143/question.png",
+  "figure": "images/143/figure.png",
+  "pages": [
+   47
+  ],
+  "ink_px": 1746
+ },
+ "145": {
+  "question": "images/145/question.png",
+  "figure": "images/145/figure.png",
+  "pages": [
+   48
+  ],
+  "ink_px": 1482
+ },
+ "157": {
+  "question": "images/157/question.png",
+  "figure": "images/157/figure.png",
+  "pages": [
+   52
+  ],
+  "ink_px": 455
+ },
+ "158": {
+  "question": "images/158/question.png",
+  "figure": "images/158/figure.png",
+  "pages": [
+   52,
+   53
+  ],
+  "ink_px": 479
+ },
+ "159": {
+  "question": "images/159/question.png",
+  "figure": null,
+  "pages": [
+   53
+  ],
+  "ink_px": 224
+ },
+ "160": {
+  "question": "images/160/question.png",
+  "figure": null,
+  "pages": [
+   53
+  ],
+  "ink_px": 227
+ },
+ "161": {
+  "question": "images/161/question.png",
+  "figure": null,
+  "pages": [
+   53,
+   54
+  ],
+  "ink_px": 141
+ },
+ "163": {
+  "question": "images/163/question.png",
+  "figure": "images/163/figure.png",
+  "pages": [
+   55
+  ],
+  "ink_px": 3221
+ },
+ "178": {
+  "question": "images/178/question.png",
+  "figure": "images/178/figure.png",
+  "pages": [
+   59
+  ],
+  "ink_px": 1073
+ },
+ "179": {
+  "question": "images/179/question.png",
+  "figure": "images/179/figure.png",
+  "pages": [
+   59
+  ],
+  "ink_px": 1158
+ },
+ "180": {
+  "question": "images/180/question.png",
+  "figure": "images/180/figure.png",
+  "pages": [
+   59,
+   60
+  ],
+  "ink_px": 982
+ },
+ "181": {
+  "question": "images/181/question.png",
+  "figure": "images/181/figure.png",
+  "pages": [
+   60
+  ],
+  "ink_px": 10368
+ },
+ "187": {
+  "question": "images/187/question.png",
+  "figure": "images/187/figure.png",
+  "pages": [
+   62
+  ],
+  "ink_px": 2830
+ },
+ "188": {
+  "question": "images/188/question.png",
+  "figure": "images/188/figure.png",
+  "pages": [
+   62,
+   63
+  ],
+  "ink_px": 5141
+ },
+ "189": {
+  "question": "images/189/question.png",
+  "figure": "images/189/figure.png",
+  "pages": [
+   63
+  ],
+  "ink_px": 4249
+ },
+ "190": {
+  "question": "images/190/question.png",
+  "figure": "images/190/figure.png",
+  "pages": [
+   63,
+   64
+  ],
+  "ink_px": 5389
+ },
+ "191": {
+  "question": "images/191/question.png",
+  "figure": "images/191/figure.png",
+  "pages": [
+   64
+  ],
+  "ink_px": 1967
+ },
+ "194": {
+  "question": "images/194/question.png",
+  "figure": "images/194/figure.png",
+  "pages": [
+   65
+  ],
+  "ink_px": 1659
+ },
+ "195": {
+  "question": "images/195/question.png",
+  "figure": "images/195/figure.png",
+  "pages": [
+   65
+  ],
+  "ink_px": 2059
+ },
+ "196": {
+  "question": "images/196/question.png",
+  "figure": "images/196/figure.png",
+  "pages": [
+   65,
+   66
+  ],
+  "ink_px": 1044
+ },
+ "197": {
+  "question": "images/197/question.png",
+  "figure": "images/197/figure.png",
+  "pages": [
+   66
+  ],
+  "ink_px": 1665
+ },
+ "198": {
+  "question": "images/198/question.png",
+  "figure": "images/198/figure.png",
+  "pages": [
+   66
+  ],
+  "ink_px": 1678
+ },
+ "200": {
+  "question": "images/200/question.png",
+  "figure": "images/200/figure.png",
+  "pages": [
+   67
+  ],
+  "ink_px": 3193
+ },
+ "204": {
+  "question": "images/204/question.png",
+  "figure": "images/204/figure.png",
+  "pages": [
+   68
+  ],
+  "ink_px": 5867
+ },
+ "205": {
+  "question": "images/205/question.png",
+  "figure": "images/205/figure.png",
+  "pages": [
+   68,
+   69
+  ],
+  "ink_px": 3027
+ },
+ "207": {
+  "question": "images/207/question.png",
+  "figure": "images/207/figure.png",
+  "pages": [
+   69
+  ],
+  "ink_px": 724
+ },
+ "208": {
+  "question": "images/208/question.png",
+  "figure": "images/208/figure.png",
+  "pages": [
+   69,
+   70
+  ],
+  "ink_px": 2526
+ },
+ "209": {
+  "question": "images/209/question.png",
+  "figure": "images/209/figure.png",
+  "pages": [
+   70
+  ],
+  "ink_px": 2367
+ },
+ "210": {
+  "question": "images/210/question.png",
+  "figure": "images/210/figure.png",
+  "pages": [
+   70,
+   71
+  ],
+  "ink_px": 7233
+ },
+ "211": {
+  "question": "images/211/question.png",
+  "figure": "images/211/figure.png",
+  "pages": [
+   71
+  ],
+  "ink_px": 1109
+ },
+ "212": {
+  "question": "images/212/question.png",
+  "figure": "images/212/figure.png",
+  "pages": [
+   71
+  ],
+  "ink_px": 1728
+ },
+ "213": {
+  "question": "images/213/question.png",
+  "figure": "images/213/figure.png",
+  "pages": [
+   71,
+   72
+  ],
+  "ink_px": 622
+ },
+ "214": {
+  "question": "images/214/question.png",
+  "figure": "images/214/figure.png",
+  "pages": [
+   72
+  ],
+  "ink_px": 580
+ },
+ "215": {
+  "question": "images/215/question.png",
+  "figure": "images/215/figure.png",
+  "pages": [
+   72
+  ],
+  "ink_px": 1303
+ },
+ "216": {
+  "question": "images/216/question.png",
+  "figure": "images/216/figure.png",
+  "pages": [
+   72,
+   73
+  ],
+  "ink_px": 604
+ },
+ "217": {
+  "question": "images/217/question.png",
+  "figure": "images/217/figure.png",
+  "pages": [
+   73
+  ],
+  "ink_px": 1996
+ },
+ "218": {
+  "question": "images/218/question.png",
+  "figure": "images/218/figure.png",
+  "pages": [
+   73
+  ],
+  "ink_px": 2119
+ },
+ "219": {
+  "question": "images/219/question.png",
+  "figure": "images/219/figure.png",
+  "pages": [
+   73,
+   74
+  ],
+  "ink_px": 2555
+ },
+ "222": {
+  "question": "images/222/question.png",
+  "figure": "images/222/figure.png",
+  "pages": [
+   74,
+   75
+  ],
+  "ink_px": 3435
+ },
+ "223": {
+  "question": "images/223/question.png",
+  "figure": "images/223/figure.png",
+  "pages": [
+   75
+  ],
+  "ink_px": 5409
+ },
+ "225": {
+  "question": "images/225/question.png",
+  "figure": "images/225/figure.png",
+  "pages": [
+   76
+  ],
+  "ink_px": 5435
+ },
+ "226": {
+  "question": "images/226/question.png",
+  "figure": "images/226/figure.png",
+  "pages": [
+   76,
+   77
+  ],
+  "ink_px": 3193
+ },
+ "227": {
+  "question": "images/227/question.png",
+  "figure": "images/227/figure.png",
+  "pages": [
+   77
+  ],
+  "ink_px": 11487
+ },
+ "230": {
+  "question": "images/230/question.png",
+  "figure": "images/230/figure.png",
+  "pages": [
+   78,
+   79
+  ],
+  "ink_px": 18346
+ },
+ "231": {
+  "question": "images/231/question.png",
+  "figure": "images/231/figure.png",
+  "pages": [
+   79
+  ],
+  "ink_px": 14131
+ },
+ "233": {
+  "question": "images/233/question.png",
+  "figure": "images/233/figure.png",
+  "pages": [
+   80
+  ],
+  "ink_px": 13644
+ },
+ "236": {
+  "question": "images/236/question.png",
+  "figure": "images/236/figure.png",
+  "pages": [
+   81,
+   82
+  ],
+  "ink_px": 1131
+ },
+ "237": {
+  "question": "images/237/question.png",
+  "figure": "images/237/figure.png",
+  "pages": [
+   82
+  ],
+  "ink_px": 4867
+ },
+ "238": {
+  "question": "images/238/question.png",
+  "figure": "images/238/figure.png",
+  "pages": [
+   82,
+   83
+  ],
+  "ink_px": 1844
+ },
+ "241": {
+  "question": "images/241/question.png",
+  "figure": "images/241/figure.png",
+  "pages": [
+   83,
+   84
+  ],
+  "ink_px": 2360
+ },
+ "243": {
+  "question": "images/243/question.png",
+  "figure": "images/243/figure.png",
+  "pages": [
+   84
+  ],
+  "ink_px": 3422
+ },
+ "244": {
+  "question": "images/244/question.png",
+  "figure": "images/244/figure.png",
+  "pages": [
+   84,
+   85
+  ],
+  "ink_px": 957
+ },
+ "247": {
+  "question": "images/247/question.png",
+  "figure": "images/247/figure.png",
+  "pages": [
+   85,
+   86
+  ],
+  "ink_px": 4571
+ },
+ "248": {
+  "question": "images/248/question.png",
+  "figure": "images/248/figure.png",
+  "pages": [
+   86
+  ],
+  "ink_px": 3109
+ },
+ "251": {
+  "question": "images/251/question.png",
+  "figure": "images/251/figure.png",
+  "pages": [
+   87
+  ],
+  "ink_px": 12892
+ },
+ "252": {
+  "question": "images/252/question.png",
+  "figure": "images/252/figure.png",
+  "pages": [
+   87,
+   88
+  ],
+  "ink_px": 4169
+ },
+ "253": {
+  "question": "images/253/question.png",
+  "figure": "images/253/figure.png",
+  "pages": [
+   88
+  ],
+  "ink_px": 2469
+ },
+ "275": {
+  "question": "images/275/question.png",
+  "figure": "images/275/figure.png",
+  "pages": [
+   95,
+   96
+  ],
+  "ink_px": 4486
+ },
+ "285": {
+  "question": "images/285/question.png",
+  "figure": "images/285/figure.png",
+  "pages": [
+   99,
+   100
+  ],
+  "ink_px": 7480
+ },
+ "286": {
+  "question": "images/286/question.png",
+  "figure": "images/286/figure.png",
+  "pages": [
+   100
+  ],
+  "ink_px": 25550
+ },
+ "288": {
+  "question": "images/288/question.png",
+  "figure": "images/288/figure.png",
+  "pages": [
+   101
+  ],
+  "ink_px": 18236
+ },
+ "290": {
+  "question": "images/290/question.png",
+  "figure": "images/290/figure.png",
+  "pages": [
+   102
+  ],
+  "ink_px": 3064
+ },
+ "293": {
+  "question": "images/293/question.png",
+  "figure": "images/293/figure.png",
+  "pages": [
+   103
+  ],
+  "ink_px": 2678
+ },
+ "303": {
+  "question": "images/303/question.png",
+  "figure": "images/303/figure.png",
+  "pages": [
+   106,
+   107
+  ],
+  "ink_px": 6269
+ },
+ "337": {
+  "question": "images/337/question.png",
+  "figure": "images/337/figure.png",
+  "pages": [
+   118
+  ],
+  "ink_px": 3832
+ },
+ "344": {
+  "question": "images/344/question.png",
+  "figure": "images/344/figure.png",
+  "pages": [
+   121
+  ],
+  "ink_px": 3637
+ },
+ "349": {
+  "question": "images/349/question.png",
+  "figure": "images/349/figure.png",
+  "pages": [
+   123
+  ],
+  "ink_px": 4608
+ },
+ "401": {
+  "question": "images/401/question.png",
+  "figure": "images/401/figure.png",
+  "pages": [
+   140,
+   141
+  ],
+  "ink_px": 21044
+ },
+ "402": {
+  "question": "images/402/question.png",
+  "figure": "images/402/figure.png",
+  "pages": [
+   141
+  ],
+  "ink_px": 6047
+ },
+ "403": {
+  "question": "images/403/question.png",
+  "figure": "images/403/figure.png",
+  "pages": [
+   141,
+   142
+  ],
+  "ink_px": 2841
+ },
+ "405": {
+  "question": "images/405/question.png",
+  "figure": "images/405/figure.png",
+  "pages": [
+   142,
+   143
+  ],
+  "ink_px": 5991
+ },
+ "406": {
+  "question": "images/406/question.png",
+  "figure": "images/406/figure.png",
+  "pages": [
+   143,
+   144
+  ],
+  "ink_px": 8778
+ },
+ "421": {
+  "question": "images/421/question.png",
+  "figure": "images/421/figure.png",
+  "pages": [
+   149
+  ],
+  "ink_px": 4771
+ },
+ "423": {
+  "question": "images/423/question.png",
+  "figure": "images/423/figure.png",
+  "pages": [
+   150
+  ],
+  "ink_px": 4168
+ },
+ "428": {
+  "question": "images/428/question.png",
+  "figure": "images/428/figure.png",
+  "pages": [
+   152
+  ],
+  "ink_px": 395
+ }
+}

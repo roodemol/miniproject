@@ -1,0 +1,4 @@
+{
+  "comment": "Questions whose picture is needed but cannot be shown yet; tools/questions_to_json.py keeps them out of the app. Empty: 275 (SINAD formula) and 428 (double-insulation symbol) now carry the formula/symbol as text. question.png is never used in the app because it shows the marked correct answer.",
+  "blocked": []
+}

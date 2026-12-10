@@ -7,7 +7,7 @@ version: 1
 id: "PLN-003"                             # PLN-NNN — artefact ID for traceability
 sprint: 3                                 # Sprint number (integer, 1+)
 mode: full                                # full | lightweight (micro has no plan.yaml)
-status: active                            # active | completed | abandoned (draft = awaiting approval)
+status: completed                         # active | completed | abandoned (draft = awaiting approval)
 goal: >-                                  # Short sprint goal (user-provided)
   Train by topic with a question sidebar, and show picture answers when an mcsa answer
   has no text.
@@ -111,4 +111,4 @@ risks:
     mitigation: "Keep each task small and showable; the review flags the over-budget effect (RVW-051); return to the 3-point shape next sprint"
 
 created: "2026-12-10T17:30:00Z"           # ISO 8601
-updated: "2026-12-10T20:20:00Z"           # ISO 8601
+updated: "2026-12-10T20:30:00Z"           # ISO 8601

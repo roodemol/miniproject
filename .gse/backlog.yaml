@@ -54,9 +54,9 @@ items:
       Topic training on category 1.1 yields 21 (BASE) / 69 (NOVICE) / 108 (HAREC) questions; the
       sidebar lists every session question with its status (neutral / correct / wrong) and marks the
       current one; clicking a sidebar button jumps to that question.
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-10T20:30:00Z"
     completed_at: "2026-12-10T20:15:00Z"
     review_findings_fixed: 19
     test_evidence:
@@ -68,9 +68,9 @@ items:
     origin_ref: GAP-05
     git:
       branch: "gse/sprint-03/feat/topic-training"
-      branch_status: committed
+      branch_status: deleted
       worktree: null
-      worktree_status: null
+      worktree_status: removed
       last_commit: "3413685"
       uncommitted_changes: 0
     github_issue: null
@@ -283,9 +283,9 @@ items:
     acceptance_criteria: >-
       A question whose answers are pictures shows the four pictures (with alt text) and can be
       answered; a test ensures no mcsa answer is served with neither text nor picture.
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-10T20:30:00Z"
     completed_at: "2026-12-10T20:15:00Z"
     review_findings_fixed: 6
     test_evidence:
@@ -314,9 +314,9 @@ items:
       implements: [REQ-003]
       derives_from: []
     acceptance_criteria: "About shows the current version (0.2.0); the founder note appears on its own line below the intro, one line apart."
-    status: done
+    status: delivered
     requires_review: false
-    delivered_at: null
+    delivered_at: "2026-12-10T20:30:00Z"
     completed_at: "2026-12-10T18:15:00Z"
     origin: user
     origin_ref: null
@@ -339,9 +339,9 @@ items:
       implements: [REQ-005, REQ-103]
       derives_from: []
     acceptance_criteria: "A newly displayed question has no focus outline; buttons and answer rows keep their visible focus ring."
-    status: done
+    status: delivered
     requires_review: false
-    delivered_at: null
+    delivered_at: "2026-12-10T20:30:00Z"
     completed_at: "2026-12-10T18:45:00Z"
     origin: user
     origin_ref: null
@@ -363,9 +363,9 @@ items:
       implements: [REQ-003, REQ-103]
       derives_from: []
     acceptance_criteria: "Home/About appear left next to the brand; the FR/DE control is a highlighted segmented toggle; every header control keeps a >= 44px hit area."
-    status: done
+    status: delivered
     requires_review: false
-    delivered_at: null
+    delivered_at: "2026-12-10T20:30:00Z"
     completed_at: "2026-12-10T19:10:00Z"
     origin: user
     origin_ref: null

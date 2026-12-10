@@ -21,9 +21,9 @@ DA execution: isolated.
 |----------|-------|----------|-----------|
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 1     | 1        | 0         |
-| MEDIUM   | 12    | 9        | 3         |
+| MEDIUM   | 12    | 12       | 0         |
 | LOW      | 23    | 10       | 13        |
-| **Total**| **36**| 19       | 17        |
+| **Total**| **36**| 23       | 13        |
 
 **HIGH or MEDIUM findings exist → the three sprint tasks move to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -92,7 +92,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: The strategy says "E2E before REVIEW and DELIVER"; E2E is 0% executed (no Playwright). TST-011 (click no-op) is checked only structurally, and TST-012's "switch in place / no reload" is neither implemented (full-page `?lang=` links) nor verified.
 - suggestion: Run Playwright before DELIVER, or record an explicit DEC downgrading the E2E layer with the accepted substitute; reconcile TST-012 wording.
 - task: TASK-003
-- status: open
+- status: fixed
+- fixed_by_commit: 5f83912 (DEC-008)
 
 ### RVW-007 [MEDIUM] — Hard-guarded verifications deferred with no DEC
 - severity: MEDIUM
@@ -101,7 +102,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: TST-009 (container, REQ-102) and the 60 % coverage measurement are deferred in all three campaigns without any `DEC-` recording the guardrail bypass; the Container build is also unverified against REQ-102's footprint target.
 - suggestion: Run them (install `coverage`, use a Docker host) or record a DEC per deferral with the reason and a follow-up TASK.
 - task: TASK-001
-- status: open
+- status: fixed
+- fixed_by_commit: 5f83912 (coverage 96 % measured; DEC-009)
 
 ### RVW-008 [MEDIUM] — Carried design overview drifted from the implementation
 - severity: MEDIUM
@@ -150,7 +152,8 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: The switcher, `i18n` module and TST-005/TST-012 all attribute FR/DE switching to REQ-003, but REQ-003's capability and its two ACs say nothing about language (it is recorded only as a later R4/TASK-006 item).
 - suggestion: Add a third AC to REQ-003 (language switches the UI text) or retarget TST-005/TST-012 to the R4 requirement.
 - task: TASK-003
-- status: open
+- status: fixed
+- fixed_by_commit: 5f83912
 
 ### RVW-035 [MEDIUM] — Public functions lack proper documentation (docstrings)
 - severity: MEDIUM

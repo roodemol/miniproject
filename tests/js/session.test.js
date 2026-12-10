@@ -215,3 +215,28 @@ test("RVW-135 assessmentFeedbackLabel picks the shown feedback key per self-asse
   assert.strictEqual(session.assessmentFeedbackLabel("wrong"), "assess_wrong");
   assert.strictEqual(session.assessmentFeedbackLabel(""), "assess_wrong"); // never silently correct
 });
+
+// --- Sprint 4 FIX — three-type union and type→renderer selection (RVW-136, REQ-006 AC1, REQ-007 AC5) ---
+
+test("RVW-136 mergeQuestions unions the three type lists with every type present", () => {
+  const mcsa = [{ number: 1, type: "mcsa" }];
+  const match = [{ number: 2, type: "match-text" }];
+  const open = [{ number: 3, type: "open-text" }];
+  const merged = session.mergeQuestions([mcsa, match, open]);
+  assert.strictEqual(merged.length, 3, "no type is dropped from the union");
+  assert.deepStrictEqual(merged.map((q) => q.type), ["mcsa", "match-text", "open-text"]);
+});
+
+test("RVW-136 mergeQuestions keeps the fetch order and tolerates empties", () => {
+  const a = [{ number: 1 }, { number: 2 }];
+  const c = [{ number: 3 }];
+  assert.deepStrictEqual(session.mergeQuestions([a, [], c]).map((q) => q.number), [1, 2, 3]);
+  assert.deepStrictEqual(session.mergeQuestions([]), []);
+});
+
+test("RVW-136 rendererFor routes each type to its answering interaction", () => {
+  assert.strictEqual(session.rendererFor("mcsa"), "mcsa");
+  assert.strictEqual(session.rendererFor("match-text"), "match-text");
+  assert.strictEqual(session.rendererFor("open-text"), "open-text");
+  assert.strictEqual(session.rendererFor(undefined), "mcsa"); // an unknown type is not a blank screen
+});

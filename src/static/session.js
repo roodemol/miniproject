@@ -223,7 +223,32 @@
     return "assess_wrong";
   }
 
-  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, recordResult: recordResult, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark, normalizeText: normalizeText, matchTextCorrect: matchTextCorrect, assessmentStatus: assessmentStatus, solutionText: solutionText, matchVerdict: matchVerdict, assessmentFeedbackLabel: assessmentFeedbackLabel };
+  /**
+   * Union the per-type question lists fetched from the API into one session list (REQ-006 AC1,
+   * REQ-007 AC5). Order is preserved: the lists are concatenated as given, so a type cannot be
+   * dropped and the session order follows the fetch order. DOM-free (RVW-136).
+   * @param {Array<Array>} lists — one question list per requested type
+   * @returns {Array} every question of every list, concatenated in order
+   */
+  function mergeQuestions(lists) {
+    return (lists || []).reduce(function (all, list) {
+      return all.concat(list || []);
+    }, []);
+  }
+
+  /**
+   * The renderer key for a question type (REQ-007 AC5): the DOM layer maps it to the matching
+   * answering interaction. An unknown type falls back to "mcsa". DOM-free (RVW-136).
+   * @param {string} type — "mcsa" | "match-text" | "open-text"
+   * @returns {string} "mcsa" | "match-text" | "open-text"
+   */
+  function rendererFor(type) {
+    if (type === "match-text") return "match-text";
+    if (type === "open-text") return "open-text";
+    return "mcsa";
+  }
+
+  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, recordResult: recordResult, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark, normalizeText: normalizeText, matchTextCorrect: matchTextCorrect, assessmentStatus: assessmentStatus, solutionText: solutionText, matchVerdict: matchVerdict, assessmentFeedbackLabel: assessmentFeedbackLabel, mergeQuestions: mergeQuestions, rendererFor: rendererFor };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api; // Node (unit tests)
   }

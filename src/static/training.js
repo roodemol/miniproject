@@ -237,11 +237,12 @@
     submitBtn.hidden = false;
     nextBtn.hidden = true;
 
-    if (question.type === "match-text") {
+    var renderer = session.rendererFor(question.type);
+    if (renderer === "match-text") {
       answersEl.setAttribute("role", "group");
       answersEl.setAttribute("aria-label", labels.answer_label);
       renderMatchText(question, answered);
-    } else if (question.type === "open-text") {
+    } else if (renderer === "open-text") {
       answersEl.setAttribute("role", "group");
       answersEl.setAttribute("aria-label", labels.answer_label);
       renderOpenText(question, answered);
@@ -704,7 +705,7 @@
     }))
       .then(function (lists) {
         statusEl.hidden = true;
-        var merged = lists.reduce(function (all, list) { return all.concat(list); }, []);
+        var merged = session.mergeQuestions(lists);
         questions = orderSession(merged);
         if (!questions.length) {
           showEmpty();

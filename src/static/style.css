@@ -79,6 +79,8 @@ body {
 .about-intro { display: flex; gap: 1rem; align-items: flex-start; margin: 1rem 0; }
 .about-intro .about-logo { height: 120px; width: auto; flex: 0 0 auto; }
 
+.not-found-figure { max-width: 100%; height: auto; border-radius: 8px; }
+
 /* Training session (REQ-005) — the question, its answer rows and the feedback line. */
 .question-text { font-weight: 600; margin: 0.25rem 0 0.75rem; }
 .question-figure { max-width: 100%; height: auto; margin: 0.5rem 0; }

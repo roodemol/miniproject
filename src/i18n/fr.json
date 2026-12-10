@@ -35,5 +35,6 @@
   "levels.title": "Choisissez votre niveau de licence",
   "levels.questions": "questions",
   "error.notfound.title": "Page introuvable",
-  "error.notfound.text": "La page demandée n'existe pas."
+  "error.notfound.text": "La page demandée n'existe pas.",
+  "error.notfound.alt": "Dessin : un radioamateur à sa station avec la mention « Error 404 – Frequency not found! Station missing »."
 }

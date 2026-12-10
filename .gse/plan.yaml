@@ -49,8 +49,14 @@ workflow:
     - activity: design
       completed_at: "2026-12-10T17:55:00Z"
       notes: "DES-006 approved: categories API + category filter + client sidebar (DEC-017)"
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-10T18:20:00Z"
+      notes: "Static preview (topic selection + question sidebar + picture answers) approved"
+    - activity: task
+      completed_at: "2026-12-10T18:15:00Z"
+      notes: "TASK-016 (About version + founder line) fixed on a branch off the sprint line (done)"
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:

@@ -54,10 +54,15 @@ items:
       Topic training on category 1.1 yields 21 (BASE) / 69 (NOVICE) / 108 (HAREC) questions; the
       sidebar lists every session question with its status (neutral / correct / wrong) and marks the
       current one; clicking a sidebar button jumps to that question.
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-03/test-reports/campaign-006-TASK-005.md"
+      timestamp: "2026-12-10T19:00:00Z"
+      pass_rate: 100
     origin: assess
     origin_ref: GAP-05
     git:
@@ -277,13 +282,18 @@ items:
     acceptance_criteria: >-
       A question whose answers are pictures shows the four pictures (with alt text) and can be
       answered; a test ensures no mcsa answer is served with neither text nor picture.
-    status: planned
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-03/test-reports/campaign-007-TASK-015.md"
+      timestamp: "2026-12-10T19:30:00Z"
+      pass_rate: 100
     origin: advisor
     origin_ref: "https://github.com/roodemol/miniproject/issues/4"
-    git: {branch: "gse/sprint-03/fix/picture-answers", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    git: {branch: "gse/sprint-03/fix/picture-answers", branch_status: committed, worktree: null, worktree_status: null, last_commit: "014f74c", uncommitted_changes: 0}
     github_issue: 4
     created: "2026-12-10T17:25:00Z"
     updated: "2026-12-10T17:25:00Z"

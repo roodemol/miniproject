@@ -36,5 +36,14 @@
   "levels.questions": "Fragen",
   "error.notfound.title": "Seite nicht gefunden",
   "error.notfound.text": "Die angeforderte Seite existiert nicht.",
-  "error.notfound.alt": "Cartoon: Ein Funkamateur an seiner Station mit dem Hinweis « Error 404 – Frequency not found! Station missing »."
+  "error.notfound.alt": "Cartoon: Ein Funkamateur an seiner Station mit dem Hinweis « Error 404 – Frequency not found! Station missing ».",
+  "training.sidebar": "Fragenübersicht",
+  "training.status_neutral": "offen",
+  "training.status_correct": "richtig",
+  "training.status_wrong": "falsch",
+  "topics.title": "Thema wählen",
+  "topics.intro": "Wählen Sie ein oder mehrere Themen für die Übung.",
+  "topics.start": "Übung starten",
+  "topics.all": "Alle Themen üben",
+  "topics.empty": "Keine Themen verfügbar."
 }

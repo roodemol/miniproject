@@ -194,7 +194,7 @@ def figure_url(question_number: int) -> str | None:
     return _FIGURE_URLS[question_number]
 
 
-def questions_for(level: str, question_type: str) -> list[dict]:
+def questions_for(level: str, question_type: str, categories: list[str] | None = None) -> list[dict]:
     """Return a level's questions of one type, in catalogue order (the domain rule, S2-008).
 
     This is the filter the JSON API and any future caller share; keeping it here means the
@@ -202,11 +202,47 @@ def questions_for(level: str, question_type: str) -> list[dict]:
 
     :param level: the licence code (BASE / NOVICE / HAREC), case-insensitive.
     :param question_type: the catalogue ``type`` value (mcsa / match-text / open-text).
+    :param categories: an optional set of ``catid`` values; when given, only questions whose
+        ``cat`` is in the set are returned (REQ-006 topic filtering). ``None`` means all.
     :returns: the matching question entries (empty when none match).
     """
     code = level.upper()
+    wanted = set(categories) if categories else None
     return [
         question
         for question in questions()
-        if question.get("type") == question_type and question.get("L", {}).get(code)
+        if question.get("type") == question_type
+        and question.get("L", {}).get(code)
+        and (wanted is None or question.get("cat") in wanted)
     ]
+
+
+def categories_for(level: str, question_type: str = "mcsa") -> list[dict]:
+    """Return the level's topic categories that hold questions of the given type (REQ-006).
+
+    A category is listed only when it holds at least one question of ``question_type`` for the
+    requested ``level``; the count is that number. The names come from the catalogue, never
+    hard-coded here.
+
+    :param level: the licence code (BASE / NOVICE / HAREC), case-insensitive.
+    :param question_type: the catalogue ``type`` value (default ``mcsa``).
+    :returns: a list of ``{catid, text_fr, text_de, count}`` dicts, in catalogue order.
+    """
+    code = level.upper()
+    listed: list[dict] = []
+    for category in load()["categories"]:
+        count = sum(
+            1
+            for question in category["questions"]
+            if question.get("type") == question_type and question.get("L", {}).get(code)
+        )
+        if count:
+            listed.append(
+                {
+                    "catid": category["catid"],
+                    "text_fr": category.get("fr"),
+                    "text_de": category.get("de"),
+                    "count": count,
+                }
+            )
+    return listed

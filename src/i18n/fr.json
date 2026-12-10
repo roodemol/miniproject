@@ -36,5 +36,14 @@
   "levels.questions": "questions",
   "error.notfound.title": "Page introuvable",
   "error.notfound.text": "La page demandée n'existe pas.",
-  "error.notfound.alt": "Dessin : un radioamateur à sa station avec la mention « Error 404 – Frequency not found! Station missing »."
+  "error.notfound.alt": "Dessin : un radioamateur à sa station avec la mention « Error 404 – Frequency not found! Station missing ».",
+  "training.sidebar": "Vue d'ensemble des questions",
+  "training.status_neutral": "sans réponse",
+  "training.status_correct": "correct",
+  "training.status_wrong": "faux",
+  "topics.title": "Choisir un thème",
+  "topics.intro": "Choisissez un ou plusieurs thèmes pour l'exercice.",
+  "topics.start": "Démarrer l'exercice",
+  "topics.all": "Tous les thèmes",
+  "topics.empty": "Aucun thème disponible."
 }

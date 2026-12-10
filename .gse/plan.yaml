@@ -69,12 +69,15 @@ workflow:
     - activity: produce
       completed_at: "2026-12-10T19:30:00Z"
       notes: "Produced TASK-005 (topic sidebar, TCP-006), TASK-015 (picture answers), TASK-016/017/018 (quick fixes); all on the integration line"
-  active: review
+    - activity: review
+      completed_at: "2026-12-10T19:50:00Z"
+      notes: "7-perspective review: 25 findings (1 HIGH, 14 MEDIUM, 10 LOW) → TASK-005/015 move to fixing; fix inserted"
+  active: fix
   pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T17:30:00Z"
+  last_evaluated: "2026-12-10T19:50:00Z"
   scope_changes:
     - timestamp: "2026-12-10T17:30:00Z"
       trigger: advisor-tickets
@@ -83,18 +86,26 @@ coherence:
     - timestamp: "2026-12-10T18:05:00Z"
       trigger: user-request
       description: "About-page fixes (version display 0.1.0→0.2.0; founder line below the intro) → TASK-016 added"
-      budget_impact: "+1 pt (now 6/3, over budget)"
+      budget_impact: "+1 pt"
     - timestamp: "2026-12-10T18:45:00Z"
       trigger: user-request
       description: "Black focus box around the question heading → TASK-017 added (fix, 1 pt)"
-      budget_impact: "+1 pt (now 7/3, over budget)"
+      budget_impact: "+1 pt"
+    - timestamp: "2026-12-10T19:10:00Z"
+      trigger: user-request
+      description: "Header menu on the left + language switch as a toggle → TASK-018 added (1 pt)"
+      budget_impact: "+1 pt (now 8/3, over budget; see RVW-051)"
+    - timestamp: "2026-12-10T19:50:00Z"
+      trigger: review
+      description: "25 review findings (1 HIGH, 14 MEDIUM, 10 LOW) → fix inserted before deliver"
+      budget_impact: "0 pts (fix work, no new scope)"
   alerts:
-    - budget_pressure   # accepted over budget (5/3, DEC-016)
+    - budget_pressure   # accepted over budget (8/3; DEC-016 gated 5/3, later additions see RVW-051)
 
 risks:
-  - description: "Sprint 3 exceeds the advised 3-point budget (5 pts) — budget pressure accepted (DEC-016)"
+  - description: "Sprint 3 exceeds the advised 3-point budget (8 pts) — budget pressure, accepted at DEC-016 for 5/3; the TASK-016/017/018 additions (see RVW-051) were not separately gated"
     likelihood: medium
-    mitigation: "Keep each task small and showable; REVIEW will flag any over-budget effect"
+    mitigation: "Keep each task small and showable; the review flags the over-budget effect (RVW-051); return to the 3-point shape next sprint"
 
 created: "2026-12-10T17:30:00Z"           # ISO 8601
-updated: "2026-12-10T17:30:00Z"           # ISO 8601
+updated: "2026-12-10T19:50:00Z"           # ISO 8601

@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 8.9                           # Composite score 0-10
+  score: 6.5                           # Composite score 0-10
   dimensions:
-    requirements_coverage: 8           # 0-10: % of REQ with linked passing tests
+    requirements_coverage: 7           # 0-10: % of REQ with linked passing tests (page-level ACs untested — RVW-043/046)
     test_pass_rate: 10                 # 0-10: % of tests passing
-    design_debt: 8                     # 0-10: inverse of known shortcuts
-    review_findings: 10                # 0-10: ratio of resolved findings
-    complexity_budget: 10              # 0-10: budget consumption ratio
+    design_debt: 7                     # 0-10: inverse of known shortcuts (contract drift, duplicated rules — RVW-045/048/049)
+    review_findings: 2                 # 0-10: ratio of resolved findings (25 open after review)
+    complexity_budget: 2               # 0-10: budget consumption ratio (8/3 — over budget, RVW-051)
     traceability: 9                    # 0-10: % of artefacts with traces
     git_hygiene: 8                     # 0-10: branch health
-    ai_integrity: 8                    # 0-10: unverified assertions, engagement
-  last_computed: "2026-12-10T13:45:00Z"  # ISO 8601 timestamp
+    ai_integrity: 7                    # 0-10: unverified assertions, engagement
+  last_computed: "2026-12-10T19:50:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -188,8 +188,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:produce"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T19:30:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:review"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T19:50:00Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:plan
@@ -228,10 +228,14 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T19:30:00Z"
     sprint: 3
     notes: "Produced TASK-005 (topic sidebar), TASK-015 (picture answers); all sprint tasks produced"
+  - activity: /gse:review
+    completed_at: "2026-12-10T19:50:00Z"
+    sprint: 3
+    notes: "7-perspective review: 25 findings (1 HIGH, 14 MEDIUM, 10 LOW); TASK-005/015 → fixing"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open
-  TASK-005: review
+  TASK-005: fixing
   TASK-006: open
   TASK-007: open
   TASK-008: open
@@ -239,13 +243,13 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-010: open
   TASK-011: open
   TASK-013: open
-  TASK-015: review
+  TASK-015: fixing
   TASK-016: done
   TASK-017: done
   TASK-018: done
 
 # Review findings counter (used by hooks)
-review_findings_open: 0
+review_findings_open: 15
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

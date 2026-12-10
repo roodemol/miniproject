@@ -5,9 +5,9 @@ gse:
   branch: gse/sprint-02/integration
   traces:
     derives_from: []
-    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-101, REQ-102]
-    decided_by: [DEC-003, DEC-004, DEC-007]
-  status: seeded
+    implements: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-101, REQ-102, REQ-103]
+    decided_by: [DEC-003, DEC-004, DEC-007, DEC-012]
+  status: approved
   carried_from: 1
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -47,6 +47,62 @@ gse:
 
 **Recommended approach (Inform):** for the code tasks of this sprint, write the acceptance test
 **first** (`testing.strategy: auto` → `atdd`), see it fail, then implement. The user may change this.
+
+## Integration Tests
+
+### TST-019 — The questions API serves the level's mcsa questions
+
+- **Validates:** REQ-005
+- **Components:** app router + catalogue
+- **Scenario:** JSON questions endpoint
+- **Setup:** FastAPI `TestClient`
+- **Steps:**
+  1. `GET /api/questions?level=harec` (the `type` parameter defaults to `mcsa`)
+  2. inspect the JSON body
+- **Expected:** 200; only `mcsa` questions of that level; each entry carries its number, its FR/DE text and its answers, each with the `correct` flag. An unknown level returns 404. Because `type` is an optional parameter (default `mcsa`), this test stays valid when new question types are added; each new type adds its own test.
+- **Edge cases:** a level with no mcsa question returns an empty list; `type=open-text` returns the open-text questions instead.
+- **Level:** integration
+
+### TST-020 — The training page renders the question container and the session hook
+
+- **Validates:** REQ-005
+- **Components:** app router + `training.html`
+- **Steps:**
+  1. `GET /amateurfunk/harec/training`
+- **Expected:** 200; the existing shell plus a container for the question and the client-session hook (the level is exposed to the script).
+- **Level:** integration
+
+## E2E Tests
+
+### TST-021 — Select, submit, feedback, next
+
+- **Validates:** REQ-005
+- **User flow:** open training → select an answer → Submit → feedback → Next
+- **Steps:**
+  1. select an answer and submit → the chosen row turns green and „Richtig" appears (when correct)
+  2. select a wrong answer and submit → the chosen row turns red, the correct row turns green, „Falsch" appears
+  3. press Next → the next question is shown
+- **Success criteria:** the feedback and the next question match the selection
+- **Note (RVW-006 / DEC-008):** the browser variant is deferred (no browser in this environment); the API and the page hooks are covered by TST-019/020.
+- **Level:** e2e
+
+## Policy Tests
+
+### TST-022 — Every mcsa question has exactly one correct answer
+
+- **Enforces:** each `mcsa` question in the catalogue has exactly one answer with `correct: true`
+- **Source:** REQ-005, the catalogue data
+- **Tool:** custom (data scan)
+- **Traces:**
+  - enforces: [REQ-005]
+- **Level:** policy
+
+## Coverage Map
+
+| Requirement | Unit Tests | Integration | E2E | Risk Level |
+|-------------|-----------|-------------|-----|------------|
+| REQ-005 | | TST-019, TST-020 | TST-021 | high |
+| REQ-005 (data) | | | | low (policy: TST-022) |
 
 ## Test Data
 

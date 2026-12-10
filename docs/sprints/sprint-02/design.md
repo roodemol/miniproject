@@ -121,10 +121,10 @@ _Carried over sprint to sprint._
 - **Provider:** WebApp (PageRoutes / JSON API)
 - **Consumer:** the training page's client-side JavaScript
 - **Contract:**
-  - Input: query `level` (BASE / NOVICE / HAREC); an unknown level is rejected with 404.
-  - Output: JSON — the level's `mcsa` questions, each with its number, FR/DE text, answers (each with FR/DE text and the `correct` flag) and, when present, its figure URL (`figure_url`).
+  - Input: query `level` (BASE / NOVICE / HAREC) and an optional `type` (default `mcsa`); an unknown level is rejected with 404.
+  - Output: JSON — the level's questions of the requested type, each with its number, FR/DE text, answers (each with FR/DE text and the `correct` flag) and, when present, its figure URL (`figure_url`).
   - Errors: 404 for an unknown level; the catalogue error types surface as 500 if the data is unreadable.
-  - Invariants: only `mcsa` questions; the `correct` flag is present; answers keep their catalogue order (the client shuffles).
+  - Invariants: only questions of the requested type (default `mcsa`); the `correct` flag is present; answers keep their catalogue order (the client shuffles). Additional types (match-text, open-text) reuse the same endpoint with their own `type` value — TST-019 stays valid.
   - Side effects: none (read-only).
 
 ### Interface: I18n.t

@@ -288,7 +288,7 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Date:** 2026-12-10
 - **Activity:** /gse:design
 - **Branch:** gse/sprint-02/integration
-- **Decision:** the training session runs **client-side**: the server stays stateless and serves the level's mcsa questions via `GET /api/questions?level=<code>`; JavaScript shuffles the questions **once** at session start and tracks the current question and the feedback state.
+- **Decision:** the training session runs **client-side**: the server stays stateless and serves the level's questions via `GET /api/questions?level=<code>&type=<type>` (the `type` is optional and defaults to `mcsa`, so TST-019 stays valid when new question types are added); JavaScript shuffles the questions **once** at session start and tracks the current question and the feedback state.
 - **Context:** REQ-005 needs a session (random order, shuffled answers, immediate feedback) while the server stays stateless (DEC-005).
 - **Options considered:** (1) client session over a JSON API — chosen; (2) server-rendered page with the questions embedded; (3) server round-trips per answer.
 - **Chosen:** Option 1.

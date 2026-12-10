@@ -41,8 +41,14 @@ workflow:
     - activity: design
       completed_at: "2026-12-10T15:00:00Z"
       notes: "DES-005 approved: client-side session over a JSON questions API (DEC-012)"
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-10T15:10:00Z"
+      notes: "Static preview approved: question → select → submit → green/red feedback → next"
+    - activity: tests
+      completed_at: "2026-12-10T15:20:00Z"
+      notes: "4 TSTs approved (TST-019..022); type-aware questions endpoint (default mcsa)"
+  active: produce
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:

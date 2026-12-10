@@ -49,7 +49,7 @@
   "nav.menu": "Menu principal",
   "training.answer_word": "Réponse",
   "training.answer_label": "Votre réponse",
-  "training.match_hint": "Écrivez la réponse en lettres. La casse, les espaces, les tirets et les accents sont ignorés.",
+  "training.match_hint": "Écrivez la réponse en lettres. La casse, les tirets, les accents ainsi que les espaces supplémentaires, de début et de fin sont ignorés.",
   "training.open_hint": "Écrivez votre réponse, comparez-la à la solution et évaluez-vous vous-même.",
   "training.reveal": "Envoyer la réponse",
   "training.solution": "Solution",

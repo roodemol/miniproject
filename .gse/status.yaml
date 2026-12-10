@@ -135,8 +135,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: true
     decision: summarize
 
-last_activity: "/gse:review"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T16:00:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:fix"              # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T16:15:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -165,7 +165,11 @@ activity_history:                      # list of { activity, completed_at, sprin
   - activity: /gse:review
     completed_at: "2026-12-10T16:00:00Z"
     sprint: 2
-    notes: "7 perspectives + user: 33 findings (3 HIGH, 14 MEDIUM, 16 LOW); TASK-012 → fixing"
+    notes: "7 perspectives + user: 30 findings (3 HIGH, 11 MEDIUM, 16 LOW); TASK-012 → fixing"
+  - activity: /gse:fix
+    completed_at: "2026-12-10T16:15:00Z"
+    sprint: 2
+    notes: "All 30 findings resolved; 64 pytest + 7 node tests pass; TASK-012 → done"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open

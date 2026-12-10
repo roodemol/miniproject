@@ -34,3 +34,20 @@ def test_rvw027_unknown_url_returns_html_404_page():
     resp = client.get("/nope")
     assert resp.status_code == 404
     assert "text/html" in resp.headers["content-type"]
+
+
+def test_rvw003_private_data_files_are_not_served():
+    # RVW-003: the raw catalogue and the internal index files must NOT be publicly reachable.
+    for path in (
+        "/area/amateurfunk/ilr-questions.data.json",
+        "/area/amateurfunk/answers_index.json",
+        "/area/amateurfunk/figure_blocklist.json",
+    ):
+        assert client.get(path).status_code == 404, path
+
+
+def test_rvw003_public_assets_still_served():
+    # RVW-003: only the RL logos and the question figures stay reachable.
+    assert client.get("/area/amateurfunk/rl/img/rl_logo_26x60.gif").status_code == 200
+    assert client.get("/area/amateurfunk/questions/q034/figure.png").status_code == 200
+

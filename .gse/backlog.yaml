@@ -251,7 +251,7 @@ items:
       In a chosen level, the app serves the mcsa questions in random order with shuffled answers;
       the candidate selects an answer, submits it, sees green (correct) or red (wrong, plus the
       correct answer in green) feedback, then moves to the next question.
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null

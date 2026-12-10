@@ -47,8 +47,14 @@ workflow:
     - activity: tests
       completed_at: "2026-12-10T15:20:00Z"
       notes: "4 TSTs approved (TST-019..022); type-aware questions endpoint (default mcsa)"
-  active: produce
-  pending: [produce, review, deliver]
+    - activity: produce
+      completed_at: "2026-12-10T15:40:00Z"
+      notes: "TASK-012 produced (mcsa slice: questions API + training page); 58 tests pass"
+    - activity: review
+      completed_at: "2026-12-10T16:00:00Z"
+      notes: "7 perspectives + user test run: 33 findings (3 HIGH, 14 MEDIUM, 16 LOW) → fix required"
+  active: fix
+  pending: [fix, deliver]
   skipped: []
 
 coherence:
@@ -58,6 +64,10 @@ coherence:
       trigger: advisor-tickets
       description: "Advisor #1 (thin slice) and #2 (budget 3 + sizing) accepted: TASK-004 narrowed, TASK-005 split → TASK-013, TASK-012 created"
       budget_impact: "-7 pts (budget 10 → 3)"
+    - timestamp: "2026-12-10T16:00:00Z"
+      trigger: review
+      description: "33 findings (3 HIGH, 14 MEDIUM, 16 LOW) → fix inserted before deliver"
+      budget_impact: "0 pts (correction pass)"
   alerts: []
 
 risks: []

@@ -181,3 +181,53 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: [DEC-004]
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-008 — Browser E2E layer deferred for sprint 1
+
+- **Sprint:** 1
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-01/fix/review-fixes
+- **Decision:** Deliver sprint 1 without executing the browser E2E layer (TST-010..013); the acceptance criteria are verified at the integration level (FastAPI `TestClient`) instead.
+- **Context:** No browser / Playwright in this environment; the strategy declares "E2E before REVIEW and DELIVER" (RVW-006).
+- **Options considered:** install Playwright and run the E2E; accept the integration-level substitute and record the deviation.
+- **Chosen:** accept the substitute and record this deviation (exit of the strategy's Hard ordering).
+- **Rationale:** the four scenarios (navigation, inert disabled area, level→training, About) are covered at the integration level; the only uncovered nuance is a *true in-place* language switch, which belongs to R4 (TASK-006, sprint 2) and is not a sprint-1 requirement.
+- **Consequence horizon:**
+  - **Now:** no browser-level regression net this increment.
+  - **3 months:** add Playwright when the UI grows (R3 study modes).
+  - **1 year:** E2E expected for the full study flow.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [RVW-006]
+  - impacts: [TASK-003, TASK-006]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-009 — Container test deferred; coverage now measured
+
+- **Sprint:** 1
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:fix
+- **Branch:** gse/sprint-01/fix/review-fixes
+- **Decision:** Deliver with the container test (TST-009, REQ-102) deferred until a Docker-capable host; the code-coverage target is now measured (**96 %**, minimum 60 %) instead of deferred.
+- **Context:** No Docker in the environment; the coverage tool was missing and the 60 % minimum is a Hard guardrail (RVW-007).
+- **Options considered:** run TST-009 on a Docker host now; measure coverage and record the container deferral with a follow-up.
+- **Chosen:** coverage measured now (`pytest-cov`); container deferral recorded, to be verified at DELIVER/CI.
+- **Rationale:** coverage is measurable here and closes that half of the gap; the container build is environment-blocked, so it is deferred with an explicit record rather than a silent skip.
+- **Consequence horizon:**
+  - **Now:** container build/listen unverified.
+  - **3 months:** verify in CI or on the deploy host.
+  - **1 year:** container is part of the release gate.
+- **Reversibility:** Low cost
+- **Traces:**
+  - derives_from: [RVW-007]
+  - impacts: [TASK-001]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

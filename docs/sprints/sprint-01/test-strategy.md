@@ -195,10 +195,11 @@ gse:
 - **User flow:** switch FR/DE, open About
 - **Preconditions:** home page open
 - **Steps:**
-  1. switch to DE → text changes in place
-  2. open "Über" → About shows the identity, licences and the RL logo
+  1. switch to DE → the UI text changes to German
+  2. open "Über" → About shows the identity, licences, the RL logo and the vibe-coding note
   3. screenshot the About page
-- **Success criteria:** text switches without reload; About content is complete
+- **Success criteria:** the UI text follows the chosen language; About content is complete
+- **Note (RVW-006 / DEC-008):** this increment switches via a full-page link; *in-place* switching without reload is R4 (TASK-006, sprint 2).
 - **Level:** e2e
 
 ### TST-013 — About reachable from every page

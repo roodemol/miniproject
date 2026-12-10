@@ -1,5 +1,7 @@
 # Regression tests for review findings (RVW-002, RVW-027).
 # RVW-002: `level` and `lang` inputs are validated; RVW-027: unknown URLs get a styled 404.
+from html import unescape
+
 from fastapi.testclient import TestClient
 
 from src import catalogue
@@ -60,4 +62,12 @@ def test_rvw032_figure_is_served_over_http():
     resp = client.get(url)
     assert resp.status_code == 200
     assert resp.headers["content-type"].startswith("image/")
+
+
+def test_req003_language_switch_changes_the_ui_text():
+    # REQ-003 AC3 (+ RVW-012) — switching FR/DE changes the UI text.
+    de = unescape(client.get("/?lang=de").text)
+    fr = unescape(client.get("/?lang=fr").text)
+    assert "Wählen Sie einen Prüfungsbereich" in de
+    assert "Choisissez un domaine d'examen" in fr
 

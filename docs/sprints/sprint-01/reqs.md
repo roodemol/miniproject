@@ -71,7 +71,7 @@ gse:
 - **Feature:** app-navigation
 - **Status:** approved
 - **Since:** sprint 1
-- **Changed:** sprint 1 — About discloses AI-assisted creation (RVW-036)
+- **Changed:** sprint 1 — About discloses AI-assisted creation (RVW-036); language switch added as AC3 (RVW-012)
 - **Type:** functional
 - **Actor:** course participant (candidate)
 - **Capability:** navigate to the Training area and to an About page; the About page shows the app name and version, EUPL v1.2 for the software, © ILR for the question catalogue, the repository link, and a note that the application was created with AI assistance (vibe coding)
@@ -80,6 +80,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given the home screen, when I open About, then I see the app name and version, the EUPL v1.2 notice, the © ILR notice, the repository link, and a note that the app was built with AI assistance.
   2. Given the home screen, when I start training, then the Training page is reached.
+  3. Given the home screen, when I switch FR/DE, then the UI text changes to the chosen language.
 - **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
 
 ### REQ-004 — Question catalogue is loaded and served

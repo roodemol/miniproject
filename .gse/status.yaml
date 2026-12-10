@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
 current_sprint: 3                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -252,8 +252,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:fix"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T20:20:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:deliver"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T20:35:00Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:plan
@@ -300,10 +300,14 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T20:20:00Z"
     sprint: 3
     notes: "All 25 findings fixed (RVW-037..061); TASK-005/015 → done; DEC-018; TCP-008 (96 Python + 17 JS)"
+  - activity: /gse:deliver
+    completed_at: "2026-12-10T20:35:00Z"
+    sprint: 3
+    notes: "Sprint 3 delivered: main @ 043128b, tag v0.3.0; 5 tasks; branches cleaned; LC02→LC03"
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
   TASK-004: open
-  TASK-005: done
+  TASK-005: delivered
   TASK-006: open
   TASK-007: open
   TASK-008: open
@@ -311,10 +315,10 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-010: open
   TASK-011: open
   TASK-013: open
-  TASK-015: done
-  TASK-016: done
-  TASK-017: done
-  TASK-018: done
+  TASK-015: delivered
+  TASK-016: delivered
+  TASK-017: delivered
+  TASK-018: delivered
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

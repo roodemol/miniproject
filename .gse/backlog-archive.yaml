@@ -1,0 +1,128 @@
+# GSE-One Backlog Archive
+# Delivered TASKs moved out of backlog.yaml by /gse:compound Step 5 (backlog compaction).
+# Same item schema as backlog.yaml — retained for traceability, not active work.
+
+items:
+  - id: TASK-001
+    title: "Scaffold the Exam Navigator application"
+    description: >-
+      Set up the FastAPI + Jinja2 web application skeleton and the canonical directory
+      structure (src/, tests/, docs/, data/), the root Dockerfile (port 8000, ARM64),
+      and the FR/DE internationalisation resource files kept separate from application logic.
+    artefact_type: config
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: [REQ-101, REQ-102]
+      derives_from: []
+    acceptance_criteria: >-
+      App starts locally and serves a placeholder page; pytest collects from tests/;
+      Dockerfile builds; FR and DE resource files exist.
+    status: delivered
+    requires_review: true
+    delivered_at: "2026-12-10T14:00:00Z"
+    completed_at: "2026-12-10T13:40:00Z"
+    origin: assess
+    origin_ref: GAP-01
+    git:
+      branch: "gse/sprint-01/chore/app-scaffold"
+      branch_status: deleted
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-001-TASK-001.md"
+      timestamp: "2026-12-10T11:40:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "12 passed / 0 failed (4 unit, 6 integration, 2 policy); TST-009 container deferred — docker unavailable"
+    github_issue: null
+    created: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T09:45:00Z"
+
+  - id: TASK-002
+    title: "Import the ILR catalogue and adopt per-question folders"
+    description: >-
+      Bring data/amateurfunk-ilr/ under version control, restructure each question's materials
+      into its own folder data/amateurfunk-ilr/questions/qNNN/, rewrite the image references in
+      ilr-questions.data.json accordingly, and add a data loader that reads the catalogue and
+      resolves figure paths from the question folder (DEC-007).
+    artefact_type: import
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: [REQ-004]
+      derives_from: []
+    acceptance_criteria: >-
+      Catalogue loads and validates its structure (every question has a number, a topic
+      category and a licence level); per-level counts are derived from the data (currently
+      509 / 235 / 77); every question has a folder questions/qNNN/ and every referenced figure
+      exists in that folder; figure lookup by question number resolves to the correct file.
+    status: delivered
+    requires_review: true
+    delivered_at: "2026-12-10T14:00:00Z"
+    completed_at: "2026-12-10T13:40:00Z"
+    origin: assess
+    origin_ref: GAP-02
+    git:
+      branch: "gse/sprint-01/chore/import-catalogue"
+      branch_status: deleted
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-002-TASK-002.md"
+      timestamp: "2026-12-10T12:20:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "23 passed / 0 failed (6 unit, 9 integration, 6 policy); counts derived 77/235/509; 509 question folders (92 with materials) + every referenced figure present; coverage not measured (module unavailable)"
+    github_issue: null
+    created: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T12:20:00Z"
+
+  - id: TASK-003
+    title: "R1 — Platform, exam selection and About"
+    description: >-
+      Home screen listing exam areas (amateur radio enabled; inland waterway and driving
+      theory greyed out and not clickable), licence-level selection (BASE 77 / NOVICE 235 /
+      HAREC 509), navigation to Training and About, and an About page showing app name and
+      version, EUPL v1.2, © ILR, and the repository link.
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: [REQ-001, REQ-002, REQ-003, REQ-103]
+      derives_from: []
+    acceptance_criteria: >-
+      HAREC → 509 questions available, NOVICE → 235, BASE → 77; clicking the greyed-out
+      area does nothing; About shows name, version and licences.
+    status: delivered
+    requires_review: true
+    delivered_at: "2026-12-10T14:00:00Z"
+    completed_at: "2026-12-10T13:40:00Z"
+    origin: assess
+    origin_ref: GAP-03
+    git:
+      branch: "gse/sprint-01/feat/platform-selection"
+      branch_status: deleted
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    test_evidence:
+      status: pass
+      campaign_ref: "docs/sprints/sprint-01/test-reports/campaign-003-TASK-003.md"
+      timestamp: "2026-12-10T12:40:00Z"
+      pass_rate: 100
+      code_coverage: null
+      summary: "30 passed / 0 failed (8 unit, 16 integration incl. 7 acceptance, 6 policy); TST-010..013 browser E2E deferred (Playwright absent) — criteria verified at integration level; TST-009 container deferred (no docker); coverage not measured"
+    github_issue: null
+    created: "2026-12-10T09:44:17Z"
+    updated: "2026-12-10T12:40:00Z"

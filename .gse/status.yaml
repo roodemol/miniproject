@@ -90,107 +90,53 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
   - axis: workflow_health
-    moment: "activity_start:/gse:plan"
-    observation: "Sprint 1 promoted with 7/10 points; workflow active=reqs; no drift signal at first sprint"
-    evidence: "plan.yaml budget total 7 <= cap 10; workflow.expected populated for Full mode"
-    severity: info
-    timestamp: "2026-12-10T09:45:00Z"
+    summary_text: >-
+      Sprint 1 followed the Full-mode workflow end to end with no skipped activity
+      (collect → assess → plan → reqs → design → preview → tests → produce → review → fix → deliver).
+      REQS and DESIGN closed cleanly with no HIGH/MEDIUM quality findings; TESTS raised one scope
+      change (DEC-007, budget 7 → 9) that was handled in place. No broken-sequence or
+      uncompleted-transition signal was observed.
+    key_observations:
+      - "plan.yaml budget total 7 <= cap 10; workflow.expected populated for Full mode"
+      - "reqs.md approved: 6 REQs with acceptance criteria; design.md approved: DEC-001..005"
+      - "TESTS scope change DEC-007 handled in place (coherence.scope_changes +1)"
+    severity_trend: stable
+    count_raw_entries: 4
     sprint: 1
-    summarized: false
-    decision: skip
-  - axis: workflow_health
-    moment: "activity_start:/gse:reqs"
-    observation: "REQS closed cleanly: 6 REQs all with acceptance criteria; 2 OQs deferred to DESIGN"
-    evidence: "reqs.md status approved; requirements quality pass found no HIGH/MEDIUM findings"
-    severity: info
-    timestamp: "2026-12-10T09:50:00Z"
-    sprint: 1
-    summarized: false
-    decision: skip
-  - axis: workflow_health
-    moment: "activity_start:/gse:design"
-    observation: "DESIGN closed cleanly: architecture, data model and shared state defined; both OQs resolved by the user"
-    evidence: "design.md status approved; DEC-001..DEC-005 recorded; no circular dependencies"
-    severity: info
-    timestamp: "2026-12-10T10:00:00Z"
-    sprint: 1
-    summarized: false
-    decision: skip
+    timestamp: "2026-12-10T14:00:00Z"
+    summarized: true
+    decision: summarize
   - axis: quality_trends
-    moment: "activity_start:/gse:preview"
-    observation: "Preview scaffold validated: build check caught a 500 (Starlette template signature) before PRODUCE"
-    evidence: "preview.md build evidence: pages 200, 3 tests pass; 1 defect found and fixed"
-    severity: info
-    timestamp: "2026-12-10T10:15:00Z"
+    summary_text: >-
+      Quality trend strong across the sprint: every PRODUCE task reached 100 % passing
+      (12 / 23 / 30 tests), TASK-003 via ATDD. REVIEW found 34 findings (36 with two user-raised),
+      including 1 HIGH (the fabricated LICENSE/NOTICE reference), all closed in a single FIX pass;
+      final 51/51 tests pass, coverage 96 % (target 80 %). The PREVIEW build check caught a 500
+      before PRODUCE.
+    key_observations:
+      - "campaign-001/002/003 — 12/23/30 tests pass; TASK-003 ATDD (3 tests red first)"
+      - "review.md 34 → 36 findings, all fixed; DEC-008/DEC-009 recorded"
+    severity_trend: improving
+    count_raw_entries: 6
     sprint: 1
-    summarized: false
-    decision: advise
-  - axis: workflow_health
-    moment: "activity_start:/gse:tests"
-    observation: "TEST strategy raised a scope change (DEC-007 per-question folders) via user review; handled in place"
-    evidence: "plan.yaml coherence.scope_changes +1 (budget +2); 17 TSTs defined"
-    severity: info
-    timestamp: "2026-12-10T10:30:00Z"
-    sprint: 1
-    summarized: false
-    decision: advise
-  - axis: quality_trends
-    moment: "activity_start:/gse:produce"
-    observation: "PRODUCE TASK-001 clean: 12 tests pass (100%), no PREVIEW markers left; TST-009 container deferred (no docker)"
-    evidence: "campaign-001-TASK-001.md; backlog TASK-001 status review; budget 3/9 consumed"
-    severity: info
-    timestamp: "2026-12-10T11:45:00Z"
-    sprint: 1
-    summarized: false
-    decision: advise
-  - axis: quality_trends
-    moment: "activity_start:/gse:produce"
-    observation: "PRODUCE TASK-002 clean: 23 tests pass; catalogue now data-driven (counts derived, not hard-coded)"
-    evidence: "campaign-002-TASK-002.md; backlog TASK-002 status review; budget 6/9 consumed; coverage deferred (module unavailable)"
-    severity: info
-    timestamp: "2026-12-10T12:05:00Z"
-    sprint: 1
-    summarized: false
-    decision: advise
-  - axis: quality_trends
-    moment: "activity_start:/gse:produce"
-    observation: "PRODUCE TASK-003 clean via ATDD: acceptance tests written first (3 red for the right reason), then code; 30 tests pass"
-    evidence: "campaign-003-TASK-003.md; backlog TASK-003 status review; budget 9/9 consumed (sprint fully produced)"
-    severity: info
-    timestamp: "2026-12-10T12:25:00Z"
-    sprint: 1
-    summarized: false
-    decision: advise
+    timestamp: "2026-12-10T14:00:00Z"
+    summarized: true
+    decision: summarize
   - axis: sustainability
-    moment: "/gse:pause"
-    observation: "Long single session: profile + project adoption + the whole of sprint 1 (collect → produce) in one sitting"
-    evidence: "status.yaml.activity_history shows all 8 sprint activities closed in one session; sprint produced 9/9 pts"
-    severity: info
-    timestamp: "2026-12-10T11:20:00Z"
+    summary_text: >-
+      The whole project (HUG + adopt + the full sprint 1, collect → produce) ran in a single long
+      session on 2026-12-10; the sprint still shipped fully (9/9 pts) with no lost state.
+    key_observations:
+      - "status.yaml.activity_history shows all sprint activities closed in one session"
+    severity_trend: stable
+    count_raw_entries: 1
     sprint: 1
-    summarized: false
-    decision: advise
-  - axis: quality_trends
-    moment: "activity_start:/gse:review"
-    observation: "REVIEW produced 34 findings across 7 perspectives; 1 HIGH (missing LICENSE/NOTICE referenced by About)"
-    evidence: "review.md; TASK-001/002/003 moved to fixing; review_findings_open=12"
-    severity: warn
-    timestamp: "2026-12-10T13:05:00Z"
-    sprint: 1
-    summarized: false
-    decision: advise
-  - axis: quality_trends
-    moment: "activity_start:/gse:fix"
-    observation: "FIX closed all 36 findings; 13 regression tests added during the pass; review_findings_open back to 0"
-    evidence: "review.md all findings fixed; 51 tests pass; coverage 96% (min 80%); DEC-008/DEC-009 recorded"
-    severity: info
-    timestamp: "2026-12-10T13:40:00Z"
-    sprint: 1
-    summarized: false
-    decision: advise
+    timestamp: "2026-12-10T14:00:00Z"
+    summarized: true
+    decision: summarize
 
-last_activity: "/gse:deliver"          # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T14:00:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:compound"         # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T14:15:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -240,6 +186,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-10T14:00:00Z"
     sprint: 1
     notes: "Sprint 1 delivered to main; tag v0.1.0; branches cleaned"
+  - activity: /gse:compound
+    completed_at: "2026-12-10T14:15:00Z"
+    sprint: 1
+    notes: "Capitalization: 6 patterns, 6 lessons, 6 themes; sprint-2 seeded; backlog compacted"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change

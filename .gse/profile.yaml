@@ -48,4 +48,16 @@ expertise_domains:                          # Progressive expertise by domain â€
   {}
 
 competency_map:                             # Progressive competency tracking â€” populated by /gse:learn and contextual tips
-  topics: {}
+  topics:
+    ai-assisted-development:                # populated by /gse:compound Axe 3 (sprint 1)
+      level: practising
+      last_session: "2026-12-10"
+    testing:
+      level: aware
+      last_session: "2026-12-10"
+    git-version-control:
+      level: aware
+      last_session: "2026-12-10"
+    requirements-and-design:
+      level: aware
+      last_session: "2026-12-10"

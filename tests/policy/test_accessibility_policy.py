@@ -101,6 +101,20 @@ def test_tst_037_inactive_tile_text_meets_the_contrast_target():
     assert _contrast_ratio(muted, surface) >= 4.5, _contrast_ratio(muted, surface)
 
 
+def test_tst_037_active_mode_tile_text_meets_the_contrast_target():
+    # RVW-159 — the active tile pair (--accent-ink on its highlighted background) must be
+    # asserted, not merely stated in the campaign. The old contrast test only covered the muted
+    # tile, so the "6.40:1 active accent-ink" figure had no test behind it.
+    active = re.search(r"\.mode-tile\.is-active\s*\{[^}]*\}", CSS, re.DOTALL)
+    assert active, "the .mode-tile.is-active rule is missing"
+    background = re.search(r"background:\s*(#[0-9a-fA-F]{3,6})", active.group(0))
+    assert background, "the active tile background is not a plain hex colour"
+    accent_ink = _token("accent-ink")
+    assert accent_ink, "the accent-ink token must be defined"
+    ratio = _contrast_ratio(accent_ink, background.group(1))
+    assert ratio >= 4.5, f"active mode tile contrast {ratio:.2f} < 4.5"
+
+
 def test_tst_037_focus_indicator_is_distinct_from_the_current_question_ring():
     # RVW-122 / RVW-158 — the keyboard focus ring on a sidebar button must be a colour distinct
     # from the current-question highlight, and its rule must come after .is-current so it wins the

@@ -50,7 +50,7 @@ counters_last_write: ""                # ISO 8601 — last integrity-counter wri
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: ""                 # HEAD SHA at the start of the current creator activity — cleared after reconciliation (TASK-012 reconciled)
+activity_start_sha: "f1376bb769f88cbb3f911107484b073385026b5c"                 # HEAD SHA at the start of the current creator activity — cleared after reconciliation (TASK-012 reconciled)
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -229,6 +229,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-013: open
   TASK-015: planned
   TASK-016: done
+  TASK-017: done
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

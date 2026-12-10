@@ -312,3 +312,28 @@ items:
     github_issue: null
     created: "2026-12-10T18:05:00Z"
     updated: "2026-12-10T18:05:00Z"
+
+  - id: TASK-017
+    title: "Remove the black focus box around the question heading"
+    description: >-
+      When a new question was displayed, the question text showed a black border: the client
+      script focuses the heading each render (S2-010) and the global :focus-visible ring
+      (near-black --ring) drew a box around it. The heading is not an interactive control.
+    artefact_type: code
+    sprint: 3
+    priority: should
+    complexity: 1
+    traces:
+      implements: [REQ-005, REQ-103]
+      derives_from: []
+    acceptance_criteria: "A newly displayed question has no focus outline; buttons and answer rows keep their visible focus ring."
+    status: done
+    requires_review: false
+    delivered_at: null
+    completed_at: "2026-12-10T18:45:00Z"
+    origin: user
+    origin_ref: null
+    git: {branch: "gse/sprint-03/fix/focus-ring", branch_status: committed, worktree: null, worktree_status: null, last_commit: "84f12c7", uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-10T18:40:00Z"
+    updated: "2026-12-10T18:45:00Z"

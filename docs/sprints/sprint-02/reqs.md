@@ -11,9 +11,9 @@ gse:
     browser on phone and laptop, bilingual FR/DE, progress kept locally without an account,
     maintainable structure with tests mirroring the source.
   traces:
-    derives_from: [PLN-001]
-    decided_by: []
-  status: seeded
+    derives_from: [PLN-002]
+    decided_by: [DEC-010, DEC-011]
+  status: approved
   carried_from: 1
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -103,6 +103,24 @@ gse:
   2. Given a question whose entry references a figure, when it is displayed, then the referenced file exists in that question's folder (`questions/qNNN/`) and is served.
 - **Traces:** derives_from (TASK-002) | tested_by (TST-002, TST-007, TST-017) | supersedes (—) | superseded_by (—)
 
+### REQ-005 — Answer mcsa questions in a training session
+
+- **Feature:** training-session
+- **Status:** approved
+- **Since:** sprint 2
+- **Changed:** —
+- **Type:** functional
+- **Actor:** course participant (candidate)
+- **Capability:** within a chosen licence level, be served the mcsa questions one after another in a random order; each question shows its text and its answers in a shuffled order; choosing an answer gives an immediate correct/incorrect result and, when wrong, reveals the correct answer; the candidate then moves to the next question
+- **Rationale:** the core purpose — practise the questions; today nothing can be answered after choosing a level (advisor ticket #1)
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given a chosen licence level that has mcsa questions, when I start a session, then the questions are presented one at a time in a random order.
+  2. Given a question is displayed, when I look at its answers, then the answer options appear in a shuffled order (not necessarily the catalogue order).
+  3. Given I choose an answer, when it is correct, then the app shows a correct result immediately; when it is wrong, then it shows a wrong result and reveals the correct answer.
+  4. Given the result is shown, when I continue, then the next question is displayed.
+- **Traces:** derives_from (TASK-012) | tested_by (—) | supersedes (—) | superseded_by (—)
+
 ## Non-Functional Requirements
 
 ### REQ-101 — Maintainable project structure and testability
@@ -165,6 +183,7 @@ _None yet._
 | REQ-101 | app-maintainability| sprint 1 | —                 | TST-014                                      | approved | —             |
 | REQ-102 | app-deployment     | sprint 1 | —                 | TST-009 (deferred, DEC-009)                  | approved | —             |
 | REQ-103 | app-accessibility  | sprint 1 | DES-004           | TST-018                                      | approved | —             |
+| REQ-005 | training-session   | sprint 2 |                   |                                              | approved | —             |
 
 > The `Design` column references the sprint-1 DES- decisions (sprint-1 `design.md`); the `Tests`
 > column references the sprint-1 TSTs (sprint-1 `test-strategy.md`). Both remain readable in

@@ -35,8 +35,11 @@ workflow:
     - activity: plan
       completed_at: "2026-12-10T14:40:00Z"
       notes: "Sprint 2 planned: TASK-012 (3 pts, thin mcsa slice); budget lowered to 3 (DEC-011); tasks sized (DEC-011)"
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-10T14:50:00Z"
+      notes: "REQ-005 approved (answer mcsa questions in a training session)"
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:

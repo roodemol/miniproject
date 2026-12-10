@@ -107,6 +107,15 @@ body {
 /* Focus ring uses a colour distinct from the page background (RVW-009). */
 :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 
+/* Non-colour cues and screen-reader-only text (S2-012). */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.row-badge { margin-left: 0.5rem; font-weight: 700; }
+.answer-row.correct .row-badge { color: #2f7d32; }
+.answer-row.wrong .row-badge { color: #a12622; }
+
 /* Small screens: let the header wrap and keep a gutter around the card (RVW-010). */
 @media (max-width: 640px) {
   .site-header { align-items: flex-start; }

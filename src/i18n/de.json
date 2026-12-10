@@ -18,6 +18,8 @@
   "training.sidebar": "Fragenübersicht",
   "training.back": "← Zurück zur Lizenzwahl",
   "training.placeholder": "Die Lernmodi und die Fragenübersicht folgen im nächsten Schritt.",
+  "training.empty": "Keine Fragen für diese Stufe verfügbar.",
+  "training.retry": "Erneut versuchen",
   "training.answers": "Antworten",
   "training.submit": "Übermitteln",
   "training.next": "Weiter →",

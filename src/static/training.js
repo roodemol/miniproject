@@ -6,6 +6,7 @@
 //
 // The DOM-free session logic lives in src/static/session.js and is unit-tested with
 // `node --test` (tests/js/session.test.js), so this file only wires that logic to the page.
+// The session survives a page reload (e.g. a FR/DE language switch) via sessionStorage (S2-005).
 (function () {
   "use strict";
 
@@ -17,6 +18,7 @@
   var api = app.dataset.api || "/api/questions";
   var uiLang = app.dataset.lang || "de";
   var labels = JSON.parse(document.getElementById("training-labels").textContent);
+  var storageKey = "training-session:" + level;
 
   var statusEl = document.getElementById("training-status");
   var progressEl = document.getElementById("progress");
@@ -25,6 +27,7 @@
   var feedbackEl = document.getElementById("feedback");
   var submitBtn = document.getElementById("submit-btn");
   var nextBtn = document.getElementById("next-btn");
+  var retryBtn = document.getElementById("retry-btn");
 
   var questions = [];
   var index = 0;
@@ -41,10 +44,48 @@
     return uiLang === "fr" ? (textFr || textDe) : (textDe || textFr);
   }
 
+  /** Persist the session (question order + current index) so a reload keeps it (S2-005). */
+  function saveSession() {
+    try {
+      window.sessionStorage.setItem(
+        storageKey,
+        JSON.stringify({ order: questions.map(function (q) { return q.number; }), index: index })
+      );
+    } catch (error) {
+      /* sessionStorage may be unavailable (private mode) — the session simply restarts */
+    }
+  }
+
+  /**
+   * Order the fetched questions: reuse the stored session order + index when it is complete,
+   * otherwise shuffle once (the session order must stay stable across a language switch).
+   * @param {Array} fetched — the questions returned by the API
+   * @returns {Array} the ordered questions
+   */
+  function orderSession(fetched) {
+    var saved = null;
+    try {
+      saved = JSON.parse(window.sessionStorage.getItem(storageKey) || "null");
+    } catch (error) {
+      saved = null;
+    }
+    if (saved && Array.isArray(saved.order) && saved.order.length === fetched.length) {
+      var byNumber = {};
+      fetched.forEach(function (q) { byNumber[q.number] = q; });
+      var ordered = saved.order.map(function (n) { return byNumber[n]; }).filter(Boolean);
+      if (ordered.length === fetched.length) {
+        index = Math.max(0, Math.min(saved.index || 0, ordered.length - 1));
+        return ordered;
+      }
+    }
+    index = 0;
+    return session.shuffle(fetched);
+  }
+
   /**
    * Render the current question: its text, its optional figure and its answers, and reset
-   * the per-question state (selection, feedback, which button is shown).
-   * @returns {void}
+   * the per-question state (selection, feedback, which button is shown). Moves focus to the
+   * question so a keyboard user does not re-tab through the header each question (S2-010).
    */
   function renderQuestion() {
     var question = questions[index];
@@ -61,6 +102,7 @@
     questionEl.textContent = "";
     var heading = document.createElement("p");
     heading.className = "question-text";
+    heading.tabIndex = -1;
     heading.textContent = pick(question.text_fr, question.text_de);
     questionEl.appendChild(heading);
     if (question.figure_url) {
@@ -95,12 +137,30 @@
       row.appendChild(span);
       answersEl.appendChild(row);
     });
+
+    heading.focus();
+    saveSession();
+  }
+
+  /**
+   * Add a non-colour cue to an answer row (S2-012): a visible ✓/✗ badge plus a
+   * visually-hidden label, so the correct/wrong rows are not distinguished by colour alone.
+   */
+  function markRow(row, symbol, text) {
+    var badge = document.createElement("span");
+    badge.className = "row-badge";
+    badge.setAttribute("aria-hidden", "true");
+    badge.textContent = symbol;
+    var spoken = document.createElement("span");
+    spoken.className = "visually-hidden";
+    spoken.textContent = text;
+    row.appendChild(badge);
+    row.appendChild(spoken);
   }
 
   /**
    * Evaluate the candidate's selection: colour the rows (correct green, a wrong choice red),
-   * write the result line and reveal the correct answer when wrong.
-   * @returns {void}
+   * add the non-colour row cues, write the result line and reveal the correct answer.
    */
   function submit() {
     if (submitted || !selection) return;
@@ -113,8 +173,14 @@
     answersEl.querySelectorAll(".answer-row").forEach(function (row) {
       row.querySelector("input").disabled = true;
       var i = Number(row.dataset.index);
-      if (i === result.correctIndex) row.classList.add("correct");
-      if (i === chosenIndex && !result.isCorrect) row.classList.add("wrong");
+      if (i === result.correctIndex) {
+        row.classList.add("correct");
+        markRow(row, "\u2713", labels.correct);
+      }
+      if (i === chosenIndex && !result.isCorrect) {
+        row.classList.add("wrong");
+        markRow(row, "\u2717", labels.wrong);
+      }
     });
 
     if (result.isCorrect) {
@@ -135,15 +201,27 @@
     nextBtn.focus();
   }
 
-  /** Show the end-of-session state (no more questions). */
+  /** Show the end-of-session state in the live region so it is announced (S2-010). */
   function showFinished() {
     progressEl.textContent = "";
     answersEl.textContent = "";
-    feedbackEl.textContent = "";
-    feedbackEl.className = "feedback";
-    questionEl.textContent = labels.finished;
+    questionEl.textContent = "";
     submitBtn.hidden = true;
     nextBtn.hidden = true;
+    feedbackEl.className = "feedback";
+    feedbackEl.textContent = labels.finished;
+    saveSession();
+  }
+
+  /** Show an empty state distinct from "finished": the level has no questions (S2-011). */
+  function showEmpty() {
+    progressEl.textContent = "";
+    answersEl.textContent = "";
+    questionEl.textContent = "";
+    submitBtn.hidden = true;
+    nextBtn.hidden = true;
+    feedbackEl.className = "feedback";
+    feedbackEl.textContent = labels.empty;
   }
 
   /** Advance to the next question, or finish the session. */
@@ -157,8 +235,18 @@
     renderQuestion();
   }
 
-  /** Fetch the level's mcsa questions, shuffle them once, and start the session. */
+  /** Show a recoverable load error: a live message and a retry button (S2-011). */
+  function showError() {
+    statusEl.hidden = false;
+    statusEl.textContent = labels.error;
+    if (retryBtn) retryBtn.hidden = false;
+  }
+
+  /** Fetch the level's mcsa questions, order them (stored or shuffled), and start the session. */
   function load() {
+    statusEl.hidden = false;
+    statusEl.textContent = labels.loading;
+    if (retryBtn) retryBtn.hidden = true;
     var url = api + "?level=" + encodeURIComponent(level) + "&type=mcsa";
     fetch(url, { headers: { Accept: "application/json" } })
       .then(function (resp) {
@@ -166,25 +254,26 @@
         return resp.json();
       })
       .then(function (body) {
-        // Shuffle the questions AND each question's answers once, at session start.
-        questions = session.shuffle(body.questions || []).map(function (question) {
+        statusEl.hidden = true;
+        var fetched = (body.questions || []).map(function (question) {
+          // Shuffle each question's answers once, at session start.
           return Object.assign({}, question, { answers: session.shuffle(question.answers || []) });
         });
-        statusEl.hidden = true;
+        questions = orderSession(fetched);
         if (!questions.length) {
-          showFinished();
+          showEmpty();
           return;
         }
         renderQuestion();
       })
       .catch(function (error) {
-        statusEl.hidden = false;
-        statusEl.textContent = labels.error;
+        showError();
         if (window.console) window.console.error("training session load failed:", error);
       });
   }
 
   submitBtn.addEventListener("click", submit);
   nextBtn.addEventListener("click", next);
+  if (retryBtn) retryBtn.addEventListener("click", load);
   load();
 })();

@@ -59,6 +59,8 @@ TRAINING_LABELS = (
     "training.question_word",
     "training.of_word",
     "training.finished",
+    "training.empty",
+    "training.retry",
 )
 
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible

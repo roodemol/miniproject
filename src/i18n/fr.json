@@ -18,6 +18,8 @@
   "training.sidebar": "Aperçu des questions",
   "training.back": "← Retour au choix de la licence",
   "training.placeholder": "Les modes d'étude et l'aperçu des questions arrivent à l'étape suivante.",
+  "training.empty": "Aucune question disponible pour ce niveau.",
+  "training.retry": "Réessayer",
   "training.answers": "Réponses",
   "training.submit": "Soumettre",
   "training.next": "Suivant →",

@@ -20,10 +20,10 @@ DA execution: isolated. Plus **3 findings reported by the user during their own 
 | Severity | Count | Resolved | Remaining |
 |----------|-------|----------|-----------|
 | CRITICAL | 0     | 0        | 0         |
-| HIGH     | 3     | 2        | 1         |
-| MEDIUM   | 14    | 1        | 13        |
-| LOW      | 16    | 0        | 16        |
-| **Total**| **33**| 3        | 30        |
+| HIGH     | 3     | 3        | 0         |
+| MEDIUM   | 11    | 11       | 0         |
+| LOW      | 16    | 1        | 15        |
+| **Total**| **30**| 15       | 15        |
 
 **HIGH or MEDIUM findings exist → TASK-012 moves to `fixing`; `/gse:fix` is required before delivery.**
 
@@ -57,7 +57,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 - finding: the contract and DEC-012 claim the endpoint serves match-text / open-text by changing `type` ("TST-019 stays valid"). Non-mcsa questions carry **no `answers`**; their answer is in `solution`. `_question_payload` emits `answers: []` and never surfaces `solution`, so the endpoint cannot serve those types — and the test only asserts the question **numbers**, so it cannot catch the gap. A Gate-tier contract and a test encode a capability that does not exist.
 - suggestion: either extend the payload with `solution` (+ the type) for non-mcsa types, or correct the contract/DEC/TST-019 to state the endpoint is mcsa-only for now and adjust the test accordingly.
 - task: TASK-012
-- status: open
+- status: fixed
 
 ## MEDIUM
 
@@ -130,7 +130,7 @@ Perspectives: code-reviewer, security-auditor, requirements-analyst, architect, 
 ## LOW
 
 - **S2-015** [LOW] No security response headers (CSP / nosniff / frame-options): `src/app.py` — add a small header middleware. *(security-auditor)*
-- **S2-016** [LOW] `type` query parameter not validated against an allow-list (no exploit, hygiene): `src/app.py` — validate against `{mcsa, match-text, open-text}` (or document the empty-list degradation). *(security-auditor, architect, code-reviewer)*
+- **S2-016** [LOW] `type` query parameter not validated against an allow-list (no exploit, hygiene): `src/app.py` — validate against `{mcsa, match-text, open-text}` (or document the empty-list degradation). *(security-auditor, architect, code-reviewer)* — status: fixed (unknown type → 404)
 - **S2-017** [LOW] No rate limiting on the public questions endpoint — hardening note only.
 - **S2-018** [LOW] `role="status"` + `aria-live="assertive"` is contradictory: `training.html` — use `role="status"` alone or `role="alert"`.
 - **S2-019** [LOW] Question figures use `alt=""` although a figure can carry needed information: `training.js`.

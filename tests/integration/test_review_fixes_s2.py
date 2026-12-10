@@ -19,6 +19,9 @@ CLIENT_LABEL_KEYS = (
     "of_word",
     "finished",
     "error",
+    "empty",
+    "retry",
+    "loading",
 )
 
 

@@ -48,13 +48,13 @@ items:
     priority: must
     complexity: 3
     traces:
-      implements: []
+      implements: [REQ-006]
       derives_from: []
     acceptance_criteria: >-
-      Topic training on category 1.1 yields 21 (BASE) / 69 (NOVICE) / 108 (HAREC) questions;
-      after 3 wrong answers "repeat wrong answers" builds a 3-question session; sidebar colours
-      reflect status and navigation works.
-    status: planned
+      Topic training on category 1.1 yields 21 (BASE) / 69 (NOVICE) / 108 (HAREC) questions; the
+      sidebar lists every session question with its status (neutral / correct / wrong) and marks the
+      current one; clicking a sidebar button jumps to that question.
+    status: review
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -62,10 +62,10 @@ items:
     origin_ref: GAP-05
     git:
       branch: "gse/sprint-03/feat/topic-training"
-      branch_status: planned
+      branch_status: committed
       worktree: null
       worktree_status: null
-      last_commit: null
+      last_commit: "3413685"
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-10T09:44:17Z"

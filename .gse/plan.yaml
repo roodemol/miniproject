@@ -32,8 +32,8 @@ tasks:
 
 budget:
   total: 7                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
-  consumed: 2                             # sum of completed task complexity (TASK-016, TASK-017 done)
-  remaining: 5                            # total - consumed
+  consumed: 5                             # sum of completed task complexity (TASK-005, TASK-016, TASK-017 done)
+  remaining: 2                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]

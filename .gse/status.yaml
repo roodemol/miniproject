@@ -820,8 +820,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:design"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T13:17:13Z"  # ISO 8601 timestamp
+last_activity: "/gse:preview"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T13:23:19Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:reqs
@@ -832,6 +832,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T13:17:13Z"
     sprint: 5
     notes: "DES-009 (progress.js DOM-free module, per-area localStorage record v1, reset with confirmation, summary line, graceful degradation) + DES-010 (client-side runtime FR⇄DE re-render, safe DOM APIs); DEC-024/025/026; OQ-005..008 resolved; security pass RVW-184..189 (1 MEDIUM amended); architect checklist clean; 6 inform-tier decisions accepted"
+  - activity: /gse:preview
+    completed_at: "2026-12-11T13:23:19Z"
+    sprint: 5
+    notes: "Static preview preview/sprint-05/vorschau.html (progress line + reset with confirm + live FR⇄DE switch, 3 states); UX pass RVW-190..201 (1 HIGH — keyboard-operable language switch — fixed in the mock-up; MEDIUM items recorded for PRODUCE); approved by the user"
 
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume

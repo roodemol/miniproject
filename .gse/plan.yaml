@@ -40,8 +40,11 @@ workflow:
     - activity: design
       completed_at: "2026-12-11T13:17:13Z"
       notes: "DES-009 (progress.js module, per-area localStorage record, reset with confirm, summary line) + DES-010 (client-side runtime FR⇄DE re-render); DEC-024/025/026; OQ-005..008 resolved; security pass RVW-184..189 (1 MEDIUM amended); architect checklist clean"
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-11T13:23:19Z"
+      notes: "Static preview (preview/sprint-05/vorschau.html): progress line + reset with confirm + live FR⇄DE switch; UX pass RVW-190..201 (1 HIGH fixed in the mock-up, MEDIUM items for PRODUCE); approved by the user"
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:

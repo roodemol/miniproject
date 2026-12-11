@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 160" width="395" height="160" role="img" aria-labelledby="t"><title id="t">Reihenschaltung aus Spule L und Widerstand R, dazu parallel der Kondensator C.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- outer loop -->
+  <path class="wire" d="M15,78 H50.5"/>
+  <path class="wire" d="M50.5,44 V111 M344.5,44 V111 M50.5,111 H344.5"/>
+  <path class="wire" d="M380.5,78 H344.5"/>
+  <!-- series inductor L -->
+  <path class="wire" d="M50.5,44 H118 M185,44 H230"/>
+  <path class="wire" d="M118.0,44.0 A8.4,11.4 0 0 1 134.8,44.0 A8.4,11.4 0 0 1 151.5,44.0 A8.4,11.4 0 0 1 168.2,44.0 A8.4,11.4 0 0 1 185.0,44.0"/>
+  <!-- series resistor R -->
+  <rect class="res" x="230" y="32" width="54" height="23" rx="2"/>
+  <path class="wire" d="M284,44 H344.5"/>
+  <!-- shunt capacitor C -->
+  <path class="wire" d="M50.5,111 H199 M205,111 H344.5"/>
+  <path class="wire" d="M199,96 V126 M205,96 V126"/>
+  <circle class="term" cx="15" cy="78" r="5"/>
+  <circle class="term" cx="380.5" cy="78" r="5"/>
+  <text class="lbl" x="149" y="25">L</text>
+  <text class="lbl" x="250" y="25">R</text>
+  <text class="lbl" x="197" y="148">C</text>
+</svg>

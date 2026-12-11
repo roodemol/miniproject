@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 489 165" width="489" height="165" role="img" aria-labelledby="q251-c-title">
+  <title id="q251-c-title">Empfänger-Blockschaltbild: Antenne, Filter, Verstärker, Mischer (mit VFO), Verstärker, Demodulator (DEMOD), Filter, Verstärker und Lautsprecher</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- Antenne -->
+  <path class="wire" d="M13,56 V13 M13,13 L8,8 M13,13 L18,8"/>
+
+  <!-- Verbindungslinie -->
+  <path class="wire" d="M13,56 H31 M71,56 H90 M129,56 H149 M189,56 H209 M249,56 H328 M368,56 H388 M427,56 H447"/>
+
+  <!-- Abzweig zu VFO -->
+  <path class="wire" d="M169,77 V98"/>
+
+  <!-- Kästen -->
+  <rect class="res" x="31" y="35" width="40" height="42"/>
+  <rect class="res" x="90" y="35" width="39" height="42"/>
+  <rect class="res" x="149" y="35" width="40" height="42"/>
+  <rect class="res" x="209" y="35" width="40" height="42"/>
+  <rect class="res" x="269" y="35" width="40" height="42"/>
+  <rect class="res" x="328" y="35" width="40" height="42"/>
+  <rect class="res" x="388" y="35" width="40" height="42"/>
+
+  <!-- Filter 1 -->
+  <path class="wire" d="M35,46 Q44,32 51,46 Q58,60 68,46"/>
+  <path class="wire" d="M35,56.5 Q44,42.5 51,56.5 Q58,70.5 68,56.5"/>
+  <path class="wire" d="M35,67 Q44,53 51,67 Q58,81 68,67"/>
+  <path class="wire" d="M51,41 V51 M51,62 V72"/>
+
+  <!-- Verstärker 1 -->
+  <path class="wire" d="M100,45 V66 L120,55.5 Z"/>
+
+  <!-- Mischer -->
+  <path class="wire" d="M152,38 L186,75 M152,75 L186,38"/>
+
+  <!-- Verstärker 2 -->
+  <path class="wire" d="M219,45 V66 L239,55.5 Z"/>
+
+  <!-- Demodulator (Diode) -->
+  <path class="wire" d="M280,41 V69 L296,55 Z"/>
+  <path class="wire" d="M296,41 V69"/>
+
+  <!-- Filter 2 -->
+  <path class="wire" d="M332,46 Q341,32 348,46 Q355,60 365,46"/>
+  <path class="wire" d="M332,56.5 Q341,42.5 348,56.5 Q355,70.5 365,56.5"/>
+  <path class="wire" d="M332,67 Q341,53 348,67 Q355,81 365,67"/>
+  <path class="wire" d="M348,41 V51 M348,62 V72"/>
+
+  <!-- Verstärker 3 -->
+  <path class="wire" d="M398,45 V66 L418,55.5 Z"/>
+
+  <!-- Lautsprecher -->
+  <rect class="res" x="447" y="42" width="26" height="27"/>
+  <path class="wire" d="M473,42 L479,35 V76 L473,69"/>
+
+  <!-- VFO -->
+  <rect class="res" x="149" y="98" width="40" height="42"/>
+  <path class="wire" d="M153,109 Q162,95 169,109 Q176,123 186,109"/>
+  <path class="wire" d="M153,119.5 Q162,105.5 169,119.5 Q176,133.5 186,119.5"/>
+  <path class="wire" d="M153,130 Q162,116 169,130 Q176,144 186,130"/>
+  <path class="wire" d="M154,135 L176,113"/>
+  <path class="arr" d="M180,108 L176.8,116.1 L171.9,111.2 Z"/>
+  <text class="lbl" x="169" y="151" text-anchor="middle" dominant-baseline="central" style="font-size:16px">VFO</text>
+
+  <text class="lbl" x="289" y="87" text-anchor="middle" dominant-baseline="central" style="font-size:15px">DEMOD</text>
+</svg>

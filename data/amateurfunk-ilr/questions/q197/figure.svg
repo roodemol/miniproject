@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 154" width="306" height="154" role="img" aria-labelledby="t"><title id="t">Reihenschaltung aus Kondensator C, Widerstand R und Spule L an einer Wechselspannungsquelle U.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- outer loop -->
+  <path class="wire" d="M11.5,42.0 V99.0 M294.0,42.0 V99.0 M11.5,42.0 H43.0 M55.0,42.0 H294.0"/>
+  <!-- series capacitor C -->
+  <path class="wire" d="M46.0,30.0 V55.0 M52.0,30.0 V55.0"/>
+  <!-- series resistor R -->
+  <path class="wire" d="M55.0,42.0 H103"/>
+  <rect class="res" x="103" y="34" width="46" height="19" rx="2"/>
+  <!-- series inductor L -->
+  <path class="wire" d="M149,42.0 H205.5 M266.5,42.0 H294.0"/>
+  <path class="wire" d="M205.5,42.0 A7.6,10.4 0 0 1 220.8,42.0 A7.6,10.4 0 0 1 236.0,42.0 A7.6,10.4 0 0 1 251.2,42.0 A7.6,10.4 0 0 1 266.5,42.0"/>
+  <!-- AC source U -->
+  <path class="wire" d="M11.5,99.0 H106.0 M152.0,99.0 H294.0"/>
+  <circle class="wire" cx="129.0" cy="99.5" r="23.0"/>
+  <path class="wire" d="M112.0,90.0 C116.0,82.0 121.0,82.0 125.0,90.0 C129.0,98.0 134.0,98.0 138.0,90.0 C141.0,84.0 145.0,84.0 147.0,88.0"/>
+  <path class="wire" d="M111.0,99.5 C115.0,91.5 120.0,91.5 124.0,99.5 C128.0,107.5 133.0,107.5 137.0,99.5 C140.0,93.5 144.0,93.5 146.0,97.5"/>
+  <path class="wire" d="M110.0,109.0 C114.0,101.0 119.0,101.0 123.0,109.0 C127.0,117.0 132.0,117.0 136.0,109.0 C139.0,103.0 143.0,103.0 145.0,107.0"/>
+  <text class="lbl" x="45" y="24">C</text>
+  <text class="lbl" x="121" y="23">R</text>
+  <text class="lbl" x="230" y="23">L</text>
+  <text class="lbl" x="125" y="144">U</text>
+</svg>

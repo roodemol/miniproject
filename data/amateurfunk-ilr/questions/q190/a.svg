@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 143" width="160" height="143" role="img" aria-labelledby="q190-a-title">
+  <title id="q190-a-title">Bandpass-Kennlinie U über f mit f0</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M20.8,14.3 V118.7"/>
+  <path class="arr" d="M20.8,14.3 L14.8,27.3 L26.8,27.3 Z"/>
+  <path class="wire" d="M20.8,118.7 H140.8"/>
+  <path class="arr" d="M146.8,118.7 L133.8,112.7 L133.8,124.7 Z"/>
+  <path class="wire" d="M68.6,40.7 V118.7"/>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M32.5,118.7 L36.4,118.7 L40.3,118.7 L44.2,103.3 L48.1,95.6 L52.0,86.8 L55.9,76.9 L59.8,68.1 L63.7,61.6 L67.6,57.2 L71.5,57.2 L75.4,61.6 L79.3,69.2 L83.2,78.0 L87.1,86.8 L91.0,96.7 L94.9,105.5 L98.8,118.7 L102.8,118.7 L106.7,118.7 L110.6,118.7"/>
+  <text class="lbl" style="font-size:18px" x="32.8" y="22.3" text-anchor="start">U</text>
+  <text class="lbl" style="font-size:18px" x="146.8" y="134.7" text-anchor="start">f</text>
+  <text class="lbl" style="font-size:18px" x="68.6" y="134.7" text-anchor="middle">f<tspan font-size="12" dy="5">0</tspan></text>
+</svg>

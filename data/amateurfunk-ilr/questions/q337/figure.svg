@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 189 962" width="189" height="962" role="img" aria-labelledby="q337-title">
+  <title id="q337-title">Vier Verläufe von Strom I und Spannung U längs einer Leitung, jeweils mit Speisepunkt Input: a) und b) gegenphasige Kurven, c) und d) symmetrische Verläufe.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M20.5,35 V950 M0,35 H189 M0,466 H189 M0,726 H189 M0,950 H189 M0,241 H36 M147,241 H189"/>
+  <path class="wire" d="M107.4,58 V208"/>
+  <path class="wire" d="M55.6,57 C60,120 75,180 105,206"/>
+  <path class="wire" d="M107.4,58 C103,120 88,180 55.6,212"/>
+  <circle class="term" cx="107" cy="208" r="5"/>
+  <text class="lbl" x="52.0" y="50.0" text-anchor="middle" style="font-size:16px">I</text>
+  <text class="lbl" x="54.0" y="226.0" text-anchor="middle" style="font-size:16px">U</text>
+  <path class="wire" d="M140,238 L125.5,223.0"/>
+  <path class="arr" d="M113,210 L129.5,219.1 L121.5,226.8 Z"/>
+  <text class="lbl" x="125.0" y="214.0" text-anchor="start" style="font-size:16px">Input</text>
+  <path class="wire" d="M103.5,270 V425"/>
+  <path class="wire" d="M49,270 C53.8,336.4 70.2,399.7 103,425"/>
+  <path class="wire" d="M103.5,270 C99,336 83,399 49,430"/>
+  <circle class="term" cx="103" cy="425" r="5"/>
+  <text class="lbl" x="48.0" y="262.0" text-anchor="middle" style="font-size:16px">U</text>
+  <text class="lbl" x="48.0" y="447.0" text-anchor="middle" style="font-size:16px">I</text>
+  <path class="wire" d="M138,450 L121.7,438.4"/>
+  <path class="arr" d="M107,428 L124.9,433.9 L118.5,442.9 Z"/>
+  <text class="lbl" x="121.0" y="436.0" text-anchor="start" style="font-size:16px">Input</text>
+  <path class="wire" d="M88,490 V680"/>
+  <path class="wire" d="M59,490 C59,545 117,627 117,682"/>
+  <path class="wire" d="M117,490 C117,545 59,627 59,682"/>
+  <circle class="term" cx="88" cy="680" r="5"/>
+  <text class="lbl" x="60.5" y="483.0" text-anchor="middle" style="font-size:16px">I</text>
+  <text class="lbl" x="117.0" y="484.0" text-anchor="middle" style="font-size:16px">U</text>
+  <path class="wire" d="M131,705 L107.6,684.8"/>
+  <path class="arr" d="M94,673 L111.2,680.6 L104.0,688.9 Z"/>
+  <text class="lbl" x="108.0" y="690.0" text-anchor="start" style="font-size:16px">Input</text>
+  <path class="wire" d="M86,754 V915"/>
+  <path class="wire" d="M53,755 C55,830 62,890 86,915"/>
+  <path class="wire" d="M119,755 C117,830 110,890 86,915"/>
+  <circle class="term" cx="86" cy="915" r="5"/>
+  <text class="lbl" x="53.5" y="750.0" text-anchor="middle" style="font-size:16px">U</text>
+  <text class="lbl" x="119.0" y="750.0" text-anchor="middle" style="font-size:16px">I</text>
+  <path class="wire" d="M121,944 L106.2,930.2"/>
+  <path class="arr" d="M93,918 L109.9,926.2 L102.4,934.3 Z"/>
+  <text class="lbl" x="104.0" y="921.0" text-anchor="start" style="font-size:16px">Input</text>
+</svg>

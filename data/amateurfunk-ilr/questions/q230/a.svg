@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 599 264" width="599" height="264" role="img" aria-labelledby="q230-a-title">
+<title id="q230-a-title">IF-Verstärker: Eingangstransformator, Spannungsteiler, Diodenring, Kondensatoren und Lastwiderstand, Ausgang zu AF, BFO-Anschluss</title>
+<style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+
+<!-- Eingangsanschlüsse und Primärwicklung -->
+<path class="wire" d="M21,31 H56 V43"/>
+<path class="wire" d="M21,169 H56 V155"/>
+<path class="wire" d="M56,43 A14,14 0 0 1 56,71 A14,14 0 0 1 56,99 A14,14 0 0 1 56,127 A14,14 0 0 1 56,155"/>
+
+<!-- Sekundärwicklung -->
+<path class="wire" d="M99,43 A14,14 0 0 0 99,71 A14,14 0 0 0 99,99 A14,14 0 0 0 99,127 A14,14 0 0 0 99,155"/>
+
+<!-- obere und untere Sammelschiene zur Brücke -->
+<path class="wire" d="M99,43 V9.5 H276 V45"/>
+<path class="wire" d="M99,155 V190.5 H276 V155"/>
+
+<!-- Kondensator C1 (parallel zum Teiler) -->
+<path class="wire" d="M141.5,9.5 V96.5"/>
+<path class="wire" d="M127,96.5 H156"/>
+<path class="wire" d="M127,101.5 H156"/>
+<path class="wire" d="M141.5,101.5 V190.5"/>
+
+<!-- Spannungsteiler R1/R2 und BFO-Abgriff -->
+<path class="wire" d="M183,9.5 V29"/>
+<rect class="res" x="176" y="29" width="14" height="45"/>
+<path class="wire" d="M183,74 V101"/>
+<path class="wire" d="M183,101 H163.5"/>
+<path class="wire" d="M163.5,101 V217.5"/>
+<rect class="res" x="176" y="119" width="14" height="45"/>
+<path class="wire" d="M183,101 V119"/>
+<path class="wire" d="M183,164 V190.5"/>
+
+<!-- BFO-Klemme und Erdung -->
+<circle class="term" cx="163.5" cy="227" r="9.5"/>
+<circle class="dot" cx="163.5" cy="227" r="3"/>
+<path class="wire" d="M163.5,236.5 V253"/>
+<path class="wire" d="M150,253 H177"/>
+
+<!-- Diodenring -->
+<path class="wire" d="M218,101 L276,45"/>
+<path class="wire" d="M276,45 L331,101"/>
+<path class="wire" d="M218,101 L276,155"/>
+<path class="wire" d="M276,155 L331,101"/>
+
+<!-- Diode links-oben: leitet von links nach oben -->
+<path class="wire" d="M248.05,54.80 L261.95,69.20"/>
+<path class="wire" d="M236.89,66.28 L255,62 L250.09,79.96 Z"/>
+
+<!-- Diode oben-rechts: leitet von oben nach rechts -->
+<path class="wire" d="M305.87,87.01 L320.13,72.99"/>
+<path class="wire" d="M308.57,61.93 L313,80 L295.01,75.25 Z"/>
+
+<!-- Diode links-unten: leitet von unten nach links -->
+<path class="wire" d="M231.48,127.22 L245.12,112.58"/>
+<path class="wire" d="M256.50,123.85 L238.3,119.9 L243.54,137.77 Z"/>
+
+<!-- Diode rechts-unten: leitet von rechts nach unten -->
+<path class="wire" d="M288.24,128.97 L302.26,143.23"/>
+<path class="wire" d="M300.00,118.11 L295.25,136.1 L313.32,131.67 Z"/>
+
+<!-- Ausgang: Massepunkt, Lastwiderstand, Ausgangskondensator -->
+<path class="wire" d="M331,101 H553.5"/>
+<path class="wire" d="M418.5,101 V146.5"/>
+<path class="wire" d="M405,146.5 H432"/>
+<path class="wire" d="M405,152.5 H432"/>
+<path class="wire" d="M418.5,152.5 V254"/>
+<path class="wire" d="M406,254 H431"/>
+<path class="wire" d="M507,101 V125"/>
+<rect class="res" x="500" y="125" width="14" height="45"/>
+<path class="wire" d="M507,170 V212.5"/>
+<path class="wire" d="M559.5,101 H579"/>
+<path class="wire" d="M553.5,88 V115"/>
+<path class="wire" d="M559.5,88 V115"/>
+<path class="wire" d="M218,101 V212.5"/>
+<path class="wire" d="M218,212.5 H581"/>
+
+<!-- Klemmen -->
+<circle class="term" cx="15" cy="31" r="6"/>
+<circle class="term" cx="15" cy="169" r="6"/>
+<circle class="term" cx="585" cy="101" r="6"/>
+<circle class="term" cx="588" cy="212.5" r="6"/>
+
+<!-- Knotenpunkte -->
+<circle class="dot" cx="141.5" cy="9.5" r="4.5"/>
+<circle class="dot" cx="183" cy="9.5" r="4.5"/>
+<circle class="dot" cx="141.5" cy="190.5" r="4.5"/>
+<circle class="dot" cx="183" cy="190.5" r="4.5"/>
+<circle class="dot" cx="183" cy="101" r="4.5"/>
+<circle class="dot" cx="218" cy="101" r="4.5"/>
+<circle class="dot" cx="331" cy="101" r="4.5"/>
+<circle class="dot" cx="276" cy="45" r="4.5"/>
+<circle class="dot" cx="276" cy="155" r="4.5"/>
+<circle class="dot" cx="418.5" cy="101" r="4.5"/>
+<circle class="dot" cx="507" cy="101" r="4.5"/>
+<circle class="dot" cx="418.5" cy="212.5" r="4.5"/>
+<circle class="dot" cx="507" cy="212.5" r="4.5"/>
+
+<!-- Beschriftungen -->
+<text class="lbl" x="13" y="98" style="font-size:14px" text-anchor="middle">IF</text>
+<text class="lbl" x="577" y="160" style="font-size:14px" text-anchor="middle">AF</text>
+<text class="lbl" x="180" y="234" style="font-size:14px">BFO</text>
+</svg>

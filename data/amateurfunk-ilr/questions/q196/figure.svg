@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 61" width="268" height="61" role="img" aria-labelledby="t"><title id="t">Reihenschaltung aus Spule L, Widerstand R und Kondensator C.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- series L-R-C -->
+  <path class="wire" d="M13,38.5 H51 M109,38.5 H144 M186,38.5 H216 M222,38.5 H250"/>
+  <path class="wire" d="M51.0,38.5 A7.2,9.9 0 0 1 65.5,38.5 A7.2,9.9 0 0 1 80.0,38.5 A7.2,9.9 0 0 1 94.5,38.5 A7.2,9.9 0 0 1 109.0,38.5"/>
+  <rect class="res" x="144" y="29" width="42" height="18" rx="2"/>
+  <path class="wire" d="M216,27 V50 M222,27 V50"/>
+  <circle class="term" cx="13" cy="38.5" r="5"/>
+  <circle class="term" cx="253" cy="38.5" r="5"/>
+  <text class="lbl" x="80" y="22">L</text>
+  <text class="lbl" x="160" y="24">R</text>
+  <text class="lbl" x="214" y="23">C</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 194" width="150" height="194" role="img" aria-labelledby="q204-d-title">
+<title id="q204-d-title">Brückengleichrichter d): Diodenbrücke mit Kondensator und Lastwiderstand</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M54,54 L101,9 L141,54 L101,99 Z"/>
+  <path class="wire" d="M21,9 H101"/>
+  <path class="wire" d="M21,99 H101"/>
+  <path class="wire" d="M54,54 V176.5"/>
+  <path class="wire" d="M141,54 V176.5"/>
+  <path class="wire" d="M54,130.5 H93.0"/>
+  <path class="wire" d="M99.0,130.5 H141"/>
+  <path class="wire" d="M93.0,121.5 V139.5"/>
+  <path class="wire" d="M99.0,121.5 V139.5"/>
+  <path class="wire" d="M54,176.5 H82"/>
+  <path class="wire" d="M111,176.5 H141"/>
+  <rect class="res" x="82" y="172" width="29" height="9" rx="2"/>
+  <circle class="dot" cx="101" cy="9" r="3.5"/>
+  <circle class="dot" cx="54" cy="54" r="3.5"/>
+  <circle class="dot" cx="141" cy="54" r="3.5"/>
+  <circle class="dot" cx="101" cy="99" r="3.5"/>
+  <polygon class="wire" points="72.3,36.5 84.1,32.8 76.5,24.9"/>
+  <path class="wire" d="M76.5,40.8 L68.2,32.1"/>
+  <polygon class="wire" points="125.4,36.5 114.0,31.9 122.2,24.6"/>
+  <path class="wire" d="M120.9,40.4 L129.9,32.5"/>
+  <polygon class="wire" points="72.3,71.5 76.5,83.1 84.1,75.2"/>
+  <path class="wire" d="M68.2,75.9 L76.5,67.2"/>
+  <polygon class="wire" points="125.4,71.5 122.2,83.4 114.0,76.1"/>
+  <path class="wire" d="M129.9,75.5 L120.9,67.6"/>
+  <circle class="term" cx="21" cy="9" r="3"/>
+  <circle class="term" cx="21" cy="99" r="3"/>
+  <circle class="term" cx="54" cy="176.5" r="3"/>
+  <circle class="term" cx="141" cy="176.5" r="3"/>
+  <text class="lbl" x="10" y="57" text-anchor="middle" style="font-size:12px">d)</text>
+  <path class="wire" d="M22,55 C24,50 28,50 30,55 C32,60 36,60 38,55"/>
+  <text class="lbl" x="54" y="188.0" text-anchor="middle" style="font-size:11px">&#8722;</text>
+  <text class="lbl" x="141" y="188.0" text-anchor="middle" style="font-size:11px">+</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 683" width="770" height="683" role="img" aria-labelledby="t"><title id="t">Transformator mit Mittelanzapfung und zwei Dioden (Zweiweggleichrichter) sowie vier Ausgangsspannungs-Kurvenformen.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- table frame -->
+  <path class="wire" d="M25,0 V672"/>
+  <path class="wire" d="M0,228.0 H770"/>
+  <path class="wire" d="M0,331.5 H770"/>
+  <path class="wire" d="M0,450.0 H770"/>
+  <path class="wire" d="M0,553.0 H770"/>
+  <path class="wire" d="M0,672.0 H770"/>
+
+  <!-- transformer with centre tap -->
+  <circle class="term" cx="509" cy="54.5" r="5"/>
+  <path class="wire" d="M509,54.5 H549.5 M509,196.5 H549.5"/>
+  <circle class="term" cx="509" cy="196.5" r="5"/>
+  <path class="wire" d="M549.5,55 V196"/>
+  <path class="wire" d="M549.5,55.5 A7,13.5 0 0 1 549.5,82.5"/>
+  <path class="wire" d="M549.5,83.0 A7,13.5 0 0 1 549.5,110.0"/>
+  <path class="wire" d="M549.5,110.5 A7,13.5 0 0 1 549.5,137.5"/>
+  <path class="wire" d="M549.5,138.0 A7,13.5 0 0 1 549.5,165.0"/>
+  <path class="wire" d="M549.5,165.5 A7,13.5 0 0 1 549.5,192.5"/>
+  <path class="wire" d="M569,57 V196 M573,57 V196"/>
+  <path class="wire" d="M594,55 V196"/>
+  <path class="wire" d="M594,55.5 A7,13.5 0 0 0 594,82.5"/>
+  <path class="wire" d="M594,83.0 A7,13.5 0 0 0 594,110.0"/>
+  <path class="wire" d="M594,110.5 A7,13.5 0 0 0 594,137.5"/>
+  <path class="wire" d="M594,138.0 A7,13.5 0 0 0 594,165.0"/>
+  <path class="wire" d="M594,165.5 A7,13.5 0 0 0 594,192.5"/>
+  <path class="wire" d="M594,55 H701 M594,196.5 H663.5 M663.5,55 V196.5"/>
+  <path class="wire" d="M594,126 H700"/>
+  <circle class="term" cx="701" cy="55" r="5"/>
+  <circle class="term" cx="700" cy="126" r="5"/>
+  <path class="wire" d="M616.5,44 V66 M616.5,55 L634,55 M634,44 V66"/>
+  <path class="wire" d="M616.5,185 V207 M616.5,196 L634,196 M634,185 V207"/>
+  <path class="wire" d="M495,129 C499,119 505,119 509,129 C513,139 519,139 523,129"/>
+  <text class="lbl" x="708" y="92" style="font-size:12px">U<tspan font-size="9" dy="3">out</tspan></text>
+  <circle class="dot" cx="663.5" cy="55" r="4.5"/>
+  <circle class="dot" cx="663.5" cy="196.5" r="4.5"/>
+
+  <!-- graph a -->
+  <path class="wire" d="M49.0,232.0 V314.0 M49.0,314.0 H258.0"/>
+  <path class="arr" d="M49.0,232.0 L42.0,250.0 L56.0,250.0 Z"/>
+  <path class="arr" d="M258.0,314.0 L242.0,307.0 L242.0,321.0 Z"/>
+  <path class="wire" d="M49,313 Q68.5,207.0 86.0,313 Q103.5,207.0 121.0,313 Q138.5,207.0 156.0,313 Q173.5,207.0 191.0,313 Q208.5,207.0 226.0,313"/>
+  <text class="lbl" x="52" y="258" style="font-size:24px">U<tspan font-size="18" dy="6">out</tspan></text>
+  <text class="lbl" x="268" y="320" style="font-size:22px">t</text>
+
+  <!-- graph b -->
+  <path class="wire" d="M49.0,342.0 V425.0 M49.0,425.0 H261.0"/>
+  <path class="arr" d="M49.0,342.0 L42.0,360.0 L56.0,360.0 Z"/>
+  <path class="arr" d="M261.0,425.0 L245.0,418.0 L245.0,432.0 Z"/>
+  <path class="wire" d="M52,421 Q58.5,320.0 49.0,421 Q77.5,320.0 87.0,421 Q130.0,320.0 120.5,421 Q149.0,320.0 158.5,421 Q201.5,320.0 192.0,421 Q220.5,320.0 230.0,421"/>
+  <text class="lbl" x="52" y="356" style="font-size:24px">U<tspan font-size="18" dy="6">out</tspan></text>
+  <text class="lbl" x="271" y="431" style="font-size:22px">t</text>
+
+  <!-- graph c -->
+  <path class="wire" d="M52.0,454.0 V538.0 M52.0,538.0 H266.0"/>
+  <path class="arr" d="M52.0,454.0 L45.0,472.0 L59.0,472.0 Z"/>
+  <path class="arr" d="M266.0,538.0 L250.0,531.0 L250.0,545.0 Z"/>
+  <path class="wire" d="M52.0,505.9 L55.0,505.9 L58.0,504.9 L61.0,503.1 L64.0,501.0 L67.0,498.9 L70.0,497.5 L73.0,497.0 L76.0,497.5 L79.0,498.9 L82.0,501.0 L85.0,503.1 L88.0,504.9 L91.0,505.9 L94.0,505.9 L97.0,504.9 L100.0,503.1 L103.0,501.0 L106.0,498.9 L109.0,497.5 L112.0,497.0 L115.0,497.5 L118.0,498.9 L121.0,501.0 L124.0,503.1 L127.0,504.9 L130.0,505.9 L133.0,505.9 L136.0,504.9 L139.0,503.1 L142.0,501.0 L145.0,498.9 L148.0,497.5 L151.0,497.0 L154.0,497.5 L157.0,498.9 L160.0,501.0 L163.0,503.1 L166.0,504.9 L169.0,505.9 L172.0,505.9 L175.0,504.9 L178.0,503.1 L181.0,501.0 L184.0,498.9 L187.0,497.5 L190.0,497.0 L193.0,497.5 L196.0,498.9 L199.0,501.0 L202.0,503.1 L205.0,504.9 L208.0,505.9 L211.0,505.9 L214.0,504.9 L217.0,503.1 L220.0,501.0 L223.0,498.9 L226.0,497.5 L229.0,497.0 L232.0,497.5 L235.0,498.9 L238.0,501.0 L241.0,503.1 L244.0,504.9 L247.0,505.9"/>
+  <text class="lbl" x="52" y="258" style="font-size:24px">U<tspan font-size="18" dy="6">out</tspan></text>
+  <text class="lbl" x="268" y="320" style="font-size:22px">t</text>
+
+  <!-- graph b -->
+  <path class="wire" d="M49.0,342.0 V425.0 M49.0,425.0 H261.0"/>
+  <path class="arr" d="M49.0,342.0 L42.0,360.0 L56.0,360.0 Z"/>
+  <path class="arr" d="M261.0,425.0 L245.0,418.0 L245.0,432.0 Z"/>
+  <path class="wire" d="M52,421 Q58.5,320.0 49.0,421 Q77.5,320.0 87.0,421 Q130.0,320.0 120.5,421 Q149.0,320.0 158.5,421 Q201.5,320.0 192.0,421 Q220.5,320.0 230.0,421"/>
+  <text class="lbl" x="52" y="356" style="font-size:24px">U<tspan font-size="18" dy="6">out</tspan></text>
+  <text class="lbl" x="271" y="431" style="font-size:22px">t</text>
+
+  <!-- graph c -->
+  <path class="wire" d="M52.0,454.0 V538.0 M52.0,538.0 H266.0"/>
+  <path class="arr" d="M52.0,454.0 L45.0,472.0 L59.0,472.0 Z"/>
+  <path class="arr" d="M266.0,538.0 L250.0,531.0 L250.0,545.0 Z"/>
+  <path class="wire" d="M52,498 L80.0,497 Q91.0,509 102.0,497 L119.0,497 Q130.0,509 141.0,497 L158.0,497 Q169.0,509 180.0,497 L197.0,497 Q208.0,509 219.0,497 L247,500"/>
+  <text class="lbl" x="55" y="468" style="font-size:24px">U<tspan font-size="18" dy="6">out</tspan></text>
+  <text class="lbl" x="276" y="544" style="font-size:22px">t</text>
+
+  <!-- graph d -->
+  <path class="wire" d="M50.0,560.0 V646.0 M50.0,646.0 H250.0"/>
+  <path class="arr" d="M50.0,560.0 L43.0,578.0 L57.0,578.0 Z"/>
+  <path class="arr" d="M250.0,646.0 L234.0,639.0 L234.0,653.0 Z"/>
+  <path class="wire" d="M50,602 H245"/>
+  <text class="lbl" x="52" y="578" style="font-size:24px">U<tspan font-size="18" dy="6">out</tspan></text>
+  <text class="lbl" x="260" y="652" style="font-size:22px">t</text>
+</svg>

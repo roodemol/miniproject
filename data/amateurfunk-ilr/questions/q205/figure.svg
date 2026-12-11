@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 409 199" width="409" height="199" role="img" aria-labelledby="t"><title id="t">Br&#252;ckengleichrichter mit vier Dioden D1 bis D4, Wechselspannungseingang U und Ladekondensator am Ausgang.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- AC input terminals -->
+  <circle class="term" cx="15" cy="16" r="5"/>
+  <circle class="term" cx="15" cy="157" r="5"/>
+  <path class="wire" d="M15,16 H199 M15,157 H199"/>
+  <!-- diode bridge -->
+  <path class="wire" d="M199,16 L131,87 L199,157 L262,87 Z"/>
+  <path class="wire" d="M131,87 V182 M262,87 H392"/>
+  <path class="wire" d="M131,182 H392"/>
+  <circle class="term" cx="392" cy="87" r="5"/>
+  <circle class="term" cx="392" cy="182" r="5"/>
+  <!-- smoothing capacitor -->
+  <path class="wire" d="M336,87 V125 M336,132 V182"/>
+  <path class="wire" d="M322,125 H350 M322,132 H350"/>
+  <circle class="dot" cx="336" cy="87" r="4.5"/>
+  <circle class="dot" cx="336" cy="182" r="4.5"/>
+  <!-- diodes -->
+<polygon class="wire" points="166.2,58.2 158.3,50.6 169.8,46.4"/>
+<path class="wire" d="M174.2,50.6 L165.5,42.3"/>
+<polygon class="wire" points="223.7,52.2 232.0,44.9 235.1,56.7"/>
+<path class="wire" d="M230.7,60.7 L239.6,52.8"/>
+<polygon class="wire" points="171.7,121.0 163.8,128.7 160.1,117.0"/>
+<path class="wire" d="M164.4,112.8 L155.8,121.2"/>
+<polygon class="wire" points="231.9,128.7 223.7,121.3 235.2,116.8"/>
+<path class="wire" d="M239.6,120.8 L230.7,112.8"/>
+  <text class="lbl" x="16" y="87" style="font-size:15px">U</text>
+  <path class="wire" d="M27,83.5 C30,79 33,79 36,83 C39,87 42,87 45,83"/>
+  <text class="lbl" x="139" y="42" style="font-size:15px">D<tspan font-size="11" dy="4">1</tspan></text>
+  <text class="lbl" x="246" y="42" style="font-size:15px">D<tspan font-size="11" dy="4">2</tspan></text>
+  <text class="lbl" x="139" y="138" style="font-size:15px">D<tspan font-size="11" dy="4">4</tspan></text>
+  <text class="lbl" x="242" y="138" style="font-size:15px">D<tspan font-size="11" dy="4">3</tspan></text>
+</svg>

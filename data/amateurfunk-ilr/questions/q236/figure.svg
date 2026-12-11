@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 92" width="375" height="92" role="img" aria-labelledby="t">
+  <title id="t">Reihenschwingkreis aus Widerstand, Kondensator und Spule mit parallel geschaltetem Kondensator.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- series branch: R - C - L -->
+  <path class="wire" d="M19,28 H77 M126,28 H189 M261,28 H325"/>
+  <rect class="res" x="77" y="18" width="49" height="20" rx="2"/>
+  <path class="wire" d="M153,15 V41 M156,15 V41"/>
+  <!-- coil -->
+  <path class="wire" d="M189.0,28.0 A9.0,12.2 0 0 1 207.0,28.0 A9.0,12.2 0 0 1 225.0,28.0 A9.0,12.2 0 0 1 243.0,28.0 A9.0,12.2 0 0 1 261.0,28.0"/>
+  <!-- parallel branch with capacitor -->
+  <path class="wire" d="M46,28 V80 M46,80 H153 M46,80 H295 M295,80 V28"/>
+  <path class="wire" d="M153,67 V91 M156,67 V91"/>
+  <circle class="dot" cx="46" cy="28" r="4.5"/>
+  <circle class="dot" cx="295" cy="28" r="4.5"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 195" width="195" height="195" role="img" aria-labelledby="t">
+  <title id="t">Widerstandsnetzwerk: ein Widerstand in Reihe mit einer Parallelschaltung aus drei Widerständen, oben und unten je ein Längswiderstand.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <path class="wire" d="M19,18 H65 M104,18 H176 M19,174.5 H65 M104,174.5 H176"/>
+  <rect class="res" x="65" y="10" width="39" height="16" rx="2"/>
+  <rect class="res" x="65" y="167" width="39" height="16" rx="2"/>
+  <path class="wire" d="M32,18 V68 M32,110 V174.5"/>
+  <path class="wire" d="M136,18 V68 M136,110 V174.5"/>
+  <path class="wire" d="M176,18 V68 M176,110 V174.5"/>
+  <rect class="res" x="24" y="68" width="15" height="42" rx="2"/>
+  <rect class="res" x="128" y="68" width="15" height="42" rx="2"/>
+  <rect class="res" x="169" y="68" width="15" height="42" rx="2"/>
+  <circle class="dot" cx="32" cy="18" r="4.5"/>
+  <circle class="dot" cx="136" cy="18" r="4.5"/>
+  <circle class="dot" cx="32" cy="174.5" r="4.5"/>
+  <circle class="dot" cx="136" cy="174.5" r="4.5"/>
+  <circle class="term" cx="12" cy="18" r="7"/>
+  <circle class="term" cx="12" cy="174.5" r="7"/>
+</svg>

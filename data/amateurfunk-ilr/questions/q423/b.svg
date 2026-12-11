@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 90" width="205" height="90" role="img" aria-labelledby="q423-b-title">
+  <title id="q423-b-title">Schaltbild b: Schalter mit Kondensator und Widerstand parallel.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M21,15.5 H117"/>
+  <path class="wire" d="M117,15.5 L128,8"/>
+  <path class="wire" d="M128,15.5 H196"/>
+  <circle class="dot" cx="77.5" cy="15.5" r="3"/>
+  <circle class="dot" cx="166.5" cy="15.5" r="3"/>
+  <path class="wire" d="M77.5,15.5 V78"/>
+  <path class="wire" d="M166.5,15.5 V78"/>
+  <path class="wire" d="M77.5,47 H119.5"/>
+  <path class="wire" d="M119.5,32 V62"/>
+  <path class="wire" d="M125.5,32 V62"/>
+  <path class="wire" d="M125.5,47 H166.5"/>
+  <path class="wire" d="M77.5,78 H98"/>
+  <rect class="res" x="98" y="70" width="50" height="16" rx="1"/>
+  <path class="wire" d="M148,78 H166.5"/>
+  <circle class="dot" cx="77.5" cy="47" r="3"/>
+  <circle class="dot" cx="166.5" cy="47" r="3"/>
+</svg>

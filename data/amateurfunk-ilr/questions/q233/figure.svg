@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 586 837" width="586" height="837" role="img" aria-labelledby="t">
+  <title id="t">Vier Demodulatorschaltungen: Produktdetektor mit BFO, PLL-Demodulator, Diodendemodulator mit RC-Filter und zweistufiger IF-Verstärker mit Abstimmkreisen.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <path class="wire" d="M0,257 H586 M0,447 H586 M0,598 H586"/>
+
+  <!-- ============ Panel 1: Produktdetektor mit BFO ============ -->
+  <path class="wire" d="M58,62 H85.5 M58,178 H85.5"/>
+  <path class="wire" d="M85.5,62 V75 a10.5,11.25 0 0 1 0,22.5 a10.5,11.25 0 0 1 0,22.5 a10.5,11.25 0 0 1 0,22.5 a10.5,11.25 0 0 1 0,22.5 V178"/>
+  <path class="wire" d="M122.5,45 V75 a12,11.25 0 0 0 0,22.5 a12,11.25 0 0 0 0,22.5 a12,11.25 0 0 0 0,22.5 a12,11.25 0 0 0 0,22.5 V194"/>
+  <path class="wire" d="M122.5,45 H268 M122.5,194 H268"/>
+  <path class="wire" d="M156,45 V118 M144,118 H168 M144,122 H168 M156,122 V194"/>
+  <path class="wire" d="M191,45 V61 M191,99 V136 M191,174 V194"/>
+  <rect class="res" x="185" y="61" width="12" height="38" rx="2"/>
+  <rect class="res" x="185" y="136" width="12" height="38" rx="2"/>
+  <path class="wire" d="M174,120 H191 M174,120 V226"/>
+  <circle class="term" cx="174.5" cy="226" r="7"/>
+  <circle class="dot" cx="174.5" cy="226" r="3.5"/>
+  <path class="wire" d="M174.5,233 V246 M164,246 H186"/>
+  <!-- ring modulator -->
+  <path class="wire" d="M267,45 V68 M267,172 V194 M220,120 V213"/>
+  <path class="wire" d="M220,120 L267,68 L313,120 L267,172 Z"/>
+  <path class="wire" d="M233.6,93.1 L245.4,103.9 L247.5,89.5 Z M241.6,84.1 L253.4,94.9"/>
+  <path class="wire" d="M280.0,94.8 L292.0,84.2 L294.0,98.5 Z M300,93.2 L288,103.8"/>
+  <path class="wire" d="M300,146.8 L288,136.2 L286,150.5 Z M280,145.2 L292,155.8"/>
+  <path class="wire" d="M241.6,155.9 L253.4,145.1 L239.5,141.5 Z M245.4,136.1 L233.6,146.9"/>
+  <!-- output network -->
+  <path class="wire" d="M313,121 H496 M496.5,108 V133 M501,108 V133 M501,121 H518"/>
+  <path class="wire" d="M384.5,121 V248 M374,248 H395"/>
+  <path class="wire" d="M457,121 V141 M457,178 V213"/>
+  <rect class="res" x="451" y="141" width="12" height="37" rx="2"/>
+  <path class="wire" d="M220,213 H519"/>
+  <circle class="term" cx="51" cy="62" r="7"/>
+  <circle class="term" cx="51" cy="178" r="7"/>
+  <circle class="term" cx="525" cy="120" r="7"/>
+  <circle class="term" cx="526" cy="213" r="7"/>
+  <circle class="dot" cx="267" cy="68" r="4.5"/>
+  <circle class="dot" cx="220" cy="120" r="4.5"/>
+  <circle class="dot" cx="313" cy="120" r="4.5"/>
+  <circle class="dot" cx="267" cy="172" r="4.5"/>
+  <circle class="dot" cx="191" cy="120" r="4.5"/>
+  <circle class="dot" cx="384.5" cy="121" r="4.5"/>
+  <circle class="dot" cx="457" cy="121" r="4.5"/>
+  <text class="lbl" x="51" y="112" text-anchor="middle" dominant-baseline="central" style="font-size:24px">IF</text>
+  <text class="lbl" x="486" y="181" text-anchor="middle" dominant-baseline="central" style="font-size:24px">AF</text>
+  <text class="lbl" x="203" y="227" text-anchor="middle" dominant-baseline="central" style="font-size:18px">BFO</text>
+
+  <!-- ============ Panel 2: PLL-Demodulator ============ -->
+  <path class="wire" d="M55,284 H84"/>
+  <rect class="res" x="84" y="261" width="44" height="47" rx="0"/>
+  <path class="wire" d="M88,272 c2.2,-5.9 6.6,-5.9 8.75,0 c2.2,5.9 6.6,5.9 8.75,0 c2.2,-5.9 6.6,-5.9 8.75,0"/>
+  <path class="wire" d="M88,284 c2.2,-5.9 6.6,-5.9 8.75,0 c2.2,5.9 6.6,5.9 8.75,0 c2.2,-5.9 6.6,-5.9 8.75,0"/>
+  <path class="wire" d="M88,296 c2.2,-5.9 6.6,-5.9 8.75,0 c2.2,5.9 6.6,5.9 8.75,0 c2.2,-5.9 6.6,-5.9 8.75,0"/>
+  <path class="wire" d="M128,284 H185"/>
+  <rect class="res" x="185" y="260" width="45" height="48" rx="0"/>
+  <path class="wire" d="M197,272 V296 L222,284 Z"/>
+  <path class="wire" d="M230,284 H240.5 M240.5,284 V319.5 M240.5,319.5 H262"/>
+  <path class="arr" d="M262,312.5 L286,319.5 L262,326.5 Z"/>
+  <rect class="res" x="185" y="355" width="45" height="48" rx="0"/>
+  <path class="wire" d="M189,366 c2.2,-5.9 6.6,-5.9 8.75,0 c2.2,5.9 6.6,5.9 8.75,0 c2.2,-5.9 6.6,-5.9 8.75,0"/>
+  <path class="wire" d="M189,379 c2.2,-5.9 6.6,-5.9 8.75,0 c2.2,5.9 6.6,5.9 8.75,0 c2.2,-5.9 6.6,-5.9 8.75,0"/>
+  <path class="wire" d="M189,392 c2.2,-5.9 6.6,-5.9 8.75,0 c2.2,5.9 6.6,5.9 8.75,0 c2.2,-5.9 6.6,-5.9 8.75,0"/>
+  <path class="wire" d="M230,379 H240.5 M240.5,379 V343 M240.5,343 H262"/>
+  <path class="arr" d="M262,336 L286,343 L262,350 Z"/>
+  <rect class="res" x="285" y="308" width="45" height="48" rx="0"/>
+  <text class="lbl" x="307" y="324" text-anchor="middle" dominant-baseline="central" style="font-size:12px">PHASE</text>
+  <text class="lbl" x="307" y="338" text-anchor="middle" dominant-baseline="central" style="font-size:12px">COMP</text>
+  <path class="wire" d="M330,332 H359"/>
+  <rect class="res" x="359" y="326" width="39" height="12" rx="2"/>
+  <path class="wire" d="M398,332 H503"/>
+  <path class="wire" d="M435,332 V361 M421,361 H449 M421,368 H449 M435,368 V400 M421,400 H449"/>
+  <path class="wire" d="M476.5,332 V426 M476.5,426 H207 M207,426 V403"/>
+  <path class="arr" d="M300,419 L278,426 L300,433 Z"/>
+  <path class="wire" d="M503,320 V345 M509,320 V345 M509,332 H518"/>
+  <circle class="term" cx="48" cy="284" r="7"/>
+  <circle class="term" cx="525" cy="332" r="7"/>
+  <circle class="dot" cx="435" cy="332" r="4.5"/>
+  <circle class="dot" cx="476.5" cy="332" r="4.5"/>
+  <text class="lbl" x="48" y="273" text-anchor="middle" dominant-baseline="central" style="font-size:24px">IF</text>
+  <text class="lbl" x="522" y="314" text-anchor="middle" dominant-baseline="central" style="font-size:24px">AF</text>
+  <text class="lbl" x="160" y="379" text-anchor="middle" dominant-baseline="central" style="font-size:24px">VCO</text>
+
+  <!-- ============ Panel 3: Diodendemodulator mit RC-Filter ============ -->
+  <path class="wire" d="M55,460 H84 M55,577.5 H84"/>
+  <path class="wire" d="M84,460 V472 a11.5,12 0 0 1 0,24 a11.5,12 0 0 1 0,24 a11.5,12 0 0 1 0,24 a11.5,12 0 0 1 0,24 V577.5"/>
+  <path class="wire" d="M120.5,460 V472 a12,12 0 0 0 0,24 a12,12 0 0 0 0,24 a12,12 0 0 0 0,24 a12,12 0 0 0 0,24 V577.5"/>
+  <path class="wire" d="M120.5,460 H322 M361,460 H527 M120.5,577.5 H527"/>
+  <rect class="res" x="322" y="454" width="39" height="12" rx="2"/>
+  <path class="wire" d="M193.5,449 V470 L208.5,459.5 Z M208.5,449 V470"/>
+  <path class="wire" d="M175.5,460 V519 M160.5,519 H190.5 M160.5,523 H190.5 M175.5,523 V577.5"/>
+  <path class="wire" d="M230.5,460 V519 M215.5,519 H245.5 M215.5,523 H245.5 M230.5,523 V577.5"/>
+  <path class="wire" d="M286.5,460 V505 M286.5,540 V577.5"/>
+  <rect class="res" x="280.5" y="505" width="12" height="35" rx="2"/>
+  <path class="wire" d="M396.5,460 V519 M381.5,519 H411.5 M381.5,523 H411.5 M396.5,523 V577.5"/>
+  <circle class="term" cx="48" cy="460" r="7"/>
+  <circle class="term" cx="48" cy="577.5" r="7"/>
+  <circle class="term" cx="534" cy="460" r="7"/>
+  <circle class="term" cx="534" cy="578" r="7"/>
+  <circle class="dot" cx="175.5" cy="460" r="4.5"/>
+  <circle class="dot" cx="230.5" cy="460" r="4.5"/>
+  <circle class="dot" cx="286.5" cy="460" r="4.5"/>
+  <circle class="dot" cx="396.5" cy="460" r="4.5"/>
+  <circle class="dot" cx="175.5" cy="577.5" r="4.5"/>
+  <circle class="dot" cx="230.5" cy="577.5" r="4.5"/>
+  <circle class="dot" cx="286.5" cy="577.5" r="4.5"/>
+  <circle class="dot" cx="396.5" cy="577.5" r="4.5"/>
+  <text class="lbl" x="52" y="550" text-anchor="middle" dominant-baseline="central" style="font-size:24px">RF</text>
+  <text class="lbl" x="534" y="517" text-anchor="middle" dominant-baseline="central" style="font-size:24px">AF</text>
+
+  <!-- ============ Panel 4: IF-Verstärker mit zwei Abstimmkreisen ============ -->
+  <path class="wire" d="M55,644.5 H129.5 M55,775.5 H129.5"/>
+  <path class="wire" d="M97.5,644.5 V709 M84,709 H111 M84,715 H111 M97.5,715 V775.5"/>
+  <path class="wire" d="M129.5,644.5 V657 a13.5,15 0 0 1 0,30 a13.5,15 0 0 1 0,30 a13.5,15 0 0 1 0,30 a13.5,15 0 0 1 0,30 V775.5"/>
+  <!-- top tuned circuit -->
+  <path class="wire" d="M176.5,611.5 V627.5"/>
+  <path class="wire" d="M154,627.5 H193.5 V694.5 H154"/>
+  <path class="wire" d="M154,633 a10,9.7 0 0 0 0,19.3 a10,9.7 0 0 0 0,19.3 a10,9.7 0 0 0 0,19.3"/>
+  <path class="wire" d="M193.5,627.5 V659 M176,659 H205 M176,665 H205 M193.5,665 V694.5"/>
+  <path class="wire" d="M181,672 L205,644 M205,644 l-11,1 M205,644 l-2,10"/>
+  <!-- bottom tuned circuit -->
+  <path class="wire" d="M176.5,694.5 V727.5"/>
+  <path class="wire" d="M154,727.5 H193.5 V793.5 H154"/>
+  <path class="wire" d="M154,733 a10,9.7 0 0 0 0,19.3 a10,9.7 0 0 0 0,19.3 a10,9.7 0 0 0 0,19.3"/>
+  <path class="wire" d="M193.5,727.5 V758 M176,758 H205 M176,764 H205 M193.5,764 V793.5"/>
+  <path class="wire" d="M181,771 L205,743 M205,743 l-11,1 M205,743 l-2,10"/>
+  <path class="wire" d="M176.5,793.5 V811"/>
+  <!-- output rails -->
+  <path class="wire" d="M176,611.5 H415 M176,811 H415 M176.5,711.5 H356"/>
+  <path class="wire" d="M222,601 V622 L239,611.5 Z M239,601 V622"/>
+  <path class="wire" d="M222,800 V821 L239,810.5 Z M239,800 V821"/>
+  <path class="wire" d="M280.5,611.5 V640 M280.5,684 V711.5 M280.5,711.5 V738 M280.5,782 V811"/>
+  <rect class="res" x="274.5" y="640" width="12" height="44" rx="2"/>
+  <rect class="res" x="274.5" y="738" width="12" height="44" rx="2"/>
+  <path class="wire" d="M352.5,611.5 V660 M338,660 H367 M338,666 H367 M352.5,666 V759 M338,759 H367 M338,765 H367 M352.5,765 V811"/>
+  <circle class="term" cx="48" cy="644.5" r="7"/>
+  <circle class="term" cx="48" cy="775.5" r="7"/>
+  <circle class="term" cx="422" cy="611.5" r="7"/>
+  <circle class="term" cx="422" cy="811" r="7"/>
+  <circle class="dot" cx="97.5" cy="644.5" r="4.5"/>
+  <circle class="dot" cx="97.5" cy="775.5" r="4.5"/>
+  <circle class="dot" cx="176.5" cy="627.5" r="4.5"/>
+  <circle class="dot" cx="176.5" cy="694.5" r="4.5"/>
+  <circle class="dot" cx="176.5" cy="727.5" r="4.5"/>
+  <circle class="dot" cx="176.5" cy="711.5" r="4.5"/>
+  <circle class="dot" cx="280.5" cy="611.5" r="4.5"/>
+  <circle class="dot" cx="280.5" cy="711.5" r="4.5"/>
+  <circle class="dot" cx="280.5" cy="811" r="4.5"/>
+  <circle class="dot" cx="352.5" cy="611.5" r="4.5"/>
+  <circle class="dot" cx="352.5" cy="711.5" r="4.5"/>
+  <circle class="dot" cx="352.5" cy="811" r="4.5"/>
+  <text class="lbl" x="50" y="711" text-anchor="middle" dominant-baseline="central" style="font-size:24px">IF</text>
+  <text class="lbl" x="415" y="718" text-anchor="middle" dominant-baseline="central" style="font-size:24px">AF</text>
+</svg>

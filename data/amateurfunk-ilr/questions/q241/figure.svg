@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 331 217" width="331" height="217" role="img" aria-labelledby="t">
+  <title id="t">Blockschaltbild eines PLL: VCO, unbekannter Baustein, Comparator und Referenzoszillator REF OSC, Ausgang OUTPUT.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <rect class="res" x="11" y="11" width="49" height="49" rx="0"/>
+  <text class="lbl" x="35.5" y="36" text-anchor="middle" dominant-baseline="central" style="font-size:19px">VCO</text>
+  <path class="wire" d="M60,35.5 H280 M133.5,35.5 V72 M133.5,121 V157 M35.5,60 V181.5 H57 M210,181.5 H258"/>
+  <rect class="res" x="108" y="72" width="50" height="49" rx="0"/>
+  <text class="lbl" x="133" y="97" text-anchor="middle" dominant-baseline="central" style="font-size:26px">?</text>
+  <rect class="res" x="57" y="157" width="153" height="49" rx="0"/>
+  <text class="lbl" x="133.5" y="182" text-anchor="middle" dominant-baseline="central" style="font-size:21px">COMPARATOR</text>
+  <rect class="res" x="258" y="157" width="49" height="49" rx="0"/>
+  <text class="lbl" x="282" y="170" text-anchor="middle" dominant-baseline="central" style="font-size:17px">REF</text>
+  <text class="lbl" x="282" y="192" text-anchor="middle" dominant-baseline="central" style="font-size:17px">OSC</text>
+  <circle class="term" cx="287" cy="35.5" r="7"/>
+  <circle class="dot" cx="133.5" cy="35.5" r="4.5"/>
+  <text class="lbl" x="282" y="20" text-anchor="middle" dominant-baseline="central" style="font-size:21px">OUTPUT</text>
+</svg>

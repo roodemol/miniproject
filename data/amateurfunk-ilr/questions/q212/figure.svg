@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 142" width="324" height="142" role="img" aria-labelledby="t"><title id="t">Einweggleichrichter mit LC-Sieb: Diode in der oberen Leitung, zwei Kondensatoren C und eine Drossel L mit Eisenkern; Wechselspannungs-Eingang links.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- top rail: input - diode - node - inductor - node - output -->
+  <path class="wire" d="M 16 46 H 47 M 61.5 46 H 127"/>
+  <!-- bottom rail -->
+  <path class="wire" d="M 16 126 H 309"/>
+  <!-- diode -->
+  <polygon class="res" points="47 35 47 57 59 46"/>
+  <path class="wire" d="M 61.5 34 V 58"/>
+
+  <!-- inductor L with iron core -->
+  <path class="wire" d="M 193 46 H 307"/>
+  <path class="wire" d="M126.0,46.0 A8.4,11.4 0 0 1 142.8,46.0 A8.4,11.4 0 0 1 159.5,46.0 A8.4,11.4 0 0 1 176.3,46.0 A8.4,11.4 0 0 1 193.0,46.0"/>
+  <path class="wire" d="M 126 26.5 H 193"/>
+  <path class="wire" d="M 126 30.5 H 193"/>
+
+  <!-- left capacitor -->
+  <path class="wire" d="M 88 46 V 84 M 88 88.5 V 126"/>
+  <path class="wire" d="M 77 84 H 99"/>
+  <path class="wire" d="M 77 88.5 H 99"/>
+  <!-- right capacitor -->
+  <path class="wire" d="M 232 46 V 84 M 232 88.5 V 126"/>
+  <path class="wire" d="M 221 84 H 243"/>
+  <path class="wire" d="M 221 88.5 H 243"/>
+
+  <!-- junction dots -->
+  <circle class="dot" cx="88" cy="46" r="4.5"/>
+  <circle class="dot" cx="232" cy="46" r="4.5"/>
+  <circle class="dot" cx="88" cy="126" r="4.5"/>
+  <circle class="dot" cx="232" cy="126" r="4.5"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="13" cy="46" r="7"/>
+  <circle class="term" cx="13" cy="126" r="7"/>
+  <circle class="term" cx="310" cy="46" r="7"/>
+  <circle class="term" cx="310" cy="126" r="7"/>
+
+  <!-- labels -->
+  <text class="lbl" style="font-size:13px" x="161" y="22" text-anchor="middle">L</text>
+  <text class="lbl" style="font-size:13px" x="69" y="84" text-anchor="middle" dominant-baseline="central">C</text>
+  <text class="lbl" style="font-size:13px" x="212" y="84" text-anchor="middle" dominant-baseline="central">C</text>
+  <text class="lbl" style="font-size:13px" x="22" y="84" text-anchor="middle" dominant-baseline="central">~</text>
+</svg>

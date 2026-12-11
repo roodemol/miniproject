@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183 154" width="183" height="154" role="img" aria-labelledby="q117-d-title">
+  <title id="q117-d-title">X_C über der Frequenz f: abfallende Kurve (Antwort d).</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M23.8,20.0 V132.4"/>
+  <path class="arr" d="M23.8,20.0 L17.8,33.0 L29.8,33.0 Z"/>
+  <path class="wire" d="M23.8,132.4 H164.7"/>
+  <path class="arr" d="M170.7,132.4 L157.7,126.4 L157.7,138.4 Z"/>
+  <text class="lbl" x="15.8" y="18.0" text-anchor="start">X<tspan font-size="14" dy="6">c</tspan></text>
+  <text class="lbl" x="172.7" y="152.4" text-anchor="start">f</text>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M29.3,29.3 C38.4,83.2 87.8,123.2 161.0,123.2"/>
+</svg>

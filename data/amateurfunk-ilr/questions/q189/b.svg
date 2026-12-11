@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163 129" width="163" height="129" role="img" aria-labelledby="q189-b-title">
+  <title id="q189-b-title">Hochpass-Kennlinie U über f mit f0</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M21.2,12.9 V107.1"/>
+  <path class="arr" d="M21.2,12.9 L15.2,25.9 L27.2,25.9 Z"/>
+  <path class="wire" d="M21.2,107.1 H143.4"/>
+  <path class="arr" d="M149.4,107.1 L136.4,101.1 L136.4,113.1 Z"/>
+  <path class="wire" d="M58.5,40.6 V107.1"/>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M23.4,107.1 L27.7,107.1 L32.0,94.8 L38.5,87.4 L45.0,79.9 L51.5,73.6 L58.0,68.2 L64.5,65.0 L71.0,61.8 L77.4,60.8 L83.9,58.7 L90.4,57.6 L96.9,56.5 L103.4,54.4 L109.9,53.3 L116.4,52.3 L122.9,51.2 L127.2,50.1"/>
+  <text class="lbl" style="font-size:18px" x="33.2" y="20.9" text-anchor="start">U</text>
+  <text class="lbl" style="font-size:18px" x="149.4" y="123.1" text-anchor="start">f</text>
+  <text class="lbl" style="font-size:18px" x="58.5" y="123.1" text-anchor="middle">f<tspan font-size="12" dy="5">0</tspan></text>
+</svg>

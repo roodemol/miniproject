@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 100" width="244" height="100" role="img" aria-labelledby="q210-a-title">
+<title id="q210-a-title">Ausgangsspannung U_out(t) als gleichgerichtete Vollwellen-Spannung mit fünf Halbwellen</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M12,86 V4"/>
+  <path class="wire" d="M12,86 H225"/>
+  <path class="arr" d="M12.0,4.0 L19.0,22.0 L5.0,22.0 Z"/>
+  <path class="arr" d="M225.0,86.0 L207.0,93.0 L207.0,79.0 Z"/>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M12,86 Q29.8,-18 47.6,86 Q65.4,-18 83.2,86 Q101,-18 118.8,86 Q136.6,-18 154.4,86 Q172.2,-18 190,86"/>
+  <text class="lbl" x="26" y="21" style="font-size:20px">U<tspan font-size="15" dy="5">out</tspan></text>
+  <text class="lbl" x="231" y="91" style="font-size:17px">t</text>
+</svg>

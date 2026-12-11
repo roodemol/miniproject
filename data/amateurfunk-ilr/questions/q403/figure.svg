@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 323 169" width="323" height="169" role="img" aria-labelledby="q403-title">
+  <title id="q403-title">Vier gleichartige, mit senkrechten Linien schraffierte Spulen-/Schwingkreisgebilde auf einer gemeinsamen Achse.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" style="stroke-width:2.2" d="M12.0,84.0 L14.5,83.2 L17.0,80.8 L19.5,76.9 L22.0,71.8 L24.5,65.5 L27.0,58.4 L29.5,50.9 L32.0,43.1 L34.5,35.6 L37.0,28.5 L39.5,22.2 L42.0,17.1 L44.5,13.2 L47.0,10.8 L49.5,10.0 L52.0,10.8 L54.5,13.2 L57.0,17.1 L59.5,22.2 L62.0,28.5 L64.5,35.6 L67.0,43.1 L69.5,50.9 L72.0,58.4 L74.5,65.5 L77.0,71.8 L79.5,76.9 L82.0,80.8 L84.5,83.2 L87.0,84.0 L87.0,84.0 L84.5,84.8 L82.0,87.2 L79.5,91.1 L77.0,96.2 L74.5,102.5 L72.0,109.6 L69.5,117.1 L67.0,124.9 L64.5,132.4 L62.0,139.5 L59.5,145.8 L57.0,150.9 L54.5,154.8 L52.0,157.2 L49.5,158.0 L47.0,157.2 L44.5,154.8 L42.0,150.9 L39.5,145.8 L37.0,139.5 L34.5,132.4 L32.0,124.9 L29.5,117.1 L27.0,109.6 L24.5,102.5 L22.0,96.2 L19.5,91.1 L17.0,87.2 L14.5,84.8 L12.0,84.0 Z"/>
+  <path class="wire" style="stroke-width:2" d="M25.5,62.8 V105.2"/>
+  <path class="wire" style="stroke-width:2" d="M33.5,38.6 V129.4"/>
+  <path class="wire" style="stroke-width:2" d="M41.5,18.0 V150.0"/>
+  <path class="wire" style="stroke-width:2" d="M49.5,10.0 V158.0"/>
+  <path class="wire" style="stroke-width:2" d="M57.5,18.0 V150.0"/>
+  <path class="wire" style="stroke-width:2" d="M65.5,38.6 V129.4"/>
+  <path class="wire" style="stroke-width:2" d="M73.5,62.8 V105.2"/>
+  <path class="wire" style="stroke-width:2.2" d="M87.0,84.0 L89.5,83.2 L92.0,80.8 L94.5,76.9 L97.0,71.8 L99.5,65.5 L102.0,58.4 L104.5,50.9 L107.0,43.1 L109.5,35.6 L112.0,28.5 L114.5,22.2 L117.0,17.1 L119.5,13.2 L122.0,10.8 L124.5,10.0 L127.0,10.8 L129.5,13.2 L132.0,17.1 L134.5,22.2 L137.0,28.5 L139.5,35.6 L142.0,43.1 L144.5,50.9 L147.0,58.4 L149.5,65.5 L152.0,71.8 L154.5,76.9 L157.0,80.8 L159.5,83.2 L162.0,84.0 L162.0,84.0 L159.5,84.8 L157.0,87.2 L154.5,91.1 L152.0,96.2 L149.5,102.5 L147.0,109.6 L144.5,117.1 L142.0,124.9 L139.5,132.4 L137.0,139.5 L134.5,145.8 L132.0,150.9 L129.5,154.8 L127.0,157.2 L124.5,158.0 L122.0,157.2 L119.5,154.8 L117.0,150.9 L114.5,145.8 L112.0,139.5 L109.5,132.4 L107.0,124.9 L104.5,117.1 L102.0,109.6 L99.5,102.5 L97.0,96.2 L94.5,91.1 L92.0,87.2 L89.5,84.8 L87.0,84.0 Z"/>
+  <path class="wire" style="stroke-width:2" d="M100.5,62.8 V105.2"/>
+  <path class="wire" style="stroke-width:2" d="M108.5,38.6 V129.4"/>
+  <path class="wire" style="stroke-width:2" d="M116.5,18.0 V150.0"/>
+  <path class="wire" style="stroke-width:2" d="M124.5,10.0 V158.0"/>
+  <path class="wire" style="stroke-width:2" d="M132.5,18.0 V150.0"/>
+  <path class="wire" style="stroke-width:2" d="M140.5,38.6 V129.4"/>
+  <path class="wire" style="stroke-width:2" d="M148.5,62.8 V105.2"/>
+  <path class="wire" style="stroke-width:2.2" d="M162.0,84.0 L164.5,83.2 L167.0,80.8 L169.5,76.9 L172.0,71.8 L174.5,65.5 L177.0,58.4 L179.5,50.9 L182.0,43.1 L184.5,35.6 L187.0,28.5 L189.5,22.2 L192.0,17.1 L194.5,13.2 L197.0,10.8 L199.5,10.0 L202.0,10.8 L204.5,13.2 L207.0,17.1 L209.5,22.2 L212.0,28.5 L214.5,35.6 L217.0,43.1 L219.5,50.9 L222.0,58.4 L224.5,65.5 L227.0,71.8 L229.5,76.9 L232.0,80.8 L234.5,83.2 L237.0,84.0 L237.0,84.0 L234.5,84.8 L232.0,87.2 L229.5,91.1 L227.0,96.2 L224.5,102.5 L222.0,109.6 L219.5,117.1 L217.0,124.9 L214.5,132.4 L212.0,139.5 L209.5,145.8 L207.0,150.9 L204.5,154.8 L202.0,157.2 L199.5,158.0 L197.0,157.2 L194.5,154.8 L192.0,150.9 L189.5,145.8 L187.0,139.5 L184.5,132.4 L182.0,124.9 L179.5,117.1 L177.0,109.6 L174.5,102.5 L172.0,96.2 L169.5,91.1 L167.0,87.2 L164.5,84.8 L162.0,84.0 Z"/>
+  <path class="wire" style="stroke-width:2" d="M175.5,62.8 V105.2"/>
+  <path class="wire" style="stroke-width:2" d="M183.5,38.6 V129.4"/>
+  <path class="wire" style="stroke-width:2" d="M191.5,18.0 V150.0"/>
+  <path class="wire" style="stroke-width:2" d="M199.5,10.0 V158.0"/>
+  <path class="wire" style="stroke-width:2" d="M207.5,18.0 V150.0"/>
+  <path class="wire" style="stroke-width:2" d="M215.5,38.6 V129.4"/>
+  <path class="wire" style="stroke-width:2" d="M223.5,62.8 V105.2"/>
+  <path class="wire" style="stroke-width:2.2" d="M237.0,84.0 L239.5,83.2 L242.0,80.8 L244.5,76.9 L247.0,71.8 L249.5,65.5 L252.0,58.4 L254.5,50.9 L257.0,43.1 L259.5,35.6 L262.0,28.5 L264.5,22.2 L267.0,17.1 L269.5,13.2 L272.0,10.8 L274.5,10.0 L277.0,10.8 L279.5,13.2 L282.0,17.1 L284.5,22.2 L287.0,28.5 L289.5,35.6 L292.0,43.1 L294.5,50.9 L297.0,58.4 L299.5,65.5 L302.0,71.8 L304.5,76.9 L307.0,80.8 L309.5,83.2 L312.0,84.0 L312.0,84.0 L309.5,84.8 L307.0,87.2 L304.5,91.1 L302.0,96.2 L299.5,102.5 L297.0,109.6 L294.5,117.1 L292.0,124.9 L289.5,132.4 L287.0,139.5 L284.5,145.8 L282.0,150.9 L279.5,154.8 L277.0,157.2 L274.5,158.0 L272.0,157.2 L269.5,154.8 L267.0,150.9 L264.5,145.8 L262.0,139.5 L259.5,132.4 L257.0,124.9 L254.5,117.1 L252.0,109.6 L249.5,102.5 L247.0,96.2 L244.5,91.1 L242.0,87.2 L239.5,84.8 L237.0,84.0 Z"/>
+  <path class="wire" style="stroke-width:2" d="M250.5,62.8 V105.2"/>
+  <path class="wire" style="stroke-width:2" d="M258.5,38.6 V129.4"/>
+  <path class="wire" style="stroke-width:2" d="M266.5,18.0 V150.0"/>
+  <path class="wire" style="stroke-width:2" d="M274.5,10.0 V158.0"/>
+  <path class="wire" style="stroke-width:2" d="M282.5,18.0 V150.0"/>
+  <path class="wire" style="stroke-width:2" d="M290.5,38.6 V129.4"/>
+  <path class="wire" style="stroke-width:2" d="M298.5,62.8 V105.2"/>
+  <path class="wire" d="M12,84 H312"/>
+</svg>

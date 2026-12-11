@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 258" width="340" height="258" role="img" aria-labelledby="q290-title">
+  <title id="q290-title">Ringmodulator/Brückengleichrichter-Schaltung mit Diodenbrücke, AF- und RF-Quelle, abstimmbarem Widerstand und U-RF-Ausgang am Transformator.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M21,113 V129 M21,120 H37"/>
+  <path class="wire" d="M37,110 V130 M41.5,110 V130"/>
+  <path class="wire" d="M41.5,120 H62"/>
+  <circle class="dot" cx="52" cy="120" r="4.5"/>
+  <path class="wire" d="M52,120 V208"/>
+  <circle class="term" cx="52" cy="213" r="5.5"/>
+  <circle class="dot" cx="52" cy="213" r="2"/>
+  <path class="wire" d="M52,218.5 V229 M44,229 H60"/>
+  <text class="lbl" x="62.0" y="216.0" text-anchor="start" style="font-size:16px">AF</text>
+  <path class="wire" d="M101,79 L62,120.5 M101,79 L138,120.5 M62,120.5 L101,162 M138,120.5 L101,162"/>
+  <path class="wire" d="M73,103 L80,92 L86,100 Z"/>
+  <path class="wire" d="M75,90 L87,96"/>
+  <path class="wire" d="M116,108 L112,94 L127,102 Z"/>
+  <path class="wire" d="M112,92 L123,86"/>
+  <path class="wire" d="M73,144 L75,131 L87,142 Z"/>
+  <path class="wire" d="M73,130 L87,136"/>
+  <path class="wire" d="M114,148 L115,136 L127,145 Z"/>
+  <path class="wire" d="M115,134 L126,128"/>
+  <path class="wire" d="M138,120.5 H157 M157,113 V128"/>
+  <path class="wire" d="M94,11 H108"/>
+  <path class="wire" d="M101,11 V32 M92,32 H112 M92,35.5 H112 M101,35.5 V59"/>
+  <circle class="dot" cx="101" cy="59" r="4.5"/>
+  <path class="wire" d="M101,59 H157 M157,59 V11 M157,11 H240.5"/>
+  <circle class="dot" cx="208.5" cy="11" r="4.5"/>
+  <path class="wire" d="M208.5,11 V35"/>
+  <rect class="res" x="204.0" y="35.0" width="9.0" height="32.0" rx="2"/>
+  <path class="wire" d="M208.5,67 V102"/>
+  <rect class="res" x="204.0" y="102.0" width="9.0" height="31.0" rx="2"/>
+  <path class="wire" d="M208.5,133 V175"/>
+  <rect class="res" x="204.0" y="175.0" width="9.0" height="30.0" rx="2"/>
+  <path class="wire" d="M208.5,205 V230"/>
+  <path class="wire" d="M240.5,11 V80"/>
+  <path class="wire" d="M239.5,80 A5.4,10 0 0 1 239.5,100.5 A5.4,10 0 0 1 239.5,121 A5.4,10 0 0 1 239.5,141.5 A5.4,10 0 0 1 239.5,162"/>
+  <path class="wire" d="M239.5,162 V230"/>
+  <path class="wire" d="M268.5,80 A5.4,10 0 0 0 268.5,100.5 A5.4,10 0 0 0 268.5,121 A5.4,10 0 0 0 268.5,141.5 A5.4,10 0 0 0 268.5,162"/>
+  <path class="wire" d="M268.5,80 V73.5 H281.5 M268.5,162 V168.5 H281.5"/>
+  <circle class="dot" cx="281.5" cy="73.5" r="4.5"/>
+  <circle class="dot" cx="281.5" cy="168.5" r="4.5"/>
+  <path class="wire" d="M281.5,73.5 V120 M281.5,123.5 V168.5"/>
+  <path class="wire" d="M272,120 H291 M272,123.5 H291"/>
+  <path class="wire" d="M281.5,73.5 H293 M281.5,168.5 H293"/>
+  <circle class="term" cx="296" cy="73.5" r="4"/>
+  <circle class="term" cx="296" cy="168.5" r="4"/>
+  <text class="lbl" x="303.0" y="123.0" text-anchor="start" style="font-size:19px">U<tspan font-size="13" dy="4">RF</tspan></text>
+  <path class="wire" d="M101,162 V181.7"/>
+  <circle class="dot" cx="101" cy="181.7" r="4.5"/>
+  <path class="wire" d="M101,181.7 H157.5 M157.5,181.7 V229.5"/>
+  <path class="wire" d="M157.5,229.5 H240.5"/>
+  <circle class="dot" cx="183.5" cy="229.5" r="4.5"/>
+  <circle class="dot" cx="207.5" cy="229.5" r="4.5"/>
+  <path class="wire" d="M101,181.7 V202 M90,202 H111 M90,207.5 H111 M101,207.5 V229.5"/>
+  <path class="wire" d="M93,229.5 H109"/>
+  <path class="wire" d="M108,216 L90,198"/>
+  <path class="arr" d="M90,198 L88.5,206.5 L96.5,205 Z"/>
+  <path class="wire" d="M183.5,127.5 V229.5 M183.5,127.5 H194"/>
+  <path class="wire" d="M194,127.5 L221,101.5"/>
+  <path class="arr" d="M222,100.5 L213.5,103.5 L217.5,110 Z"/>
+  <path class="wire" d="M183.5,229.5 V234.5"/>
+  <circle class="term" cx="183.5" cy="240" r="5.5"/>
+  <circle class="dot" cx="183.5" cy="240" r="2"/>
+  <path class="wire" d="M183.5,245.5 V252 M176,252 H191"/>
+  <text class="lbl" x="194.0" y="245.0" text-anchor="start" style="font-size:16px">RF</text>
+</svg>

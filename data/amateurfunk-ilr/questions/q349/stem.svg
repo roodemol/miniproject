@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 139" width="168" height="139" role="img" aria-labelledby="q349-stem-title">
+  <title id="q349-stem-title">Antennensymbol: Yagi-Antenne mit Boom, Direktoren, Reflektor und Faltdipol.</title>
+  <style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+  <rect class="res" x="24.5" y="54.5" width="125" height="14.5"/>
+  <path class="wire" d="M9.5,8 L44.5,54"/>
+  <path class="wire" d="M23.5,30 V47 L29,54"/>
+  <path class="wire" d="M44.5,70 L73,108"/>
+  <path class="wire" d="M73,95 V108"/>
+  <path class="wire" d="M51,60 L93.5,114"/>
+  <path class="wire" d="M86.5,15 L157,107"/>
+  <path class="wire" d="M37.5,69 V130"/>
+  <path class="wire" d="M44.5,69 V130"/>
+</svg>

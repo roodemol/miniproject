@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 93 216" width="93" height="216" role="img" aria-labelledby="q337-d-title">
+  <title id="q337-d-title">Strom- und Spannungsverlauf I und U längs einer Leitung mit Speisepunkt Input, Kurven laufen am Speisepunkt zusammen.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M78.0,24.0 C78.0,26.0 78.0,32.3 78.0,36.0 C78.0,39.7 78.1,43.0 78.0,46.0 C77.9,49.0 77.8,51.7 77.7,54.0 C77.6,56.3 77.5,58.0 77.3,60.0 C77.2,62.0 76.9,64.0 76.7,66.0 C76.4,68.0 76.2,70.0 76.0,72.0 C75.8,74.0 75.6,76.0 75.3,78.0 C75.1,80.0 74.9,82.0 74.7,84.0 C74.4,86.0 74.3,88.0 74.0,90.0 C73.7,92.0 73.1,94.0 72.7,96.0 C72.2,98.0 71.8,100.0 71.3,102.0 C70.9,104.0 70.4,106.0 70.0,108.0 C69.6,110.0 69.4,112.0 69.0,114.0 C68.6,116.0 68.2,118.0 67.7,120.0 C67.2,122.0 66.6,124.0 66.0,126.0 C65.4,128.0 64.7,130.0 64.0,132.0 C63.3,134.0 62.7,136.0 62.0,138.0 C61.3,140.0 60.7,142.0 60.0,144.0 C59.3,146.0 58.7,148.0 58.0,150.0 C57.3,152.0 56.7,154.0 56.0,156.0 C55.3,158.0 54.5,160.0 53.7,162.0 C52.8,164.0 51.9,166.0 51.0,168.0 C50.1,170.0 49.2,172.0 48.3,174.0 C47.5,176.0 46.4,179.0 46.0,180.0"/>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M11.0,24.0 C11.0,26.0 11.0,32.3 11.0,36.0 C11.0,39.7 10.9,43.0 11.0,46.0 C11.1,49.0 11.2,51.7 11.3,54.0 C11.4,56.3 11.5,58.0 11.7,60.0 C11.8,62.0 12.1,64.0 12.3,66.0 C12.6,68.0 12.8,70.0 13.0,72.0 C13.2,74.0 13.4,76.0 13.7,78.0 C13.9,80.0 14.3,82.0 14.7,84.0 C15.0,86.0 15.3,88.0 15.7,90.0 C16.1,92.0 16.6,94.0 17.0,96.0 C17.4,98.0 17.7,100.0 18.0,102.0 C18.3,104.0 18.7,106.0 19.0,108.0 C19.3,110.0 19.6,112.0 20.0,114.0 C20.4,116.0 20.8,118.0 21.3,120.0 C21.8,122.0 22.4,124.0 23.0,126.0 C23.6,128.0 24.3,130.0 25.0,132.0 C25.7,134.0 26.3,136.0 27.0,138.0 C27.7,140.0 28.3,142.0 29.0,144.0 C29.7,146.0 30.3,148.0 31.0,150.0 C31.7,152.0 32.3,154.0 33.0,156.0 C33.7,158.0 34.4,160.0 35.3,162.0 C36.2,164.0 37.3,166.0 38.3,168.0 C39.4,170.0 40.6,172.0 41.7,174.0 C42.8,176.0 44.4,179.0 45.0,180.0"/>
+  <path class="wire" style="stroke-width:2" d="M44,24 V183"/>
+  <circle class="term" cx="44" cy="183" r="2.4" style="stroke-width:1.6"/>
+  <path class="wire" style="stroke-width:2" d="M77.0,214.0 L57.0,194.0"/>
+  <path class="arr" d="M48,185 L61,190 L55,200 Z"/>
+  <text class="lbl" x="78.5" y="15" text-anchor="middle" style="font-size:11px">I</text>
+  <text class="lbl" x="11" y="16" text-anchor="middle" style="font-size:11px">U</text>
+  <text class="lbl" x="56" y="191" text-anchor="start" style="font-size:11px">Input</text>
+</svg>

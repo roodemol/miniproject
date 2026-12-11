@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 767" width="770" height="767" role="img" aria-labelledby="t"><title id="t">Parallelschwingkreis aus Spule und Kondensator sowie vier Spannungs-Frequenz-Diagramme zur Resonanzkurve.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- table frame -->
+  <path class="wire" d="M27,0 V756"/>
+  <path class="wire" d="M0,146.0 H770"/>
+  <path class="wire" d="M0,292.0 H770"/>
+  <path class="wire" d="M0,438.0 H770"/>
+  <path class="wire" d="M0,593.5 H770"/>
+  <path class="wire" d="M0,755.5 H770"/>
+
+  <!-- parallel LC circuit -->
+  <path class="wire" d="M484.5,89.5 H527.5 M680,89.5 H722.5"/>
+  <path class="wire" d="M527.5,60.5 V117.5 M680,60.5 V117.5"/>
+  <path class="wire" d="M527.5,60.5 H556 M644,60.5 H680"/>
+  <ellipse class="wire" cx="567.0" cy="60.5" rx="11.0" ry="10.5"/><ellipse class="wire" cx="589.0" cy="60.5" rx="11.0" ry="10.5"/><ellipse class="wire" cx="611.0" cy="60.5" rx="11.0" ry="10.5"/><ellipse class="wire" cx="633.0" cy="60.5" rx="11.0" ry="10.5"/>
+  <path class="wire" d="M527.5,117.5 H598 M604,117.5 H680"/>
+  <path class="wire" d="M598,101 V134 M604,101 V134"/>
+  <circle class="dot" cx="527.5" cy="89.5" r="4.5"/>
+  <circle class="dot" cx="680" cy="89.5" r="4.5"/>
+  <circle class="term" cx="484.5" cy="89.5" r="4.5"/>
+  <circle class="term" cx="722.5" cy="89.5" r="4.5"/>
+
+  <!-- graph -->
+  <path class="wire" d="M55.0,259.0 V164.0 M55.0,259.0 H178.0"/>
+  <path class="arr" d="M55.0,164.0 L47.5,185.0 L62.5,185.0 Z"/>
+  <path class="arr" d="M178.0,259.0 L162.0,252.0 L162.0,266.0 Z"/>
+  <path class="wire" d="M104.0,188.0 V259.0"/>
+  <path class="wire" d="M67.0,258.0 L71.0,255.0 L75.0,251.0 L79.0,245.0 L83.0,238.0 L87.0,230.0 L91.0,221.0 L95.0,213.0 L99.0,207.0 L103.0,203.0 L107.0,203.0 L111.0,207.0 L115.0,214.0 L119.0,222.0 L123.0,230.0 L127.0,239.0 L131.0,247.0 L135.0,252.0 L139.0,256.0 L143.0,258.0 L147.0,259.0"/>
+  <text class="lbl" x="66.0" y="175.0">U</text>
+  <text class="lbl" x="186.0" y="266.0">f</text>
+  <text class="lbl" x="104.0" y="282.0" text-anchor="middle">f<tspan font-size="14" dy="5">0</tspan></text>
+
+  <!-- graph -->
+  <path class="wire" d="M54.0,405.0 V309.0 M54.0,405.0 H177.0"/>
+  <path class="arr" d="M54.0,309.0 L46.5,330.0 L61.5,330.0 Z"/>
+  <path class="arr" d="M177.0,405.0 L161.0,398.0 L161.0,412.0 Z"/>
+  <path class="wire" d="M92.5,334.0 V405.0"/>
+  <path class="wire" d="M56.0,403.0 L60.0,398.0 L64.0,394.0 L68.0,389.0 L72.0,385.0 L76.0,380.0 L80.0,376.0 L84.0,371.0 L90.0,366.0 L96.0,362.0 L102.0,360.0 L108.0,358.0 L114.0,357.0 L120.0,355.0 L126.0,354.0 L132.0,353.0 L138.0,352.0 L144.0,350.0 L150.0,349.0 L156.0,348.0 L162.0,347.0"/>
+  <text class="lbl" x="65.0" y="320.0">U</text>
+  <text class="lbl" x="185.0" y="412.0">f</text>
+  <text class="lbl" x="92.5" y="428.0" text-anchor="middle">f<tspan font-size="14" dy="5">0</tspan></text>
+
+  <!-- graph -->
+  <path class="wire" d="M52.0,559.0 V458.0 M52.0,559.0 H180.0"/>
+  <path class="arr" d="M52.0,458.0 L44.5,479.0 L59.5,479.0 Z"/>
+  <path class="arr" d="M180.0,559.0 L164.0,552.0 L164.0,566.0 Z"/>
+  <path class="wire" d="M102.0,485.0 V559.0"/>
+  <path class="wire" d="M52.0,495.0 L56.0,496.0 L60.0,497.0 L64.0,499.0 L68.0,502.0 L72.0,505.0 L76.0,510.0 L80.0,516.0 L84.0,523.0 L88.0,531.0 L92.0,539.0 L96.0,547.0 L100.0,554.0 L104.0,558.0 L108.0,554.0 L112.0,547.0 L116.0,539.0 L120.0,531.0 L124.0,523.0 L128.0,516.0 L132.0,510.0 L136.0,505.0 L140.0,502.0 L144.0,499.0 L148.0,497.0 L152.0,496.0 L156.0,495.0"/>
+  <text class="lbl" x="63.0" y="469.0">U</text>
+  <text class="lbl" x="188.0" y="566.0">f</text>
+  <text class="lbl" x="102.0" y="582.0" text-anchor="middle">f<tspan font-size="14" dy="5">0</tspan></text>
+
+  <!-- graph -->
+  <path class="wire" d="M61.0,719.0 V622.0 M61.0,719.0 H184.0"/>
+  <path class="arr" d="M61.0,622.0 L53.5,643.0 L68.5,643.0 Z"/>
+  <path class="arr" d="M184.0,719.0 L168.0,712.0 L168.0,726.0 Z"/>
+  <path class="wire" d="M113.0,647.0 V719.0"/>
+  <path class="wire" d="M63.0,716.0 L67.0,712.0 L71.0,706.0 L75.0,693.0 L79.0,682.0 L83.0,671.0 L87.0,661.0 L91.0,653.0 L95.0,648.0 L99.0,648.0 L103.0,653.0 L107.0,660.0 L111.0,663.0 L113.0,664.0 L117.0,660.0 L121.0,656.0 L125.0,650.0 L129.0,648.0 L133.0,650.0 L137.0,657.0 L141.0,663.0 L145.0,672.0 L149.0,682.0 L153.0,691.0 L157.0,701.0 L161.0,711.0 L165.0,714.0 L169.0,716.0"/>
+  <text class="lbl" x="72.0" y="633.0">U</text>
+  <text class="lbl" x="192.0" y="726.0">f</text>
+  <text class="lbl" x="113.0" y="742.0" text-anchor="middle">f<tspan font-size="14" dy="5">0</tspan></text>
+</svg>

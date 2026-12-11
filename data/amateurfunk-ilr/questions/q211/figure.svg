@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 171 125" width="171" height="125" role="img" aria-labelledby="t"><title id="t">Transformator 1:1 mit 230V~ an der Primärwicklung; die Sekundärwicklung speist über eine Diode einen Kondensator.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- primary leads and winding -->
+  <path class="wire" d="M 36 25 H 61.5 V 33"/>
+  <path class="wire" d="M 61.5 33 A 9 9 0 0 1 61.5 51 A 9 9 0 0 1 61.5 69 A 9 9 0 0 1 61.5 87 A 9 9 0 0 1 61.5 105"/>
+  <path class="wire" d="M 61.5 105 V 111 H 36"/>
+
+  <!-- core -->
+  <path class="wire" d="M 74.5 34 V 103"/>
+  <path class="wire" d="M 77 34 V 103"/>
+
+  <!-- secondary winding and leads -->
+  <path class="wire" d="M 90.5 33 A 9 9 0 0 0 90.5 51 A 9 9 0 0 0 90.5 69 A 9 9 0 0 0 90.5 87 A 9 9 0 0 0 90.5 105"/>
+  <path class="wire" d="M 90.5 33 V 25 H 157"/>
+  <path class="wire" d="M 90.5 105 V 111 H 157"/>
+
+  <!-- diode -->
+  <polygon class="res" points="104.5 18 104.5 32 113 25"/>
+  <path class="wire" d="M 115.5 19 V 32"/>
+
+  <!-- smoothing capacitor -->
+  <path class="wire" d="M 138 25 V 65 M 138 69 V 111"/>
+  <path class="wire" d="M 128 65 H 149"/>
+  <path class="wire" d="M 128 69 H 149"/>
+
+  <!-- junction dots -->
+  <circle class="dot" cx="138" cy="25" r="4.5"/>
+  <circle class="dot" cx="138" cy="111" r="4.5"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="36" cy="25" r="7"/>
+  <circle class="term" cx="36" cy="111" r="7"/>
+  <circle class="term" cx="157" cy="25" r="7"/>
+  <circle class="term" cx="157" cy="111" r="7"/>
+
+  <!-- labels -->
+  <text class="lbl" style="font-size:12px" x="76" y="14" text-anchor="middle">1 : 1</text>
+  <text class="lbl" style="font-size:12px" x="10" y="70">230V~</text>
+</svg>

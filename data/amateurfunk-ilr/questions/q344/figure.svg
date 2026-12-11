@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 231 470" width="231" height="470" role="img" aria-labelledby="q344-title">
+  <title id="q344-title">Vier Antennen-Richtdiagramme: a) Kreis mit Mittelpunkt, b) zwei Kreise (Acht), c) vier Keulen, d) kleiner Kreis und grosse Ellipse.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M19.5,37 V460 M0,37 H231 M0,129 H231 M0,229 H231 M0,352 H231 M0,460 H231"/>
+  <ellipse class="res" cx="84.5" cy="74.5" rx="30.0" ry="30.0"/>
+  <circle class="dot" cx="84.5" cy="74.5" r="4"/>
+  <ellipse class="res" cx="75.0" cy="181.0" rx="26.0" ry="31.0"/>
+  <ellipse class="res" cx="128.0" cy="181.0" rx="26.0" ry="31.0"/>
+  <path class="wire" d="M105,150 V209"/>
+  <path class="wire" d="M96.0,283.0 Q91.6,247.4 56.0,243.0 Q60.4,278.6 96.0,283.0 Z"/>
+  <path class="wire" d="M96.0,283.0 Q131.6,278.6 136.0,243.0 Q100.4,247.4 96.0,283.0 Z"/>
+  <path class="wire" d="M96.0,283.0 Q60.4,287.4 56.0,323.0 Q91.6,318.6 96.0,283.0 Z"/>
+  <path class="wire" d="M96.0,283.0 Q100.4,318.6 136.0,323.0 Q131.6,287.4 96.0,283.0 Z"/>
+  <path class="wire" d="M96,252 V318"/>
+  <ellipse class="res" cx="69.0" cy="402.0" rx="24.0" ry="29.0"/>
+  <ellipse class="res" cx="143.0" cy="402.0" rx="46.0" ry="29.0"/>
+  <path class="wire" d="M93.5,374 V426"/>
+</svg>

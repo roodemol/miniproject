@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 181" width="506" height="181" role="img" aria-labelledby="t"><title id="t">Rechteckförmige Eingangsspannung Uin von ±20V an einem Stromkreis mit Vorwiderstand R1 und zwei in Reihe geschalteten Zenerdioden; gesucht ist der Strom I.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- square wave -->
+  <path class="wire" d="M 50 95 H 60 V 68 H 89 V 134 H 117 V 95 H 160"/>
+  <polygon class="arr" points="160 96 169 101 160 106"/>
+
+  <!-- circuit -->
+  <path class="wire" d="M 175 34 H 384 M 427 34 H 482"/>
+  <rect class="res" x="384" y="27" width="43" height="14" rx="2"/>
+  <path class="wire" d="M 482 34 V 50"/>
+  <!-- Zener 1: cathode down -->
+  <path class="wire" d="M 472 50 H 493"/>
+  <polygon class="res" points="472 50 493 50 482.5 68"/>
+  <path class="wire" d="M 471 64 V 70 H 490"/>
+  <path class="wire" d="M 482.5 70 V 131"/>
+  <!-- Zener 2: cathode up -->
+  <path class="wire" d="M 471 131 H 494"/>
+  <polygon class="res" points="471 151 494 151 482.5 132"/>
+  <path class="wire" d="M 494 131 V 138"/>
+  <path class="wire" d="M 482.5 151 V 166"/>
+  <path class="wire" d="M 175 166 H 482"/>
+
+  <!-- current arrow on the top rail -->
+  <polygon class="arr" points="272 27 272 41 289 34"/>
+  <!-- input voltage double arrow -->
+  <path class="wire" d="M 172 40 V 160"/>
+  <polygon class="arr" points="166 59 178 59 172 40"/>
+  <polygon class="arr" points="166 141 178 141 172 160"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="175" cy="34" r="7"/>
+  <circle class="term" cx="175" cy="166" r="7"/>
+
+  <!-- labels -->
+  <text class="lbl" style="font-size:16px" x="2" y="101">U<tspan style="font-size:11px" dy="5">in</tspan></text>
+  <text class="lbl" style="font-size:16px" x="34" y="101">=</text>
+  <text class="lbl" style="font-size:16px" x="95" y="70">+20V</text>
+  <text class="lbl" style="font-size:16px" x="120" y="141">-20V</text>
+  <text class="lbl" style="font-size:16px" x="140" y="93">t</text>
+  <text class="lbl" style="font-size:16px" x="283" y="22">I = ?</text>
+  <text class="lbl" style="font-size:16px" x="405" y="22" text-anchor="middle">R<tspan style="font-size:11px" dy="5">1</tspan></text>
+</svg>

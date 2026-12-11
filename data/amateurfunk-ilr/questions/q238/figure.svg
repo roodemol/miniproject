@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 569 183" width="569" height="183" role="img" aria-labelledby="t">
+  <title id="t">Blockschaltbild mit unbekanntem Baustein (Eingang Uin, Ausgang f) und dem zugehörigen linearen Kennlinienverlauf f über Uin.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- block -->
+  <rect class="res" x="84" y="73" width="69" height="72" rx="0"/>
+  <text class="lbl" x="118" y="110" text-anchor="middle" dominant-baseline="central" style="font-size:30px">?</text>
+  <!-- input -->
+  <path class="wire" d="M27,109 H70"/>
+  <path class="arr" d="M70,102 L84,109 L70,116 Z"/>
+  <text class="lbl" x="8" y="89" style="font-size:24px">U<tspan style="font-size:16px" dy="4">in</tspan></text>
+  <!-- output -->
+  <path class="wire" d="M153,109 H208"/>
+  <path class="arr" d="M208,102 L222,109 L208,116 Z"/>
+  <text class="lbl" x="232" y="109" text-anchor="middle" dominant-baseline="central" style="font-size:26px">f</text>
+  <!-- characteristic plot -->
+  <path class="wire" d="M293.5,162 V34 M293.5,162 H500"/>
+  <path class="arr" d="M286,34 L301,34 L293.5,14 Z"/>
+  <path class="arr" d="M500,154 L500,170 L517,162 Z"/>
+  <path class="wire" d="M293.5,162 L485,72"/>
+  <text class="lbl" x="273" y="20" text-anchor="middle" dominant-baseline="central" style="font-size:24px">f</text>
+  <text class="lbl" x="522" y="158" style="font-size:24px">U<tspan style="font-size:16px" dy="4">in</tspan></text>
+</svg>

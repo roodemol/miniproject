@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594 499" width="594" height="499" role="img" aria-labelledby="t"><title id="t">Vier Netzgerät-Schaltungen zur Versorgung eines 12-V-Funkgeräts aus dem 220-V-Netz: Einweggleichrichter, Brückengleichrichter, Brückengleichrichter mit Transistor-Zener-Regelung und Zweiweggleichrichter mit Mittelanzapfung.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <path class="wire" d="M 0 37 H 594 M 0 148 H 594 M 0 263 H 594 M 0 374 H 594 M 0 488 H 594 M 25 0 V 499"/>
+
+  <!-- ===== panel 1: single diode + C-R-C ===== -->
+  <path class="wire" d="M 58 48 H 132 V 55 M 58 122 H 132 V 119"/>
+  <path class="wire" d="M 132 55 A 7 8 0 0 1 132 71 A 7 8 0 0 1 132 87 A 7 8 0 0 1 132 103 A 7 8 0 0 1 132 119"/>
+  <path class="wire" d="M 151 52 V 122 M 156 52 V 122"/>
+  <path class="wire" d="M 178 55 A 7 8 0 0 0 178 71 A 7 8 0 0 0 178 87 A 7 8 0 0 0 178 103 A 7 8 0 0 0 178 119"/>
+  <path class="wire" d="M 178 55 V 48 H 218 M 178 119 V 122 H 505"/>
+  <polygon class="res" points="218 40 218 56 232 48"/>
+  <path class="wire" d="M 234 40 V 56"/>
+  <path class="wire" d="M 300 48 V 122 M 285 78 H 315 M 285 85 H 315"/>
+  <rect class="res" x="358" y="41" width="42" height="14" rx="2"/>
+  <path class="wire" d="M 232 48 H 358 M 400 48 H 505"/>
+  <path class="wire" d="M 452 48 V 122 M 437 78 H 467 M 437 85 H 467"/>
+  <circle class="dot" cx="300" cy="48" r="4.5"/><circle class="dot" cx="300" cy="122" r="4.5"/>
+  <circle class="dot" cx="452" cy="48" r="4.5"/><circle class="dot" cx="452" cy="122" r="4.5"/>
+  <circle class="term" cx="52" cy="48" r="7"/><circle class="term" cx="52" cy="122" r="7"/>
+  <circle class="term" cx="505" cy="48" r="7"/><circle class="term" cx="505" cy="122" r="7"/>
+
+  <!-- ===== panel 2: bridge + C-R-C ===== -->
+  <path class="wire" d="M 58 160 H 132 V 168 M 58 238 H 132 V 232"/>
+  <path class="wire" d="M 132 168 A 7 8 0 0 1 132 184 A 7 8 0 0 1 132 200 A 7 8 0 0 1 132 216 A 7 8 0 0 1 132 232"/>
+  <path class="wire" d="M 151 165 V 235 M 156 165 V 235"/>
+  <path class="wire" d="M 178 168 A 7 8 0 0 0 178 184 A 7 8 0 0 0 178 200 A 7 8 0 0 0 178 216 A 7 8 0 0 0 178 232"/>
+  <path class="wire" d="M 178 168 V 160 H 205 V 196 M 178 232 V 238 H 240"/>
+  <path class="wire" d="M 205 196 L 240 161 M 240 161 L 275 196 M 275 196 L 240 231 M 240 231 L 205 196"/>
+  <polygon class="res" points="215 183 228 190 224 177"/>
+  <polygon class="res" points="265 183 252 190 256 177"/>
+  <polygon class="res" points="215 209 228 202 224 215"/>
+  <polygon class="res" points="265 209 252 202 256 215"/>
+  <path class="wire" d="M 240 161 V 160 H 317 M 275 196 V 238 H 505"/>
+  <path class="wire" d="M 317 161 V 238 M 302 196 H 332 M 302 203 H 332"/>
+  <rect class="res" x="355" y="153" width="42" height="14" rx="2"/>
+  <path class="wire" d="M 317 161 H 355 M 397 161 H 505"/>
+  <path class="wire" d="M 452 161 V 238 M 437 196 H 467 M 437 203 H 467"/>
+  <circle class="dot" cx="317" cy="161" r="4.5"/><circle class="dot" cx="317" cy="238" r="4.5"/>
+  <circle class="dot" cx="452" cy="161" r="4.5"/><circle class="dot" cx="452" cy="238" r="4.5"/>
+  <circle class="dot" cx="240" cy="161" r="4.5"/><circle class="dot" cx="240" cy="238" r="4.5"/>
+  <circle class="term" cx="52" cy="160" r="7"/><circle class="term" cx="52" cy="238" r="7"/>
+  <circle class="term" cx="505" cy="160" r="7"/><circle class="term" cx="505" cy="238" r="7"/>
+
+  <!-- ===== panel 3: bridge + C + R + transistor/zener + C ===== -->
+  <path class="wire" d="M 58 273 H 132 V 280 M 58 346 H 132 V 340"/>
+  <path class="wire" d="M 132 280 A 7 8 0 0 1 132 295 A 7 8 0 0 1 132 310 A 7 8 0 0 1 132 325 A 7 8 0 0 1 132 340"/>
+  <path class="wire" d="M 151 277 V 343 M 156 277 V 343"/>
+  <path class="wire" d="M 178 280 A 7 8 0 0 0 178 295 A 7 8 0 0 0 178 310 A 7 8 0 0 0 178 325 A 7 8 0 0 0 178 340"/>
+  <path class="wire" d="M 178 280 V 273 H 200 V 316 M 178 340 V 346 H 240"/>
+  <path class="wire" d="M 200 316 L 237 273 M 237 273 L 275 316 M 275 316 L 237 356 M 237 356 L 200 316"/>
+  <polygon class="res" points="210 302 223 309 219 296"/>
+  <polygon class="res" points="265 302 252 309 256 296"/>
+  <polygon class="res" points="210 330 223 323 219 336"/>
+  <polygon class="res" points="265 330 252 323 256 336"/>
+  <path class="wire" d="M 237 273 V 272 H 317 M 275 316 V 356 H 450"/>
+  <path class="wire" d="M 317 272 V 356 M 302 298 H 332 M 302 305 H 332"/>
+  <path class="wire" d="M 317 272 H 357"/>
+  <rect class="res" x="357" y="275" width="16" height="38" rx="2"/>
+  <path class="wire" d="M 365 313 V 338"/>
+  <path class="wire" d="M 357 338 H 373"/>
+  <polygon class="res" points="357 338 373 338 365 352"/>
+  <path class="wire" d="M 365 352 V 356"/>
+  <!-- pass transistor -->
+  <path class="wire" d="M 365 275 V 285 H 395"/>
+  <circle class="wire" cx="415" cy="285" r="20"/>
+  <path class="wire" d="M 407 273 V 298"/>
+  <path class="wire" d="M 407 275 L 423 285 M 407 296 L 423 286"/>
+  <polygon class="arr" points="413 289 421 290 416 295"/>
+  <path class="wire" d="M 423 285 V 272 M 423 285 H 450"/>
+  <path class="wire" d="M 450 272 V 356 M 435 298 H 465 M 435 305 H 465"/>
+  <path class="wire" d="M 450 272 H 505"/>
+  <circle class="dot" cx="317" cy="272" r="4.5"/><circle class="dot" cx="317" cy="356" r="4.5"/>
+  <circle class="dot" cx="450" cy="272" r="4.5"/><circle class="dot" cx="450" cy="356" r="4.5"/>
+  <circle class="dot" cx="365" cy="275" r="4.5"/>
+  <circle class="term" cx="52" cy="273" r="7"/><circle class="term" cx="52" cy="346" r="7"/>
+  <circle class="term" cx="505" cy="272" r="7"/><circle class="term" cx="505" cy="356" r="7"/>
+
+  <!-- ===== panel 4: centre-tapped full-wave ===== -->
+  <path class="wire" d="M 58 381 H 132 V 389 M 58 464 H 132 V 456"/>
+  <path class="wire" d="M 132 389 A 7 8 0 0 1 132 405 A 7 8 0 0 1 132 421 A 7 8 0 0 1 132 437 A 7 8 0 0 1 132 453"/>
+  <path class="wire" d="M 151 386 V 459 M 156 386 V 459"/>
+  <path class="wire" d="M 178 389 A 7 8 0 0 0 178 405 A 7 8 0 0 0 178 421 A 7 8 0 0 0 178 437 A 7 8 0 0 0 178 453"/>
+  <path class="wire" d="M 178 421 H 192 M 192 414 V 428 M 184 436 H 200 M 186 442 H 198 M 188 448 H 196"/>
+  <path class="wire" d="M 178 389 V 381 H 220 M 178 453 V 464 H 220"/>
+  <polygon class="res" points="220 373 220 389 234 381"/>
+  <path class="wire" d="M 236 373 V 389"/>
+  <polygon class="res" points="220 456 220 472 234 464"/>
+  <path class="wire" d="M 236 456 V 472"/>
+  <path class="wire" d="M 236 381 H 310 M 236 464 H 310"/>
+  <path class="wire" d="M 310 381 V 464"/>
+  <path class="wire" d="M 310 381 H 390"/>
+  <rect class="res" x="390" y="374" width="42" height="14" rx="2"/>
+  <path class="wire" d="M 432 381 H 505"/>
+  <path class="wire" d="M 340 381 V 416 M 326 416 H 354"/>
+  <polygon class="res" points="326 416 354 416 340 434"/>
+  <path class="wire" d="M 340 434 V 459 M 332 459 H 348 M 334 464 H 346 M 336 469 H 344"/>
+  <path class="wire" d="M 497 381 V 464 M 482 418 H 512 M 482 425 H 512"/>
+  <path class="wire" d="M 310 464 H 505"/>
+  <circle class="dot" cx="310" cy="381" r="4.5"/><circle class="dot" cx="310" cy="464" r="4.5"/>
+  <circle class="dot" cx="340" cy="381" r="4.5"/><circle class="dot" cx="497" cy="381" r="4.5"/>
+  <circle class="dot" cx="497" cy="464" r="4.5"/>
+  <circle class="term" cx="52" cy="381" r="7"/><circle class="term" cx="52" cy="464" r="7"/>
+  <circle class="term" cx="512" cy="381" r="7"/><circle class="term" cx="512" cy="464" r="7"/>
+</svg>

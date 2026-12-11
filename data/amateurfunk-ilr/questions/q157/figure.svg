@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" width="240" height="110" role="img" aria-labelledby="t"><title id="t">Schaltzeichen eines NPN-Transistors</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <path class="wire" d="M27,52 H102.5"/>
+  <path class="wire" d="M102.5,15 V89"/>
+  <path class="wire" d="M102.5,35 L133,16 V7"/>
+  <path class="wire" d="M102.5,67 L133,86 V98"/>
+  <path class="arr" d="M131,86 112,82.5 119.5,70.5"/>
+</svg>

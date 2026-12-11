@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="420" height="215" role="img" aria-labelledby="t"><title id="t">Spannungsstabilisierung mit Vorwiderstand R_v, Zenerdiode z und Lastwiderstand R_L; Ein- und Ausgangsspannung.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- input rail -->
+  <text class="lbl" x="16" y="42" style="font-size:18px">+</text>
+  <circle class="term" cx="38" cy="35.5" r="5"/>
+  <path class="wire" d="M38,35.5 H96 M150,35.5 H365"/>
+  <rect class="res" x="96" y="27" width="54" height="17" rx="2"/>
+  <circle class="term" cx="365" cy="35.5" r="5"/>
+  <!-- U_in arrow -->
+  <path class="wire" d="M37.5,29 V166"/>
+  <path class="arr" d="M37.5,186 L31,167 L44,167 Z"/>
+  <text class="lbl" x="11" y="111" style="font-size:18px">U<tspan font-size="12" dy="5">in</tspan></text>
+  <text class="lbl" x="16" y="200" style="font-size:18px">&#8722;</text>
+  <circle class="term" cx="37" cy="196" r="5"/>
+  <path class="wire" d="M37,196 H365"/>
+  <!-- zener Z -->
+  <path class="wire" d="M202,35.5 V100 M202,120 V196"/>
+  <polygon class="wire" points="190,120 214,120 202,100"/>
+  <path class="wire" d="M188,100 H216"/>
+  <text class="lbl" x="171" y="112" style="font-size:18px">z</text>
+  <!-- load resistor R_L -->
+  <path class="wire" d="M286,35.5 V83 M286,137 V196"/>
+  <rect class="res" x="278" y="83" width="17" height="54" rx="2"/>
+  <text class="lbl" x="300" y="111" style="font-size:18px">R<tspan font-size="12" dy="5">L</tspan></text>
+  <!-- U_out arrow -->
+  <path class="wire" d="M365,35.5 V168"/>
+  <path class="arr" d="M365,190 L358,170 L372,170 Z"/>
+  <text class="lbl" x="377" y="111" style="font-size:18px">U<tspan font-size="12" dy="5">out</tspan></text>
+  <circle class="term" cx="365" cy="196" r="5"/>
+  <text class="lbl" x="115" y="22" style="font-size:18px">R<tspan font-size="12" dy="5">v</tspan></text>
+</svg>

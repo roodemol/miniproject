@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 108" width="264" height="108" role="img" aria-labelledby="q190-stem-title">
+  <title id="q190-stem-title">Parallelschwingkreis: Spule und Kondensator zwischen zwei Anschlussklemmen.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <!-- linke Klemme -->
+  <circle class="term" cx="14" cy="51" r="7"/>
+  <path class="wire" d="M21,51 H53"/>
+  <circle class="dot" cx="53" cy="51" r="4"/>
+  <!-- oberer Zweig mit Spule -->
+  <path class="wire" d="M53,51 V17 H90"/>
+  <path class="wire" d="M90,17 a9,10 0 0 1 18,0"/>
+  <path class="wire" d="M108,17 a9,10 0 0 1 18,0"/>
+  <path class="wire" d="M126,17 a9,10 0 0 1 18,0"/>
+  <path class="wire" d="M144,17 a9,10 0 0 1 18,0"/>
+  <path class="wire" d="M162,17 H211 V51"/>
+  <circle class="dot" cx="211" cy="51" r="4"/>
+  <!-- unterer Zweig mit Kondensator -->
+  <path class="wire" d="M53,51 V91 H122"/>
+  <path class="wire" d="M122,79 V103"/>
+  <path class="wire" d="M132,79 V103"/>
+  <path class="wire" d="M132,91 H211 V51"/>
+  <!-- rechte Klemme -->
+  <path class="wire" d="M211,51 H243"/>
+  <circle class="term" cx="250" cy="51" r="7"/>
+</svg>

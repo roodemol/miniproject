@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 65" width="92" height="65" role="img" aria-labelledby="q127-d-title">
+  <title id="q127-d-title">Formel: n1/n2 = l1/l2 (Antwort d).</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <text class="lbl" x="23.9" y="23.4" text-anchor="middle" style="font-size:23.4px">n<tspan font-size="15.6" dy="8.4">1</tspan></text>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:butt" d="M12.0,33.8 H35.9"/>
+  <text class="lbl" x="23.9" y="55.9" text-anchor="middle" style="font-size:23.4px">n<tspan font-size="15.6" dy="8.4">2</tspan></text>
+  <text class="lbl" x="47.8" y="40.3" text-anchor="middle" style="font-size:19.5px">=</text>
+  <text class="lbl" x="72.7" y="23.4" text-anchor="middle" style="font-size:23.4px">l<tspan font-size="15.6" dy="8.4">1</tspan></text>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:butt" d="M60.7,33.8 H84.6"/>
+  <text class="lbl" x="72.7" y="55.9" text-anchor="middle" style="font-size:23.4px">l<tspan font-size="15.6" dy="8.4">2</tspan></text>
+</svg>

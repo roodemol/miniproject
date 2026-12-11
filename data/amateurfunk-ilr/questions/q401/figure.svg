@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481 541" width="481" height="541" role="img" aria-labelledby="q401-title">
+  <title id="q401-title">Drei Sender-Darstellungen: links die Einhüllende (gepunktete Amplitudenverläufe), rechts das zugehörige Spektrum auf einem Messraster.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="3.4" height="3.4" patternUnits="userSpaceOnUse">
+      <path d="M1.2,0 V3.4" stroke="#000" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <path class="wire" d="M27.5,0 V530 M0,36 H481 M0,202 H43 M446,202 H481 M0,371.5 H481 M0,529.5 H481"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M67,74.0 Q107,116.5 67,159.0 Q27,116.5 67,74.0 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M106,74.0 Q146,116.5 106,159.0 Q66,116.5 106,74.0 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M145,74.0 Q185,116.5 145,159.0 Q105,116.5 145,74.0 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M184,74.0 Q224,116.5 184,159.0 Q144,116.5 184,74.0 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M223,74.0 Q263,116.5 223,159.0 Q183,116.5 223,74.0 Z"/>
+  <path class="wire" d="M46,112.5 H244"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M64,237.0 Q102,280.5 64,324.0 Q26,280.5 64,237.0 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M102,237.0 Q140,280.5 102,324.0 Q64,280.5 102,237.0 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M142,237.0 Q180,280.5 142,324.0 Q104,280.5 142,237.0 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M182,237.0 Q220,280.5 182,324.0 Q144,280.5 182,237.0 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M221,237.0 Q259,280.5 221,324.0 Q183,280.5 221,237.0 Z"/>
+  <path class="wire" d="M46,280.5 H240"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M45,442.5 L56,403.0 H72 L83,442.5 V450.5 L72,490.0 H56 L45,450.5 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M83,442.5 L94,403.0 H110 L121,442.5 V450.5 L110,490.0 H94 L83,450.5 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M123,442.5 L134,403.0 H150 L161,442.5 V450.5 L150,490.0 H134 L123,450.5 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M163,442.5 L174,403.0 H190 L201,442.5 V450.5 L190,490.0 H174 L163,450.5 Z"/>
+  <path fill="url(#hatch)" stroke="#000" stroke-width="3" d="M202,442.5 L213,403.0 H229 L240,442.5 V450.5 L229,490.0 H213 L202,450.5 Z"/>
+  <path class="wire" d="M46,446.5 H240"/>
+  <path class="wire" d="M278.0,45.5 H435.5 M278.0,179.5 H435.5 M278.0,45.5 V179.5 M435.5,45.5 V179.5 M293.8,45.5 V179.5 M309.5,45.5 V179.5 M325.2,45.5 V179.5 M341.0,45.5 V179.5 M356.8,45.5 V179.5 M372.5,45.5 V179.5 M388.2,45.5 V179.5 M404.0,45.5 V179.5 M419.8,45.5 V179.5 M278.0,62.2 H435.5 M278.0,79.0 H435.5 M278.0,95.8 H435.5 M278.0,112.5 H435.5 M278.0,129.2 H435.5 M278.0,146.0 H435.5 M278.0,162.8 H435.5" style="stroke-width:2"/>
+  <path class="wire" style="stroke-width:3.6" d="M280,162.5 L326,162.5 L334,144 L341,162.5 L350,63 L358,154 L366,63 L373,162.5 L378,162.5 L381,145 L388,162.5 L435,162.5"/>
+  <path class="wire" d="M278.0,212.5 H435.5 M278.0,331.5 H435.5 M278.0,212.5 V331.5 M435.5,212.5 V331.5 M293.8,212.5 V331.5 M309.5,212.5 V331.5 M325.2,212.5 V331.5 M341.0,212.5 V331.5 M356.8,212.5 V331.5 M372.5,212.5 V331.5 M388.2,212.5 V331.5 M404.0,212.5 V331.5 M419.8,212.5 V331.5 M278.0,229.5 H435.5 M278.0,246.5 H435.5 M278.0,263.5 H435.5 M278.0,280.5 H435.5 M278.0,297.5 H435.5 M278.0,314.5 H435.5" style="stroke-width:2"/>
+  <path class="wire" style="stroke-width:3.6" d="M280,331 L304,331 L318,298 L324,323 L334,263 L341,320 L349,229 L356,319 L365,229 L372,319 L380,263 L388,323 L396,298 L404,331 L435,331"/>
+  <path class="wire" d="M278.0,395.5 H435.5 M278.0,515.0 H435.5 M278.0,395.5 V515.0 M435.5,395.5 V515.0 M293.8,395.5 V515.0 M309.5,395.5 V515.0 M325.2,395.5 V515.0 M341.0,395.5 V515.0 M356.8,395.5 V515.0 M372.5,395.5 V515.0 M388.2,395.5 V515.0 M404.0,395.5 V515.0 M419.8,395.5 V515.0 M278.0,412.6 H435.5 M278.0,429.6 H435.5 M278.0,446.7 H435.5 M278.0,463.8 H435.5 M278.0,480.9 H435.5 M278.0,497.9 H435.5" style="stroke-width:2"/>
+  <path class="wire" style="stroke-width:3.6" d="M280,498 L300,498 L304,485 L310,498 L318,462 L326,494 L334,480 L341,496 L349,401 L358,484 L365,401 L374,484 L381,480 L388,496 L396,462 L404,494 L412,485 L418,498 L428,498 L432,493 L437,498"/>
+</svg>

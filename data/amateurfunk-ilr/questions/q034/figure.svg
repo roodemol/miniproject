@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 701 433" width="701" height="433" role="img" aria-labelledby="q034-title">
+  <title id="q034-title">Widerstandsnetzwerk: drei parallele Widerstände 4K7, 5K6 und 3K3 in Reihe mit 10K, 2K2 und zwei parallelen 10K; gesucht ist die Spannung U an den Klemmen bei I = 1,7 mA.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 21px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+
+  <!-- left outer feed: + terminal up to the middle row -->
+  <path class="wire" d="M15,393 V139 H63"/>
+  <!-- bottom return wire between the two terminals -->
+  <path class="wire" d="M15,393 H683"/>
+
+  <!-- left bus: joins the left ends of the three parallel resistors -->
+  <path class="wire" d="M63,22 V261"/>
+  <!-- right bus: joins the right ends of the three parallel resistors -->
+  <path class="wire" d="M210,22 V261"/>
+
+  <!-- 4K7 (top) -->
+  <path class="wire" d="M63,22 H100 M174,22 H210"/>
+  <rect class="res" x="100" y="11" width="74" height="22" rx="2"/>
+  <text class="lbl" x="137" y="22" text-anchor="middle" dominant-baseline="central">4K7</text>
+
+  <!-- 5K6 (middle) -->
+  <path class="wire" d="M63,139 H100 M174,139 H210"/>
+  <rect class="res" x="100" y="128" width="74" height="22" rx="2"/>
+  <text class="lbl" x="137" y="139" text-anchor="middle" dominant-baseline="central">5K6</text>
+
+  <!-- 3K3 (bottom) -->
+  <path class="wire" d="M63,261 H100 M174,261 H210"/>
+  <rect class="res" x="100" y="250" width="74" height="22" rx="2"/>
+  <text class="lbl" x="137" y="261" text-anchor="middle" dominant-baseline="central">3K3</text>
+
+  <!-- series 10K -->
+  <path class="wire" d="M210,139 H250 M324,139 H345"/>
+  <rect class="res" x="250" y="128" width="74" height="22" rx="2"/>
+  <text class="lbl" x="287" y="139" text-anchor="middle" dominant-baseline="central">10K</text>
+
+  <!-- current arrow + label -->
+  <path class="wire" d="M345,139 H433"/>
+  <path class="arr" d="M360,131 L392,139 L360,147 Z"/>
+  <text class="lbl" x="380" y="100" text-anchor="middle">I = 1.7mA</text>
+
+  <!-- series 2K2 -->
+  <path class="wire" d="M433,139 H542"/>
+  <rect class="res" x="433" y="128" width="74" height="22" rx="2"/>
+  <text class="lbl" x="470" y="139" text-anchor="middle" dominant-baseline="central">2K2</text>
+
+  <!-- split into two parallel 10K -->
+  <path class="wire" d="M542,71 V211 M542,71 H578 M652,71 H682 M542,211 H578 M652,211 H682"/>
+  <rect class="res" x="578" y="60" width="74" height="22" rx="2"/>
+  <text class="lbl" x="615" y="71" text-anchor="middle" dominant-baseline="central">10K</text>
+  <rect class="res" x="578" y="200" width="74" height="22" rx="2"/>
+  <text class="lbl" x="615" y="211" text-anchor="middle" dominant-baseline="central">10K</text>
+
+  <!-- right bus down to the − terminal -->
+  <path class="wire" d="M682,71 V393"/>
+
+  <!-- junction dots -->
+  <circle class="dot" cx="63" cy="139" r="4.5"/>
+  <circle class="dot" cx="210" cy="139" r="4.5"/>
+  <circle class="dot" cx="542" cy="139" r="4.5"/>
+  <circle class="dot" cx="682" cy="211" r="4.5"/>
+
+  <!-- current-direction arrow on the return wire -->
+  <path class="arr" d="M645,385 L677,393 L645,401 Z"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="15" cy="393" r="7"/>
+  <circle class="term" cx="683" cy="393" r="7"/>
+  <text class="lbl" x="15" y="425" text-anchor="middle">+</text>
+  <text class="lbl" x="683" y="425" text-anchor="middle">−</text>
+
+  <!-- asked voltage -->
+  <text class="lbl" x="345" y="378" text-anchor="middle">U=?</text>
+</svg>

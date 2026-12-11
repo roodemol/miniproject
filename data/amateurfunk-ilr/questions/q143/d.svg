@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67 59" width="67" height="59" role="img" aria-labelledby="q143-d-title">
+  <title id="q143-d-title">Feldeffekt-Transistor (Antwort d)</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M40.2,4.4 L40.2,54.6"/>
+  <path class="wire" d="M40.2,9.9 L62.3,9.9 L62.3,4.4"/>
+  <path class="wire" d="M4.7,46.7 L62.3,46.7 L62.3,54.6"/>
+  <path class="arr" d="M31.7,46.7 L19.4,39.3 L19.4,54.0 Z"/>
+</svg>

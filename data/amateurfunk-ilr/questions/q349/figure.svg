@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 638" width="716" height="638" role="img" aria-labelledby="q349-title">
+  <title id="q349-title">Richtdiagramme einer Richtantenne: oben das Antennensymbol, darunter a) Kreis mit Mittelpunkt, b) zwei Kreise, c) vier Keulen, d) kleiner Kreis und grosse Ellipse.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M19.5,0 V627 M0,205 H716 M0,296 H35 M139,296 H716 M0,397 H716 M0,519 H35 M155,519 H716 M0,627 H35 M196,627 H716"/>
+  <rect class="res" x="536.0" y="90.0" width="129.0" height="16.0" rx="2"/>
+  <path class="wire" d="M522,44 L608,150"/>
+  <path class="wire" d="M536,65 L559,90"/>
+  <path class="wire" d="M537,57 V69"/>
+  <path class="wire" d="M585,142 L588,127"/>
+  <path class="wire" d="M599,52 L674,142"/>
+  <path class="wire" d="M613,73 L627,88"/>
+  <path class="wire" d="M614,65 V77"/>
+  <path class="wire" d="M644,143 L653,120"/>
+  <path class="wire" d="M551,105 V164 M557.5,105 V164"/>
+  <ellipse class="res" cx="85.0" cy="242.0" rx="30.0" ry="30.0"/>
+  <circle class="dot" cx="85" cy="242" r="4"/>
+  <ellipse class="res" cx="72.3" cy="341.0" rx="22.8" ry="25.4"/>
+  <ellipse class="res" cx="121.8" cy="341.0" rx="23.8" ry="25.4"/>
+  <path class="wire" d="M105,318 V376"/>
+  <path class="wire" d="M96.0,452.0 Q93.0,415.4 57.0,408.0 Q60.0,444.6 96.0,452.0 Z"/>
+  <path class="wire" d="M96.0,452.0 Q131.8,444.5 134.5,408.0 Q98.7,415.5 96.0,452.0 Z"/>
+  <path class="wire" d="M96.0,452.0 Q61.8,456.1 59.5,490.5 Q93.7,486.4 96.0,452.0 Z"/>
+  <path class="wire" d="M96.0,452.0 Q99.8,486.7 134.5,490.0 Q130.7,455.3 96.0,452.0 Z"/>
+  <path class="wire" d="M96,416 V486"/>
+  <ellipse class="res" cx="68.0" cy="567.0" rx="23.0" ry="27.0"/>
+  <ellipse class="res" cx="142.0" cy="567.0" rx="48.0" ry="26.0"/>
+  <path class="wire" d="M93.5,541 V595"/>
+</svg>

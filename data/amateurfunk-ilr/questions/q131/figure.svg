@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 611 191" width="611" height="191" role="img" aria-labelledby="q131-title">
+  <title id="q131-title">Transformator: Primärwicklung mit U_prim und I_prim, Sekundärwicklung mit U_sek und I_sek.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M62,51 H263 M62,171 H263"/>
+  <path class="wire" d="M263,51 A20,15 0 0 1 263,81 A20,15 0 0 1 263,111 A20,15 0 0 1 263,141 A20,15 0 0 1 263,171"/>
+  <path class="wire" d="M301,51 V172 M314,51 V172"/>
+  <path class="wire" d="M351,51 A20,15 0 0 0 351,81 A20,15 0 0 0 351,111 A20,15 0 0 0 351,141 A20,15 0 0 0 351,171"/>
+  <path class="wire" d="M351,51 H551 M351,171 H551"/>
+  <circle class="term" cx="62" cy="51" r="8"/>
+  <circle class="term" cx="62" cy="171" r="8"/>
+  <circle class="term" cx="551" cy="51" r="8"/>
+  <circle class="term" cx="551" cy="171" r="8"/>
+  <path class="wire" d="M62,62 V152"/>
+  <path class="arr" d="M62,152 L56,140 L68,140 Z"/>
+  <path class="arr" d="M62,62 L56,74 L68,74 Z"/>
+  <path class="wire" d="M551,62 V152"/>
+  <path class="arr" d="M551,152 L545,140 L557,140 Z"/>
+  <path class="arr" d="M551,62 L545,74 L557,74 Z"/>
+  <path class="arr" d="M175,51 L161,57 L161,45 Z"/>
+  <path class="arr" d="M464,51 L450,57 L450,45 Z"/>
+  <text class="lbl" x="140" y="36" text-anchor="start">I<tspan font-size="14" dy="6">prim</tspan></text>
+  <text class="lbl" x="8" y="112" text-anchor="start">U<tspan font-size="14" dy="6">prim</tspan></text>
+  <text class="lbl" x="430" y="36" text-anchor="start">I<tspan font-size="14" dy="6">sek</tspan></text>
+  <text class="lbl" x="560" y="112" text-anchor="start">U<tspan font-size="14" dy="6">sek</tspan></text>
+</svg>

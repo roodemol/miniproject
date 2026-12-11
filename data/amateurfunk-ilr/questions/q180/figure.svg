@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 151" width="244" height="151" role="img" aria-labelledby="t"><title id="t">Vierpol: Diode in Reihe, Kondensator parallel; Eingang Uin, Ausgang Uout</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <!-- top wire with diode -->
+  <path class="wire" d="M21,23.5 H207"/>
+  <path class="wire" d="M64,11 V35 L82,23.5 Z"/>
+  <path class="wire" d="M82.5,11 V35"/>
+  <!-- vertical branch with C -->
+  <path class="wire" d="M145.5,23.5 V78 M145.5,85 V135"/>
+  <path class="wire" d="M131,78 H161"/>
+  <path class="wire" d="M131,85 H161"/>
+  <!-- bottom wire -->
+  <path class="wire" d="M18,135 H206"/>
+  <!-- terminals -->
+  <circle class="term" cx="16" cy="23.5" r="5.5"/>
+  <circle class="term" cx="209.5" cy="23.5" r="5.5"/>
+  <circle class="term" cx="15" cy="135" r="5.5"/>
+  <circle class="term" cx="208.5" cy="135" r="5.5"/>
+  <!-- junction -->
+  <circle class="dot" cx="145.5" cy="23.5" r="4.5"/>
+  <circle class="dot" cx="145.5" cy="135" r="4.5"/>
+  <!-- labels -->
+  <text class="lbl" x="11" y="82" style="font-size:14px">U</text>
+  <text class="lbl" x="22" y="84" style="font-size:10px">in</text>
+  <text class="lbl" x="205" y="83" style="font-size:14px">U</text>
+  <text class="lbl" x="216" y="85" style="font-size:10px">out</text>
+</svg>

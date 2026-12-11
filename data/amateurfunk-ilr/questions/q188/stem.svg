@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 189 137" width="189" height="137" role="img" aria-labelledby="q188-stem-title">
+  <title id="q188-stem-title">RL-Vierpol: Spule in Reihe und Widerstand parallel, mit Uin und Uout.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M20,20.5 H32"/>
+  <path class="wire" d="M32.0,20.5 A8.1,11.1 0 0 1 48.3,20.5 A8.1,11.1 0 0 1 64.5,20.5 A8.1,11.1 0 0 1 80.8,20.5 A8.1,11.1 0 0 1 97.0,20.5"/>
+  <ellipse class="wire" cx="48.3" cy="20.5" rx="5.4" ry="10.6"/>
+  <ellipse class="wire" cx="64.5" cy="20.5" rx="5.4" ry="10.6"/>
+  <ellipse class="wire" cx="80.8" cy="20.5" rx="5.4" ry="10.6"/>
+  <path class="wire" d="M97,20.5 H152"/>
+  <path class="wire" d="M112,20.5 V46"/>
+  <path class="wire" d="M112,98 V124.5"/>
+  <rect class="res" x="103" y="46" width="18" height="52"/>
+  <path class="wire" d="M20,124.5 H152"/>
+  <circle class="dot" cx="112" cy="20.5" r="4.5"/>
+  <circle class="dot" cx="112" cy="124.5" r="4.5"/>
+  <circle class="term" cx="13" cy="20.5" r="7"/>
+  <circle class="term" cx="159" cy="20.5" r="7"/>
+  <circle class="term" cx="13" cy="124.5" r="7"/>
+  <circle class="term" cx="159" cy="124.5" r="7"/>
+  <text class="lbl" x="15" y="77" style="font-size:19px">U<tspan style="font-size:13px" dy="4">in</tspan></text>
+  <text class="lbl" x="139" y="74" style="font-size:19px">U<tspan style="font-size:13px" dy="4">out</tspan></text>
+</svg>

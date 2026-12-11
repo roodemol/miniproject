@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 168" width="438" height="168" role="img" aria-labelledby="q251-b-title">
+  <title id="q251-b-title">Empfänger-Blockschaltbild: Antenne, Filter, Verstärker, Mischer (mit VFO), Verstärker, Diskriminator (DISC), Verstärker und Lautsprecher</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- Antenne -->
+  <path class="wire" d="M13,57 V13 M13,13 L9,8 M13,13 L18,8"/>
+
+  <!-- Verbindungslinie -->
+  <path class="wire" d="M13,57 H32 M72,57 H92 M132,57 H153 M193,57 H214 M254,57 H335 M375,57 H395"/>
+
+  <!-- Abzweig zu VFO -->
+  <path class="wire" d="M173,79 V101"/>
+
+  <!-- Kästen -->
+  <rect class="res" x="32" y="36" width="40" height="43"/>
+  <rect class="res" x="92" y="36" width="40" height="43"/>
+  <rect class="res" x="153" y="36" width="40" height="43"/>
+  <rect class="res" x="213" y="36" width="41" height="43"/>
+  <rect class="res" x="274" y="36" width="40" height="43"/>
+  <rect class="res" x="335" y="36" width="40" height="43"/>
+
+  <!-- Filter -->
+  <path class="wire" d="M36,47 Q46,33 53,47 Q60,61 69,47"/>
+  <path class="wire" d="M36,57.5 Q46,43.5 53,57.5 Q60,71.5 69,57.5"/>
+  <path class="wire" d="M36,68 Q46,54 53,68 Q60,82 69,68"/>
+  <path class="wire" d="M53,42 V52 M53,63 V73"/>
+
+  <!-- Verstärker 1 -->
+  <path class="wire" d="M102,46 V69 L122,57.5 Z"/>
+
+  <!-- Mischer -->
+  <path class="wire" d="M156,39 L190,76 M156,76 L190,39"/>
+
+  <!-- Verstärker 2 -->
+  <path class="wire" d="M223,46 V69 L243,57.5 Z"/>
+
+  <!-- Diskriminator (Diode) -->
+  <path class="wire" d="M285,42 V71 L302,56.5 Z"/>
+  <path class="wire" d="M302,44 V70"/>
+
+  <!-- Verstärker 3 -->
+  <path class="wire" d="M345,46 V69 L365,57.5 Z"/>
+
+  <!-- Lautsprecher -->
+  <rect class="res" x="395" y="44" width="26" height="27"/>
+  <path class="wire" d="M421,44 L428,35 V79 L421,71"/>
+
+  <!-- VFO -->
+  <rect class="res" x="153" y="101" width="40" height="42"/>
+  <path class="wire" d="M157,112 Q167,98 174,112 Q181,126 190,112"/>
+  <path class="wire" d="M157,122.5 Q167,108.5 174,122.5 Q181,136.5 190,122.5"/>
+  <path class="wire" d="M157,133 Q167,119 174,133 Q181,147 190,133"/>
+  <path class="wire" d="M158,138 L180,116"/>
+  <path class="arr" d="M184,111 L180.8,119.1 L175.9,114.2 Z"/>
+  <text class="lbl" x="173" y="154" text-anchor="middle" dominant-baseline="central" style="font-size:16px">VFO</text>
+
+  <text class="lbl" x="294" y="92" text-anchor="middle" dominant-baseline="central" style="font-size:15px">DISC</text>
+</svg>

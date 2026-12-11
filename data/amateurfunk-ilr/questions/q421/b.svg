@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 189" width="202" height="189" role="img" aria-labelledby="q421-b-title">
+  <title id="q421-b-title">Schaltbild b: Spule zwischen den Ausgangsklemmen, Kondensatoren in den Leitungen, mit Erdung.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M10,0 V188"/>
+  <path class="wire" d="M41,0 V188"/>
+  <path class="wire" d="M41,22 H137"/>
+  <path class="wire" d="M137,8 V35"/>
+  <path class="wire" d="M142,8 V35"/>
+  <path class="wire" d="M142,22 H187"/>
+  <path class="wire" d="M10,167 H137"/>
+  <path class="wire" d="M137,154 V180"/>
+  <path class="wire" d="M142,154 V180"/>
+  <path class="wire" d="M142,167 H187"/>
+  <path class="wire" d="M93.5,22 A6.5,6.5 0 0 0 93.5,35 A6.2,6.2 0 0 0 93.5,47.5 A6.8,6.8 0 0 0 93.5,61 A7,7 0 0 0 93.5,75 L93.5,113.5 A6.8,6.8 0 0 0 93.5,127 A6.5,6.5 0 0 0 93.5,140 A6.5,6.5 0 0 0 93.5,153 A6.8,6.8 0 0 0 93.5,166.5 L93.5,167"/>
+  <path class="wire" d="M93.5,94 H109.5"/>
+  <path class="wire" d="M109.5,81 V107"/>
+  <path class="wire" d="M115.5,87 V101"/>
+  <path class="wire" d="M121.5,90.5 V97.5"/>
+  <circle class="dot" cx="41" cy="22" r="3"/>
+  <circle class="dot" cx="10" cy="167" r="3"/>
+  <circle class="dot" cx="93.5" cy="94" r="3"/>
+  <circle class="term" cx="189.5" cy="22" r="3.5"/>
+  <circle class="term" cx="189.5" cy="167" r="3.5"/>
+</svg>

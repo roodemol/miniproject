@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 200" width="392" height="200" role="img" aria-labelledby="q048-title">
+  <title id="q048-title">Zwei parallele Leiter an einer Batterie U_B = 1V; der Abstand d ist gesucht, die Feldstärke ist E = ?</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M74,13 H346 M74,186 H347"/>
+  <path class="wire" d="M74,13 V96 M74,104 V186"/>
+  <path class="wire" d="M44,96 H105 M58,104 H90"/>
+  <path class="wire" d="M332.0,13.0 L332.0,186.0"/><path class="arr" d="M332.0,186.0 L325.0,172.0 L339.0,172.0 Z"/><path class="arr" d="M332.0,13.0 L339.0,27.0 L325.0,27.0 Z"/>
+  <text class="lbl" x="24" y="92" text-anchor="middle">U<tspan font-size="14" dy="6">B</tspan></text>
+  <text class="lbl" x="324" y="106" text-anchor="middle" transform="rotate(-90 324 106)" style="font-size:18px">d</text>
+  <text class="lbl" x="363" y="107" text-anchor="middle">E=?</text>
+</svg>

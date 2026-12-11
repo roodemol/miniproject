@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 313 146" width="313" height="146" role="img" aria-labelledby="q406-a-title">
+  <title id="q406-a-title">Widerstandsmessung: Batterie, veränderbarer Widerstand, Messwerk, Schalter und Ausgangsklemmen</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M27,27.5 H256.5 V68"/>
+  <path class="wire" d="M27,27.5 V71.5"/>
+  <path class="wire" d="M27,76.5 V132.5"/>
+  <path class="wire" d="M27,132.5 H297"/>
+  <path class="wire" d="M256.5,90 V132.5"/>
+  <path class="wire" d="M248,68 L272,79.5"/>
+  <path class="wire" d="M272,79.5 H296"/>
+  <path class="wire" d="M9,71.5 H47"/>
+  <path class="wire" d="M18,76.5 H37"/>
+  <rect class="res" x="87" y="21" width="38" height="12"/>
+  <path class="wire" d="M75.5,27.5 V8.5 H93"/>
+  <path class="wire" d="M93,8.5 L121,41"/>
+  <path class="arr" d="M128.5,50.5 L117.5,45.5 L126,39.5 Z"/>
+  <circle class="term" cx="195.5" cy="28" r="17"/>
+  <path class="wire" d="M184,38.5 L199,23.5"/>
+  <path class="arr" d="M205,17.5 L196.5,22.5 L201,27.5 Z"/>
+  <circle class="term" style="stroke-width:2.5" cx="301" cy="79.5" r="3.8"/>
+  <circle class="term" style="stroke-width:2.5" cx="301" cy="132.5" r="3.8"/>
+  <circle class="dot" cx="256.5" cy="132.5" r="4.5"/>
+</svg>

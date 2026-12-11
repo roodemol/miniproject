@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 228" width="374" height="228" role="img" aria-labelledby="t"><title id="t">Resonanzkurve des Spannungsabfalls U_R mit 100-%- und 71-%-(-3 dB)-Linie sowie den Frequenzen 467 kHz, 470 kHz und 473 kHz; rechts die Reihenschaltung R, C, L.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- graph axes -->
+  <path class="wire" d="M58.5,13 V127 M58.5,127 H261"/>
+  <path class="arr" d="M58.5,11 L52,26 L65,26 Z"/>
+  <path class="arr" d="M261,127 L246,121 L246,133 Z"/>
+  <!-- 100 % and 71 % lines -->
+  <path class="wire" d="M58.5,34.5 H246 M58.5,60.5 H246"/>
+  <!-- frequency markers -->
+  <path class="wire" d="M128.5,22 V127 M145.5,22 V127 M162.5,22 V127"/>
+  <path class="wire" d="M58.5,127.0 L60.0,126.0 L64.0,124.0 L68.0,123.0 L71.5,122.0 L74.5,121.0 L78.0,120.0 L80.5,119.0 L83.0,118.0 L85.0,117.0 L87.0,116.0 L89.0,115.0 L90.5,114.0 L91.5,113.0 L93.5,112.0 L94.5,111.0 L95.5,110.0 L96.5,109.0 L97.5,108.0 L99.5,106.0 L100.5,105.0 L102.0,104.0 L103.0,102.0 L104.5,101.0 L105.5,100.0 L106.5,99.0 L107.5,98.0 L108.5,97.0 L109.0,96.0 L110.0,95.0 L110.5,94.0 L111.5,93.0 L112.5,92.0 L113.0,91.0 L114.0,90.0 L114.5,89.0 L115.5,88.0 L116.0,87.0 L117.0,86.0 L117.5,85.0 L118.0,84.0 L118.5,83.0 L119.0,82.0 L119.5,81.0 L120.5,80.0 L121.0,78.0 L122.0,76.0 L122.5,74.0 L123.5,72.0 L124.0,70.0 L125.0,68.0 L125.5,66.0 L126.5,64.0 L128.0,60.0 L130.0,56.0 L131.0,54.0 L131.5,53.0 L132.5,52.0 L133.5,50.0 L134.5,48.0 L135.5,46.0 L136.5,44.0 L138.0,42.0 L139.0,40.0 L140.0,39.0 L140.5,38.0 L141.5,37.0 L142.5,36.0 L146.5,35.0 L150.5,36.0 L151.5,37.0 L152.5,38.0 L153.0,39.0 L154.0,40.0 L155.0,42.0 L156.5,44.0 L157.5,46.0 L158.5,48.0 L159.5,50.0 L160.5,52.0 L161.5,53.0 L162.0,54.0 L163.0,56.0 L165.0,60.0 L166.5,64.0 L167.5,66.0 L168.0,68.0 L169.0,70.0 L169.5,72.0 L170.5,74.0 L171.0,76.0 L172.0,78.0 L172.5,80.0 L173.5,81.0 L174.0,82.0 L174.5,83.0 L175.0,84.0 L175.5,85.0 L176.0,86.0 L177.0,87.0 L177.5,88.0 L178.5,89.0 L179.0,90.0 L180.0,91.0 L180.5,92.0 L181.5,93.0 L182.5,94.0 L183.0,95.0 L184.0,96.0 L184.5,97.0 L185.5,98.0 L186.5,99.0 L187.5,100.0 L188.5,101.0 L190.0,102.0 L191.0,104.0 L192.5,105.0 L193.5,106.0 L195.5,108.0 L196.5,109.0 L197.5,110.0 L198.5,111.0 L199.5,112.0 L201.5,113.0 L202.5,114.0 L204.0,115.0 L206.0,116.0 L208.0,117.0 L210.0,118.0 L212.5,119.0 L215.0,120.0 L218.5,121.0 L221.5,122.0 L225.0,123.0 L229.0,124.0 L233.0,126.0 L234.5,127.0"/>
+  <!-- labels -->
+  <text class="lbl" x="26" y="21" style="font-size:14px">U<tspan font-size="10" dy="5">R</tspan></text>
+  <text class="lbl" x="10" y="42" style="font-size:13px">100 %</text>
+  <text class="lbl" x="22" y="69" style="font-size:13px">71 %</text>
+  <text class="lbl" x="10" y="91" style="font-size:13px">(&#8722;3 dB)</text>
+  <text class="lbl" x="262" y="150">f</text>
+  <text class="lbl" transform="translate(133,191) rotate(-90)" style="font-size:13px">467 kHz</text>
+  <text class="lbl" transform="translate(151,191) rotate(-90)" style="font-size:13px">f<tspan font-size="11" dy="6">0</tspan><tspan dy="-6"> = 470 kHz</tspan></text>
+  <text class="lbl" transform="translate(169,191) rotate(-90)" style="font-size:13px">473 kHz</text>
+
+  <!-- series R-C-L schematic -->
+  <circle class="term" cx="339.5" cy="18.5" r="5"/>
+  <path class="wire" d="M339.5,23.5 V39"/>
+  <rect class="res" x="332" y="39" width="15" height="42" rx="2"/>
+  <path class="wire" d="M339.5,81 V102"/>
+  <path class="wire" d="M330,102 H349 M330,105 H349"/>
+  <path class="wire" d="M339.5,105 V129 C339.5,134 330,132 330,137 V184 C330,189 339.5,187 339.5,192 V198"/>
+  <path class="wire" d="M330,146.0 Q338.5,141.5 347,146.0 Q338.5,150.5 330,146.0 Z"/>
+  <path class="wire" d="M330,160.0 Q338.5,155.5 347,160.0 Q338.5,164.5 330,160.0 Z"/>
+  <path class="wire" d="M330,174.0 Q338.5,169.5 347,174.0 Q338.5,178.5 330,174.0 Z"/>
+  <circle class="term" cx="339.5" cy="204.5" r="5"/>
+  <path class="wire" d="M323,36 V74"/>
+  <path class="arr" d="M323,88 L319,75 L327,75 Z"/>
+  <text class="lbl" x="300" y="68" style="font-size:20px">U<tspan font-size="14" dy="6">R</tspan></text>
+  <text class="lbl" x="354" y="67">R</text>
+  <text class="lbl" x="354" y="107">C</text>
+  <text class="lbl" x="354" y="168">L</text>
+</svg>

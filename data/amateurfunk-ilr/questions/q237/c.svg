@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 207" width="280" height="207" role="img" aria-labelledby="q237-c-title">
+<title id="q237-c-title">Oszillatorschaltung c): Transistor mit Quarz im Rückkopplungszweig, Spannungsteiler-Widerständen und Kondensatoren.</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+
+<!-- obere Leitung -->
+<path class="wire" d="M86,8 H268"/>
+<circle class="term" cx="268" cy="8" r="7"/>
+<circle class="dot" cx="196" cy="8" r="4.5"/>
+<circle class="dot" cx="238" cy="8" r="4.5"/>
+
+<!-- oberer Widerstand -->
+<path class="wire" d="M86,8 V28"/>
+<rect class="res" x="77" y="28" width="18" height="44" rx="2"/>
+<path class="wire" d="M86,72 V88"/>
+
+<!-- Basisleitung -->
+<circle class="dot" cx="86" cy="88" r="4.5"/>
+<path class="wire" d="M86,88 H183"/>
+
+<!-- Kondensator zwischen Basis und Rückkopplungsleitung -->
+<path class="wire" d="M86,88 V103 M86,108 V113"/>
+<path class="wire" d="M76,103 H97 M76,108 H97"/>
+<circle class="dot" cx="86" cy="113" r="4.5"/>
+
+<!-- Rückkopplungsleitung -->
+<path class="wire" d="M47,113 H196"/>
+
+<!-- linker Zweig mit Quarz -->
+<path class="wire" d="M47,113 V147 M47,157 V190"/>
+<path class="wire" d="M33,147 H58 M33,157 H58"/>
+<rect x="41" y="150" width="10" height="8" fill="#000" stroke="none"/>
+
+<!-- Kondensator im linken Zweig -->
+<path class="wire" d="M86,113 V147 M86,157 V190"/>
+<path class="wire" d="M76,147 H97 M76,157 H97"/>
+
+<!-- Transistor -->
+<path class="wire" d="M183,78 V100"/>
+<path class="wire" d="M183,84 L196,78 V8"/>
+<path class="wire" d="M183,94 L196,100 V113"/>
+<path class="arr" d="M198,102 183,97 189,90 Z"/>
+
+<!-- Emitterwiderstand -->
+<circle class="dot" cx="196" cy="113" r="4.5"/>
+<path class="wire" d="M196,113 V129"/>
+<rect class="res" x="188" y="129" width="16" height="52" rx="2"/>
+<path class="wire" d="M196,181 V190"/>
+
+<!-- rechter Zweig mit Kondensator -->
+<path class="wire" d="M238,8 V93 M238,98 V190"/>
+<path class="wire" d="M228,93 H252 M228,98 H252"/>
+
+<!-- Masseleitung -->
+<path class="wire" d="M47,190 H268"/>
+<circle class="term" cx="268" cy="190" r="7"/>
+<circle class="dot" cx="86" cy="190" r="4.5"/>
+<circle class="dot" cx="196" cy="190" r="4.5"/>
+<circle class="dot" cx="238" cy="190" r="4.5"/>
+</svg>

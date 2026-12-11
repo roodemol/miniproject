@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 317" width="388" height="317" role="img" aria-labelledby="q132-title">
+  <title id="q132-title">HF-Verstärker mit Feldeffekttransistor: Antenne, Antennenspule, Gatespule, Drehkondensator, GATE-Anschluss, Drain mit +, Source, Widerstand und Kondensator.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:none;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <!-- Antenne: drei Zacken (links, Mitte, rechts) + Zuleitung -->
+  <path class="wire" d="M18,51 L26,60 M34,51 L26,60"/>
+  <path class="wire" d="M26,51 V116 C33,116.5 38,120 41.5,128 V141.5 A4.5,4.5 0 0 0 41.5,150.5 V165 A4.5,4.5 0 0 0 41.5,174 V189 A4.5,4.5 0 0 0 41.5,198 V210 C41,218 36,222.5 25,224 V287"/>
+  <!-- Primaerwicklung (Blatt-Schlaufen) -->
+  <ellipse class="wire" cx="25.3" cy="146" rx="12.3" ry="6"/>
+  <ellipse class="wire" cx="25.3" cy="169.5" rx="12.3" ry="6"/>
+  <ellipse class="wire" cx="25.3" cy="193.5" rx="12.3" ry="6"/>
+  <!-- Kern -->
+  <path class="wire" d="M48,115 V224 M57,115 V224"/>
+  <!-- Sekundaerwicklung -->
+  <path class="wire" d="M84,99 V115 C76.5,115.5 71.5,119 67.5,127 V141.5 A4.5,4.5 0 0 1 67.5,150.5 V165 A4.5,4.5 0 0 1 67.5,174 V189 A4.5,4.5 0 0 1 67.5,198 V212 C67.5,220 73,223 83.5,224 V240.5"/>
+  <ellipse class="wire" cx="83" cy="146" rx="13" ry="6"/>
+  <ellipse class="wire" cx="83" cy="169.5" rx="13" ry="6"/>
+  <ellipse class="wire" cx="83" cy="193.5" rx="13" ry="6"/>
+  <!-- obere Schiene -->
+  <path class="wire" d="M84,99 H358 V184"/>
+  <!-- Drehkondensator (variable Kapazitaet) -->
+  <path class="wire" d="M136,99 V182.5 M119,182.5 H154 M119,189.5 H154 M136,189.5 V240.5"/>
+  <path class="wire" d="M116.5,205.5 L156,166"/>
+  <path class="wire" d="M151.5,160 L162,170"/>
+  <!-- Masseverbindung unten -->
+  <path class="wire" d="M83.5,240.5 H136"/>
+  <path class="wire" d="M110,240.5 V287"/>
+  <path class="wire" d="M25,287 H358"/>
+  <path class="wire" d="M192,287 V304 M174,304.5 H209"/>
+  <!-- Widerstand -->
+  <path class="wire" d="M281,99 V163 M281,221 V287"/>
+  <rect class="res" x="272" y="163" width="17.5" height="58" rx="2"/>
+  <!-- Kondensator rechts -->
+  <path class="wire" d="M358,191.5 V287"/>
+  <path class="wire" d="M341,184.5 H376 M341,191.5 H376"/>
+  <!-- Feldeffekttransistor -->
+  <circle class="wire" cx="212.5" cy="85.5" r="25.5"/>
+  <path class="wire" d="M218,69.5 V102.5"/>
+  <path class="wire" d="M218,72.5 H279.5 V18"/>
+  <path class="wire" d="M290,17.5 H301 M295.5,12 V22"/>
+  <path class="arr" d="M197,93 L217,100 L192,106 Z"/>
+  <text class="lbl" x="152" y="81" text-anchor="middle">GATE</text>
+  <!-- Knotenpunkte -->
+  <circle class="dot" cx="136" cy="99" r="4.6"/>
+  <circle class="dot" cx="281" cy="99" r="4.6"/>
+  <circle class="dot" cx="110" cy="240.5" r="4.6"/>
+  <circle class="dot" cx="110" cy="287" r="4.6"/>
+  <circle class="dot" cx="192" cy="287" r="4.6"/>
+  <circle class="dot" cx="281" cy="287" r="4.6"/>
+</svg>

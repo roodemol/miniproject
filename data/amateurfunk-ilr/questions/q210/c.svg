@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 249 100" width="249" height="100" role="img" aria-labelledby="q210-c-title">
+<title id="q210-c-title">Ausgangsspannung U_out(t) als geglättete, leicht wellige Gleichspannung</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M12,88 V4"/>
+  <path class="wire" d="M12,88 H228"/>
+  <path class="arr" d="M12.0,4.0 L19.0,22.0 L5.0,22.0 Z"/>
+  <path class="arr" d="M228.0,88.0 L210.0,95.0 L210.0,81.0 Z"/>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M12,55 Q32,39 52,55 Q72.5,39 93,55 Q113.5,39 134,55 Q155,39 176,55 Q192,39 208,55"/>
+  <text class="lbl" x="26" y="21" style="font-size:20px">U<tspan font-size="15" dy="5">out</tspan></text>
+  <text class="lbl" x="239" y="91" style="font-size:17px">t</text>
+</svg>

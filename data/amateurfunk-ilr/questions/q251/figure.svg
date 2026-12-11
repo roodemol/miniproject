@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 593 726" width="593" height="726" role="img" aria-labelledby="t">
+  <title id="t">Vier Empfänger-Blockschaltbilder: Überlagerungsempfänger mit VFO und BFO, Empfänger mit Diskriminator (DISC), Empfänger mit Demodulator (DEMOD) und Empfänger mit BFO.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <path class="wire" d="M0,34 H593 M0,205 H593 M0,383 H593 M0,556 H593 M0,715 H593"/>
+
+  <!-- ============ Panel 1 ============ -->
+  <path class="wire" d="M52.5,90 V44 M52.5,44 L44,35 M52.5,44 L61,35"/>
+  <path class="wire" d="M52.5,90 H70 M107,89.5 H125 M163,89.5 H182 M219,89.5 H238 M275,89.5 H294 M332,89.5 H351 M389,89.5 H406 M444,89.5 H463 M501,89.5 H520"/>
+  <path class="wire" d="M200.5,110 V130 M370,110 V130"/>
+  <rect class="res" x="70" y="69" width="37" height="41" rx="0"/>
+  <rect class="res" x="125" y="69" width="38" height="41" rx="0"/>
+  <rect class="res" x="182" y="69" width="37" height="41" rx="0"/>
+  <rect class="res" x="238" y="69" width="37" height="41" rx="0"/>
+  <rect class="res" x="294" y="69" width="38" height="41" rx="0"/>
+  <rect class="res" x="351" y="69" width="38" height="41" rx="0"/>
+  <rect class="res" x="406" y="69" width="38" height="41" rx="0"/>
+  <rect class="res" x="463" y="69" width="38" height="41" rx="0"/>
+  <rect class="res" x="520" y="78.5" width="21" height="22" rx="0"/>
+  <path class="wire" d="M541,78.5 L551,68.5 V110.5 L541,100.5"/>
+  <path class="wire" d="M73,79 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M73,89.5 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M73,100 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M241,79 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M241,89.5 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M241,100 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M409,79 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M409,89.5 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M409,100 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M136,79.5 V99.5 L156,89.5 Z"/>
+  <path class="wire" d="M305,79.5 V99.5 L325,89.5 Z"/>
+  <path class="wire" d="M474,79.5 V99.5 L494,89.5 Z"/>
+  <path class="wire" d="M183,70 L218,109 M183,109 L218,70"/>
+  <path class="wire" d="M352,70 L388,109 M352,109 L388,70"/>
+  <rect class="res" x="182" y="130" width="37" height="39" rx="0"/>
+  <path class="wire" d="M185,140 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M185,149.5 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M185,159 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M188,162 L212,137 M212,137 l-8,1 M212,137 l-1,8"/>
+  <rect class="res" x="351" y="130" width="38" height="39" rx="0"/>
+  <path class="wire" d="M354,140 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M354,149.5 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M354,159 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M357,162 L381,137 M381,137 l-8,1 M381,137 l-1,8"/>
+  <text class="lbl" x="200" y="186" text-anchor="middle" dominant-baseline="central" style="font-size:19px">VFO</text>
+  <text class="lbl" x="370" y="186" text-anchor="middle" dominant-baseline="central" style="font-size:19px">BFO</text>
+
+  <!-- ============ Panel 2 ============ -->
+  <path class="wire" d="M54.5,269 V220 M54.5,220 L46,211 M54.5,220 L63,211"/>
+  <path class="wire" d="M54.5,269 H73 M113,269 H132 M173,269 H194 M234,269 H254 M295,269 H315 M355,269 H376 M416,269 H438"/>
+  <path class="wire" d="M214,291 V312"/>
+  <rect class="res" x="73" y="248" width="40" height="43" rx="0"/>
+  <rect class="res" x="132" y="248" width="41" height="43" rx="0"/>
+  <rect class="res" x="194" y="248" width="40" height="43" rx="0"/>
+  <rect class="res" x="254" y="248" width="41" height="43" rx="0"/>
+  <rect class="res" x="315" y="248" width="40" height="43" rx="0"/>
+  <rect class="res" x="376" y="248" width="40" height="43" rx="0"/>
+  <rect class="res" x="438" y="258" width="21" height="22" rx="0"/>
+  <path class="wire" d="M459,258 L469,247 V291 L459,280"/>
+  <path class="wire" d="M76,259 c2.8,-6.3 8.3,-6.3 11,0 c2.8,6.3 8.3,6.3 11,0 c2.8,-6.3 8.3,-6.3 11,0"/>
+  <path class="wire" d="M76,269 c2.8,-6.3 8.3,-6.3 11,0 c2.8,6.3 8.3,6.3 11,0 c2.8,-6.3 8.3,-6.3 11,0"/>
+  <path class="wire" d="M76,279 c2.8,-6.3 8.3,-6.3 11,0 c2.8,6.3 8.3,6.3 11,0 c2.8,-6.3 8.3,-6.3 11,0"/>
+  <path class="wire" d="M143,259 V279 L163,269 Z"/>
+  <path class="wire" d="M265,259 V279 L285,269 Z"/>
+  <path class="wire" d="M387,259 V279 L407,269 Z"/>
+  <path class="wire" d="M195,249 L233,290 M195,290 L233,249"/>
+  <path class="wire" d="M326,254 V283 L344,268.5 Z M344,254 V283"/>
+  <rect class="res" x="194" y="312" width="40" height="43" rx="0"/>
+  <path class="wire" d="M197,322 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M197,333.5 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M197,345 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M200,348 L224,322 M224,322 l-8,1 M224,322 l-1,8"/>
+  <text class="lbl" x="214" y="370" text-anchor="middle" dominant-baseline="central" style="font-size:19px">VFO</text>
+  <text class="lbl" x="335" y="310" text-anchor="middle" dominant-baseline="central" style="font-size:17px">DISC</text>
+
+  <!-- ============ Panel 3 ============ -->
+  <path class="wire" d="M53,438.5 V391 M53,391 L45,382 M53,391 L62,382"/>
+  <path class="wire" d="M53,438.5 H71 M111,438.5 H130 M169,438.5 H189 M229,438.5 H249 M289,438.5 H309 M349,438.5 H368 M408,438.5 H428 M468,438.5 H488.5"/>
+  <path class="wire" d="M209,460 V481"/>
+  <rect class="res" x="71" y="418" width="40" height="42" rx="0"/>
+  <rect class="res" x="130" y="417" width="39" height="43" rx="0"/>
+  <rect class="res" x="189" y="417" width="40" height="43" rx="0"/>
+  <rect class="res" x="249" y="417" width="40" height="43" rx="0"/>
+  <rect class="res" x="309" y="417" width="40" height="43" rx="0"/>
+  <rect class="res" x="368" y="417" width="40" height="43" rx="0"/>
+  <rect class="res" x="428" y="417" width="40" height="43" rx="0"/>
+  <rect class="res" x="488.5" y="427.5" width="21" height="22" rx="0"/>
+  <path class="wire" d="M509.5,427.5 L519.5,417 V460 L509.5,449.5"/>
+  <path class="wire" d="M74,428.5 c2.8,-6.3 8.3,-6.3 11,0 c2.8,6.3 8.3,6.3 11,0 c2.8,-6.3 8.3,-6.3 11,0"/>
+  <path class="wire" d="M74,438.5 c2.8,-6.3 8.3,-6.3 11,0 c2.8,6.3 8.3,6.3 11,0 c2.8,-6.3 8.3,-6.3 11,0"/>
+  <path class="wire" d="M74,448.5 c2.8,-6.3 8.3,-6.3 11,0 c2.8,6.3 8.3,6.3 11,0 c2.8,-6.3 8.3,-6.3 11,0"/>
+  <path class="wire" d="M371,428.5 c2.8,-6.3 8.3,-6.3 11,0 c2.8,6.3 8.3,6.3 11,0 c2.8,-6.3 8.3,-6.3 11,0"/>
+  <path class="wire" d="M371,438.5 c2.8,-6.3 8.3,-6.3 11,0 c2.8,6.3 8.3,6.3 11,0 c2.8,-6.3 8.3,-6.3 11,0"/>
+  <path class="wire" d="M371,448.5 c2.8,-6.3 8.3,-6.3 11,0 c2.8,6.3 8.3,6.3 11,0 c2.8,-6.3 8.3,-6.3 11,0"/>
+  <path class="wire" d="M141,428.5 V448.5 L161,438.5 Z"/>
+  <path class="wire" d="M260,428.5 V448.5 L280,438.5 Z"/>
+  <path class="wire" d="M439,428.5 V448.5 L459,438.5 Z"/>
+  <path class="wire" d="M190,418 L228,459 M190,459 L228,418"/>
+  <path class="wire" d="M326,424 V454 L344,439 Z M344,424 V454"/>
+  <rect class="res" x="189" y="481" width="40" height="42" rx="0"/>
+  <path class="wire" d="M192,491 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M192,502 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M192,513 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M195,516 L219,491 M219,491 l-8,1 M219,491 l-1,8"/>
+  <text class="lbl" x="209" y="548" text-anchor="middle" dominant-baseline="central" style="font-size:19px">VFO</text>
+  <text class="lbl" x="328" y="490" text-anchor="middle" dominant-baseline="central" style="font-size:17px">DEMOD</text>
+
+  <!-- ============ Panel 4 ============ -->
+  <path class="wire" d="M48.5,609 V563 M48.5,563 L40,554 M48.5,563 L57,554"/>
+  <path class="wire" d="M48.5,609 H67 M105,609 H123 M162,609 H182 M221,609 H239 M278,609 H298 M337,609 H494"/>
+  <path class="wire" d="M142.5,630 V650"/>
+  <rect class="res" x="67" y="589" width="38" height="41" rx="0"/>
+  <rect class="res" x="123" y="588" width="39" height="42" rx="0"/>
+  <rect class="res" x="182" y="588" width="39" height="42" rx="0"/>
+  <rect class="res" x="239" y="588" width="39" height="42" rx="0"/>
+  <rect class="res" x="298" y="588" width="39" height="42" rx="0"/>
+  <rect class="res" x="494" y="598" width="21" height="22" rx="0"/>
+  <path class="wire" d="M515,598 L525,588 V630 L515,620"/>
+  <path class="wire" d="M70,599 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M70,609 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M70,619 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M242,599 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M242,609 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M242,619 c2.6,-6 7.7,-6 10.33,0 c2.6,6 7.7,6 10.33,0 c2.6,-6 7.7,-6 10.33,0"/>
+  <path class="wire" d="M193,598.5 V618.5 L213,608.5 Z"/>
+  <path class="wire" d="M309,598.5 V618.5 L329,608.5 Z"/>
+  <path class="wire" d="M124,589 L161,629 M124,629 L161,589"/>
+  <rect class="res" x="124" y="650" width="38" height="41" rx="0"/>
+  <path class="wire" d="M127,660 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M127,670.5 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M127,681 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M130,684 L154,659 M154,659 l-8,1 M154,659 l-1,8"/>
+  <text class="lbl" x="142" y="710" text-anchor="middle" dominant-baseline="central" style="font-size:19px">BFO</text>
+</svg>

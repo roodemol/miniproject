@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 68" width="257" height="68" role="img" aria-labelledby="q127-c-title">
+  <title id="q127-c-title">Antworttext c: Il n'y a aucun lien. / Kein Zusammenhang.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <text x="7.7" y="32.6" font-family="Georgia,Times New Roman,serif" font-size="28.6" fill="#000">Il n'y a aucun lien.</text>
+  <text x="7.7" y="61.2" font-family="Georgia,Times New Roman,serif" font-style="italic" font-size="24.5" fill="#888">Kein Zusammenhang</text>
+</svg>

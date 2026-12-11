@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 147" width="160" height="147" role="img" aria-labelledby="q190-d-title">
+  <title id="q190-d-title">Doppelhöcker-Kennlinie U über f mit f0</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M20.8,14.7 V122.0"/>
+  <path class="arr" d="M20.8,14.7 L14.8,27.7 L26.8,27.7 Z"/>
+  <path class="wire" d="M20.8,122.0 H140.8"/>
+  <path class="arr" d="M146.8,122.0 L133.8,116.0 L133.8,128.0 Z"/>
+  <path class="wire" d="M71.5,42.4 V122.0"/>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M22.8,122.0 L26.7,122.0 L30.6,107.6 L34.5,93.2 L38.4,81.1 L42.3,68.9 L46.2,57.8 L50.1,49.0 L54.0,43.5 L57.9,43.5 L61.8,49.0 L65.7,56.7 L69.6,60.1 L71.5,61.2 L75.4,56.7 L79.3,52.3 L83.2,45.7 L87.1,43.5 L91.0,45.7 L94.9,53.4 L98.8,60.1 L102.8,70.0 L106.7,81.1 L110.6,91.0 L114.5,102.1 L118.4,122.0 L122.3,122.0 L126.2,122.0"/>
+  <text class="lbl" style="font-size:18px" x="32.8" y="22.7" text-anchor="start">U</text>
+  <text class="lbl" style="font-size:18px" x="146.8" y="138.0" text-anchor="start">f</text>
+  <text class="lbl" style="font-size:18px" x="71.5" y="138.0" text-anchor="middle">f<tspan font-size="12" dy="5">0</tspan></text>
+</svg>

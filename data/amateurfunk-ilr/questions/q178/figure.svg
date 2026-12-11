@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 199" width="360" height="199" role="img" aria-labelledby="t"><title id="t">Schaltkreis: Kondensator C1 parallel zu C2, in Reihe mit C3 zwischen zwei Klemmen</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <!-- left terminal and lead -->
+  <circle class="term" cx="36.5" cy="103.5" r="5.5"/>
+  <path class="wire" d="M41,103.5 H118.5"/>
+  <!-- buses -->
+  <path class="wire" d="M118.5,52.5 V154"/>
+  <path class="wire" d="M231,52.5 V154"/>
+  <!-- top branch with C1 -->
+  <path class="wire" d="M118.5,52.5 H170 M175.5,52.5 H231"/>
+  <path class="wire" d="M170,42 V63"/>
+  <path class="wire" d="M175.5,42 V63"/>
+  <!-- bottom branch with C2 -->
+  <path class="wire" d="M118.5,154 H170 M175.5,154 H231"/>
+  <path class="wire" d="M170,143 V164"/>
+  <path class="wire" d="M175.5,143 V164"/>
+  <!-- middle branch with C3 -->
+  <path class="wire" d="M231,103.5 H281 M286.5,103.5 H318"/>
+  <path class="wire" d="M281,93 V114"/>
+  <path class="wire" d="M286.5,93 V114"/>
+  <!-- right terminal -->
+  <circle class="term" cx="322.5" cy="103.5" r="5.5"/>
+  <!-- junctions -->
+  <circle class="dot" cx="118.5" cy="103.5" r="4.5"/>
+  <circle class="dot" cx="231" cy="103.5" r="4.5"/>
+  <!-- labels -->
+  <text class="lbl" x="169" y="38" style="font-size:26px">C</text>
+  <text class="lbl" x="183" y="42" style="font-size:18px">1</text>
+  <text class="lbl" x="165" y="193" style="font-size:26px">C</text>
+  <text class="lbl" x="180" y="197" style="font-size:18px">2</text>
+  <text class="lbl" x="274" y="89" style="font-size:26px">C</text>
+  <text class="lbl" x="288" y="93" style="font-size:18px">3</text>
+</svg>

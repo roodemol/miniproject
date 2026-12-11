@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 217" width="608" height="217" role="img" aria-labelledby="q230-b-title">
+<title id="q230-b-title">PLL-Blockdiagramm: IF-Eingang, Filter, Verstärker, Phasenvergleicher (PHASE COMP), Schleifenfilter, Ausgang zu AF, rückgekoppelter VCO</title>
+<style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+
+<!-- Eingangsklemme IF -->
+<circle class="term" cx="13" cy="36.5" r="5"/>
+<path class="wire" d="M18,36.5 H55.5"/>
+
+<!-- Filterblock -->
+<rect class="wire" x="55.5" y="9.5" width="53" height="55"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M61.5,23 C66.75,9 77.25,9 82.5,23 C87.75,37 98.25,37 103.5,23"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M61.5,37 C66.75,23 77.25,23 82.5,37 C87.75,51 98.25,51 103.5,37"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M61.5,51 C66.75,37 77.25,37 82.5,51 C87.75,65 98.25,65 103.5,51"/>
+
+<!-- Leitung Filter -> Verstärker -->
+<path class="wire" d="M108.5,36.5 H177.5"/>
+
+<!-- Verstärkerblock -->
+<rect class="wire" x="177.5" y="8.5" width="53" height="57"/>
+<path class="wire" d="M190,22 L215,36.5 L190,51 Z"/>
+
+<!-- Leitung Verstärker -> Phasenvergleicher -->
+<path class="wire" d="M230.5,36.5 H244 V79.5 H297.5"/>
+<path class="wire" d="M250,69 H271"/>
+<path class="arr" d="M271,64 L292,69 L271,74 Z"/>
+
+<!-- VCO-Block -->
+<rect class="wire" x="177.5" y="122.5" width="53" height="56"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M183,137 C188.25,123 198.75,123 204,137 C209.25,151 219.75,151 225,137"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M183,151 C188.25,137 198.75,137 204,151 C209.25,165 219.75,165 225,151"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M183,165 C188.25,151 198.75,151 204,165 C209.25,179 219.75,179 225,165"/>
+
+<!-- Leitung VCO -> Phasenvergleicher -->
+<path class="wire" d="M230.5,150.5 H244 V107 H297.5"/>
+<path class="wire" d="M250,97 H272"/>
+<path class="arr" d="M272,92 L293,97 L272,102 Z"/>
+
+<!-- Phasenvergleicher -->
+<rect class="wire" x="297.5" y="65" width="52.5" height="57"/>
+<text class="lbl" x="324" y="90" style="font-size:14px" text-anchor="middle">PHASE</text>
+<text class="lbl" x="324" y="107" style="font-size:14px" text-anchor="middle">COMP</text>
+
+<!-- Schleifenfilter: Widerstand und Kondensator -->
+<path class="wire" d="M350,94.5 H386"/>
+<rect class="res" x="386" y="87" width="47" height="14"/>
+<path class="wire" d="M433,94.5 H558.5"/>
+
+<path class="wire" d="M477,94.5 V125.5"/>
+<path class="wire" d="M463,125.5 H491"/>
+<path class="wire" d="M463,131.5 H491"/>
+<path class="wire" d="M477,131.5 V179"/>
+<path class="wire" d="M464,179 H490"/>
+
+<!-- Ausgangskondensator und Klemme AF -->
+<path class="wire" d="M558.5,85 V108"/>
+<path class="wire" d="M563.5,85 V108"/>
+<path class="wire" d="M563.5,94.5 H587.5"/>
+<circle class="term" cx="592.5" cy="94.5" r="5"/>
+
+<!-- Rückkopplung VCO -> Masse -->
+<path class="wire" d="M527,94.5 V206.5 H204 V178"/>
+<path class="wire" d="M310,196 H325"/>
+<path class="arr" d="M310,191 L292,196 L310,201 Z"/>
+
+<!-- Knotenpunkte -->
+<circle class="dot" cx="477" cy="94.5" r="4.5"/>
+<circle class="dot" cx="527" cy="94.5" r="4.5"/>
+
+<!-- Beschriftungen -->
+<text class="lbl" x="15.5" y="27" style="font-size:15px" text-anchor="middle">IF</text>
+<text class="lbl" x="585.5" y="81" style="font-size:15px" text-anchor="middle">AF</text>
+<text class="lbl" x="134" y="154" style="font-size:15px">VCO</text>
+</svg>

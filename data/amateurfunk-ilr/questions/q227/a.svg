@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 108" width="476" height="108" role="img" aria-labelledby="q227-a-title">
+  <title id="q227-a-title">Einweggleichrichter: Transformator, eine Diode, zwei Kondensatoren und ein Widerstand (Antwort a)</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <!-- linke Klemmen -->
+  <circle class="term" cx="13" cy="10" r="7"/>
+  <circle class="term" cx="13" cy="95" r="7"/>
+  <path class="wire" d="M20,10 H94.5 M20,95 H94.5"/>
+  <path class="wire" d="M94.5,10 V30 M94.5,95 V79"/>
+  <path class="wire" d="M94.5,30 H104 M94.5,79 H104"/>
+  <!-- Transformator -->
+  <path class="wire" d="M104,30 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25"/>
+  <path class="wire" d="M110,30 V79 M112.5,30 V79"/>
+  <path class="wire" d="M116.5,30 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25"/>
+  <path class="wire" d="M116.5,30 H128.5 M116.5,79 H128.5"/>
+  <path class="wire" d="M128.5,30 V10 M128.5,79 V95"/>
+  <!-- Diode -->
+  <path class="wire" d="M128.5,10 H183"/>
+  <polygon class="res" points="183,1 183,19 198,10"/>
+  <path class="wire" d="M198,1 V19"/>
+  <path class="wire" d="M198,10 H324"/>
+  <!-- Widerstand -->
+  <rect class="res" x="324" y="3" width="42" height="14" rx="2"/>
+  <path class="wire" d="M366,10 H459"/>
+  <!-- Kondensatoren -->
+  <path class="wire" d="M273.5,10 V45.5 M261,45.5 H286 M261,51.5 H286 M273.5,51.5 V95"/>
+  <path class="wire" d="M415.5,10 V45.5 M403,45.5 H428 M403,51.5 H428 M415.5,51.5 V95"/>
+  <!-- untere Leitung -->
+  <path class="wire" d="M128.5,95 H459"/>
+  <!-- rechte Klemmen -->
+  <circle class="term" cx="463" cy="10" r="7"/>
+  <circle class="term" cx="463" cy="95" r="7"/>
+  <!-- Knotenpunkte -->
+  <circle class="dot" cx="273.5" cy="10" r="4.5"/><circle class="dot" cx="273.5" cy="95" r="4.5"/>
+  <circle class="dot" cx="415.5" cy="10" r="4.5"/><circle class="dot" cx="415.5" cy="95" r="4.5"/>
+</svg>

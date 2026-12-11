@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" width="500" height="100" role="img" aria-labelledby="q099-title">
+  <title id="q099-title">Blockschaltbild zweier hintereinander geschalteter Verstärker a1 und a2 zwischen U_in und U_out.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <circle class="term" cx="15" cy="52" r="4.5"/>
+  <path class="wire" d="M15,52 H104"/>
+  <path class="wire" d="M104,14 H180 L213,51 L180,88 H104 Z"/>
+  <text class="lbl" x="146" y="58" text-anchor="middle">a<tspan font-size="14" dy="6">1</tspan></text>
+  <path class="wire" d="M213,51 H280"/>
+  <path class="wire" d="M280,14 H356 L389,51 L356,88 H280 Z"/>
+  <text class="lbl" x="322" y="58" text-anchor="middle">a<tspan font-size="14" dy="6">2</tspan></text>
+  <path class="wire" d="M389,51 H446"/>
+  <circle class="term" cx="450" cy="52" r="4.5"/>
+  <text class="lbl" x="23" y="30" text-anchor="start">U<tspan font-size="14" dy="6">in</tspan></text>
+  <text class="lbl" x="415" y="38" text-anchor="start">U<tspan font-size="14" dy="6">out</tspan></text>
+  <text class="lbl" x="478" y="30" text-anchor="start">=?</text>
+</svg>

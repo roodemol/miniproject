@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 153 113" width="153" height="113" role="img" aria-labelledby="q188-c-title">
+  <title id="q188-c-title">Amplitudengang: Bandpass, Uout hat ein Maximum bei einer Mittenfrequenz.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M16,101 V8"/>
+  <path class="wire" d="M15,100.5 H132"/>
+  <path class="arr" d="M16,8 L9,28 L23,28 Z"/>
+  <path class="arr" d="M132,100.5 L112,93 L112,108 Z"/>
+  <path d="M19.0,100.0 C21.0,99.3 28.2,97.6 31.0,96.0 C33.8,94.4 34.3,92.8 36.0,90.5 C37.7,88.2 39.3,85.2 41.0,82.0 C42.7,78.8 44.3,74.6 46.0,71.0 C47.7,67.4 49.3,63.8 51.0,60.5 C52.7,57.2 54.3,53.8 56.0,51.0 C57.7,48.2 59.3,44.8 61.0,44.0 C62.7,43.2 64.3,44.5 66.0,46.5 C67.7,48.5 69.3,52.8 71.0,56.0 C72.7,59.2 74.3,62.5 76.0,66.0 C77.7,69.5 79.3,73.5 81.0,77.0 C82.7,80.5 84.3,84.2 86.0,87.0 C87.7,89.8 89.3,91.8 91.0,93.5 C92.7,95.2 92.8,96.4 96.0,97.5 C99.2,98.6 107.7,99.6 110.0,100.0" style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round"/>
+  <text class="lbl" x="24" y="22" style="font-size:21px">U<tspan style="font-size:15px" dy="6">out</tspan></text>
+  <text class="lbl" x="139" y="106" style="font-size:21px">f</text>
+</svg>

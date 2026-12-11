@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 104" width="482" height="104" role="img" aria-labelledby="q227-c-title">
+  <title id="q227-c-title">Brückengleichrichter mit Transistor-Zener-Regelung: zwei Kondensatoren, Widerstand und Zenerdiode (Antwort c)</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <!-- linke Klemmen -->
+  <circle class="term" cx="13" cy="8.5" r="7"/>
+  <circle class="term" cx="13" cy="87.5" r="7"/>
+  <path class="wire" d="M20,8.5 H95.5 M20,87.5 H95.5"/>
+  <path class="wire" d="M95.5,8.5 V22.5 M95.5,87.5 V71.5"/>
+  <path class="wire" d="M95.5,22.5 H105 M95.5,71.5 H105"/>
+  <!-- Transformator -->
+  <path class="wire" d="M105,22.5 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25"/>
+  <path class="wire" d="M110.5,22.5 V71.5 M113,22.5 V71.5"/>
+  <path class="wire" d="M117,22.5 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25"/>
+  <path class="wire" d="M117,22.5 H129 M117,71.5 H129"/>
+  <path class="wire" d="M129,22.5 V8.5 M129,71.5 V87.5"/>
+  <!-- Zuleitungen zur Brücke -->
+  <path class="wire" d="M129,8.5 H205"/>
+  <path class="wire" d="M129,87.5 H205"/>
+  <!-- Brücke: Raute -->
+  <path class="wire" d="M205,8.5 L167,48 L205,87 L241,48 Z"/>
+  <!-- Brückendioden -->
+  <polygon class="res" points="185.8,37.8 176.5,28.8 190.2,23.9"/>
+  <path class="wire" d="M185.5,19.4 L194.9,28.4"/>
+  <polygon class="res" points="213.5,27.5 223.1,18.7 227.1,32.7"/>
+  <path class="wire" d="M231.9,28.3 L222.2,37.1"/>
+  <polygon class="res" points="195.6,68.0 186.2,77.1 181.8,63.2"/>
+  <path class="wire" d="M186.5,58.7 L177.2,67.7"/>
+  <polygon class="res" points="223.0,77.1 213.5,68.2 227.1,63.1"/>
+  <path class="wire" d="M222.3,58.7 L231.8,67.5"/>
+  <!-- Pluspol-Riser und obere Leitung -->
+  <path class="wire" d="M241,48 V8.5"/>
+  <path class="wire" d="M241,8.5 H359.5"/>
+  <!-- Kondensator 1 -->
+  <path class="wire" d="M276.5,8.5 V44.5 M263,44.5 H289 M263,50.5 H289 M276.5,50.5 V94.5"/>
+  <!-- Widerstand + Zener -->
+  <path class="wire" d="M326.5,8.5 V14"/>
+  <rect class="res" x="322" y="14" width="10" height="31" rx="2"/>
+  <path class="wire" d="M326.5,45 V52.5"/>
+  <path class="wire" d="M326.5,52.5 H373.5"/>
+  <polygon class="res" points="326.5,65.5 317,81 336,81"/>
+  <path class="wire" d="M326.5,52.5 V94.5"/>
+  <path class="wire" d="M317,65.5 H336 M336,65.5 V70.5"/>
+  <!-- Transistor -->
+  <circle class="wire" cx="374" cy="24" r="15"/>
+  <path class="wire" d="M367,27.5 H381"/>
+  <path class="wire" d="M359.5,9 L370,27.5"/>
+  <path class="wire" d="M378,27.5 L390,9"/>
+  <polygon class="arr" points="384.5,18.5 382.7,26.2 377.3,22.8"/>
+  <path class="wire" d="M373.5,27.5 V52.5"/>
+  <path class="wire" d="M390,9 H468"/>
+  <!-- Kondensator 2 -->
+  <path class="wire" d="M420.5,8.5 V45.5 M407,45.5 H433 M407,50.5 H433 M420.5,50.5 V94.5"/>
+  <!-- Minuspol -->
+  <path class="wire" d="M167,48 V94.5"/>
+  <path class="wire" d="M167,94.5 H464"/>
+  <!-- rechte Klemmen -->
+  <circle class="term" cx="468" cy="8.5" r="7"/>
+  <circle class="term" cx="468" cy="94.5" r="7"/>
+  <!-- Knotenpunkte -->
+  <circle class="dot" cx="205" cy="8.5" r="4.5"/><circle class="dot" cx="167" cy="48" r="4.5"/>
+  <circle class="dot" cx="241" cy="48" r="4.5"/><circle class="dot" cx="205" cy="87" r="4.5"/>
+  <circle class="dot" cx="276.5" cy="8.5" r="4.5"/><circle class="dot" cx="276.5" cy="94.5" r="4.5"/>
+  <circle class="dot" cx="420.5" cy="8.5" r="4.5"/><circle class="dot" cx="420.5" cy="94.5" r="4.5"/>
+  <circle class="dot" cx="326.5" cy="8.5" r="4.5"/><circle class="dot" cx="326.5" cy="94.5" r="4.5"/>
+  <circle class="dot" cx="326.5" cy="52.5" r="4.5"/>
+</svg>

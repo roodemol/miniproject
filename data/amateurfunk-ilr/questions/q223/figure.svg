@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367 910" width="367" height="910" role="img" aria-labelledby="t"><title id="t">Drei Transistorschaltungen a), b) und c) mit Widerständen, Koppelkondensatoren und Betriebsspannung +UB.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- panel separators -->
+  <path class="wire" d="M 0 34 H 366 M 0 318 H 366 M 0 594 H 366 M 0 899 H 366 M 19 0 V 910"/>
+
+  <!-- ================= panel a) ================= -->
+  <path class="wire" d="M 213 60 V 82 M 213 134 V 150 M 213 150 H 240 M 247 150 H 268"/>
+  <rect class="res" x="203" y="82" width="20" height="52" rx="2"/>
+  <path class="wire" d="M 241 138 V 164 M 247 138 V 164"/>
+  <!-- transistor a -->
+  <path class="wire" d="M 150 151 V 172"/>
+  <path class="wire" d="M 150 153 L 162 150 H 213"/>
+  <path class="wire" d="M 150 170 L 162 173 V 282"/>
+  <polygon class="arr" points="150 161 160 156 160 167"/>
+  <!-- input -->
+  <path class="wire" d="M 58 151 H 83 M 89 151 H 150"/>
+  <path class="wire" d="M 83 138 V 164 M 89 138 V 164"/>
+  <!-- lower divider branch -->
+  <path class="wire" d="M 95 151 V 176 M 95 234 V 254 M 95 274 V 282"/>
+  <rect class="res" x="86" y="176" width="18" height="58" rx="2"/>
+  <path class="wire" d="M 82 256 H 108 M 90 264 H 100"/>
+  <text class="lbl" style="font-size:15px" x="108" y="276">+</text>
+  <!-- bottom rail -->
+  <path class="wire" d="M 47 282 H 267"/>
+  <!-- terminals a -->
+  <circle class="term" cx="213" cy="54" r="7"/>
+  <circle class="term" cx="52" cy="151" r="7"/>
+  <circle class="term" cx="268" cy="151" r="7"/>
+  <circle class="term" cx="47" cy="282" r="7"/>
+  <circle class="term" cx="267" cy="282" r="7"/>
+  <circle class="dot" cx="95" cy="151" r="4.5"/>
+  <circle class="dot" cx="213" cy="150" r="4.5"/>
+  <circle class="dot" cx="95" cy="282" r="4.5"/>
+  <circle class="dot" cx="162" cy="282" r="4.5"/>
+  <text class="lbl" style="font-size:15px" x="222" y="58">+U<tspan style="font-size:10px" dy="5">B</tspan></text>
+  <text class="lbl" style="font-size:15px" x="162" y="308" text-anchor="middle">a)</text>
+
+  <!-- ================= panel b) ================= -->
+  <path class="wire" d="M 115 333 H 272"/>
+  <path class="wire" d="M 115 333 V 355 M 115 413 V 451 M 115 548 V 568"/>
+  <rect class="res" x="103" y="355" width="24" height="58" rx="2"/>
+  <rect class="res" x="103" y="490" width="24" height="58" rx="2"/>
+  <path class="wire" d="M 203 333 V 355 M 203 413 V 421"/>
+  <rect class="res" x="191" y="355" width="24" height="58" rx="2"/>
+  <!-- transistor b -->
+  <path class="wire" d="M 182 433 V 456"/>
+  <path class="wire" d="M 182 435 L 203 421"/>
+  <path class="wire" d="M 182 454 L 203 460 V 568"/>
+  <polygon class="arr" points="182 444 192 439 192 450"/>
+  <path class="wire" d="M 203 421 H 245 M 245 413 V 433"/>
+  <!-- input b -->
+  <path class="wire" d="M 55 451 H 76 M 83 451 H 182"/>
+  <path class="wire" d="M 76 438 V 464 M 83 438 V 464"/>
+  <path class="wire" d="M 55 568 H 275"/>
+  <!-- terminals b -->
+  <circle class="term" cx="272" cy="333" r="7"/>
+  <circle class="term" cx="49" cy="451" r="7"/>
+  <circle class="term" cx="275" cy="568" r="7"/>
+  <circle class="term" cx="309" cy="450" r="7"/>
+  <path class="wire" d="M 302 450 H 280"/>
+  <circle class="dot" cx="115" cy="451" r="4.5"/>
+  <circle class="dot" cx="203" cy="333" r="4.5"/>
+  <circle class="dot" cx="115" cy="568" r="4.5"/>
+  <circle class="dot" cx="203" cy="568" r="4.5"/>
+  <text class="lbl" style="font-size:15px" x="281" y="337">+U<tspan style="font-size:10px" dy="5">B</tspan></text>
+  <text class="lbl" style="font-size:15px" x="207" y="590" text-anchor="middle">b)</text>
+
+  <!-- ================= panel c) ================= -->
+  <path class="wire" d="M 115 607 H 272"/>
+  <path class="wire" d="M 115 607 V 627 M 115 686 V 726 M 115 824 V 844"/>
+  <rect class="res" x="103" y="627" width="24" height="59" rx="2"/>
+  <rect class="res" x="103" y="766" width="24" height="58" rx="2"/>
+  <path class="wire" d="M 203 607 V 702"/>
+  <!-- transistor c -->
+  <path class="wire" d="M 182 709 V 732"/>
+  <path class="wire" d="M 182 711 L 203 702"/>
+  <path class="wire" d="M 182 730 L 203 737 V 750"/>
+  <polygon class="arr" points="182 721 192 716 192 727"/>
+  <path class="wire" d="M 203 750 H 241 M 248 750 H 272"/>
+  <path class="wire" d="M 241 737 V 763 M 248 737 V 763"/>
+  <path class="wire" d="M 203 750 V 766 M 203 824 V 844"/>
+  <rect class="res" x="191" y="766" width="24" height="58" rx="2"/>
+  <!-- input c -->
+  <path class="wire" d="M 55 726 H 76 M 83 726 H 182"/>
+  <path class="wire" d="M 76 713 V 739 M 83 713 V 739"/>
+  <path class="wire" d="M 55 844 H 275"/>
+  <!-- terminals c -->
+  <circle class="term" cx="272" cy="607" r="7"/>
+  <circle class="term" cx="49" cy="726" r="7"/>
+  <circle class="term" cx="275" cy="844" r="7"/>
+  <circle class="term" cx="279" cy="750" r="7"/>
+  <circle class="dot" cx="115" cy="726" r="4.5"/>
+  <circle class="dot" cx="203" cy="607" r="4.5"/>
+  <circle class="dot" cx="115" cy="844" r="4.5"/>
+  <circle class="dot" cx="203" cy="844" r="4.5"/>
+  <circle class="dot" cx="203" cy="750" r="4.5"/>
+  <text class="lbl" style="font-size:15px" x="281" y="611">+U<tspan style="font-size:10px" dy="5">B</tspan></text>
+  <text class="lbl" style="font-size:15px" x="207" y="870" text-anchor="middle">c)</text>
+</svg>

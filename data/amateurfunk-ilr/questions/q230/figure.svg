@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 693 992" width="693" height="992" role="img" aria-labelledby="t"><title id="t">Vier Demodulatorschaltungen: Diodenring-Produktdetektor mit BFO, Phasenkomparator mit VCO (PLL), Dioden-Demodulator für RF und Zweiweggleichrichter-Demodulator für IF.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <path class="wire" d="M 0 37 H 693 M 0 317 H 693 M 0 567 H 693 M 0 732 H 693 M 0 981 H 693 M 26 0 V 992"/>
+
+  <!-- ===== panel 1: diode-ring product detector with BFO ===== -->
+  <path class="wire" d="M 62 58 H 108 V 75 M 62 215 H 108 V 205"/>
+  <path class="wire" d="M 62 75 A 7 8 0 0 1 62 90 A 7 8 0 0 1 62 105 A 7 8 0 0 1 62 120 A 7 8 0 0 1 62 135 A 7 8 0 0 1 62 150 A 7 8 0 0 1 62 165 A 7 8 0 0 1 62 180 A 7 8 0 0 1 62 195"/>
+  <path class="wire" d="M 108 75 A 7 8 0 0 1 108 91 A 7 8 0 0 1 108 107 A 7 8 0 0 1 108 123 A 7 8 0 0 1 108 139 A 7 8 0 0 1 108 155 A 7 8 0 0 1 108 171 A 7 8 0 0 1 108 187 A 7 8 0 0 1 108 203"/>
+  <path class="wire" d="M 126 72 V 206 M 131 72 V 206"/>
+  <path class="wire" d="M 148 75 A 7 8 0 0 0 148 91 A 7 8 0 0 0 148 107 A 7 8 0 0 0 148 123 A 7 8 0 0 0 148 139 A 7 8 0 0 0 148 155 A 7 8 0 0 0 148 171 A 7 8 0 0 0 148 187 A 7 8 0 0 0 148 203"/>
+  <path class="wire" d="M 148 75 V 45 H 310 V 65 M 148 203 V 215 H 62"/>
+  <rect class="res" x="215" y="55" width="15" height="60" rx="2"/>
+  <path class="wire" d="M 215 45 H 310"/>
+  <path class="wire" d="M 255 130 L 310 65 M 310 65 L 365 130 M 365 130 L 310 195 M 310 195 L 255 130"/>
+  <polygon class="res" points="266 117 279 124 275 111"/>
+  <polygon class="res" points="355 117 342 124 346 111"/>
+  <polygon class="res" points="266 143 279 136 275 149"/>
+  <polygon class="res" points="355 143 342 136 346 149"/>
+  <path class="wire" d="M 310 45 V 65 M 310 195 V 215 M 255 130 H 215 V 115"/>
+  <path class="wire" d="M 365 130 H 450 M 600 45 V 240"/>
+  <path class="wire" d="M 450 130 V 240 M 435 150 H 465 M 435 157 H 465"/>
+  <rect class="res" x="533" y="125" width="15" height="62" rx="2"/>
+  <path class="wire" d="M 450 130 H 533 M 548 130 H 600"/>
+  <path class="wire" d="M 540 130 V 240"/>
+  <path class="wire" d="M 450 240 H 600"/>
+  <path class="wire" d="M 205 215 V 248"/>
+  <circle class="term" cx="205" cy="265" r="14"/>
+  <path class="wire" d="M 205 279 V 288 M 197 288 H 213 M 199 294 H 211 M 201 300 H 209"/>
+  <circle class="dot" cx="310" cy="45" r="4.5"/><circle class="dot" cx="310" cy="215" r="4.5"/>
+  <circle class="dot" cx="450" cy="130" r="4.5"/><circle class="dot" cx="450" cy="240" r="4.5"/>
+  <circle class="dot" cx="540" cy="130" r="4.5"/><circle class="dot" cx="540" cy="240" r="4.5"/>
+  <circle class="dot" cx="215" cy="45" r="4.5"/><circle class="dot" cx="205" cy="215" r="4.5"/>
+  <circle class="term" cx="55" cy="58" r="7"/><circle class="term" cx="55" cy="215" r="7"/>
+  <circle class="term" cx="610" cy="45" r="7"/><circle class="term" cx="610" cy="240" r="7"/>
+  <text class="lbl" x="12" y="140">IF</text>
+  <text class="lbl" x="228" y="272">BFO</text>
+  <text class="lbl" x="610" y="200" text-anchor="end">AF</text>
+
+  <!-- ===== panel 2: PLL / phase comparator ===== -->
+  <rect class="wire" x="95" y="340" width="78" height="62"/>
+  <path class="wire" d="M 105 375 A 6 7 0 0 1 111 375 A 6 7 0 0 1 117 375 A 6 7 0 0 1 123 375 A 6 7 0 0 1 129 375 A 6 7 0 0 1 135 375 A 6 7 0 0 1 141 375 A 6 7 0 0 1 147 375 A 6 7 0 0 1 153 375 A 6 7 0 0 1 159 375"/>
+  <path class="wire" d="M 40 371 H 95 M 173 371 H 225"/>
+  <polygon class="wire" points="225 349 225 393 267 371"/>
+  <path class="wire" d="M 267 371 H 290"/>
+  <path class="arr" d="M 292 366 L 304 371 L 292 376 Z"/>
+  <path class="wire" d="M 320 349 V 399 H 390 V 349 Z"/>
+  <path class="wire" d="M 320 371 H 305"/>
+  <path class="arr" d="M 303 366 L 291 371 L 303 376 Z"/>
+  <path class="wire" d="M 200 440 A 6 7 0 0 1 206 440 A 6 7 0 0 1 212 440 A 6 7 0 0 1 218 440 A 6 7 0 0 1 224 440 A 6 7 0 0 1 230 440 A 6 7 0 0 1 236 440 A 6 7 0 0 1 242 440 A 6 7 0 0 1 248 440 A 6 7 0 0 1 254 440"/>
+  <rect class="wire" x="190" y="425" width="74" height="30"/>
+  <path class="wire" d="M 264 440 H 320 V 420"/>
+  <path class="wire" d="M 390 371 H 440"/>
+  <rect class="res" x="440" y="364" width="42" height="14" rx="2"/>
+  <path class="wire" d="M 482 371 H 540"/>
+  <path class="wire" d="M 540 371 H 600 M 600 371 H 645"/>
+  <path class="wire" d="M 540 371 V 400 M 525 400 H 555 M 525 407 H 555 M 540 407 V 430"/>
+  <path class="wire" d="M 264 440 V 540 H 540 M 540 430 V 540"/>
+  <path class="wire" d="M 540 540 H 350"/>
+  <path class="arr" d="M 350 535 L 338 540 L 350 545 Z"/>
+  <circle class="term" cx="40" cy="371" r="7"/>
+  <circle class="term" cx="654" cy="371" r="7"/>
+  <text class="lbl" x="12" y="376">IF</text>
+  <text class="lbl" x="322" y="382">PHASE</text>
+  <text class="lbl" x="322" y="402">COMP</text>
+  <text class="lbl" x="196" y="470">VCO</text>
+  <text class="lbl" x="620" y="362" text-anchor="end">AF</text>
+
+  <!-- ===== panel 3: RF diode detector ===== -->
+  <path class="wire" d="M 62 575 H 108 V 590 M 62 705 H 108 V 695"/>
+  <path class="wire" d="M 62 590 A 7 8 0 0 1 62 605 A 7 8 0 0 1 62 620 A 7 8 0 0 1 62 635 A 7 8 0 0 1 62 650 A 7 8 0 0 1 62 665 A 7 8 0 0 1 62 680 A 7 8 0 0 1 62 695"/>
+  <path class="wire" d="M 108 590 A 7 8 0 0 1 108 606 A 7 8 0 0 1 108 622 A 7 8 0 0 1 108 638 A 7 8 0 0 1 108 654 A 7 8 0 0 1 108 670 A 7 8 0 0 1 108 686 A 7 8 0 0 1 108 702"/>
+  <path class="wire" d="M 126 587 V 707 M 131 587 V 707"/>
+  <path class="wire" d="M 148 590 A 7 8 0 0 0 148 606 A 7 8 0 0 0 148 622 A 7 8 0 0 0 148 638 A 7 8 0 0 0 148 654 A 7 8 0 0 0 148 670 A 7 8 0 0 0 148 686 A 7 8 0 0 0 148 702"/>
+  <path class="wire" d="M 148 590 V 575 H 230 M 148 702 V 705 H 610"/>
+  <polygon class="res" points="230 568 230 582 244 575"/>
+  <path class="wire" d="M 246 568 V 582"/>
+  <path class="wire" d="M 246 575 H 300"/>
+  <path class="wire" d="M 300 575 V 705 M 285 595 H 315 M 285 602 H 315"/>
+  <path class="wire" d="M 360 575 V 705 M 345 595 H 375 M 345 602 H 375"/>
+  <path class="wire" d="M 300 575 H 360"/>
+  <rect class="res" x="410" y="568" width="15" height="60" rx="2"/>
+  <path class="wire" d="M 360 575 H 410 M 425 575 H 610"/>
+  <path class="wire" d="M 520 575 V 705 M 505 595 H 535 M 505 602 H 535"/>
+  <path class="wire" d="M 62 705 H 610"/>
+  <circle class="dot" cx="300" cy="575" r="4.5"/><circle class="dot" cx="300" cy="705" r="4.5"/>
+  <circle class="dot" cx="360" cy="575" r="4.5"/><circle class="dot" cx="360" cy="705" r="4.5"/>
+  <circle class="dot" cx="520" cy="575" r="4.5"/><circle class="dot" cx="520" cy="705" r="4.5"/>
+  <circle class="term" cx="55" cy="575" r="7"/><circle class="term" cx="55" cy="705" r="7"/>
+  <circle class="term" cx="620" cy="575" r="7"/><circle class="term" cx="620" cy="705" r="7"/>
+  <text class="lbl" x="12" y="645">RF</text>
+  <text class="lbl" x="620" y="660" text-anchor="end">AF</text>
+
+  <!-- ===== panel 4: IF two-diode demodulator ===== -->
+  <path class="wire" d="M 70 750 H 110 V 760 M 70 915 H 110 V 905"/>
+  <path class="wire" d="M 110 760 A 6 7 0 0 1 110 774 A 6 7 0 0 1 110 788 A 6 7 0 0 1 110 802 A 6 7 0 0 1 110 816 A 6 7 0 0 1 110 830 A 6 7 0 0 1 110 844 A 6 7 0 0 1 110 858 A 6 7 0 0 1 110 872 A 6 7 0 0 1 110 886 A 6 7 0 0 1 110 900"/>
+  <path class="wire" d="M 70 832 H 95 M 88 825 V 839"/>
+  <path class="wire" d="M 150 760 A 6 7 0 0 1 150 774 A 6 7 0 0 1 150 788 A 6 7 0 0 1 150 802 A 6 7 0 0 1 150 816 A 6 7 0 0 1 150 830 A 6 7 0 0 1 150 844 A 6 7 0 0 1 150 858 A 6 7 0 0 1 150 872 A 6 7 0 0 1 150 886 A 6 7 0 0 1 150 900"/>
+  <path class="wire" d="M 122 757 V 903 M 127 757 V 903"/>
+  <path class="wire" d="M 168 760 A 6 7 0 0 0 168 774 A 6 7 0 0 0 168 788 A 6 7 0 0 0 168 802 A 6 7 0 0 0 168 816 A 6 7 0 0 0 168 830 A 6 7 0 0 0 168 844 A 6 7 0 0 0 168 858 A 6 7 0 0 0 168 872 A 6 7 0 0 0 168 886 A 6 7 0 0 0 168 900"/>
+  <path class="wire" d="M 168 760 V 740 H 240 M 168 900 V 920 H 240"/>
+  <polygon class="res" points="240 733 240 747 254 740"/>
+  <path class="wire" d="M 256 733 V 747"/>
+  <polygon class="res" points="240 913 240 927 254 920"/>
+  <path class="wire" d="M 256 913 V 927"/>
+  <path class="wire" d="M 256 740 H 300 M 256 920 H 300"/>
+  <path class="wire" d="M 300 740 V 920"/>
+  <path class="wire" d="M 300 740 H 360"/>
+  <path class="wire" d="M 340 740 V 800 M 325 800 H 355 M 325 807 H 355"/>
+  <path class="wire" d="M 340 807 V 920"/>
+  <rect class="res" x="420" y="770" width="15" height="60" rx="2"/>
+  <path class="wire" d="M 360 740 H 420 M 435 740 H 560"/>
+  <path class="wire" d="M 340 740 H 360"/>
+  <path class="wire" d="M 520 740 V 920 M 505 800 H 535 M 505 807 H 535"/>
+  <rect class="res" x="420" y="860" width="15" height="60" rx="2"/>
+  <path class="wire" d="M 360 920 H 420 M 435 920 H 560"/>
+  <path class="wire" d="M 300 920 H 560"/>
+  <path class="wire" d="M 560 740 H 630 M 560 920 H 630"/>
+  <path class="wire" d="M 600 740 V 920 M 585 800 H 615 M 585 807 H 615"/>
+  <circle class="dot" cx="300" cy="740" r="4.5"/><circle class="dot" cx="300" cy="920" r="4.5"/>
+  <circle class="dot" cx="340" cy="740" r="4.5"/><circle class="dot" cx="340" cy="920" r="4.5"/>
+  <circle class="dot" cx="520" cy="740" r="4.5"/><circle class="dot" cx="520" cy="920" r="4.5"/>
+  <circle class="dot" cx="600" cy="740" r="4.5"/><circle class="dot" cx="600" cy="920" r="4.5"/>
+  <circle class="term" cx="63" cy="750" r="7"/><circle class="term" cx="63" cy="915" r="7"/>
+  <circle class="term" cx="440" cy="740" r="7"/>
+  <circle class="term" cx="440" cy="920" r="7"/>
+  <text class="lbl" x="12" y="840">IF</text>
+  <text class="lbl" x="560" y="850" text-anchor="end">AF</text>
+</svg>

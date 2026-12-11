@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 263 109" width="263" height="109" role="img" aria-labelledby="q210-b-title">
+<title id="q210-b-title">Ausgangsspannung U_out(t) als Einweggleichrichtung mit drei Halbwellen</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M28,94.5 V10"/>
+  <path class="wire" d="M28,94.5 H243"/>
+  <path class="arr" d="M28.0,10.0 L35.0,28.0 L21.0,28.0 Z"/>
+  <path class="arr" d="M243.0,94.5 L225.0,101.5 L225.0,87.5 Z"/>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M28,94.5 Q46,-9.5 64,94.5 L100,94.5 Q119,-9.5 138,94.5 L178,94.5 Q194,-9.5 210,94.5 L243,94.5"/>
+  <text class="lbl" x="38" y="26" style="font-size:20px">U<tspan font-size="15" dy="5">out</tspan></text>
+  <text class="lbl" x="251" y="101" style="font-size:17px">t</text>
+</svg>

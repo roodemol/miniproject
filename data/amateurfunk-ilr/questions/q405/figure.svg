@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 379 672" width="379" height="672" role="img" aria-labelledby="q405-title">
+  <title id="q405-title">Vier Messschaltungen mit Spannungsmesser V und Strommesser A zur Messung von Spannung U und Strom an einem Widerstand.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M19,35 V660 M0,35 H379 M0,189 H379 M0,348 H379 M0,510 H379 M0,660 H379"/>
+  <path class="wire" d="M69,64 H173.5 M210.5,64 H307 M69,179 H307"/>
+  <circle class="term" cx="192" cy="64" r="18.5"/>
+  <text class="lbl" x="192.0" y="71.0" text-anchor="middle" style="font-size:18px">V</text>
+  <circle class="term" cx="127.5" cy="121" r="18.5"/>
+  <text class="lbl" x="127.5" y="128.0" text-anchor="middle" style="font-size:18px">A</text>
+  <path class="wire" d="M127.5,64 V102.5 M127.5,139.5 V179"/>
+  <circle class="dot" cx="127.5" cy="64" r="4.5"/>
+  <circle class="dot" cx="127.5" cy="179" r="4.5"/>
+  <path class="wire" d="M307,64 V95.0 M307,148.0 V179"/>
+  <rect class="res" x="299.0" y="95.0" width="16.0" height="53.0" rx="2"/>
+  <path class="wire" d="M77.5,75 V148"/>
+  <path class="arr" d="M77.5,168 L71.0,147 L84.0,147 Z"/>
+  <text class="lbl" x="58.0" y="70.0" text-anchor="middle" style="font-size:18px">+</text>
+  <text class="lbl" x="59.0" y="184.0" text-anchor="middle" style="font-size:18px">&#8722;</text>
+  <text class="lbl" x="64.0" y="124.0" text-anchor="middle" style="font-size:19px">U</text>
+  <path class="wire" d="M61,220.5 H169 M206,220.5 H310 M60,341 H309"/>
+  <circle class="term" cx="187.5" cy="220.5" r="18.5"/>
+  <text class="lbl" x="187.5" y="227.5" text-anchor="middle" style="font-size:18px">V</text>
+  <circle class="term" cx="247" cy="282" r="18.5"/>
+  <text class="lbl" x="247.0" y="289.0" text-anchor="middle" style="font-size:18px">A</text>
+  <path class="wire" d="M247,220.5 V263.5 M247,300.5 V341"/>
+  <circle class="dot" cx="247" cy="220.5" r="4.5"/>
+  <circle class="dot" cx="247" cy="341" r="4.5"/>
+  <path class="wire" d="M307.5,220.5 V253.2 M307.5,308.2 V341"/>
+  <rect class="res" x="299.5" y="253.2" width="16.0" height="55.0" rx="2"/>
+  <path class="wire" d="M68,232 V310"/>
+  <path class="arr" d="M68,330 L61.5,309 L74.5,309 Z"/>
+  <text class="lbl" x="49.0" y="226.0" text-anchor="middle" style="font-size:18px">+</text>
+  <text class="lbl" x="50.0" y="346.0" text-anchor="middle" style="font-size:18px">&#8722;</text>
+  <text class="lbl" x="55.0" y="284.0" text-anchor="middle" style="font-size:19px">U</text>
+  <path class="wire" d="M60,379.5 H169 M206,379.5 H310 M60,501.5 H310"/>
+  <circle class="term" cx="187.5" cy="379.5" r="18.5"/>
+  <text class="lbl" x="187.5" y="386.5" text-anchor="middle" style="font-size:18px">A</text>
+  <circle class="term" cx="254" cy="442" r="19"/>
+  <text class="lbl" x="254.0" y="449.0" text-anchor="middle" style="font-size:18px">V</text>
+  <path class="wire" d="M254,379.5 V423 M254,461 V501.5"/>
+  <circle class="dot" cx="254" cy="379.5" r="4.5"/>
+  <circle class="dot" cx="254" cy="501.5" r="4.5"/>
+  <path class="wire" d="M309,379.5 V412.0 M309,469.0 V501.5"/>
+  <rect class="res" x="301.0" y="412.0" width="16.0" height="57.0" rx="2"/>
+  <path class="wire" d="M69,392 V471"/>
+  <path class="arr" d="M69,491 L62.5,470 L75.5,470 Z"/>
+  <text class="lbl" x="48.0" y="385.0" text-anchor="middle" style="font-size:18px">+</text>
+  <text class="lbl" x="49.0" y="506.0" text-anchor="middle" style="font-size:18px">&#8722;</text>
+  <text class="lbl" x="54.5" y="444.0" text-anchor="middle" style="font-size:19px">U</text>
+  <path class="wire" d="M65,525 H327 M64,651.5 H327"/>
+  <circle class="term" cx="154" cy="590" r="19"/>
+  <text class="lbl" x="154.0" y="597.0" text-anchor="middle" style="font-size:18px">A</text>
+  <circle class="term" cx="261" cy="590" r="19"/>
+  <text class="lbl" x="261.0" y="597.0" text-anchor="middle" style="font-size:18px">V</text>
+  <path class="wire" d="M154,525 V571 M154,609 V651.5 M261,525 V571 M261,610 V651.5"/>
+  <circle class="dot" cx="154" cy="525" r="4.5"/>
+  <circle class="dot" cx="261" cy="525" r="4.5"/>
+  <circle class="dot" cx="154" cy="651.5" r="4.5"/>
+  <circle class="dot" cx="261" cy="651.5" r="4.5"/>
+  <path class="wire" d="M325.5,525 V558.8 M325.5,617.8 V651.5"/>
+  <rect class="res" x="317.5" y="558.8" width="16.0" height="59.0" rx="2"/>
+  <path class="wire" d="M74,540 V622"/>
+  <path class="arr" d="M74,642 L67.5,621 L80.5,621 Z"/>
+  <text class="lbl" x="53.0" y="531.0" text-anchor="middle" style="font-size:18px">+</text>
+  <text class="lbl" x="54.0" y="656.0" text-anchor="middle" style="font-size:18px">&#8722;</text>
+  <text class="lbl" x="59.5" y="592.0" text-anchor="middle" style="font-size:19px">U</text>
+</svg>

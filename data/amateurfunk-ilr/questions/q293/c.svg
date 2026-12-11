@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163 80" width="163" height="80" role="img" aria-labelledby="q293-c-title">
+  <title id="q293-c-title">LC-Filter: eine Spule in Reihe in der oberen Leitung, dahinter ein Kondensator parallel zur unteren Leitung</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- Klemmen -->
+  <circle class="term" cx="11" cy="6" r="3"/>
+  <circle class="term" cx="151" cy="6" r="3"/>
+  <circle class="term" cx="11" cy="67.5" r="3"/>
+  <circle class="term" cx="151" cy="67.5" r="3"/>
+
+  <!-- obere Leitung mit Reihenspule -->
+  <path class="wire" d="M13,6 H43"/>
+  <path class="wire" d="M43,6 A5.9,6 0 0 1 54.75,6 A5.9,6 0 0 1 66.5,6 A5.9,6 0 0 1 78.25,6 A5.9,6 0 0 1 90,6"/>
+  <path class="wire" d="M90,6 H149"/>
+
+  <!-- Kondensator (parallel) -->
+  <path class="wire" d="M101.5,6 V33 M101.5,38 V67.5"/>
+  <path class="wire" d="M89,33 H113 M89,38 H113"/>
+
+  <!-- untere Leitung -->
+  <path class="wire" d="M13,67.5 H149"/>
+
+  <!-- Knotenpunkt -->
+  <circle class="dot" cx="101.5" cy="6" r="2.5"/>
+</svg>

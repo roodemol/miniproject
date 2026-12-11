@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 435" width="244" height="435" role="img" aria-labelledby="q293-title">
+  <title id="q293-title">Vier Schaltkreise aus Spulen und Kondensatoren zur Anpassung: Transformator-Kopplung, Parallelschwingkreis, L-Anpassung und Reihenschaltung zweier Spulen.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M24.5,37 V424 M0,37 H244 M0,148 H244 M0,239 H244 M0,334 H244 M0,424 H244"/>
+  <path class="wire" d="M49,47 H108.6 M127.9,47 H186.5"/>
+  <path class="wire" d="M49,139 H108.6 M127.9,139 H186.5"/>
+  <path class="wire" d="M80.5,47 V139 M153,47 V139"/>
+  <path class="wire" d="M69,90 H93 M69,93.5 H93"/>
+  <path class="wire" d="M143,90 H167 M143,93.5 H167"/>
+  <path class="wire" d="M108.6,47 V70 M108.6,118 V139 M127.9,47 V70 M127.9,118 V139"/>
+  <path class="wire" d="M108.6,70.0 A7.8,7.8 0 0 1 108.6,82.0 A7.8,7.8 0 0 1 108.6,94.0 A7.8,7.8 0 0 1 108.6,106.0 A7.8,7.8 0 0 1 108.6,118.0"/>
+  <path class="wire" d="M127.9,70.0 A7.8,7.8 0 0 0 127.9,82.0 A7.8,7.8 0 0 0 127.9,94.0 A7.8,7.8 0 0 0 127.9,106.0 A7.8,7.8 0 0 0 127.9,118.0"/>
+  <circle class="term" cx="49" cy="47" r="5"/>
+  <circle class="term" cx="186.5" cy="47" r="5"/>
+  <circle class="term" cx="49" cy="139" r="5"/>
+  <circle class="term" cx="186.5" cy="139" r="5"/>
+  <circle class="dot" cx="80.5" cy="47" r="4.5"/>
+  <circle class="dot" cx="153" cy="47" r="4.5"/>
+  <circle class="dot" cx="80.5" cy="139" r="4.5"/>
+  <circle class="dot" cx="153" cy="139" r="4.5"/>
+  <path class="wire" d="M49,158.3 H95 M131.4,158.3 H187"/>
+  <path class="wire" d="M49,228.3 H186.5"/>
+  <path class="wire" d="M72.6,158.3 V228.3 M157.9,158.3 V228.3"/>
+  <path class="wire" d="M64,191.5 H83 M64,194.5 H83"/>
+  <path class="wire" d="M149,191.5 H169 M149,194.5 H169"/>
+  <path class="wire" d="M95.0,158.3 A5.9,5.9 0 0 1 104.1,158.3 A5.9,5.9 0 0 1 113.2,158.3 A5.9,5.9 0 0 1 122.3,158.3 A5.9,5.9 0 0 1 131.4,158.3"/>
+  <circle class="term" cx="49" cy="158.3" r="5"/>
+  <circle class="term" cx="187" cy="158.3" r="5"/>
+  <circle class="term" cx="49" cy="228.3" r="5"/>
+  <circle class="term" cx="186.5" cy="228.3" r="5"/>
+  <circle class="dot" cx="72.6" cy="158.3" r="4.5"/>
+  <circle class="dot" cx="157.9" cy="158.3" r="4.5"/>
+  <circle class="dot" cx="72.6" cy="228.3" r="4.5"/>
+  <circle class="dot" cx="157.9" cy="228.3" r="4.5"/>
+  <path class="wire" d="M48,247 H78.6 M127.9,247 H188"/>
+  <path class="wire" d="M78.6,247 A8.0,8.0 0 0 1 90.9,247 A8.0,8.0 0 0 1 103.2,247 A8.0,8.0 0 0 1 115.6,247 A8.0,8.0 0 0 1 127.9,247"/>
+  <path class="wire" d="M137.9,247 V274.3 M137.9,277.3 V308.3"/>
+  <path class="wire" d="M125.7,274.3 H150.7 M125.7,277.3 H150.7"/>
+  <path class="wire" d="M48,308.3 H188"/>
+  <circle class="term" cx="48" cy="247" r="5"/>
+  <circle class="term" cx="188" cy="247" r="5"/>
+  <circle class="term" cx="48" cy="308.3" r="5"/>
+  <circle class="term" cx="188" cy="308.3" r="5"/>
+  <circle class="dot" cx="137.9" cy="247" r="4.5"/>
+  <circle class="dot" cx="137.9" cy="308.3" r="4.5"/>
+  <path class="wire" d="M48,347 H75 M120,347 H129.3 M172.1,347 H198"/>
+  <path class="wire" d="M75.0,347 A7.3,7.3 0 0 1 86.2,347 A7.3,7.3 0 0 1 97.5,347 A7.3,7.3 0 0 1 108.8,347 A7.3,7.3 0 0 1 120.0,347"/>
+  <path class="wire" d="M129.3,347 A7.0,7.0 0 0 1 140.0,347 A7.0,7.0 0 0 1 150.7,347 A7.0,7.0 0 0 1 161.4,347 A7.0,7.0 0 0 1 172.1,347"/>
+  <path class="wire" d="M122.6,347 V370 M122.6,372.6 V397"/>
+  <path class="wire" d="M112,370 H133 M112,372.6 H133"/>
+  <path class="wire" d="M48,397 H198"/>
+  <circle class="term" cx="48" cy="347" r="5"/>
+  <circle class="term" cx="198" cy="347" r="5"/>
+  <circle class="term" cx="48" cy="397" r="5"/>
+  <circle class="term" cx="198" cy="397" r="5"/>
+  <circle class="dot" cx="122.6" cy="347" r="4.5"/>
+  <circle class="dot" cx="122.6" cy="397" r="4.5"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 199" width="268" height="199" role="img" aria-labelledby="t"><title id="t">RC-Tiefpass: Widerstand R in Reihe, Kondensator C parallel; Ein- und Ausgang durch Pfeile gekennzeichnet.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- top wire with series resistor -->
+  <path class="wire" d="M19,52 H61 M130,52 H239"/>
+  <rect class="res" x="61" y="35" width="69" height="28" rx="2"/>
+  <!-- shunt capacitor -->
+  <path class="wire" d="M167,51 V117 M167,122 V182"/>
+  <path class="wire" d="M150,117 H185 M150,122 H185"/>
+  <!-- bottom wire -->
+  <path class="wire" d="M19,182 H239"/>
+  <!-- junction dots -->
+  <circle class="dot" cx="167" cy="51" r="4.5"/>
+  <circle class="dot" cx="167" cy="182" r="4.5"/>
+  <!-- terminals -->
+  <circle class="term" cx="19" cy="52" r="5"/>
+  <circle class="term" cx="239" cy="52" r="5"/>
+  <circle class="term" cx="19" cy="182" r="5"/>
+  <circle class="term" cx="239" cy="182" r="5"/>
+  <!-- signal-flow arrows -->
+  <path class="wire" d="M11,117 H32 M214,117 H235"/>
+  <path class="arr" d="M53,117 L32,108 L32,126 Z"/>
+  <path class="arr" d="M256,117 L235,108 L235,126 Z"/>
+  <!-- labels -->
+  <text class="lbl" x="96" y="29" text-anchor="middle">R</text>
+  <text class="lbl" x="124" y="128" text-anchor="middle">C</text>
+</svg>

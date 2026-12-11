@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 613 175" width="613" height="175" role="img" aria-labelledby="t">
+  <title id="t">Blockschaltbild eines Überlagerungsempfängers: Antenne, Filter, Verstärker, zwei Mischer mit VFO und Quarzoszillator, ZF-Filter, Verstärker, Demodulator und Lautsprecher.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- signal path -->
+  <path class="wire" d="M14,50 V16 M14,16 L6,6 M14,16 L22,6"/>
+  <path class="wire" d="M14,50 H30 M63,50 H78 M112,50 H128 M161,50 H177 M210,50 H227 M260,50 H276 M310,50 H326 M359,50 H375 M409,50 H475 M508,50 H524 M557,50 H574"/>
+
+  <!-- block frames -->
+  <rect class="res" x="30" y="32" width="33" height="35" rx="0"/>
+  <rect class="res" x="78" y="32" width="34" height="35" rx="0"/>
+  <rect class="res" x="128" y="32" width="33" height="35" rx="0"/>
+  <rect class="res" x="177" y="32" width="33" height="35" rx="0"/>
+  <rect class="res" x="227" y="32" width="33" height="35" rx="0"/>
+  <rect class="res" x="276" y="32" width="34" height="35" rx="0"/>
+  <rect class="res" x="326" y="32" width="33" height="35" rx="0"/>
+  <rect class="res" x="375" y="32" width="34" height="35" rx="0"/>
+  <rect class="res" x="425" y="32" width="33" height="35" rx="0"/>
+  <rect class="res" x="475" y="32" width="33" height="35" rx="0"/>
+  <rect class="res" x="524" y="32" width="33" height="35" rx="0"/>
+
+  <!-- filter symbols -->
+  <path class="wire" d="M34,41 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M34,50 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M34,59 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M181,41 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M181,50 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M181,59 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M330,41 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M330,50 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M330,59 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M479,41 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M479,50 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M479,59 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+
+  <!-- amplifiers -->
+  <path class="wire" d="M86,41 V59 L102,50 Z"/>
+  <path class="wire" d="M235,41 V59 L251,50 Z"/>
+  <path class="wire" d="M383,41 V59 L399,50 Z"/>
+  <path class="wire" d="M532,41 V59 L548,50 Z"/>
+
+  <!-- mixers -->
+  <path class="wire" d="M129,33 L160,66 M129,66 L160,33"/>
+  <path class="wire" d="M277,33 L309,66 M277,66 L309,33"/>
+
+  <!-- demodulator -->
+  <path class="wire" d="M434.5,38 V61 L448,49.5 Z M448,38 V61"/>
+  <text class="lbl" x="441" y="80" text-anchor="middle" dominant-baseline="central" style="font-size:17px">DEMOD</text>
+
+  <!-- local oscillators -->
+  <path class="wire" d="M144,67 V85 M293,67 V85"/>
+  <rect class="res" x="128" y="85" width="33" height="34" rx="0"/>
+  <path class="wire" d="M132,94 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M132,103 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M132,112 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M136,113 L154,90 M154,90 l-8,1 M154,90 l-1,8"/>
+  <rect class="res" x="277" y="85" width="33" height="34" rx="0"/>
+  <path class="wire" d="M281,94 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M281,103 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M281,112 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <text class="lbl" x="144" y="170" text-anchor="middle" dominant-baseline="central" style="font-size:17px">VFO</text>
+  <!-- crystal + ground below the reference oscillator -->
+  <path class="wire" d="M293,119 V163 M276,163 H310"/>
+  <rect x="284" y="137" width="19" height="8" fill="#000" stroke="none"/>
+
+  <!-- loudspeaker -->
+  <rect class="res" x="574" y="39" width="21" height="22" rx="0"/>
+  <path class="wire" d="M595,39 L600.5,33 V67 L595,61"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 136" width="156" height="136" role="img" aria-labelledby="q189-c-title">
+  <title id="q189-c-title">Bandsperre (Kerb) U über f mit f0</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M20.3,13.6 V112.9"/>
+  <path class="arr" d="M20.3,13.6 L14.3,26.6 L26.3,26.6 Z"/>
+  <path class="wire" d="M20.3,112.9 H137.3"/>
+  <path class="arr" d="M143.3,112.9 L130.3,106.9 L130.3,118.9 Z"/>
+  <path class="wire" d="M66.6,40.8 V112.9"/>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M21.7,52.3 L27.4,53.3 L33.2,55.4 L38.9,59.6 L44.6,67.9 L50.4,80.5 L56.1,94.1 L61.8,112.9 L66.6,112.9 L71.4,112.9 L77.1,96.2 L82.8,82.6 L88.6,69.0 L94.3,59.6 L100.0,54.4 L105.8,52.3 L111.5,51.2 L116.3,50.2"/>
+  <text class="lbl" style="font-size:18px" x="32.3" y="21.6" text-anchor="start">U</text>
+  <text class="lbl" style="font-size:18px" x="143.3" y="128.9" text-anchor="start">f</text>
+  <text class="lbl" style="font-size:18px" x="66.6" y="128.9" text-anchor="middle">f<tspan font-size="12" dy="5">0</tspan></text>
+</svg>

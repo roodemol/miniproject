@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 189 233" width="189" height="233" role="img" aria-labelledby="t"><title id="t">Zwei parallel geschaltete Leuchtdioden mit den Strömen I1 und I2 an der Spannung Uin; der gemeinsame Vorwiderstand R1 liegt gegen Minus.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- top rail -->
+  <path class="wire" d="M 37 15 H 169"/>
+  <!-- left branch with LED -->
+  <path class="wire" d="M 84 15 V 60 M 84 77 V 100"/>
+  <polygon class="res" points="76 60 92 60 84 75"/>
+  <path class="wire" d="M 76 77 H 92"/>
+  <!-- right branch with LED -->
+  <path class="wire" d="M 169 15 V 60 M 169 77 V 100"/>
+  <polygon class="res" points="161 60 177 60 169 75"/>
+  <path class="wire" d="M 161 77 H 177"/>
+  <!-- LED emission arrows -->
+
+  <!-- current arrows -->
+  <polygon class="arr" points="77 100 91 100 84 113"/>
+  <polygon class="arr" points="162 100 176 100 169 113"/>
+
+  <!-- lower branches join -->
+  <path class="wire" d="M 84 113 V 128.5 M 169 113 V 128.5"/>
+  <path class="wire" d="M 84 128.5 H 169"/>
+  <!-- R1 -->
+  <path class="wire" d="M 120 128.5 V 148 M 120 188 V 218"/>
+  <rect class="res" x="114" y="148" width="12" height="40" rx="2"/>
+  <!-- bottom rail -->
+  <path class="wire" d="M 37 218 H 168"/>
+
+  <!-- Uin arrow -->
+  <path class="wire" d="M 32 22 V 196"/>
+  <polygon class="arr" points="27 196 37 196 32 210"/>
+
+  <!-- junction dots -->
+  <circle class="dot" cx="84" cy="15" r="4.5"/>
+  <circle class="dot" cx="120" cy="128.5" r="4.5"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="30" cy="15" r="7"/>
+  <circle class="term" cx="30" cy="218" r="7"/>
+
+  <!-- labels -->
+  <text class="lbl" style="font-size:13px" x="20" y="15" text-anchor="middle" dominant-baseline="central">+</text>
+  <text class="lbl" style="font-size:13px" x="20" y="218" text-anchor="middle" dominant-baseline="central">-</text>
+  <text class="lbl" style="font-size:13px" x="30" y="105" text-anchor="end">U<tspan style="font-size:9px" dy="5">in</tspan></text>
+  <text class="lbl" style="font-size:13px" x="73" y="101" text-anchor="end">I<tspan style="font-size:9px" dy="5">1</tspan></text>
+  <text class="lbl" style="font-size:13px" x="158" y="101" text-anchor="end">I<tspan style="font-size:9px" dy="5">2</tspan></text>
+  <text class="lbl" style="font-size:13px" x="100" y="168" text-anchor="end">R<tspan style="font-size:9px" dy="5">1</tspan></text>
+</svg>

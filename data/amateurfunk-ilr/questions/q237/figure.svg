@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 728" width="351" height="728" role="img" aria-labelledby="t">
+  <title id="t">Drei Oszillatorschaltungen mit Transistor: LC-Oszillator mit Spannungsteiler, Oszillator mit abstimmbarem Schwingkreis und Quarz, sowie Oszillator mit Quarz im Emitterkreis.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <path class="wire" d="M0,255 H351 M0,507 H351"/>
+
+  <!-- ============ Panel 1 ============ -->
+  <path class="wire" d="M68,46 H279"/>
+  <path class="wire" d="M68,46 V156.5 M52,93 H84 M52,99 H84"/>
+  <path class="wire" d="M68,141 H206"/>
+  <path class="wire" d="M141,46 V68 M141,119 V162 M141,213 V235"/>
+  <rect class="res" x="132" y="68" width="18" height="51" rx="2"/>
+  <rect class="res" x="132" y="162" width="18" height="51" rx="2"/>
+  <!-- left tank -->
+  <path class="wire" d="M52,156.5 H85 M52,219.5 H85 M85,156.5 V182 M85,191 V219.5 M70,182 H100 M70,191 H100"/>
+  <path class="wire" d="M52,156.5 a12,7.875 0 0 0 0,15.75 a12,7.875 0 0 0 0,15.75 a12,7.875 0 0 0 0,15.75 a12,7.875 0 0 0 0,15.75"/>
+  <path class="wire" d="M85,219.5 V235"/>
+  <path class="wire" d="M68,235 H227"/>
+  <!-- transistor -->
+  <path class="wire" d="M206,124 V158 M220.5,46 V126 M220.5,158 V236"/>
+  <path class="wire" d="M206,132 L220.5,126 M206,150 L220.5,158"/>
+  <path class="arr" d="M208,147 L221,158 L210,160 Z"/>
+  <!-- right tank -->
+  <path class="wire" d="M279,46 V62 M263,62 H296 M263,125 H296 M279,125 V236"/>
+  <path class="wire" d="M263,62 a13,7.875 0 0 0 0,15.75 a13,7.875 0 0 0 0,15.75 a13,7.875 0 0 0 0,15.75 a13,7.875 0 0 0 0,15.75"/>
+  <path class="wire" d="M296,62 V90 M296,98 V125 M282,90 H310 M282,98 H310"/>
+  <!-- feedback capacitor -->
+  <path class="wire" d="M220.5,191 H244 M244,179 V205 M251,179 V205 M251,191 H279"/>
+  <circle class="term" cx="227" cy="236" r="7"/>
+  <circle class="term" cx="286" cy="236" r="7"/>
+  <circle class="dot" cx="68" cy="141" r="4.5"/>
+  <circle class="dot" cx="141" cy="141" r="4.5"/>
+  <circle class="dot" cx="141" cy="46" r="4.5"/>
+  <circle class="dot" cx="220.5" cy="46" r="4.5"/>
+  <circle class="dot" cx="279" cy="62" r="4.5"/>
+  <circle class="dot" cx="85" cy="235" r="4.5"/>
+  <circle class="dot" cx="220.5" cy="191" r="4.5"/>
+  <circle class="dot" cx="279" cy="191" r="4.5"/>
+  <circle class="dot" cx="279" cy="125" r="4.5"/>
+  <circle class="dot" cx="68" cy="156.5" r="4.5"/>
+
+  <!-- ============ Panel 2 ============ -->
+  <path class="wire" d="M74,270.5 H291"/>
+  <path class="wire" d="M74,270.5 V333.5"/>
+  <!-- tuned circuit with variable capacitor -->
+  <path class="wire" d="M57,333.5 H92 M57,400.5 H92 M57,333.5 V357 M57,365 V400.5 M42,357 H72 M42,365 H72"/>
+  <path class="wire" d="M46,381 L70,342 M70,342 l-9,1 M70,342 l-1,9"/>
+  <path class="wire" d="M92,333.5 a11,8.375 0 0 0 0,16.75 a11,8.375 0 0 0 0,16.75 a11,8.375 0 0 0 0,16.75 a11,8.375 0 0 0 0,16.75"/>
+  <!-- coupling coil -->
+  <path class="wire" d="M113.5,340 a8.5,6.75 0 0 1 0,13.5 a8.5,6.75 0 0 1 0,13.5 a8.5,6.75 0 0 1 0,13.5 a8.5,6.75 0 0 1 0,13.5"/>
+  <path class="wire" d="M113.5,394 V483 M74.5,400.5 V483"/>
+  <!-- crystal in the base lead -->
+  <path class="wire" d="M113.5,310.5 H137 M150,310.5 H276 M113.5,310.5 V340"/>
+  <path class="wire" d="M137,294 V328 M150,294 V328"/>
+  <rect x="140" y="301" width="7" height="18" fill="#000" stroke="none"/>
+  <!-- transistor -->
+  <path class="wire" d="M275,301 V319 M290,270.5 V294 M290,327 V437"/>
+  <path class="wire" d="M275,303 L290,294 M275,317 L290,327"/>
+  <path class="arr" d="M277,314 L291,327 L279,329 Z"/>
+  <!-- base resistor -->
+  <path class="wire" d="M260,310.5 V342 M260,397 V470.5"/>
+  <rect class="res" x="250" y="342" width="19" height="55" rx="2"/>
+  <!-- feedback network -->
+  <path class="wire" d="M74.5,437 H89 M89,424 V450 M96,424 V450 M96,437 H291"/>
+  <path class="wire" d="M74.5,470.5 H260"/>
+  <circle class="term" cx="74.5" cy="490" r="7"/>
+  <circle class="term" cx="113.5" cy="490" r="7"/>
+  <circle class="dot" cx="74" cy="333.5" r="4.5"/>
+  <circle class="dot" cx="74.5" cy="437" r="4.5"/>
+  <circle class="dot" cx="113.5" cy="437" r="4.5"/>
+  <circle class="dot" cx="290" cy="437" r="4.5"/>
+  <circle class="dot" cx="260" cy="310.5" r="4.5"/>
+  <circle class="dot" cx="74.5" cy="470.5" r="4.5"/>
+  <circle class="dot" cx="260" cy="470.5" r="4.5"/>
+
+  <!-- ============ Panel 3 ============ -->
+  <path class="wire" d="M108,516 H283"/>
+  <path class="wire" d="M108,516 V537 M108,583 V702"/>
+  <rect class="res" x="99" y="537" width="18" height="46" rx="2"/>
+  <path class="wire" d="M108,598 H204"/>
+  <!-- transistor -->
+  <path class="wire" d="M204,587 V610 M217,516 V585 M217,613 V641"/>
+  <path class="wire" d="M204,592 L217,585 M204,604 L217,613"/>
+  <path class="arr" d="M206,601 L218,613 L206,615 Z"/>
+  <!-- emitter resistor -->
+  <rect class="res" x="209" y="641" width="16" height="45" rx="2"/>
+  <path class="wire" d="M217,686 V702"/>
+  <!-- crystal / bias branch -->
+  <path class="wire" d="M66,625.5 H217 M66,625.5 V655 M66,667 V702"/>
+  <path class="wire" d="M53,655 H81 M56,667 H80"/>
+  <rect x="61" y="657" width="14" height="8" fill="#000" stroke="none"/>
+  <!-- decoupling capacitor -->
+  <path class="wire" d="M260,516 V604 M260,612 V702 M246,604 H274 M246,612 H274"/>
+  <path class="wire" d="M66,702 H286"/>
+  <circle class="term" cx="290" cy="516" r="7"/>
+  <circle class="term" cx="293" cy="702" r="7"/>
+  <circle class="dot" cx="108" cy="598" r="4.5"/>
+  <circle class="dot" cx="217" cy="625.5" r="4.5"/>
+  <circle class="dot" cx="217" cy="702" r="4.5"/>
+  <circle class="dot" cx="260" cy="702" r="4.5"/>
+</svg>

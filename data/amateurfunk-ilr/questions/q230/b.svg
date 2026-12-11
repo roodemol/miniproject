@@ -13,11 +13,13 @@
 <circle class="term" cx="13" cy="36.5" r="5"/>
 <path class="wire" d="M18,36.5 H55.5"/>
 
-<!-- Filterblock -->
+<!-- Filterblock (Bandpass: obere und untere Welle durchgestrichen) -->
 <rect class="wire" x="55.5" y="9.5" width="53" height="55"/>
 <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M61.5,23 C66.75,9 77.25,9 82.5,23 C87.75,37 98.25,37 103.5,23"/>
 <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M61.5,37 C66.75,23 77.25,23 82.5,37 C87.75,51 98.25,51 103.5,37"/>
 <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M61.5,51 C66.75,37 77.25,37 82.5,51 C87.75,65 98.25,65 103.5,51"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M80.5,11 L84.5,33"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M80.5,39 L84.5,61"/>
 
 <!-- Leitung Filter -> Verstärker -->
 <path class="wire" d="M108.5,36.5 H177.5"/>

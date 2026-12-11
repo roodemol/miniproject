@@ -10,9 +10,6 @@
   </style>
   <path class="wire" d="M20,20.5 H32"/>
   <path class="wire" d="M32.0,20.5 A8.1,11.1 0 0 1 48.3,20.5 A8.1,11.1 0 0 1 64.5,20.5 A8.1,11.1 0 0 1 80.8,20.5 A8.1,11.1 0 0 1 97.0,20.5"/>
-  <ellipse class="wire" cx="48.3" cy="20.5" rx="5.4" ry="10.6"/>
-  <ellipse class="wire" cx="64.5" cy="20.5" rx="5.4" ry="10.6"/>
-  <ellipse class="wire" cx="80.8" cy="20.5" rx="5.4" ry="10.6"/>
   <path class="wire" d="M97,20.5 H152"/>
   <path class="wire" d="M112,20.5 V46"/>
   <path class="wire" d="M112,98 V124.5"/>

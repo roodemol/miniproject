@@ -13,15 +13,15 @@
   <circle class="term" cx="29" cy="102.5" r="7"/>
   <path class="wire" d="M36,9.5 H118.5 M36,102.5 H118.5"/>
   <path class="wire" d="M118.5,9.5 V26.5 M118.5,102.5 V79.5"/>
-  <path class="wire" d="M118.5,26.5 H130 M118.5,79.5 H130"/>
-  <!-- Transformator mit Mittelanzapfung -->
-  <path class="wire" d="M130,26.5 a6,6.6 0 0 0 0,13.25 a6,6.6 0 0 0 0,13.25 a6,6.6 0 0 0 0,13.25 a6,6.6 0 0 0 0,13.25"/>
+  <path class="wire" d="M118.5,26.5 H126 M118.5,79.5 H126"/>
+  <!-- Transformator mit Mittelanzapfung: Wicklungen zeigen zur Kernmitte -->
+  <path class="wire" d="M126,26.5 a5,6.625 0 0 1 0,13.25 a5,6.625 0 0 1 0,13.25 a5,6.625 0 0 1 0,13.25 a5,6.625 0 0 1 0,13.25"/>
   <path class="wire" d="M134.5,26.5 V79.5 M137.5,26.5 V79.5"/>
-  <path class="wire" d="M142,26.5 a6,6.6 0 0 1 0,13.25 a6,6.6 0 0 1 0,13.25 a6,6.6 0 0 1 0,13.25 a6,6.6 0 0 1 0,13.25"/>
-  <path class="wire" d="M142,26.5 H155.5 M142,79.5 H155.5"/>
+  <path class="wire" d="M145.5,26.5 a5,6.625 0 0 0 0,13.25 a5,6.625 0 0 0 0,13.25 a5,6.625 0 0 0 0,13.25 a5,6.625 0 0 0 0,13.25"/>
+  <path class="wire" d="M145.5,26.5 H155.5 M145.5,79.5 H155.5"/>
   <path class="wire" d="M155.5,26.5 V9.5 M155.5,79.5 V102.5"/>
   <!-- Mittelanzapfung mit Masse -->
-  <path class="wire" d="M142,52.5 H174.5"/>
+  <path class="wire" d="M143,52.5 H174.5"/>
   <path class="wire" d="M174.5,43 V63 M177.5,46 V60 M181,50.5 V55.5"/>
   <!-- obere Leitung -->
   <path class="wire" d="M155.5,9.5 H206.5"/>
@@ -50,7 +50,7 @@
   <circle class="term" cx="526" cy="9.5" r="7"/>
   <circle class="term" cx="526" cy="102.5" r="7"/>
   <!-- Knotenpunkte -->
-  <circle class="dot" cx="142" cy="52.5" r="4.5"/>
+  <circle class="dot" cx="143" cy="52.5" r="4.5"/>
   <circle class="dot" cx="279.5" cy="9.5" r="4.5"/>
   <circle class="dot" cx="313.5" cy="9.5" r="4.5"/>
   <circle class="dot" cx="313.5" cy="102.5" r="4.5"/>

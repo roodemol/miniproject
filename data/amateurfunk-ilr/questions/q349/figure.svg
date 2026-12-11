@@ -9,16 +9,17 @@
     .arr  { fill: #000; stroke: none; }
   </style>
   <path class="wire" d="M19.5,0 V627 M0,205 H716 M0,296 H35 M139,296 H716 M0,397 H716 M0,519 H35 M155,519 H716 M0,627 H35 M196,627 H716"/>
-  <rect class="res" x="536.0" y="90.0" width="129.0" height="16.0" rx="2"/>
-  <path class="wire" d="M522,44 L608,150"/>
-  <path class="wire" d="M536,65 L559,90"/>
-  <path class="wire" d="M537,57 V69"/>
-  <path class="wire" d="M585,142 L588,127"/>
-  <path class="wire" d="M599,52 L674,142"/>
-  <path class="wire" d="M613,73 L627,88"/>
-  <path class="wire" d="M614,65 V77"/>
-  <path class="wire" d="M644,143 L653,120"/>
-  <path class="wire" d="M551,105 V164 M557.5,105 V164"/>
+  <g transform="translate(525.5,44) scale(0.863)">
+<rect class="res" x="24.5" y="54.5" width="125" height="14.5"/>
+  <path class="wire" d="M9.5,8 L44.5,54"/>
+  <path class="wire" d="M23.5,30 V47 L29,54"/>
+  <path class="wire" d="M44.5,70 L73,108"/>
+  <path class="wire" d="M73,95 V108"/>
+  <path class="wire" d="M51,60 L93.5,114"/>
+  <path class="wire" d="M86.5,15 L157,107"/>
+  <path class="wire" d="M37.5,69 V130"/>
+  <path class="wire" d="M44.5,69 V130"/>
+  </g>
   <ellipse class="res" cx="85.0" cy="242.0" rx="30.0" ry="30.0"/>
   <circle class="dot" cx="85" cy="242" r="4"/>
   <ellipse class="res" cx="72.3" cy="341.0" rx="22.8" ry="25.4"/>

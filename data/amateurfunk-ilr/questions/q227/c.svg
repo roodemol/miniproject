@@ -13,12 +13,12 @@
   <circle class="term" cx="13" cy="87.5" r="7"/>
   <path class="wire" d="M20,8.5 H95.5 M20,87.5 H95.5"/>
   <path class="wire" d="M95.5,8.5 V22.5 M95.5,87.5 V71.5"/>
-  <path class="wire" d="M95.5,22.5 H105 M95.5,71.5 H105"/>
-  <!-- Transformator -->
-  <path class="wire" d="M105,22.5 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25"/>
+  <path class="wire" d="M95.5,22.5 H101.5 M95.5,71.5 H101.5"/>
+  <!-- Transformator: Wicklungen zeigen zur Kernmitte -->
+  <path class="wire" d="M101.5,22.5 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25"/>
   <path class="wire" d="M110.5,22.5 V71.5 M113,22.5 V71.5"/>
-  <path class="wire" d="M117,22.5 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25"/>
-  <path class="wire" d="M117,22.5 H129 M117,71.5 H129"/>
+  <path class="wire" d="M121,22.5 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25"/>
+  <path class="wire" d="M121,22.5 H129 M121,71.5 H129"/>
   <path class="wire" d="M129,22.5 V8.5 M129,71.5 V87.5"/>
   <!-- Zuleitungen zur Brücke -->
   <path class="wire" d="M129,8.5 H205"/>
@@ -52,7 +52,7 @@
   <path class="wire" d="M367,27.5 H381"/>
   <path class="wire" d="M359.5,9 L370,27.5"/>
   <path class="wire" d="M378,27.5 L390,9"/>
-  <polygon class="arr" points="384.5,18.5 382.7,26.2 377.3,22.8"/>
+  <polygon class="arr" points="385.4,16 384.6,24.7 377.9,20.3"/>
   <path class="wire" d="M373.5,27.5 V52.5"/>
   <path class="wire" d="M390,9 H468"/>
   <!-- Kondensator 2 -->

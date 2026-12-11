@@ -16,33 +16,37 @@
   <path class="wire" d="M0,553.0 H770"/>
   <path class="wire" d="M0,672.0 H770"/>
 
-  <!-- transformer with centre tap -->
-  <circle class="term" cx="509" cy="54.5" r="5"/>
-  <path class="wire" d="M509,54.5 H549.5 M509,196.5 H549.5"/>
-  <circle class="term" cx="509" cy="196.5" r="5"/>
-  <path class="wire" d="M549.5,55 V196"/>
-  <path class="wire" d="M549.5,55.5 A7,13.5 0 0 1 549.5,82.5"/>
-  <path class="wire" d="M549.5,83.0 A7,13.5 0 0 1 549.5,110.0"/>
-  <path class="wire" d="M549.5,110.5 A7,13.5 0 0 1 549.5,137.5"/>
-  <path class="wire" d="M549.5,138.0 A7,13.5 0 0 1 549.5,165.0"/>
-  <path class="wire" d="M549.5,165.5 A7,13.5 0 0 1 549.5,192.5"/>
-  <path class="wire" d="M569,57 V196 M573,57 V196"/>
-  <path class="wire" d="M594,55 V196"/>
-  <path class="wire" d="M594,55.5 A7,13.5 0 0 0 594,82.5"/>
-  <path class="wire" d="M594,83.0 A7,13.5 0 0 0 594,110.0"/>
-  <path class="wire" d="M594,110.5 A7,13.5 0 0 0 594,137.5"/>
-  <path class="wire" d="M594,138.0 A7,13.5 0 0 0 594,165.0"/>
-  <path class="wire" d="M594,165.5 A7,13.5 0 0 0 594,192.5"/>
-  <path class="wire" d="M594,55 H701 M594,196.5 H663.5 M663.5,55 V196.5"/>
-  <path class="wire" d="M594,126 H700"/>
-  <circle class="term" cx="701" cy="55" r="5"/>
-  <circle class="term" cx="700" cy="126" r="5"/>
-  <path class="wire" d="M616.5,44 V66 M616.5,55 L634,55 M634,44 V66"/>
-  <path class="wire" d="M616.5,185 V207 M616.5,196 L634,196 M634,185 V207"/>
-  <path class="wire" d="M495,129 C499,119 505,119 509,129 C513,139 519,139 523,129"/>
-  <text class="lbl" x="708" y="92" style="font-size:12px">U<tspan font-size="9" dy="3">out</tspan></text>
-  <circle class="dot" cx="663.5" cy="55" r="4.5"/>
-  <circle class="dot" cx="663.5" cy="196.5" r="4.5"/>
+  <!-- Transformator mit Mittelanzapfung und zwei Dioden (Zweiweggleichrichter) -->
+  <path class="wire" d="M511,54.5 H549.3"/>
+  <path class="wire" d="M509.1,196 H549.3"/>
+  <path class="wire" d="M549.3,54.5 V67.5"/>
+  <path class="wire" d="M549.3,67.5 A15.3,14.05 0 0 1 549.3,95.6"/>
+  <path class="wire" d="M549.3,95.6 A15.3,14.55 0 0 1 549.3,124.7"/>
+  <path class="wire" d="M549.3,124.7 A15.3,14.05 0 0 1 549.3,152.8"/>
+  <path class="wire" d="M549.3,152.8 A15.3,14.55 0 0 1 549.3,181.9"/>
+  <path class="wire" d="M549.3,181.9 V196"/>
+  <path class="wire" d="M567.5,66.5 V181.9 M572.3,66.5 V181.9"/>
+  <path class="wire" d="M592.4,54.5 V67.5"/>
+  <path class="wire" d="M592.4,67.5 A14.36,14.05 0 0 0 592.4,95.6"/>
+  <path class="wire" d="M592.4,95.6 A14.36,14.55 0 0 0 592.4,124.7"/>
+  <path class="wire" d="M592.4,124.7 A14.36,14.55 0 0 0 592.4,153.8"/>
+  <path class="wire" d="M592.4,153.8 A14.36,15.05 0 0 0 592.4,184"/>
+  <path class="wire" d="M592.4,184 V196"/>
+  <path class="wire" d="M592.4,54.5 H700.5"/>
+  <polygon class="wire" points="631.6,54.5 614.4,43.5 614.4,65.5"/>
+  <path class="wire" d="M631.6,43.5 V65.5"/>
+  <path class="wire" d="M592.4,196 H658.4"/>
+  <polygon class="wire" points="630.6,196 613.4,185.5 613.4,206.5"/>
+  <path class="wire" d="M630.6,185.5 V206.5"/>
+  <path class="wire" d="M658.4,54.5 V196"/>
+  <path class="wire" d="M592.4,124.7 H700.5"/>
+  <path class="wire" d="M497.6,124.7 C501.4,116.7 506.2,116.7 510,124.7 C513.9,132.8 518.7,132.8 522.5,124.7"/>
+  <circle class="term" cx="511" cy="54.5" r="5"/>
+  <circle class="term" cx="509.1" cy="196" r="5"/>
+  <circle class="term" cx="700.5" cy="54.5" r="5"/>
+  <circle class="term" cx="700.5" cy="124.7" r="5"/>
+  <circle class="dot" cx="658.4" cy="54.5" r="4.5"/>
+  <text class="lbl" x="701" y="95" style="font-size:15px">U<tspan font-size="12" dy="4">out</tspan></text>
 
   <!-- graph a -->
   <path class="wire" d="M49.0,232.0 V314.0 M49.0,314.0 H258.0"/>

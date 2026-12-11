@@ -14,8 +14,8 @@
   <path class="wire" d="M9.5,22.5 V18.5 H370.5 V22.5"/>
   <path class="wire" d="M9.5,41 V46.5 H370.5 V41"/>
   <path class="wire" d="M22,32.5 H356"/>
-  <path class="wire" d="M23,25.5 A6.5,6.5 0 1 0 22,38"/>
-  <path class="wire" d="M356,25.5 A6.5,6.5 0 1 1 355,38"/>
+  <path class="wire" d="M22,25.5 A6.5,6.5 0 0 1 22,38.5"/>
+  <path class="wire" d="M356,25.5 A6.5,6.5 0 0 0 356,38.5"/>
   <circle class="dot" cx="36" cy="18.5" r="4.5"/>
   <circle class="dot" cx="344" cy="18.5" r="4.5"/>
   <circle class="dot" cx="36" cy="46.5" r="4.5"/>

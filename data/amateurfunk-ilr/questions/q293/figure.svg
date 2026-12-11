@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 435" width="244" height="435" role="img" aria-labelledby="q293-title">
-  <title id="q293-title">Vier Schaltkreise aus Spulen und Kondensatoren zur Anpassung: Transformator-Kopplung, Parallelschwingkreis, L-Anpassung und Reihenschaltung zweier Spulen.</title>
+  <title id="q293-title">Vier Schaltkreise aus Spulen und Kondensatoren (Anpassung): a) Transformator-Kopplung, b) L-C mit zwei Kondensatoren, c) L-Anpassung, d) zwei Reihenspulen mit Kondensator.</title>
   <style>
     .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
     .res  { fill: #fff; stroke: #000; stroke-width: 3; }
@@ -9,57 +9,103 @@
     .arr  { fill: #000; stroke: none; }
   </style>
   <path class="wire" d="M24.5,37 V424 M0,37 H244 M0,148 H244 M0,239 H244 M0,334 H244 M0,424 H244"/>
-  <path class="wire" d="M49,47 H108.6 M127.9,47 H186.5"/>
-  <path class="wire" d="M49,139 H108.6 M127.9,139 H186.5"/>
-  <path class="wire" d="M80.5,47 V139 M153,47 V139"/>
-  <path class="wire" d="M69,90 H93 M69,93.5 H93"/>
-  <path class="wire" d="M143,90 H167 M143,93.5 H167"/>
-  <path class="wire" d="M108.6,47 V70 M108.6,118 V139 M127.9,47 V70 M127.9,118 V139"/>
-  <path class="wire" d="M108.6,70.0 A7.8,7.8 0 0 1 108.6,82.0 A7.8,7.8 0 0 1 108.6,94.0 A7.8,7.8 0 0 1 108.6,106.0 A7.8,7.8 0 0 1 108.6,118.0"/>
-  <path class="wire" d="M127.9,70.0 A7.8,7.8 0 0 0 127.9,82.0 A7.8,7.8 0 0 0 127.9,94.0 A7.8,7.8 0 0 0 127.9,106.0 A7.8,7.8 0 0 0 127.9,118.0"/>
-  <circle class="term" cx="49" cy="47" r="5"/>
-  <circle class="term" cx="186.5" cy="47" r="5"/>
-  <circle class="term" cx="49" cy="139" r="5"/>
-  <circle class="term" cx="186.5" cy="139" r="5"/>
-  <circle class="dot" cx="80.5" cy="47" r="4.5"/>
-  <circle class="dot" cx="153" cy="47" r="4.5"/>
-  <circle class="dot" cx="80.5" cy="139" r="4.5"/>
-  <circle class="dot" cx="153" cy="139" r="4.5"/>
-  <path class="wire" d="M49,158.3 H95 M131.4,158.3 H187"/>
-  <path class="wire" d="M49,228.3 H186.5"/>
-  <path class="wire" d="M72.6,158.3 V228.3 M157.9,158.3 V228.3"/>
-  <path class="wire" d="M64,191.5 H83 M64,194.5 H83"/>
-  <path class="wire" d="M149,191.5 H169 M149,194.5 H169"/>
-  <path class="wire" d="M95.0,158.3 A5.9,5.9 0 0 1 104.1,158.3 A5.9,5.9 0 0 1 113.2,158.3 A5.9,5.9 0 0 1 122.3,158.3 A5.9,5.9 0 0 1 131.4,158.3"/>
-  <circle class="term" cx="49" cy="158.3" r="5"/>
-  <circle class="term" cx="187" cy="158.3" r="5"/>
-  <circle class="term" cx="49" cy="228.3" r="5"/>
-  <circle class="term" cx="186.5" cy="228.3" r="5"/>
-  <circle class="dot" cx="72.6" cy="158.3" r="4.5"/>
-  <circle class="dot" cx="157.9" cy="158.3" r="4.5"/>
-  <circle class="dot" cx="72.6" cy="228.3" r="4.5"/>
-  <circle class="dot" cx="157.9" cy="228.3" r="4.5"/>
-  <path class="wire" d="M48,247 H78.6 M127.9,247 H188"/>
-  <path class="wire" d="M78.6,247 A8.0,8.0 0 0 1 90.9,247 A8.0,8.0 0 0 1 103.2,247 A8.0,8.0 0 0 1 115.6,247 A8.0,8.0 0 0 1 127.9,247"/>
-  <path class="wire" d="M137.9,247 V274.3 M137.9,277.3 V308.3"/>
-  <path class="wire" d="M125.7,274.3 H150.7 M125.7,277.3 H150.7"/>
-  <path class="wire" d="M48,308.3 H188"/>
-  <circle class="term" cx="48" cy="247" r="5"/>
-  <circle class="term" cx="188" cy="247" r="5"/>
-  <circle class="term" cx="48" cy="308.3" r="5"/>
-  <circle class="term" cx="188" cy="308.3" r="5"/>
-  <circle class="dot" cx="137.9" cy="247" r="4.5"/>
-  <circle class="dot" cx="137.9" cy="308.3" r="4.5"/>
-  <path class="wire" d="M48,347 H75 M120,347 H129.3 M172.1,347 H198"/>
-  <path class="wire" d="M75.0,347 A7.3,7.3 0 0 1 86.2,347 A7.3,7.3 0 0 1 97.5,347 A7.3,7.3 0 0 1 108.8,347 A7.3,7.3 0 0 1 120.0,347"/>
-  <path class="wire" d="M129.3,347 A7.0,7.0 0 0 1 140.0,347 A7.0,7.0 0 0 1 150.7,347 A7.0,7.0 0 0 1 161.4,347 A7.0,7.0 0 0 1 172.1,347"/>
-  <path class="wire" d="M122.6,347 V370 M122.6,372.6 V397"/>
-  <path class="wire" d="M112,370 H133 M112,372.6 H133"/>
-  <path class="wire" d="M48,397 H198"/>
-  <circle class="term" cx="48" cy="347" r="5"/>
-  <circle class="term" cx="198" cy="347" r="5"/>
-  <circle class="term" cx="48" cy="397" r="5"/>
-  <circle class="term" cx="198" cy="397" r="5"/>
-  <circle class="dot" cx="122.6" cy="347" r="4.5"/>
-  <circle class="dot" cx="122.6" cy="397" r="4.5"/>
+  <g transform="translate(50.6,44.0) scale(0.8981)">
+<!-- Klemmen -->
+  <circle class="term" cx="11" cy="10" r="3.5"/>
+  <circle class="term" cx="147" cy="10" r="3.5"/>
+  <circle class="term" cx="11" cy="99.5" r="3.5"/>
+  <circle class="term" cx="147" cy="99.5" r="3.5"/>
+
+  <!-- obere und untere Leitungen -->
+  <path class="wire" d="M14,10 H71 M87,10 H144"/>
+  <path class="wire" d="M14,99.5 H71 M87,99.5 H144"/>
+
+  <!-- linker Kreis: Kondensator und Spule -->
+  <path class="wire" d="M42.5,10 V50.5 M42.5,55.5 V99.5"/>
+  <path class="wire" d="M31,50.5 H54 M31,55.5 H54"/>
+  <path class="wire" d="M71,10 V31 M71,78 V99.5"/>
+  <path class="wire" d="M71,31 A5.9,5.9 0 0 1 71,42.75 A5.9,5.9 0 0 1 71,54.5 A5.9,5.9 0 0 1 71,66.25 A5.9,5.9 0 0 1 71,78"/>
+
+  <!-- rechter Kreis: Kondensator und Spule -->
+  <path class="wire" d="M116.5,10 V50.5 M116.5,55.5 V99.5"/>
+  <path class="wire" d="M105,50.5 H128 M105,55.5 H128"/>
+  <path class="wire" d="M86.5,10 V31 M86.5,78 V99.5"/>
+  <path class="wire" d="M86.5,31 A5.9,5.9 0 0 0 86.5,42.75 A5.9,5.9 0 0 0 86.5,54.5 A5.9,5.9 0 0 0 86.5,66.25 A5.9,5.9 0 0 0 86.5,78"/>
+
+  <!-- Knotenpunkte -->
+  <circle class="dot" cx="42.5" cy="10" r="2.5"/>
+  <circle class="dot" cx="42.5" cy="99.5" r="2.5"/>
+  <circle class="dot" cx="116.5" cy="10" r="2.5"/>
+  <circle class="dot" cx="116.5" cy="99.5" r="2.5"/>
+  </g>
+  <g transform="translate(52.0,155.0) scale(0.8750)">
+<!-- Klemmen -->
+  <circle class="term" cx="9.5" cy="8" r="3"/>
+  <circle class="term" cx="149.5" cy="8" r="3"/>
+  <circle class="term" cx="9.5" cy="79" r="3"/>
+  <circle class="term" cx="149.5" cy="79" r="3"/>
+
+  <!-- obere Leitung mit Reihenspule -->
+  <path class="wire" d="M12,8 H58"/>
+  <path class="wire" d="M58,8 A4.4,5 0 0 1 66.75,8 A4.4,5 0 0 1 75.5,8 A4.4,5 0 0 1 84.25,8 A4.4,5 0 0 1 93,8"/>
+  <path class="wire" d="M93,8 H147"/>
+
+  <!-- linker Kondensator -->
+  <path class="wire" d="M34.5,8 V39.5 M34.5,44.5 V79"/>
+  <path class="wire" d="M26,39.5 H44 M26,44.5 H44"/>
+
+  <!-- rechter Kondensator -->
+  <path class="wire" d="M120,8 V39.5 M120,44.5 V79"/>
+  <path class="wire" d="M111,39.5 H129 M111,44.5 H129"/>
+
+  <!-- untere Leitung -->
+  <path class="wire" d="M12,79 H147"/>
+  </g>
+  <g transform="translate(47.0,249.7) scale(0.9202)">
+<!-- Klemmen -->
+  <circle class="term" cx="11" cy="6" r="3"/>
+  <circle class="term" cx="151" cy="6" r="3"/>
+  <circle class="term" cx="11" cy="67.5" r="3"/>
+  <circle class="term" cx="151" cy="67.5" r="3"/>
+
+  <!-- obere Leitung mit Reihenspule -->
+  <path class="wire" d="M13,6 H43"/>
+  <path class="wire" d="M43,6 A5.9,6 0 0 1 54.75,6 A5.9,6 0 0 1 66.5,6 A5.9,6 0 0 1 78.25,6 A5.9,6 0 0 1 90,6"/>
+  <path class="wire" d="M90,6 H149"/>
+
+  <!-- Kondensator (parallel) -->
+  <path class="wire" d="M101.5,6 V33 M101.5,38 V67.5"/>
+  <path class="wire" d="M89,33 H113 M89,38 H113"/>
+
+  <!-- untere Leitung -->
+  <path class="wire" d="M13,67.5 H149"/>
+
+  <!-- Knotenpunkt -->
+  <circle class="dot" cx="101.5" cy="6" r="2.5"/>
+  </g>
+  <g transform="translate(47.0,346.7) scale(0.8721)">
+<!-- Klemmen -->
+  <circle class="term" cx="9" cy="11" r="3"/>
+  <circle class="term" cx="161" cy="11" r="3"/>
+  <circle class="term" cx="9" cy="62" r="3"/>
+  <circle class="term" cx="161" cy="62" r="3"/>
+
+  <!-- obere Leitung mit zwei Reihenspulen -->
+  <path class="wire" d="M12,11 H37"/>
+  <path class="wire" d="M37,11 A4.9,5 0 0 1 46.75,11 A4.9,5 0 0 1 56.5,11 A4.9,5 0 0 1 66.25,11 A4.9,5 0 0 1 76,11"/>
+  <path class="wire" d="M76,11 H95"/>
+  <path class="wire" d="M95,11 A4.9,5 0 0 1 104.75,11 A4.9,5 0 0 1 114.5,11 A4.9,5 0 0 1 124.25,11 A4.9,5 0 0 1 134,11"/>
+  <path class="wire" d="M134,11 H159"/>
+
+  <!-- Kondensator (parallel) -->
+  <path class="wire" d="M85.5,11 V32.5 M85.5,37.5 V62"/>
+  <path class="wire" d="M76,32.5 H95 M76,37.5 H95"/>
+
+  <!-- untere Leitung -->
+  <path class="wire" d="M12,62 H159"/>
+
+  <!-- Knotenpunkte -->
+  <circle class="dot" cx="85.5" cy="11" r="2.5"/>
+  <circle class="dot" cx="85.5" cy="62" r="2.5"/>
+  </g>
 </svg>

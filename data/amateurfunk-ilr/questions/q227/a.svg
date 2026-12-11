@@ -13,12 +13,12 @@
   <circle class="term" cx="13" cy="95" r="7"/>
   <path class="wire" d="M20,10 H94.5 M20,95 H94.5"/>
   <path class="wire" d="M94.5,10 V30 M94.5,95 V79"/>
-  <path class="wire" d="M94.5,30 H104 M94.5,79 H104"/>
-  <!-- Transformator -->
-  <path class="wire" d="M104,30 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25 a6,6.1 0 0 0 0,12.25"/>
+  <path class="wire" d="M94.5,30 H101 M94.5,79 H101"/>
+  <!-- Transformator: Wicklungen zeigen zur Kernmitte -->
+  <path class="wire" d="M101,30 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25"/>
   <path class="wire" d="M110,30 V79 M112.5,30 V79"/>
-  <path class="wire" d="M116.5,30 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25 a6,6.1 0 0 1 0,12.25"/>
-  <path class="wire" d="M116.5,30 H128.5 M116.5,79 H128.5"/>
+  <path class="wire" d="M120.5,30 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25"/>
+  <path class="wire" d="M120.5,30 H128.5 M120.5,79 H128.5"/>
   <path class="wire" d="M128.5,30 V10 M128.5,79 V95"/>
   <!-- Diode -->
   <path class="wire" d="M128.5,10 H183"/>

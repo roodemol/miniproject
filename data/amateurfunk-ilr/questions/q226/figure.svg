@@ -15,7 +15,7 @@
   <rect class="res" x="113" y="30" width="17" height="58" rx="2"/>
   <rect class="res" x="113" y="177" width="17" height="56" rx="2"/>
   <!-- Rc branch -->
-  <path class="wire" d="M 224.5 17 V 31 M 224.5 90 V 101"/>
+  <path class="wire" d="M 224.5 17 V 31"/>
   <rect class="res" x="217" y="31" width="16" height="59" rx="2"/>
   <!-- input coupling capacitor -->
   <path class="wire" d="M 23 142.5 H 63 M 69 142.5 H 189"/>
@@ -24,7 +24,7 @@
   <!-- transistor (NPN) -->
   <circle class="wire" cx="197" cy="142.5" r="29"/>
   <path class="wire" d="M 189 127 V 158"/>
-  <path class="wire" d="M 189 131 L 224.5 113"/>
+  <path class="wire" d="M 189 134 L 224.5 115 V 90"/>
   <path class="wire" d="M 189 155 L 224.5 172"/>
   <polygon class="arr" points="219,169.5 204.7,169.3 209.9,158.5"/>
   <!-- collector output to capacitor -->

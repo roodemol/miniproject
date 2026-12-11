@@ -44,7 +44,7 @@
   <text class="lbl" x="22" y="19" text-anchor="middle" dominant-baseline="central">+</text>
   <text class="lbl" x="22" y="181" text-anchor="middle" dominant-baseline="central">-</text>
   <text class="lbl" x="10" y="82">U<tspan style="font-size:14px" dy="5">in</tspan></text>
-  <text class="lbl" x="312" y="82" text-anchor="end">U<tspan style="font-size:14px" dy="5">out</tspan></text>
+  <text class="lbl" x="300" y="89" style="font-size:18px">U<tspan style="font-size:12px" dy="5">out</tspan></text>
   <text class="lbl" x="170" y="79" text-anchor="end">Z<tspan style="font-size:14px" dy="5">1</tspan></text>
   <text class="lbl" x="170" y="127" text-anchor="end">Z<tspan style="font-size:14px" dy="5">2</tspan></text>
 </svg>

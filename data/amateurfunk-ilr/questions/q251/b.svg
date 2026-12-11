@@ -26,11 +26,12 @@
   <rect class="res" x="274" y="36" width="40" height="43"/>
   <rect class="res" x="335" y="36" width="40" height="43"/>
 
-  <!-- Filter -->
-  <path class="wire" d="M36,47 Q46,33 53,47 Q60,61 69,47"/>
-  <path class="wire" d="M36,57.5 Q46,43.5 53,57.5 Q60,71.5 69,57.5"/>
-  <path class="wire" d="M36,68 Q46,54 53,68 Q60,82 69,68"/>
-  <path class="wire" d="M53,42 V52 M53,63 V73"/>
+  <!-- Filter (Bandpass: obere und untere Welle durchgestrichen) -->
+  <path class="wire" d="M36.00,47.50 Q44.00,38.50 52.00,47.50 Q60.00,56.50 68.00,47.50"/>
+  <path class="wire" d="M52.00,40.50 L52.00,54.50"/>
+  <path class="wire" d="M36.00,57.50 Q44.00,48.50 52.00,57.50 Q60.00,66.50 68.00,57.50"/>
+  <path class="wire" d="M36.00,67.50 Q44.00,58.50 52.00,67.50 Q60.00,76.50 68.00,67.50"/>
+  <path class="wire" d="M52.00,60.50 L52.00,74.50"/>
 
   <!-- Verstärker 1 -->
   <path class="wire" d="M102,46 V69 L122,57.5 Z"/>
@@ -41,7 +42,8 @@
   <!-- Verstärker 2 -->
   <path class="wire" d="M223,46 V69 L243,57.5 Z"/>
 
-  <!-- Diskriminator (Diode) -->
+  <!-- Diskriminator (Diode) mit mittlerem Durchgangsstrich -->
+  <path class="wire" d="M274,57 H315"/>
   <path class="wire" d="M285,42 V71 L302,56.5 Z"/>
   <path class="wire" d="M302,44 V70"/>
 

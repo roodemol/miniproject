@@ -18,7 +18,7 @@
   <path class="wire" d="M66.5,92 V137"/>
   <path class="wire" d="M66.5,92 L90,87 H163"/>
   <path class="wire" d="M66.5,118 L90,138 H189"/>
-  <path class="arr" d="M86,135 70,129 78,120"/>
+  <path class="arr" d="M84,133 71.3,129.4 78.5,121.0 Z"/>
 
   <!-- terminals -->
   <circle class="term" cx="189" cy="16.5" r="6.5"/>

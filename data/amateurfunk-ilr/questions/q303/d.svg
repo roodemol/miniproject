@@ -12,8 +12,8 @@
   <path class="arr" d="M43.5,28.1 L37.5,41.1 L49.5,41.1 Z"/>
   <path class="wire" d="M43.5,244.5 H355.5"/>
   <path class="arr" d="M361.5,244.5 L348.5,238.5 L348.5,250.5 Z"/>
-  <text class="lbl" x="53.5" y="32.1" text-anchor="start">P</text>
-  <text class="lbl" x="351.5" y="266.5" text-anchor="end">f  (kHz)</text>
+  <text class="lbl" x="40.5" y="36.1" text-anchor="end">P</text>
+  <text class="lbl" x="371.5" y="266.5" text-anchor="end">f  (kHz)</text>
   <text class="lbl" x="37.5" y="126.5" text-anchor="end">d)</text>
   <path class="wire" d="M126.4,61.8 V244.5"/>
   <text class="lbl" x="126.4" y="55.8" text-anchor="middle">3699</text>

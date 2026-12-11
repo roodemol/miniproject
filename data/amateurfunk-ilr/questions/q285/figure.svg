@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 275" width="580" height="275" role="img" aria-labelledby="t">
-  <title id="t">Blockschaltbild eines Transceivers: RX/TX 28-30 MHz, zwei Mischer, Treiber, PA, RF-Verstärker, Oszillator mit Teiler 3/1 und Quarz 38,667 MHz, Antenne 144-146 MHz, Zwischenfrequenz 116 MHz.</title>
+  <title id="t">Blockschaltbild eines Transverters: RX/TX 28 - 30 MHz, zwei Mischer, Treiber, PA, RF-Verstärker, Oszillator mit Quarz 38,667 MHz und Frequenzteiler 3/1, Zwischenfrequenz 116 MHz, Antenne 144 - 146 MHz.</title>
   <style>
     .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
     .res{fill:#fff;stroke:#000;stroke-width:3}
@@ -9,66 +9,80 @@
     .arr{fill:#000;stroke:none}
   </style>
 
-  <!-- boxes -->
-  <rect class="res" x="56" y="119" width="46" height="49" rx="0"/>
-  <rect class="res" x="171" y="44" width="47" height="48" rx="0"/>
-  <rect class="res" x="246" y="44" width="47" height="48" rx="0"/>
-  <rect class="res" x="321" y="44" width="47" height="48" rx="0"/>
-  <rect class="res" x="171" y="195" width="47" height="48" rx="0"/>
-  <rect class="res" x="246" y="195" width="47" height="48" rx="0"/>
-  <rect class="res" x="246" y="120" width="46" height="48" rx="0"/>
-  <rect class="res" x="321" y="120" width="47" height="48" rx="0"/>
+  <!-- blocks -->
+  <rect class="res" x="56" y="119" width="46" height="49"/>
+  <rect class="res" x="171" y="44" width="46" height="48"/>
+  <rect class="res" x="246" y="44" width="46" height="48"/>
+  <rect class="res" x="321" y="44" width="46" height="48"/>
+  <rect class="res" x="171" y="195" width="46" height="48"/>
+  <rect class="res" x="246" y="195" width="46" height="48"/>
+  <rect class="res" x="246" y="120" width="46" height="47"/>
+  <rect class="res" x="321" y="120" width="46" height="47"/>
+
+  <!-- coaxial sockets (drawn before the wires so the wire passes through the loop) -->
+  <circle class="term" cx="116" cy="145.5" r="4"/><path class="wire" d="M116,149.5 V155.5 M110,155.5 H122"/>
+  <circle class="term" cx="152" cy="70" r="4"/><path class="wire" d="M152,74 V80 M145,80 H159"/>
+  <circle class="term" cx="152" cy="221" r="4"/><path class="wire" d="M152,225 V231 M145,231 H159"/>
+  <circle class="term" cx="390" cy="70" r="4"/><path class="wire" d="M390,74 V80 M383,80 H397"/>
+  <circle class="term" cx="390" cy="221" r="4"/><path class="wire" d="M390,225 V231 M383,231 H397"/>
+  <circle class="term" cx="489" cy="143" r="4"/><path class="wire" d="M489,147 V153 M482,153 H496"/>
 
   <!-- wiring -->
-  <path class="wire" d="M102,143.5 H128"/>
-  <path class="wire" d="M142,68 V138 M142,148 V219"/>
+  <path class="wire" d="M102,143.5 H131"/>
+  <path class="wire" d="M142,68 V136 M142,150 V219"/>
   <path class="wire" d="M142,68 H171 M142,219 H171"/>
-  <path class="wire" d="M218,68 H246 M293,68 H321 M368,68 H462.5"/>
-  <path class="wire" d="M218,219 H246 M293,219 H462.5"/>
+  <path class="wire" d="M217,68 H246 M292,68 H321 M367,68 H462.5"/>
+  <path class="wire" d="M217,219 H246 M292,219 H462.5"/>
+  <path class="wire" d="M462.5,68 V134 M462.5,147 V219"/>
   <path class="wire" d="M194,92 V195 M194,143.5 H246"/>
+  <circle class="dot" cx="194" cy="143.5" r="3.5"/>
   <path class="wire" d="M292,143.5 H321"/>
-  <path class="wire" d="M368,143.5 H389.5 M401,143.5 H425"/>
-  <path class="wire" d="M462.5,146 L473,140 M473,140 H506 M506,140 V38"/>
-  <path class="wire" d="M142,148 L131,141"/>
-  <!-- antenna -->
-  <path class="wire" d="M506,38 L498,29 M506,38 L514,29"/>
+  <path class="wire" d="M367,143.5 H390 M402,143.5 H424"/>
+  <path class="wire" d="M472,141 H506"/>
+  <path class="wire" d="M506,141 V38"/>
+  <path class="wire" d="M506,43 L499,36 M506,43 L513,36"/>
+
+  <!-- changeover switches -->
+  <circle class="dot" cx="131" cy="143.5" r="4"/>
+  <path class="wire" d="M131,143.5 L141,149.5"/>
+  <circle class="dot" cx="142" cy="136" r="3.5"/>
+  <circle class="dot" cx="472" cy="141" r="4"/>
+  <path class="wire" d="M472,141 L462.5,147.5"/>
+  <circle class="dot" cx="462.5" cy="134" r="3.5"/>
 
   <!-- mixers -->
-  <path class="wire" d="M173,46 L216,90 M173,90 L216,46"/>
-  <path class="wire" d="M173,197 L216,241 M173,241 L216,197"/>
-  <!-- amplifiers -->
-  <path class="wire" d="M257.5,56 V81 L283,68.5 Z"/>
-  <path class="wire" d="M332.5,56 V81 L358,68.5 Z"/>
-  <path class="wire" d="M281,207 V231 L256,219 Z"/>
-  <!-- divider 3/1 -->
-  <path class="wire" d="M246,168 L292,120"/>
-  <text class="lbl" x="252" y="134" style="font-size:18px">3</text>
-  <text class="lbl" x="272" y="158" style="font-size:18px">1</text>
-  <!-- oscillator -->
-  <path class="wire" d="M325,131 c2.4,-6.5 7.1,-6.5 9.5,0 c2.4,6.5 7.1,6.5 9.5,0 c2.4,-6.5 7.1,-6.5 9.5,0"/>
-  <path class="wire" d="M325,144 c2.4,-6.5 7.1,-6.5 9.5,0 c2.4,6.5 7.1,6.5 9.5,0 c2.4,-6.5 7.1,-6.5 9.5,0"/>
-  <path class="wire" d="M325,157 c2.4,-6.5 7.1,-6.5 9.5,0 c2.4,6.5 7.1,6.5 9.5,0 c2.4,-6.5 7.1,-6.5 9.5,0"/>
-  <!-- crystal -->
-  <path class="wire" d="M389.5,128 V159 M401,128 V159"/>
-  <rect x="392.5" y="133" width="6" height="21" fill="#000" stroke="none"/>
+  <path class="wire" d="M172,45 L216,91 M216,45 L172,91"/>
+  <path class="wire" d="M172,196 L216,242 M216,196 L172,242"/>
 
-  <!-- coaxial sockets -->
-  <circle class="term" cx="150" cy="74" r="5"/><path class="wire" d="M150,79 V86 M143,86 H157"/>
-  <circle class="term" cx="150" cy="214" r="5"/><path class="wire" d="M150,219 V226 M143,226 H157"/>
-  <circle class="term" cx="470" cy="74" r="5"/><path class="wire" d="M470,79 V86 M463,86 H477"/>
-  <circle class="term" cx="470" cy="214" r="5"/><path class="wire" d="M470,219 V226 M463,226 H477"/>
-  <circle class="term" cx="133" cy="143.5" r="5"/><path class="wire" d="M133,148.5 V156 M126,156 H140"/>
-  <circle class="term" cx="506" cy="140" r="5"/><path class="wire" d="M506,145 V152 M499,152 H513"/>
+  <!-- amplifiers -->
+  <path class="wire" d="M257,56 V81 L281,68.5 Z"/>
+  <path class="wire" d="M333,56 V81 L355,68.5 Z"/>
+  <path class="wire" d="M281,207 V231 L257,219 Z"/>
+
+  <!-- divider 3/1 -->
+  <path class="wire" d="M246,167 L292,121"/>
+  <text class="lbl" x="260" y="136" text-anchor="middle" dominant-baseline="central" style="font-size:18px">3</text>
+  <text class="lbl" x="277" y="150" text-anchor="middle" dominant-baseline="central" style="font-size:18px">1</text>
+
+  <!-- oscillator: three stacked sine waves -->
+  <path class="wire" d="M326,130 c3,-9 9,-9 12,0 c3,9 9,9 12,0 c3,-9 9,-9 12,0"/>
+  <path class="wire" d="M326,143 c3,-9 9,-9 12,0 c3,9 9,9 12,0 c3,-9 9,-9 12,0"/>
+  <path class="wire" d="M326,156 c3,-9 9,-9 12,0 c3,9 9,9 12,0 c3,-9 9,-9 12,0"/>
+
+  <!-- crystal -->
+  <path class="wire" d="M390,129 V158 M401,129 V158"/>
+  <rect x="393" y="133" width="6" height="21" fill="#000" stroke="none"/>
+  <path class="wire" d="M424,135 V153"/>
 
   <!-- labels -->
-  <text class="lbl" x="79" y="103" text-anchor="middle" dominant-baseline="central" style="font-size:18px">RX/TX</text>
-  <text class="lbl" x="78" y="180" text-anchor="middle" dominant-baseline="central" style="font-size:18px">28 - 30 MHz</text>
-  <text class="lbl" x="266" y="28" text-anchor="middle" dominant-baseline="central" style="font-size:17px">DRIVER</text>
-  <text class="lbl" x="343" y="28" text-anchor="middle" dominant-baseline="central" style="font-size:17px">PA</text>
-  <text class="lbl" x="341" y="180" text-anchor="middle" dominant-baseline="central" style="font-size:17px">OSC</text>
+  <text class="lbl" x="79" y="103.5" text-anchor="middle" dominant-baseline="central" style="font-size:18px">RX/TX</text>
+  <text class="lbl" x="77" y="184" text-anchor="middle" dominant-baseline="central" style="font-size:18px">28 - 30 MHz</text>
+  <text class="lbl" x="267" y="26" text-anchor="middle" dominant-baseline="central" style="font-size:17px">DRIVER</text>
+  <text class="lbl" x="342" y="26" text-anchor="middle" dominant-baseline="central" style="font-size:17px">PA</text>
+  <text class="lbl" x="342" y="180" text-anchor="middle" dominant-baseline="central" style="font-size:17px">OSC</text>
   <text class="lbl" x="265" y="258" text-anchor="middle" dominant-baseline="central" style="font-size:17px">RF</text>
-  <text class="lbl" x="379" y="112" style="font-size:16px">f =</text>
-  <text class="lbl" x="366" y="131" style="font-size:16px">38.667 MHz</text>
-  <text class="lbl" x="526" y="44" transform="rotate(90 526 44)" style="font-size:18px">144 - 146 MHz</text>
-  <text class="lbl" x="177" y="103" transform="rotate(90 177 103)" style="font-size:18px">116 MHz</text>
+  <text class="lbl" x="395" y="103" style="font-size:14px">f =</text>
+  <text class="lbl" x="374" y="123" style="font-size:14px">38.667 MHz</text>
+  <text class="lbl" x="190" y="144.5" text-anchor="middle" transform="rotate(-90 190 144.5)" style="font-size:18px">116 MHz</text>
+  <text class="lbl" x="533" y="97.5" text-anchor="middle" transform="rotate(-90 533 97.5)" style="font-size:18px">144 - 146 MHz</text>
 </svg>

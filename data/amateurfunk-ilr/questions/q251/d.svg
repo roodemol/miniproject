@@ -25,11 +25,12 @@
   <rect class="res" x="204" y="33" width="38" height="41"/>
   <rect class="res" x="262" y="33" width="38" height="41"/>
 
-  <!-- Filter 1 -->
-  <path class="wire" d="M35,43 Q43,29 50,43 Q57,57 65,43"/>
-  <path class="wire" d="M35,53.5 Q43,39.5 50,53.5 Q57,67.5 65,53.5"/>
-  <path class="wire" d="M35,64 Q43,50 50,64 Q57,78 65,64"/>
-  <path class="wire" d="M50,38 V48 M50,59 V69"/>
+  <!-- Filter 1 (Bandpass: obere und untere Welle durchgestrichen) -->
+  <path class="wire" d="M34.80,43.50 Q42.40,34.50 50.00,43.50 Q57.60,52.50 65.20,43.50"/>
+  <path class="wire" d="M50.00,36.50 L50.00,50.50"/>
+  <path class="wire" d="M34.80,53.50 Q42.40,44.50 50.00,53.50 Q57.60,62.50 65.20,53.50"/>
+  <path class="wire" d="M34.80,63.50 Q42.40,54.50 50.00,63.50 Q57.60,72.50 65.20,63.50"/>
+  <path class="wire" d="M50.00,56.50 L50.00,70.50"/>
 
   <!-- Mischer -->
   <path class="wire" d="M92,38 L121,68 M92,68 L121,38"/>
@@ -37,11 +38,10 @@
   <!-- Verstärker -->
   <path class="wire" d="M155,43 V63 L175,53 Z"/>
 
-  <!-- Filter 2 -->
-  <path class="wire" d="M208,43 Q216,29 223,43 Q230,57 238,43"/>
-  <path class="wire" d="M208,53.5 Q216,39.5 223,53.5 Q230,67.5 238,53.5"/>
-  <path class="wire" d="M208,64 Q216,50 223,64 Q230,78 238,64"/>
-  <path class="wire" d="M223,38 V48 M223,59 V69"/>
+  <!-- Filter 2 (Tiefpass: nur obere Welle durchgestrichen) -->
+  <path class="wire" d="M207.80,48.00 Q215.40,37.00 223.00,48.00 Q230.60,59.00 238.20,48.00"/>
+  <path class="wire" d="M223.00,40.00 L223.00,56.00"/>
+  <path class="wire" d="M207.80,59.00 Q215.40,48.00 223.00,59.00 Q230.60,70.00 238.20,59.00"/>
 
   <!-- Verstärker -->
   <path class="wire" d="M271,42 V63 L291,52.5 Z"/>

@@ -15,7 +15,7 @@
   <rect class="res" x="130" y="67" width="16" height="52" rx="2"/>
   <rect class="res" x="130" y="264" width="16" height="52" rx="2"/>
   <!-- R3 / R4 branch -->
-  <path class="wire" d="M 284 11 V 67 M 284 119 V 145 M 284 166 V 264 M 284 316 V 345"/>
+  <path class="wire" d="M 284 11 V 67 M 284 119 V 165 M 284 219 V 264 M 284 316 V 345"/>
   <rect class="res" x="276" y="67" width="16" height="52" rx="2"/>
   <rect class="res" x="276" y="264" width="16" height="52" rx="2"/>
   <!-- C3 branch -->
@@ -23,17 +23,17 @@
   <path class="wire" d="M 350 122 V 158"/>
   <path class="wire" d="M 357 122 V 158"/>
   <!-- input with C1 -->
-  <path class="wire" d="M 25 192 H 64 M 71 192 H 250"/>
+  <path class="wire" d="M 25 192 H 64 M 71 192 H 252"/>
   <path class="wire" d="M 64 176 V 216"/>
   <path class="wire" d="M 71 176 V 216"/>
   <!-- IB arrow -->
   <polygon class="arr" points="183 186 183 198 197 192"/>
   <!-- transistor (NPN) -->
-  <circle class="wire" cx="265" cy="192" r="33"/>
-  <path class="wire" d="M 250 175 V 210"/>
-  <path class="wire" d="M 250 180 L 284 166"/>
-  <path class="wire" d="M 250 205 L 284 219"/>
-  <polygon class="arr" points="278,216 262.8,216.2 267.4,205.2"/>
+  <circle class="wire" cx="259.5" cy="191.5" r="25.5"/>
+  <path class="wire" d="M 252 178.5 V 204.5"/>
+  <path class="wire" d="M 252 184 L 284 165"/>
+  <path class="wire" d="M 252 199 L 284 219"/>
+  <polygon class="arr" points="270,210.3 256.9,208.5 262.7,199.2"/>
   <!-- C2 branch -->
   <path class="wire" d="M 284 245 H 239.5 M 239.5 245 V 286 M 239.5 292 V 345"/>
   <path class="wire" d="M 225 286 H 253"/>
@@ -46,9 +46,9 @@
   <polygon class="arr" points="88 323 102 323 95 341"/>
   <path class="wire" d="M 210 192 V 222"/>
   <polygon class="arr" points="203 222 217 222 210 241"/>
-  <path class="wire" d="M 210 245 V 323"/>
+  <path class="wire" d="M 210 241 V 323"/>
   <polygon class="arr" points="203 323 217 323 210 341"/>
-  <path d="M 210 222 V 245" style="fill:none;stroke:#000;stroke-width:1.5"/>
+  <path d="M 189 241 H 231" style="fill:none;stroke:#000;stroke-width:2"/>
   <path class="wire" d="M 317 145 V 323"/>
   <polygon class="arr" points="310 323 324 323 317 341"/>
   <!-- IC arrow on R3 -->
@@ -57,7 +57,7 @@
   <!-- junction dots -->
   <circle class="dot" cx="284" cy="11" r="4.5"/>
   <circle class="dot" cx="138" cy="192" r="4.5"/>
-  <circle class="dot" cx="284" cy="145" r="4.5"/>
+  <circle class="dot" cx="284" cy="140" r="4.5"/>
   <circle class="dot" cx="284" cy="245" r="4.5"/>
   <circle class="dot" cx="138" cy="345" r="4.5"/>
   <circle class="dot" cx="239.5" cy="345" r="4.5"/>

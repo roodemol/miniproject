@@ -27,11 +27,12 @@
   <rect class="res" x="328" y="35" width="40" height="42"/>
   <rect class="res" x="388" y="35" width="40" height="42"/>
 
-  <!-- Filter 1 -->
-  <path class="wire" d="M35,46 Q44,32 51,46 Q58,60 68,46"/>
-  <path class="wire" d="M35,56.5 Q44,42.5 51,56.5 Q58,70.5 68,56.5"/>
-  <path class="wire" d="M35,67 Q44,53 51,67 Q58,81 68,67"/>
-  <path class="wire" d="M51,41 V51 M51,62 V72"/>
+  <!-- Filter 1 (Bandpass: obere und untere Welle durchgestrichen) -->
+  <path class="wire" d="M35.00,46.00 Q43.00,37.00 51.00,46.00 Q59.00,55.00 67.00,46.00"/>
+  <path class="wire" d="M51.00,39.00 L51.00,53.00"/>
+  <path class="wire" d="M35.00,56.00 Q43.00,47.00 51.00,56.00 Q59.00,65.00 67.00,56.00"/>
+  <path class="wire" d="M35.00,66.00 Q43.00,57.00 51.00,66.00 Q59.00,75.00 67.00,66.00"/>
+  <path class="wire" d="M51.00,59.00 L51.00,73.00"/>
 
   <!-- Verstärker 1 -->
   <path class="wire" d="M100,45 V66 L120,55.5 Z"/>
@@ -42,15 +43,15 @@
   <!-- Verstärker 2 -->
   <path class="wire" d="M219,45 V66 L239,55.5 Z"/>
 
-  <!-- Demodulator (Diode) -->
+  <!-- Demodulator (Diode) mit mittlerem Durchgangsstrich -->
+  <path class="wire" d="M269,56 H309"/>
   <path class="wire" d="M280,41 V69 L296,55 Z"/>
   <path class="wire" d="M296,41 V69"/>
 
-  <!-- Filter 2 -->
-  <path class="wire" d="M332,46 Q341,32 348,46 Q355,60 365,46"/>
-  <path class="wire" d="M332,56.5 Q341,42.5 348,56.5 Q355,70.5 365,56.5"/>
-  <path class="wire" d="M332,67 Q341,53 348,67 Q355,81 365,67"/>
-  <path class="wire" d="M348,41 V51 M348,62 V72"/>
+  <!-- Filter 2 (Tiefpass: nur obere Welle durchgestrichen) -->
+  <path class="wire" d="M332.00,50.50 Q340.00,39.50 348.00,50.50 Q356.00,61.50 364.00,50.50"/>
+  <path class="wire" d="M348.00,42.50 L348.00,58.50"/>
+  <path class="wire" d="M332.00,61.50 Q340.00,50.50 348.00,61.50 Q356.00,72.50 364.00,61.50"/>
 
   <!-- Verstärker 3 -->
   <path class="wire" d="M398,45 V66 L418,55.5 Z"/>

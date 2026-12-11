@@ -1,140 +1,261 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 531 743" width="531" height="743" role="img" aria-labelledby="t">
-  <title id="t">Vier Demodulator-Schaltungen: Diodendemodulator mit Transformator, PLL-Demodulator (Blockschaltbild), Ringmodulator und Diodendemodulator mit RC-Filter.</title>
-  <style>
-    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-    .res{fill:#fff;stroke:#000;stroke-width:3}
-    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
-    .dot{fill:#000}
-    .term{fill:#fff;stroke:#000;stroke-width:3}
-    .arr{fill:#000;stroke:none}
-  </style>
+<title id="t">Vier Demodulatorschaltungen: AM-Diodendemodulator mit Oszillator, PLL-Schaltung mit Phasenvergleicher, Gegentakt-Ringmodulator und Diodendemodulator mit RC-Tiefpass.</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <path class="wire" d="M0,37 H531 M0,218 H531 M0,388 H531 M0,587 H531 M0,732 H531"/>
+  <path class="wire" d="M25,0 V743"/>
+  <g transform="translate(42,36)">
+<!-- Anschlussklemmen -->
+<circle class="term" cx="16" cy="20" r="6"/>
+<circle class="term" cx="16" cy="139" r="6"/>
+<circle class="term" cx="434" cy="20" r="6"/>
+<circle class="term" cx="441" cy="139" r="6"/>
+<!-- Primaerwicklung (links) -->
+<path class="wire" d="M22,20 H44 V31"/>
+<path class="wire" d="M44,31 A14,12 0 0 1 44,55 A14,12 0 0 1 44,79 A14,12 0 0 1 44,103 A14,12 0 0 1 44,127"/>
+<path class="wire" d="M44,127 V139 H22"/>
+<!-- Sekundaerwicklung (rechts) + obere/bodere Sammelleitung -->
+<path class="wire" d="M84,31 V20 H156"/>
+<path class="wire" d="M84,31 A14,12 0 0 0 84,55 A14,12 0 0 0 84,79 A14,12 0 0 0 84,103 A14,12 0 0 0 84,127"/>
+<path class="wire" d="M84,127 V139 H435"/>
+<!-- Parallelkondensator am Sekundaerkreis -->
+<path class="wire" d="M118,20 V72"/>
+<path class="wire" d="M103,72 H133"/>
+<path class="wire" d="M103,78 H133"/>
+<path class="wire" d="M118,78 V139"/>
+<!-- Koppelspule -->
+<path class="wire" d="M156,20 A5.6,7 0 0 0 167.25,20 A5.6,7 0 0 0 178.5,20 A5.6,7 0 0 0 189.75,20 A5.6,7 0 0 0 201,20"/>
+<!-- Oszillator-Block (Sinuserzeuger: drei gestapelte Sinuswellen) -->
+<path class="wire" d="M144,38 H157 A5.5,7 0 0 1 168,38 A5.5,7 0 0 1 179,38 A5.5,7 0 0 1 190,38 A5.5,7 0 0 1 201,38 H215 V70 H144 Z"/>
+<circle style="fill:#fff;stroke:#000;stroke-width:3" cx="178" cy="71" r="19"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M164,64 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M164,71 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M164,78 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0"/>
+<!-- Diode -->
+<path class="wire" d="M201,20 H234"/>
+<path class="wire" d="M234,10 L254,20 L234,30 Z"/>
+<path class="wire" d="M254,10 V30"/>
+<path class="wire" d="M254,20 H375"/>
+<!-- Knotenpunkte -->
+<circle class="dot" cx="118" cy="20" r="4.5"/>
+<circle class="dot" cx="118" cy="139" r="4.5"/>
+<circle class="dot" cx="280" cy="20" r="4.5"/>
+<circle class="dot" cx="280" cy="139" r="4.5"/>
+<circle class="dot" cx="320" cy="20" r="4.5"/>
+<circle class="dot" cx="320" cy="139" r="4.5"/>
+<!-- Lastwiderstand -->
+<path class="wire" d="M280,20 V49"/>
+<rect class="res" x="271" y="49" width="18" height="50"/>
+<path class="wire" d="M280,99 V139"/>
+<!-- Siebkondensator -->
+<path class="wire" d="M320,20 V72"/>
+<path class="wire" d="M305,72 H336"/>
+<path class="wire" d="M305,78 H336"/>
+<path class="wire" d="M320,78 V139"/>
+<!-- Ausgangskondensator -->
+<path class="wire" d="M375,7 V35"/>
+<path class="wire" d="M382,7 V35"/>
+<path class="wire" d="M382,20 H428"/>
+<!-- Beschriftungen -->
+<text class="lbl" x="16" y="80" style="font-size:15px">RF</text>
+<text class="lbl" x="427" y="81" style="font-size:15px">AF</text>
+  </g>
+  <g transform="translate(38,218)">
+<g transform="translate(0.00,1.73) scale(0.73520)">
+<!-- Eingangsklemme IF -->
+<circle class="term" cx="13" cy="36.5" r="5"/>
+<path class="wire" d="M18,36.5 H55.5"/>
 
-  <!-- panel separators -->
-  <path class="wire" d="M0,218 H531 M0,388 H531 M0,587 H531"/>
+<!-- Filterblock (Bandpass: obere und untere Welle durchgestrichen) -->
+<rect class="wire" x="55.5" y="9.5" width="53" height="55"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M61.5,23 C66.75,9 77.25,9 82.5,23 C87.75,37 98.25,37 103.5,23"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M61.5,37 C66.75,23 77.25,23 82.5,37 C87.75,51 98.25,51 103.5,37"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M61.5,51 C66.75,37 77.25,37 82.5,51 C87.75,65 98.25,65 103.5,51"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M80.5,11 L84.5,33"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M80.5,39 L84.5,61"/>
 
-  <!-- ============ Panel 1: AM-Diodendemodulator ============ -->
-  <path class="wire" d="M55,57 H85.5 M55,176 H85.5"/>
-  <path class="wire" d="M85.5,57 V67.5 a12.5,12.5 0 0 1 0,25 a12.5,12.5 0 0 1 0,25 a12.5,12.5 0 0 1 0,25 a12.5,12.5 0 0 1 0,25 V176"/>
-  <path class="wire" d="M122,57 V67.5 a11.5,12.5 0 0 0 0,25 a11.5,12.5 0 0 0 0,25 a11.5,12.5 0 0 0 0,25 a11.5,12.5 0 0 0 0,25 V176"/>
-  <path class="wire" d="M122,57 H416 M122,176 H464"/>
-  <path class="wire" d="M158,57 V109 M143,109 H173 M143,115 H173 M158,115 V176"/>
-  <path class="wire" d="M199,57 a6.8,8 0 0 1 13.7,0 a6.8,8 0 0 1 13.7,0 a6.8,8 0 0 1 13.6,0"/>
-  <path class="wire" d="M186,105 V72 H190 a9.67,8 0 0 1 19.33,0 a9.67,8 0 0 1 19.33,0 a9.67,8 0 0 1 19.33,0 H252 V105 H186 Z"/>
-  <circle class="term" cx="218" cy="105" r="17"/>
-  <path class="wire" d="M203.6,99 c2.4,-7.3 7.2,-7.3 9.63,0 c2.4,7.3 7.2,7.3 9.63,0 c2.4,-7.3 7.2,-7.3 9.63,0"/>
-  <path class="wire" d="M203.6,105 c2.4,-7.3 7.2,-7.3 9.63,0 c2.4,7.3 7.2,7.3 9.63,0 c2.4,-7.3 7.2,-7.3 9.63,0"/>
-  <path class="wire" d="M203.6,111 c2.4,-7.3 7.2,-7.3 9.63,0 c2.4,7.3 7.2,7.3 9.63,0 c2.4,-7.3 7.2,-7.3 9.63,0"/>
-  <path class="wire" d="M272,45 V69 L290,57 Z"/>
-  <path class="wire" d="M290,45 V69"/>
-  <path class="wire" d="M319,57 V86 M319,136 V176"/>
-  <rect class="res" x="311.5" y="86" width="15" height="50" rx="2"/>
-  <path class="wire" d="M361,57 V109 M347,109 H376 M347,115 H376 M361,115 V176"/>
-  <path class="wire" d="M416,43 V72 M423,43 V72 M423,57 H464"/>
-  <circle class="term" cx="55" cy="57" r="7"/>
-  <circle class="term" cx="55" cy="176" r="7"/>
-  <circle class="term" cx="471" cy="57" r="7"/>
-  <circle class="term" cx="471" cy="176" r="7"/>
-  <circle class="dot" cx="158" cy="57" r="4.5"/>
-  <circle class="dot" cx="319" cy="57" r="4.5"/>
-  <circle class="dot" cx="361" cy="57" r="4.5"/>
-  <circle class="dot" cx="158" cy="176" r="4.5"/>
-  <circle class="dot" cx="319" cy="176" r="4.5"/>
-  <circle class="dot" cx="361" cy="176" r="4.5"/>
-  <text class="lbl" x="58" y="105" text-anchor="middle" dominant-baseline="central" style="font-size:24px">RF</text>
-  <text class="lbl" x="482" y="105" text-anchor="middle" dominant-baseline="central" style="font-size:24px">AF</text>
+<!-- Leitung Filter -> Verstärker -->
+<path class="wire" d="M108.5,36.5 H177.5"/>
 
-  <!-- ============ Panel 2: PLL-Demodulator ============ -->
-  <path class="wire" d="M57,246 H78"/>
-  <rect class="res" x="78" y="226" width="39" height="42" rx="0"/>
-  <path class="wire" d="M82,235 c1.95,-5.2 5.85,-5.2 7.75,0 c1.95,5.2 5.85,5.2 7.75,0 c1.95,-5.2 5.85,-5.2 7.75,0"/>
-  <path class="wire" d="M82,246 c1.95,-5.2 5.85,-5.2 7.75,0 c1.95,5.2 5.85,5.2 7.75,0 c1.95,-5.2 5.85,-5.2 7.75,0"/>
-  <path class="wire" d="M82,257 c1.95,-5.2 5.85,-5.2 7.75,0 c1.95,5.2 5.85,5.2 7.75,0 c1.95,-5.2 5.85,-5.2 7.75,0"/>
-  <path class="wire" d="M117,246 H166"/>
-  <rect class="res" x="166" y="226" width="40" height="42" rx="0"/>
-  <path class="wire" d="M178,236 V258 L200,247 Z"/>
-  <path class="wire" d="M206,246 H215 M215,246 V277 M215,277 H242"/>
-  <path class="arr" d="M242,270 L254,277 L242,284 Z"/>
-  <rect class="res" x="166" y="309" width="39" height="42" rx="0"/>
-  <path class="wire" d="M170,318 c1.95,-5.2 5.85,-5.2 7.75,0 c1.95,5.2 5.85,5.2 7.75,0 c1.95,-5.2 5.85,-5.2 7.75,0"/>
-  <path class="wire" d="M170,330 c1.95,-5.2 5.85,-5.2 7.75,0 c1.95,5.2 5.85,5.2 7.75,0 c1.95,-5.2 5.85,-5.2 7.75,0"/>
-  <path class="wire" d="M170,342 c1.95,-5.2 5.85,-5.2 7.75,0 c1.95,5.2 5.85,5.2 7.75,0 c1.95,-5.2 5.85,-5.2 7.75,0"/>
-  <path class="wire" d="M205,330 H215 M215,330 V298 M215,298 H242"/>
-  <path class="arr" d="M242,291 L254,298 L242,305 Z"/>
-  <rect class="res" x="254" y="266" width="38" height="43" rx="0"/>
-  <text class="lbl" x="273" y="281" text-anchor="middle" dominant-baseline="central" style="font-size:11px">PHASE</text>
-  <text class="lbl" x="273" y="295" text-anchor="middle" dominant-baseline="central" style="font-size:11px">COMP</text>
-  <path class="wire" d="M292,288 H305"/>
-  <rect class="res" x="305" y="279" width="51" height="19" rx="2"/>
-  <path class="wire" d="M356,288 H420"/>
-  <path class="wire" d="M385,288 V309 M371,309 H399 M371,315 H399 M385,315 V351 M369,351 H396"/>
-  <path class="wire" d="M420,288 H442 M442,277 V302 M448,277 V302 M448,288 H459"/>
-  <path class="wire" d="M420,288 V371 M420,371 H185 M185,371 V351"/>
-  <path class="arr" d="M280,364 L258,371 L280,378 Z"/>
-  <circle class="term" cx="50" cy="246" r="7"/>
-  <circle class="term" cx="466" cy="288" r="7"/>
-  <circle class="dot" cx="385" cy="288" r="4.5"/>
-  <circle class="dot" cx="420" cy="288" r="4.5"/>
-  <text class="lbl" x="56" y="233" text-anchor="middle" dominant-baseline="central" style="font-size:24px">RF</text>
-  <text class="lbl" x="467" y="276" text-anchor="middle" dominant-baseline="central" style="font-size:24px">AF</text>
-  <text class="lbl" x="128" y="330" text-anchor="middle" dominant-baseline="central" style="font-size:24px">VCO</text>
+<!-- Verstärkerblock -->
+<rect class="wire" x="177.5" y="8.5" width="53" height="57"/>
+<path class="wire" d="M190,22 L215,36.5 L190,51 Z"/>
 
-  <!-- ============ Panel 3: Ringmodulator / Produktdetektor ============ -->
-  <path class="wire" d="M98,400 H126.5 M98,500 H126.5"/>
-  <path class="wire" d="M98,400 V438 M98,467 V500"/>
-  <circle class="term" cx="98" cy="452.5" r="15"/>
-  <path class="wire" d="M85.3,447.5 c2.1,-6.5 6.4,-6.5 8.5,0 c2.1,6.5 6.4,6.5 8.5,0 c2.1,-6.5 6.4,-6.5 8.5,0"/>
-  <path class="wire" d="M85.3,452.5 c2.1,-6.5 6.4,-6.5 8.5,0 c2.1,6.5 6.4,6.5 8.5,0 c2.1,-6.5 6.4,-6.5 8.5,0"/>
-  <path class="wire" d="M85.3,457.5 c2.1,-6.5 6.4,-6.5 8.5,0 c2.1,6.5 6.4,6.5 8.5,0 c2.1,-6.5 6.4,-6.5 8.5,0"/>
-  <path class="wire" d="M126.5,400 V409 a10,10.25 0 0 1 0,20.5 a10,10.25 0 0 1 0,20.5 a10,10.25 0 0 1 0,20.5 a10,10.25 0 0 1 0,20.5 V501"/>
-  <path class="wire" d="M140,408 V494 M144,408 V494"/>
-  <path class="wire" d="M157.5,400 V409 a9,10.25 0 0 0 0,20.5 a9,10.25 0 0 0 0,20.5 a9,10.25 0 0 0 0,20.5 a9,10.25 0 0 0 0,20.5 V501"/>
-  <path class="wire" d="M126.5,400 H256.5 M126.5,501 H256.5"/>
-  <path class="wire" d="M196.5,392 V410 L212.5,401 Z M212.5,392 V410"/>
-  <path class="wire" d="M196.5,492 V510 L212.5,501 Z M212.5,492 V510"/>
-  <path class="wire" d="M256.5,400 V409 a9,10.25 0 0 1 0,20.5 a9,10.25 0 0 1 0,20.5 a9,10.25 0 0 1 0,20.5 a9,10.25 0 0 1 0,20.5 V501"/>
-  <path class="wire" d="M270,408 V494 M274,408 V494"/>
-  <path class="wire" d="M287.5,400 V409 a10,10.25 0 0 0 0,20.5 a10,10.25 0 0 0 0,20.5 a10,10.25 0 0 0 0,20.5 a10,10.25 0 0 0 0,20.5 V502"/>
-  <path class="wire" d="M287.5,401 H306 M287.5,502 H306"/>
-  <path class="wire" d="M157.5,452 H173.5 M173.5,452 V545 M256.5,452 H239.5 M239.5,452 V545"/>
-  <path class="wire" d="M173.5,545 H193.5 M225.5,545 H239.5"/>
-  <circle class="term" cx="209.5" cy="544.5" r="16"/>
-  <path class="wire" d="M196.5,539.5 c2.2,-6.9 6.8,-6.9 9.05,0 c2.2,6.9 6.8,6.9 9.05,0 c2.2,-6.9 6.8,-6.9 9.05,0"/>
-  <path class="wire" d="M196.5,544.5 c2.2,-6.9 6.8,-6.9 9.05,0 c2.2,6.9 6.8,6.9 9.05,0 c2.2,-6.9 6.8,-6.9 9.05,0"/>
-  <path class="wire" d="M196.5,549.5 c2.2,-6.9 6.8,-6.9 9.05,0 c2.2,6.9 6.8,6.9 9.05,0 c2.2,-6.9 6.8,-6.9 9.05,0"/>
-  <circle class="term" cx="98" cy="400" r="7"/>
-  <circle class="term" cx="98" cy="500" r="7"/>
-  <circle class="term" cx="313" cy="401" r="7"/>
-  <circle class="term" cx="313" cy="502" r="7"/>
-  <circle class="dot" cx="173.5" cy="452" r="4.5"/>
-  <circle class="dot" cx="239.5" cy="452" r="4.5"/>
-  <text class="lbl" x="68" y="456" text-anchor="middle" dominant-baseline="central" style="font-size:20px">RF</text>
-  <text class="lbl" x="68" y="474" text-anchor="middle" dominant-baseline="central" style="font-size:20px">mod</text>
-  <text class="lbl" x="325" y="450" text-anchor="middle" dominant-baseline="central" style="font-size:24px">AF</text>
-  <text class="lbl" x="209" y="578" text-anchor="middle" dominant-baseline="central" style="font-size:22px">OSC</text>
+<!-- Leitung Verstärker -> Phasenvergleicher -->
+<path class="wire" d="M230.5,36.5 H244 V79.5 H297.5"/>
+<path class="wire" d="M250,69 H271"/>
+<path class="arr" d="M271,64 L292,69 L271,74 Z"/>
 
-  <!-- ============ Panel 4: Diodendemodulator mit RC-Filter ============ -->
-  <path class="wire" d="M56,600 H82 M56,716 H82"/>
-  <path class="wire" d="M82,600 V610 a11.5,12.5 0 0 1 0,25 a11.5,12.5 0 0 1 0,25 a11.5,12.5 0 0 1 0,25 a11.5,12.5 0 0 1 0,25 V716"/>
-  <path class="wire" d="M118.5,600 V610 a12,12.5 0 0 0 0,25 a12,12.5 0 0 0 0,25 a12,12.5 0 0 0 0,25 a12,12.5 0 0 0 0,25 V716"/>
-  <path class="wire" d="M118.5,600 H313 M353,600 H435 M118.5,716 H431"/>
-  <rect class="res" x="313" y="594" width="40" height="13" rx="2"/>
-  <path class="wire" d="M186,589 V611 L206,600 Z M206,589 V611"/>
-  <path class="wire" d="M172,600 V657 M160,657 H183 M160,663 H183 M172,663 V716"/>
-  <path class="wire" d="M226,600 V657 M214,657 H237 M214,663 H237 M226,663 V716"/>
-  <path class="wire" d="M280,600 V641 M280,680 V716"/>
-  <rect class="res" x="273.5" y="641" width="13" height="39" rx="2"/>
-  <path class="wire" d="M388,600 V657 M376,657 H399 M376,663 H399 M388,663 V716"/>
-  <circle class="term" cx="49" cy="600" r="7"/>
-  <circle class="term" cx="49" cy="716" r="7"/>
-  <circle class="term" cx="442" cy="600" r="7"/>
-  <circle class="term" cx="438" cy="716" r="7"/>
-  <circle class="dot" cx="172" cy="600" r="4.5"/>
-  <circle class="dot" cx="226" cy="600" r="4.5"/>
-  <circle class="dot" cx="280" cy="600" r="4.5"/>
-  <circle class="dot" cx="172" cy="716" r="4.5"/>
-  <circle class="dot" cx="226" cy="716" r="4.5"/>
-  <circle class="dot" cx="280" cy="716" r="4.5"/>
-  <text class="lbl" x="57" y="660" text-anchor="middle" dominant-baseline="central" style="font-size:20px">RF</text>
-  <text class="lbl" x="57" y="678" text-anchor="middle" dominant-baseline="central" style="font-size:20px">mod.</text>
-  <text class="lbl" x="440" y="658" text-anchor="middle" dominant-baseline="central" style="font-size:24px">AF</text>
+<!-- VCO-Block -->
+<rect class="wire" x="177.5" y="122.5" width="53" height="56"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M183,137 C188.25,123 198.75,123 204,137 C209.25,151 219.75,151 225,137"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M183,151 C188.25,137 198.75,137 204,151 C209.25,165 219.75,165 225,151"/>
+<path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M183,165 C188.25,151 198.75,151 204,165 C209.25,179 219.75,179 225,165"/>
+
+<!-- Leitung VCO -> Phasenvergleicher -->
+<path class="wire" d="M230.5,150.5 H244 V107 H297.5"/>
+<path class="wire" d="M250,97 H272"/>
+<path class="arr" d="M272,92 L293,97 L272,102 Z"/>
+
+<!-- Phasenvergleicher -->
+<rect class="wire" x="297.5" y="65" width="52.5" height="57"/>
+<text class="lbl" x="324" y="90" style="font-size:14px" text-anchor="middle">PHASE</text>
+<text class="lbl" x="324" y="107" style="font-size:14px" text-anchor="middle">COMP</text>
+
+<!-- Schleifenfilter: Widerstand und Kondensator -->
+<path class="wire" d="M350,94.5 H386"/>
+<rect class="res" x="386" y="87" width="47" height="14"/>
+<path class="wire" d="M433,94.5 H558.5"/>
+
+<path class="wire" d="M477,94.5 V125.5"/>
+<path class="wire" d="M463,125.5 H491"/>
+<path class="wire" d="M463,131.5 H491"/>
+<path class="wire" d="M477,131.5 V179"/>
+<path class="wire" d="M464,179 H490"/>
+
+<!-- Ausgangskondensator und Klemme AF -->
+<path class="wire" d="M558.5,85 V108"/>
+<path class="wire" d="M563.5,85 V108"/>
+<path class="wire" d="M563.5,94.5 H587.5"/>
+<circle class="term" cx="592.5" cy="94.5" r="5"/>
+
+<!-- Rückkopplung VCO -> Masse -->
+<path class="wire" d="M527,94.5 V206.5 H204 V178"/>
+<path class="wire" d="M310,196 H325"/>
+<path class="arr" d="M310,191 L292,196 L310,201 Z"/>
+
+<!-- Knotenpunkte -->
+<circle class="dot" cx="477" cy="94.5" r="4.5"/>
+<circle class="dot" cx="527" cy="94.5" r="4.5"/>
+
+<!-- Beschriftungen -->
+<text class="lbl" x="15.5" y="27" style="font-size:15px" text-anchor="middle">RF</text>
+<text class="lbl" x="585.5" y="81" style="font-size:15px" text-anchor="middle">AF</text>
+<text class="lbl" x="134" y="154" style="font-size:15px">VCO</text>
+</g>
+  </g>
+  <g transform="translate(40,388)">
+<!-- Anschlussklemmen -->
+<circle class="term" cx="59" cy="13" r="5"/>
+<circle class="term" cx="60" cy="116" r="5"/>
+<circle class="term" cx="283" cy="12" r="5"/>
+<circle class="term" cx="283" cy="113" r="5"/>
+<!-- RF-mod-Quelle (drei gestapelte Sinuswellen) -->
+<path class="wire" d="M59,18 V50"/>
+<circle class="term" cx="62" cy="67" r="16.5"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M52,61 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M52,67 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M52,73 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path class="wire" d="M60,84 V111"/>
+<path class="wire" d="M64,12 H87"/>
+<path class="wire" d="M64,116 H87"/>
+<!-- Eingangstransformator -->
+<path class="wire" d="M87,12 V22"/>
+<path class="wire" d="M87,22 A13,10.2 0 0 1 87,42.5 A13,10.2 0 0 1 87,63 A13,10.2 0 0 1 87,83.5 A13,10.2 0 0 1 87,104"/>
+<path class="wire" d="M87,104 V116"/>
+<path style="fill:none;stroke:#000;stroke-width:1.8" d="M102.3,18 V106"/>
+<path style="fill:none;stroke:#000;stroke-width:1.8" d="M105.7,18 V106"/>
+<path class="wire" d="M120,12 V22"/>
+<path class="wire" d="M120,22 A11,10.2 0 0 0 120,42.5 A11,10.2 0 0 0 120,63 A11,10.2 0 0 0 120,83.5 A11,10.2 0 0 0 120,104"/>
+<path class="wire" d="M120,104 V116"/>
+<!-- oberer Zweig: Sekundaer -> obere Diode -> Ausgangstransformator -->
+<path class="wire" d="M120,12 H157"/>
+<path class="wire" d="M157,3 V21 L173,12 Z"/>
+<path class="wire" d="M173,3 V21"/>
+<path class="wire" d="M173,12 H222"/>
+<!-- unterer Zweig -->
+<path class="wire" d="M120,115 H157"/>
+<path class="wire" d="M157,106 V124 L173,115 Z"/>
+<path class="wire" d="M173,106 V124"/>
+<path class="wire" d="M173,115 H222"/>
+<!-- Ausgangstransformator -->
+<path class="wire" d="M222,12 V24"/>
+<path class="wire" d="M222,24 A8,10.1 0 0 1 222,44.2 A8,10.1 0 0 1 222,64.4 A8,10.1 0 0 1 222,84.6 A8,10.1 0 0 1 222,104.8"/>
+<path class="wire" d="M222,104.8 V115"/>
+<path style="fill:none;stroke:#000;stroke-width:2" d="M234,20 V106"/>
+<path style="fill:none;stroke:#000;stroke-width:2" d="M237,20 V106"/>
+<path class="wire" d="M248,12 V24"/>
+<path class="wire" d="M248,24 A8,10.1 0 0 0 248,44.2 A8,10.1 0 0 0 248,64.4 A8,10.1 0 0 0 248,84.6 A8,10.1 0 0 0 248,104.8"/>
+<path class="wire" d="M248,104.8 V115"/>
+<path class="wire" d="M248,12 H278"/>
+<path class="wire" d="M248,113 H278"/>
+<!-- Mittelanzapfung Sekundaer -> OSC unten -->
+<path class="wire" d="M120,63 H135 V156 H154"/>
+<circle class="dot" cx="120" cy="63" r="4.5"/>
+<!-- OSC unten (drei gestapelte Sinuswellen) -->
+<circle class="term" cx="171" cy="156" r="17"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M161,150 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M161,156 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M161,162 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path class="wire" d="M188,156 H201"/>
+<!-- Rueckleitung zur Mittelanzapfung des Ausgangstransformators -->
+<path class="wire" d="M201,156 V63 H222"/>
+<circle class="dot" cx="222" cy="63" r="4.5"/>
+<!-- Beschriftungen -->
+<text class="lbl" x="10" y="66" style="font-size:14px">RF</text>
+<text class="lbl" x="9" y="78" style="font-size:14px">mod</text>
+<text class="lbl" x="279" y="66" style="font-size:13px">AF</text>
+<text class="lbl" x="159" y="190" style="font-size:13px">OSC</text>
+  </g>
+  <g transform="translate(20,588)">
+<!-- Anschlussklemmen -->
+<circle class="term" cx="31" cy="13" r="5"/>
+<circle class="term" cx="31" cy="130" r="5"/>
+<circle class="term" cx="420" cy="14" r="5"/>
+<circle class="term" cx="422" cy="130" r="5"/>
+<!-- Eingangstransformator -->
+<path class="wire" d="M36,14 H63 V24"/>
+<path class="wire" d="M63,24 A9,11.7 0 0 1 63,47.5 A9,11.7 0 0 1 63,71 A9,11.7 0 0 1 63,94.5 A9,11.7 0 0 1 63,118"/>
+<path class="wire" d="M63,118 V130 H36"/>
+<path class="wire" d="M97,14 V24"/>
+<path class="wire" d="M97,24 A10,11.7 0 0 0 97,47.5 A10,11.7 0 0 0 97,71 A10,11.7 0 0 0 97,94.5 A10,11.7 0 0 0 97,118"/>
+<path class="wire" d="M97,118 V130"/>
+<!-- obere Sammelleitung -->
+<path class="wire" d="M97,14 H414"/>
+<path class="wire" d="M97,130 H417"/>
+<!-- Diode -->
+<path class="wire" d="M169,4 V22 L184,13 Z"/>
+<path class="wire" d="M185,4 V22"/>
+<!-- Kondensator 1 -->
+<path class="wire" d="M152,14 V71"/>
+<path class="wire" d="M140,71 H163"/>
+<path class="wire" d="M140,75 H163"/>
+<path class="wire" d="M152,75 V130"/>
+<!-- Kondensator 2 -->
+<path class="wire" d="M207,14 V71"/>
+<path class="wire" d="M195,71 H219"/>
+<path class="wire" d="M195,75 H219"/>
+<path class="wire" d="M207,75 V130"/>
+<!-- Laengswiderstand -->
+<path class="wire" d="M259,14 V54"/>
+<rect class="res" x="254" y="54" width="10" height="38"/>
+<path class="wire" d="M259,92 V130"/>
+<!-- Querwiderstand -->
+<rect class="res" x="295" y="8" width="39" height="11"/>
+<path class="wire" d="M334,14 H368"/>
+<!-- Kondensator 3 -->
+<path class="wire" d="M368,14 V70"/>
+<path class="wire" d="M356,70 H379"/>
+<path class="wire" d="M356,76 H379"/>
+<path class="wire" d="M368,76 V130"/>
+<!-- Knotenpunkte -->
+<circle class="dot" cx="151" cy="14" r="4.5"/>
+<circle class="dot" cx="207" cy="14" r="4.5"/>
+<circle class="dot" cx="259" cy="14" r="4.5"/>
+<circle class="dot" cx="368" cy="14" r="4.5"/>
+<circle class="dot" cx="152" cy="130" r="4.5"/>
+<circle class="dot" cx="207" cy="130" r="4.5"/>
+<circle class="dot" cx="259" cy="130" r="4.5"/>
+<circle class="dot" cx="368" cy="130" r="4.5"/>
+<!-- Beschriftungen -->
+<text class="lbl" x="23" y="74" style="font-size:11px">RF</text>
+<text class="lbl" x="24" y="86" style="font-size:11px">mod.</text>
+<text class="lbl" x="410" y="74" style="font-size:11px">AF</text>
+  </g>
 </svg>

@@ -23,20 +23,20 @@
 <!-- oberer Sekundärkreis (Spule mit Drehkondensator) -->
 <path class="wire" d="M147,34 H183 V104 H147"/>
 <path class="wire" d="M147,34 V41 A7,7 0 0 0 147,55 A7,7 0 0 0 147,69 A7,7 0 0 0 147,83 A7,7 0 0 0 147,97 V104"/>
-<path class="wire" d="M170,65.5 H196"/>
-<path class="wire" d="M170,68.5 H196"/>
-<path class="wire" d="M169.5,80 L194,47"/>
-<path class="wire" d="M194,47 L188,51.5"/>
-<path class="wire" d="M194,47 L200,51"/>
+<path class="wire" d="M168,65 H197"/>
+<path class="wire" d="M168,72 H197"/>
+<path class="wire" d="M168,80 L195,48"/>
+<path class="wire" d="M195,48 L190,47"/>
+<path class="wire" d="M195,48 L200,56"/>
 
 <!-- unterer Sekundärkreis -->
 <path class="wire" d="M147,139 H183 V207 H147"/>
 <path class="wire" d="M147,139 V145 A7,7 0 0 0 147,159 A7,7 0 0 0 147,173 A7,7 0 0 0 147,187 A7,7 0 0 0 147,201 V207"/>
-<path class="wire" d="M170,169.5 H196"/>
-<path class="wire" d="M170,173.5 H196"/>
-<path class="wire" d="M169.5,184 L194,157"/>
-<path class="wire" d="M194,157 L188,161.5"/>
-<path class="wire" d="M194,157 L200,161"/>
+<path class="wire" d="M168,169.5 H197"/>
+<path class="wire" d="M168,176.5 H197"/>
+<path class="wire" d="M168,184 L195,152"/>
+<path class="wire" d="M195,152 L190,151"/>
+<path class="wire" d="M195,152 L200,160"/>
 
 <!-- obere und untere Schiene, Mittelabgriff -->
 <path class="wire" d="M164,34 V16.5 H415"/>

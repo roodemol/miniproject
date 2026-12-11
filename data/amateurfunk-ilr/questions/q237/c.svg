@@ -25,31 +25,31 @@
 <path class="wire" d="M86,88 H183"/>
 
 <!-- Kondensator zwischen Basis und Rückkopplungsleitung -->
-<path class="wire" d="M86,88 V103 M86,108 V113"/>
-<path class="wire" d="M76,103 H97 M76,108 H97"/>
-<circle class="dot" cx="86" cy="113" r="4.5"/>
+<path class="wire" d="M86,88 V100 M86,107 V117"/>
+<path class="wire" d="M76,100 H97 M76,107 H97"/>
+<circle class="dot" cx="86" cy="117" r="4.5"/>
 
 <!-- Rückkopplungsleitung -->
-<path class="wire" d="M47,113 H196"/>
+<path class="wire" d="M47,117 H196"/>
 
 <!-- linker Zweig mit Quarz -->
-<path class="wire" d="M47,113 V147 M47,157 V190"/>
+<path class="wire" d="M47,117 V147 M47,157 V190"/>
 <path class="wire" d="M33,147 H58 M33,157 H58"/>
 <rect x="41" y="150" width="10" height="8" fill="#000" stroke="none"/>
 
 <!-- Kondensator im linken Zweig -->
-<path class="wire" d="M86,113 V147 M86,157 V190"/>
+<path class="wire" d="M86,117 V147 M86,157 V190"/>
 <path class="wire" d="M76,147 H97 M76,157 H97"/>
 
 <!-- Transistor -->
 <path class="wire" d="M183,78 V100"/>
 <path class="wire" d="M183,84 L196,78 V8"/>
-<path class="wire" d="M183,94 L196,100 V113"/>
+<path class="wire" d="M183,94 L196,100 V117"/>
 <path class="arr" d="M198,102 183,97 189,90 Z"/>
 
 <!-- Emitterwiderstand -->
-<circle class="dot" cx="196" cy="113" r="4.5"/>
-<path class="wire" d="M196,113 V129"/>
+<circle class="dot" cx="196" cy="117" r="4.5"/>
+<path class="wire" d="M196,117 V129"/>
 <rect class="res" x="188" y="129" width="16" height="52" rx="2"/>
 <path class="wire" d="M196,181 V190"/>
 

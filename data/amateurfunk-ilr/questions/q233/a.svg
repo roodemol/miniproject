@@ -38,9 +38,9 @@
 <path class="wire" d="M159,136 V158"/>
 <path class="wire" d="M159,84 H138 V179"/>
 <circle class="dot" cx="159" cy="84" r="4.5"/>
-<!-- BFO-Quelle -->
+<!-- BFO-Quelle (Koaxialanschluss: Punkt im Kreis) -->
 <circle class="term" cx="138" cy="187.5" r="8.5"/>
-<path style="fill:none;stroke:#000;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round" d="M132,187.5 q1.5,-6 3,0 q1.5,6 3,0 q1.5,-6 3,0 q1.5,6 3,0"/>
+<circle class="dot" cx="138" cy="187.5" r="3"/>
 <path class="wire" d="M138,196 V209"/>
 <path class="wire" d="M125,209 H151"/>
 <!-- Diodenring -->

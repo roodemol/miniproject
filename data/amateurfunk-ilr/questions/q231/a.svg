@@ -28,10 +28,12 @@
 <path class="wire" d="M118,78 V139"/>
 <!-- Koppelspule -->
 <path class="wire" d="M156,20 A5.6,7 0 0 0 167.25,20 A5.6,7 0 0 0 178.5,20 A5.6,7 0 0 0 189.75,20 A5.6,7 0 0 0 201,20"/>
-<!-- Oszillator-Block -->
+<!-- Oszillator-Block (Sinuserzeuger: drei gestapelte Sinuswellen) -->
 <path class="wire" d="M144,38 H157 A5.5,7 0 0 1 168,38 A5.5,7 0 0 1 179,38 A5.5,7 0 0 1 190,38 A5.5,7 0 0 1 201,38 H215 V70 H144 Z"/>
 <circle style="fill:#fff;stroke:#000;stroke-width:3" cx="178" cy="71" r="19"/>
-<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M163,71 c2,-11 6,-11 8,0 c2,11 6,11 8,0 c2,-11 6,-11 8,0 c2,11 6,11 8,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M164,64 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M164,71 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M164,78 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0 c2.2,-5.5 5.1,-5.5 7.25,0 c2.2,5.5 5.1,5.5 7.25,0"/>
 <!-- Diode -->
 <path class="wire" d="M201,20 H234"/>
 <path class="wire" d="M234,10 L254,20 L234,30 Z"/>

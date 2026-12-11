@@ -32,11 +32,11 @@
 <path class="wire" d="M77,138 V175"/>
 
 <!-- Basisleitung mit Quarz, Koppelkondensator und Widerständen -->
-<path class="wire" d="M77,48 H101 M115,48 H193 M196,48 H240"/>
+<path class="wire" d="M77,48 H101 M115,48 H187 M200,48 H240"/>
 <path class="wire" d="M101,32 V65 M115,32 V65"/>
 <rect x="105" y="41" width="7" height="15" fill="#000" stroke="none"/>
 <circle class="dot" cx="166" cy="48" r="4.5"/>
-<path class="wire" d="M192,35 V62 M196,35 V62"/>
+<path class="wire" d="M191,35 V62 M197,35 V62"/>
 <circle class="dot" cx="224" cy="48" r="4.5"/>
 
 <!-- linker Widerstand -->
@@ -56,8 +56,8 @@
 <path class="arr" d="M257,66 243,62 248,55 Z"/>
 
 <!-- Rückkopplungsleitung mit Koppelkondensator -->
-<path class="wire" d="M38,175 H255"/>
-<path class="wire" d="M56,162 V188 M59,162 V188"/>
+<path class="wire" d="M38,175 H52 M62,175 H255"/>
+<path class="wire" d="M54,162 V188 M60,162 V188"/>
 <circle class="dot" cx="38" cy="175" r="4.5"/>
 <circle class="dot" cx="77" cy="175" r="4.5"/>
 <circle class="dot" cx="166" cy="175" r="4.5"/>

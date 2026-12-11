@@ -9,7 +9,9 @@
   </style>
 
   <!-- square wave -->
-  <path class="wire" d="M 50 95 H 60 V 68 H 89 V 134 H 117 V 95 H 160"/>
+  <!-- square wave: Grundlinie (0) + Rechteck -->
+  <path class="wire" d="M 45 95 H 160"/>
+  <path class="wire" d="M 60 95 V 68 H 89 V 134 H 117 V 95"/>
   <polygon class="arr" points="160 96 169 101 160 106"/>
 
   <!-- circuit -->

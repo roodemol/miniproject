@@ -13,10 +13,12 @@
 <circle class="term" cx="60" cy="116" r="5"/>
 <circle class="term" cx="283" cy="12" r="5"/>
 <circle class="term" cx="283" cy="113" r="5"/>
-<!-- RF-mod-Quelle -->
+<!-- RF-mod-Quelle (drei gestapelte Sinuswellen) -->
 <path class="wire" d="M59,18 V50"/>
 <circle class="term" cx="62" cy="67" r="16.5"/>
-<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M53,67 q2.4,-10 4.8,0 q2.4,10 4.8,0 q2.4,-10 4.8,0 q2.4,10 4.8,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M52,61 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M52,67 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M52,73 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
 <path class="wire" d="M60,84 V111"/>
 <path class="wire" d="M64,12 H87"/>
 <path class="wire" d="M64,116 H87"/>
@@ -53,9 +55,11 @@
 <!-- Mittelanzapfung Sekundaer -> OSC unten -->
 <path class="wire" d="M120,63 H135 V156 H154"/>
 <circle class="dot" cx="120" cy="63" r="4.5"/>
-<!-- OSC unten -->
+<!-- OSC unten (drei gestapelte Sinuswellen) -->
 <circle class="term" cx="171" cy="156" r="17"/>
-<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M162,156 q2.4,-10 4.8,0 q2.4,10 4.8,0 q2.4,-10 4.8,0 q2.4,10 4.8,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M161,150 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M161,156 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M161,162 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
 <path class="wire" d="M188,156 H201"/>
 <!-- Rueckleitung zur Mittelanzapfung des Ausgangstransformators -->
 <path class="wire" d="M201,156 V63 H222"/>

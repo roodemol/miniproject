@@ -1,22 +1,33 @@
 {% extends "base.html" %}
 {% block title %}{{ t('training.title', lang) }} — {{ t('app.name', lang) }}{% endblock %}
+{# The training page switches language IN PLACE (REQ-010, DES-010): the header control is a real
+   button group with aria-pressed, not reload links (RVW-190/191). Other pages keep the default. #}
+{% block lang_switch %}
+    <div class="lang-switch" id="lang-switch" role="group" aria-label="{{ t('training.lang_group', lang) }}">
+      <button type="button" class="lang-btn" data-lang="fr" aria-pressed="{{ 'true' if lang == 'fr' else 'false' }}">FR<span class="lang-mark" aria-hidden="true">{{ ' ✓' if lang == 'fr' else '' }}</span><span class="visually-hidden"> — {{ t('training.lang_fr', lang) }}</span></button>
+      <button type="button" class="lang-btn" data-lang="de" aria-pressed="{{ 'true' if lang == 'de' else 'false' }}">DE<span class="lang-mark" aria-hidden="true">{{ ' ✓' if lang == 'de' else '' }}</span><span class="visually-hidden"> — {{ t('training.lang_de', lang) }}</span></button>
+    </div>
+{% endblock %}
 {% block content %}
-<!-- Training page — the question session (REQ-005, DES-005) with the question sidebar (REQ-006, DES-006).
-     The client script fetches the level's questions of every type (optionally restricted to the
-     chosen topic categories), keeps them in catalogue order, and drives one question at a time
-     (mcsa select → submit → feedback, match-text input, open-text reveal + self-assessment).
-     The page keeps the existing shell (DEC-006); the sidebar lists every session question. -->
-<h1>{{ t('training.title', lang) }} · {{ level }}</h1>
+<!-- Training page — the question session (REQ-005, DES-005) with the question sidebar (REQ-006,
+     DES-006), the progress summary + reset control (REQ-009, DES-009) and the in-place FR/DE
+     switch (REQ-010, DES-010). The client script fetches the level's questions of every type
+     (optionally restricted to the chosen topic categories), keeps them in catalogue order, and
+     drives one question at a time. The page keeps the existing shell (DEC-006). -->
+<h1 id="training-heading">{{ t('training.title', lang) }} · {{ level }}</h1>
 <p class="muted" id="training-status" role="status">{{ t('training.loading', lang) }}</p>
 
 <section id="training-app"
          data-level="{{ level }}"
          data-lang="{{ lang }}"
+         data-area="{{ area }}"
+         data-area-label="{{ area_label }}"
          data-api="/api/questions"
          data-categories="{{ categories|join(',') }}">
   <div class="training-layout">
     <div class="training-main">
       <p id="progress" class="muted" aria-live="polite"></p>
+      <p id="progress-summary" class="progress-summary" role="status" aria-live="polite"></p>
       <div id="question-container"></div>
       <div id="answers" role="radiogroup" aria-label="{{ t('training.answers', lang) }}"></div>
       <p id="feedback" class="feedback" role="status"></p>
@@ -27,11 +38,36 @@
         <button id="retry-btn" type="button" hidden>{{ t('training.retry', lang) }}</button>
       </div>
     </div>
-    <nav id="question-sidebar" class="question-sidebar" aria-label="{{ t('training.sidebar', lang) }}"></nav>
+    <div class="training-sidebar-column">
+      <nav id="question-sidebar" class="question-sidebar" aria-label="{{ t('training.sidebar', lang) }}"></nav>
+      <div class="progress-reset">
+        <button id="reset-progress" type="button" class="reset-trigger">{{ t('training.reset_button', lang) }}</button>
+      </div>
+    </div>
   </div>
 </section>
 
+{# Confirmation dialog for the irreversible reset (REQ-009 AC3, RVW-194): modal semantics,
+   labelled by its title, with the safe action first. Hidden until the reset control opens it. #}
+<div id="reset-dialog" class="reset-dialog" hidden>
+  <div class="reset-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title">
+    <h2 id="reset-dialog-title">{{ t('training.reset_dialog_title', lang) }}</h2>
+    <p id="reset-dialog-body">{{ t('training.reset_dialog_body', lang) }}</p>
+    <div class="reset-dialog-actions">
+      <button id="reset-cancel" type="button" class="reset-cancel">{{ t('training.reset_cancel', lang) }}</button>
+      <button id="reset-confirm" type="button" class="reset-confirm">{{ t('training.reset_confirm', lang) }}</button>
+    </div>
+  </div>
+</div>
+
+{# The runtime switch announces the new language politely (RVW-193); the document language is set
+   by the script as well. #}
+<p id="lang-status" class="visually-hidden" role="status"></p>
+
+{# Both languages' UI labels stay in the non-executable JSON block (DES-010, RVW-189) — no inline
+   executable script, no CSP relaxation. #}
 <script id="training-labels" type="application/json">{{ labels|tojson }}</script>
+<script src="/static/progress.js" defer></script>
 <script src="/static/session.js" defer></script>
 <script src="/static/training.js" defer></script>
 

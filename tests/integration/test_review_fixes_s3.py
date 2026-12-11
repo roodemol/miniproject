@@ -26,10 +26,15 @@ def test_rvw_050_the_referenced_figures_and_pictures_are_still_served():
 # --- RVW-037 — the language switch must not drop the topic categories ---
 
 def test_rvw_037_the_language_switch_keeps_the_query_string():
+    # Sprint 5: on the training page the switch is in place (no navigation), so the query string
+    # is never dropped — the chosen categories travel in data-categories and survive the switch.
     resp = client.get("/amateurfunk/harec/training?category=1.1&category=1.2")
-    assert "category=1.1" in resp.text and "category=1.2" in resp.text
-    # the switch links carry those categories forward (HTML escapes & as &amp;)
-    assert "category=1.1&amp;category=1.2" in resp.text
+    assert 'data-categories="1.1,1.2"' in resp.text
+    assert 'id="lang-switch"' in resp.text
+    # On the other pages the header switch still carries the query string forward (HTML escapes
+    # & as &amp;).
+    other = client.get("/amateurfunk/harec/topics?category=1.1&category=1.2")
+    assert "category=1.1&amp;category=1.2" in other.text
 
 
 # --- RVW-041 — the question is rendered before the sidebar in the DOM ---

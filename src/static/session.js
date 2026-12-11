@@ -248,7 +248,54 @@
     return "mcsa";
   }
 
-  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, recordResult: recordResult, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark, normalizeText: normalizeText, matchTextCorrect: matchTextCorrect, assessmentStatus: assessmentStatus, solutionText: solutionText, matchVerdict: matchVerdict, assessmentFeedbackLabel: assessmentFeedbackLabel, mergeQuestions: mergeQuestions, rendererFor: rendererFor };
+  /**
+   * The text of a catalogue field in the chosen UI language, falling back to the other available
+   * language of the exam area when the chosen one is missing (REQ-010 AC3). DOM-free, so the
+   * runtime FR ⇄ DE re-render is unit-tested here (DES-010).
+   * @param {string} textFr
+   * @param {string} textDe
+   * @param {string} lang — "fr" | "de"
+   * @returns {string} the chosen language's text, the other language's text, or "" if both are empty
+   */
+  function pickText(textFr, textDe, lang) {
+    var chosen = lang === "fr" ? textFr : textDe;
+    var other = lang === "fr" ? textDe : textFr;
+    if (chosen) return chosen;
+    if (other) return other;
+    return "";
+  }
+
+  /**
+   * Constrain a requested language to the supported enum {fr, de}, defaulting otherwise
+   * (REQ-010, RVW-188): a stored preference outside the enum is never trusted.
+   * @param {*} requested
+   * @param {string} fallback — "fr" | "de"
+   * @returns {string} "fr" | "de"
+   */
+  function resolveLanguage(requested, fallback) {
+    if (requested === "fr" || requested === "de") return requested;
+    return fallback === "fr" ? "fr" : "de";
+  }
+
+  /**
+   * The session state after a language switch: a pure re-render decision that preserves the
+   * question index, the sidebar statuses and the recorded answers (REQ-010 AC2). The previous
+   * state is never mutated. DOM-free, so the "switch preserves the session" rule is unit-tested.
+   * @param {object} state — a session state (createSession / recordResult)
+   * @param {string} lang — "fr" | "de"
+   * @returns {object} the same session with the new language attached
+   */
+  function switchLanguage(state, lang) {
+    return {
+      questions: state.questions,
+      index: state.index,
+      statuses: state.statuses,
+      results: state.results,
+      lang: lang,
+    };
+  }
+
+  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, recordResult: recordResult, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark, normalizeText: normalizeText, matchTextCorrect: matchTextCorrect, assessmentStatus: assessmentStatus, solutionText: solutionText, matchVerdict: matchVerdict, assessmentFeedbackLabel: assessmentFeedbackLabel, mergeQuestions: mergeQuestions, rendererFor: rendererFor, pickText: pickText, resolveLanguage: resolveLanguage, switchLanguage: switchLanguage };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api; // Node (unit tests)
   }

@@ -79,6 +79,20 @@ TRAINING_LABELS = (
     "training.assess_partial",
     "training.assess_wrong",
     "training.assess_recorded",
+    # Sprint 5 — progress summary, reset control/dialog and the runtime language switch (REQ-009,
+    # REQ-010, DES-009, DES-010).
+    "training.title",
+    "training.progress_answered",
+    "training.progress_correct",
+    "training.reset_button",
+    "training.reset_dialog_title",
+    "training.reset_dialog_body",
+    "training.reset_confirm",
+    "training.reset_cancel",
+    "training.lang_group",
+    "training.lang_fr",
+    "training.lang_de",
+    "training.lang_changed",
 )
 
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible
@@ -215,14 +229,25 @@ async def training(
     level_code = level.upper()
     if level_code not in AMATEURFUNK_LEVELS:
         raise HTTPException(status_code=404, detail="Unknown licence level")
+    # The training page is inside the amateur-radio area; its progress is scoped to that area
+    # (REQ-009, DEC-024). Both languages' labels are embedded so the runtime switch re-renders
+    # in place without a server round-trip (REQ-010, DES-010, RVW-189).
+    area = "amateurfunk"
+    labels = {
+        code: {key.split(".")[-1]: t(key, code) for key in TRAINING_LABELS}
+        for code in SUPPORTED_LANGS
+    }
+    for code in SUPPORTED_LANGS:
+        labels[code]["area_label"] = t(f"area.{area}", code)
     return templates.TemplateResponse(
         request,
         "training.html",
         {"level": level_code, "lang": lang, "logo": RL_LOGO_SMALL,
+         "area": area, "area_label": t(f"area.{area}", lang),
          "categories": category or [],
          # The client script reads short keys (labels.correct, …), so strip the
          # "training." prefix when building the dict (S2-001).
-         "labels": {key.split(".")[-1]: t(key, lang) for key in TRAINING_LABELS}},
+         "labels": labels},
     )
 
 

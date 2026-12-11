@@ -72,7 +72,7 @@ def test_tst_046_the_training_page_renders_an_in_place_language_switch():
 
 
 def test_tst_049_the_training_page_embeds_both_language_label_sets():
-    html = unescape(_training().text)
+    html = unescape(_training())
     block = re.search(
         r'<script id="training-labels" type="application/json">(.*?)</script>', html, re.DOTALL
     )
@@ -88,7 +88,7 @@ def test_tst_049_the_training_page_embeds_both_language_label_sets():
 def test_tst_049_the_labels_block_stays_non_executable():
     # RVW-189 — both label sets stay in the type="application/json" block; no inline script, no
     # CSP relaxation is required to add the second language.
-    html = _training().text
+    html = _training()
     assert 'type="application/json"' in html
     assert "application/json" in html
 

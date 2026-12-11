@@ -1,4 +1,5 @@
-// Exam Navigator — client-side training session (REQ-005, REQ-006, REQ-007, DES-005, DES-008).
+// Exam Navigator — client-side training session (REQ-005, REQ-006, REQ-007, REQ-009, REQ-010,
+// DES-005, DES-008, DES-009, DES-010).
 //
 // Fetches the level's questions of every type (mcsa, match-text, open-text — REQ-006 AC1) from
 // the JSON questions API, keeps them in catalogue order (only the answer options are shuffled,
@@ -8,12 +9,18 @@
 // then the solution revealed and self-assessed correct / partial / wrong (no AI scoring). The
 // sidebar (REQ-006) shows every question's status for all three types. Vanilla JS, no build step.
 //
-// The DOM-free session logic lives in src/static/session.js and is unit-tested with
-// `node --test` (tests/js/session.test.js), so this file only wires that logic to the page.
-// The session survives a page reload (e.g. a FR/DE language switch) via sessionStorage: the
-// question order, the current index, the sidebar statuses and the answer order are persisted
-// (S2-005, RVW-042). The chosen topic categories travel in the page URL, and the language
-// switch preserves the query string, so no category needs to be remembered separately (RVW-037).
+// The DOM-free logic lives in src/static/session.js and src/static/progress.js and is unit-tested
+// with `node --test` (tests/js/), so this file only wires that logic to the page. The session
+// survives a page reload (e.g. the runtime language switch) via sessionStorage: the question
+// order, the current index, the sidebar statuses and the answer order are persisted (S2-005,
+// RVW-042). The chosen topic categories travel in the page URL (RVW-037).
+//
+// Sprint 5 adds two things on this page (REQ-009, REQ-010):
+//   - progress persistence: each answer is recorded per exam area in localStorage (progress.js);
+//     the sidebar statuses are seeded from it on load and a summary line is shown;
+//   - a runtime FR ⇄ DE switch that re-renders the current view in place, without a reload.
+// Rendering safety (RVW-184): the re-render uses textContent / createElement / property
+// assignment ONLY — catalogue- and label-derived values never go through an HTML string sink.
 (function () {
   "use strict";
 
@@ -21,14 +28,29 @@
   if (!app) return;
 
   var session = window.TrainingSession;
+  var progress = window.Progress;
   var level = app.dataset.level;
+  var area = app.dataset.area || "";
   var api = app.dataset.api || "/api/questions";
-  var uiLang = app.dataset.lang || "de";
-  var labels = JSON.parse(document.getElementById("training-labels").textContent);
+
+  // Both languages' UI labels are embedded in the non-executable JSON block (DES-010, RVW-189):
+  // the runtime switch re-renders from data already on the client, with no server round-trip.
+  var labelsByLang = JSON.parse(document.getElementById("training-labels").textContent);
   var storageKey = "training-session:" + level;
+  var LANG_KEY = "training-lang"; // the remembered language preference (its own key, never reset)
+
+  // The chosen language: the remembered preference, validated to {fr, de}, else the server's
+  // (REQ-010 AC4, RVW-188).
+  var serverLang = app.dataset.lang === "fr" ? "fr" : "de";
+  var storedLang = null;
+  try { storedLang = window.localStorage.getItem(LANG_KEY); } catch (error) { storedLang = null; }
+  var uiLang = session.resolveLanguage(storedLang, serverLang);
+  var labels = labelsByLang[uiLang] || labelsByLang.de;
 
   var statusEl = document.getElementById("training-status");
+  var headingEl = document.getElementById("training-heading");
   var progressEl = document.getElementById("progress");
+  var summaryEl = document.getElementById("progress-summary");
   var questionEl = document.getElementById("question-container");
   var answersEl = document.getElementById("answers");
   var feedbackEl = document.getElementById("feedback");
@@ -36,6 +58,13 @@
   var nextBtn = document.getElementById("next-btn");
   var retryBtn = document.getElementById("retry-btn");
   var sidebarEl = document.getElementById("question-sidebar");
+  var resetBtn = document.getElementById("reset-progress");
+  var dialogEl = document.getElementById("reset-dialog");
+  var dialogBodyEl = document.getElementById("reset-dialog-body");
+  var resetCancelBtn = document.getElementById("reset-cancel");
+  var resetConfirmBtn = document.getElementById("reset-confirm");
+  var langSwitchEl = document.getElementById("lang-switch");
+  var langStatusEl = document.getElementById("lang-status");
 
   // The chosen topic categories (REQ-006) come from the page URL only. The language switch
   // preserves the query string (base.html), so the choice survives it; an entry with no
@@ -50,17 +79,22 @@
                      // {answer, assessment} (open-text) — so a revisit keeps its result (RVW-039)
   var answerOrders = {}; // question number → the answer index order shown, so a reload keeps it (RVW-042)
   var index = 0;
-  var selection = null; // the selected radio input
+  var selection = null;      // the selected radio input
+  var selectedIndex = null;  // its position, so a language switch preserves an unsubmitted selection
   var submitted = false;
+  var endedKind = null;      // null while a question is shown; "finished" | "empty" otherwise
 
   /**
-   * Pick the text of the active UI language.
-   * @param {string} textFr
-   * @param {string} textDe
-   * @returns {string} the FR text in French UI, the DE text otherwise (falling back)
+   * Pick the text of the active UI language, falling back to the other when one is missing
+   * (REQ-010 AC3). The decision itself is DOM-free and unit-tested in session.js.
    */
   function pick(textFr, textDe) {
-    return uiLang === "fr" ? (textFr || textDe) : (textDe || textFr);
+    return session.pickText(textFr, textDe, uiLang);
+  }
+
+  /** The current instant as an ISO-8601 UTC timestamp (REQ-009 AC2). */
+  function nowIso() {
+    return new Date().toISOString();
   }
 
   /** Persist the session so a reload keeps its order, index, sidebar statuses and answer order. */
@@ -137,6 +171,116 @@
   }
 
   /**
+   * Seed the sidebar statuses from the persisted per-area record (REQ-009, DES-009): a question
+   * answered before (in an earlier tab / after the in-tab session was lost) is shown as answered.
+   * The in-tab statuses (which also carry "partial") always win over the persisted record.
+   */
+  function seedStatusesFromProgress() {
+    if (!progress) return;
+    var persisted = progress.load(area).questions;
+    questions.forEach(function (question, i) {
+      if (statuses[i] !== "neutral") return;
+      var entry = persisted[String(question.number)];
+      if (entry && entry.attempts > 0) {
+        statuses[i] = entry.correct > 0 ? "correct" : "wrong";
+      }
+    });
+  }
+
+  /** Record one answer in the persisted progress and refresh the summary (REQ-009). */
+  function recordProgress(question, answer, correct) {
+    if (!progress) return;
+    progress.record(area, question.number, { answer: answer, correct: correct, at: nowIso() });
+    renderSummary();
+    updateResetAvailability();
+  }
+
+  /** Render the progress summary line from the persisted record (DEC-026). */
+  function renderSummary() {
+    if (!summaryEl) return;
+    var aggregate = progress ? progress.summary(area) : { answered: 0, correct: 0, rate: 0 };
+    var rate = aggregate.answered > 0 ? aggregate.rate + " %" : "\u2014 %";
+    summaryEl.textContent =
+      aggregate.answered + " " + labels.progress_answered + " \u00b7 " +
+      aggregate.correct + " " + labels.progress_correct + " (" + rate + ")";
+  }
+
+  /** The reset control is enabled only when there is progress to clear (RVW-195). */
+  function updateResetAvailability() {
+    if (!resetBtn || !progress) return;
+    resetBtn.disabled = progress.summary(area).answered === 0;
+  }
+
+  /** The dialog body with the exam area named (RVW-201). */
+  function dialogText() {
+    return (labels.reset_dialog_body || "").replace("{area}", labels.area_label || area);
+  }
+
+  /**
+   * Re-render the page-level labels in the active language: the heading, the shared buttons, the
+   * reset control and its dialog, and the language switch (REQ-010 AC1). Called on load and on
+   * every switch. Safe DOM APIs only (RVW-184).
+   */
+  function renderStaticLabels() {
+    labels = labelsByLang[uiLang] || labelsByLang.de;
+    if (headingEl) headingEl.textContent = labels.title + " \u00b7 " + level;
+    if (submitBtn) submitBtn.textContent = labels.submit;
+    if (nextBtn) nextBtn.textContent = labels.next;
+    if (retryBtn) retryBtn.textContent = labels.retry;
+    if (resetBtn) resetBtn.textContent = labels.reset_button;
+    if (dialogBodyEl) dialogBodyEl.textContent = dialogText();
+    var dialogTitleEl = document.getElementById("reset-dialog-title");
+    if (dialogTitleEl) dialogTitleEl.textContent = labels.reset_dialog_title;
+    if (resetCancelBtn) resetCancelBtn.textContent = labels.reset_cancel;
+    if (resetConfirmBtn) resetConfirmBtn.textContent = labels.reset_confirm;
+    if (langSwitchEl) {
+      langSwitchEl.setAttribute("aria-label", labels.lang_group);
+      langSwitchEl.querySelectorAll(".lang-btn").forEach(function (button) {
+        var on = button.dataset.lang === uiLang;
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+        var mark = button.querySelector(".lang-mark");
+        if (mark) mark.textContent = on ? " \u2713" : "";
+        var name = button.querySelector(".visually-hidden");
+        if (name) {
+          name.textContent = " \u2014 " +
+            (button.dataset.lang === "fr" ? labels.lang_fr : labels.lang_de);
+        }
+      });
+    }
+  }
+
+  /** Apply the active language: static labels, sidebar labels and the document language (RVW-193). */
+  function applyLanguage() {
+    renderStaticLabels();
+    updateSidebar();
+    if (document.documentElement) document.documentElement.lang = uiLang;
+  }
+
+  /**
+   * Switch the interface language at runtime (REQ-010): validate, remember, re-render in place,
+   * preserving the session (question index, recorded answers, current selection).
+   */
+  function setLanguage(code) {
+    var next = session.resolveLanguage(code, uiLang);
+    if (next === uiLang) return;
+    uiLang = next;
+    try { window.localStorage.setItem(LANG_KEY, uiLang); } catch (error) { /* not remembered */ }
+    applyLanguage();
+    if (langStatusEl) {
+      langStatusEl.textContent = labels.lang_changed + " " +
+        (uiLang === "fr" ? labels.lang_fr : labels.lang_de);
+    }
+    if (questions.length && !endedKind) {
+      renderQuestion({ keepSelection: true });
+    } else if (endedKind === "finished") {
+      feedbackEl.textContent = labels.finished;
+    } else if (endedKind === "empty") {
+      feedbackEl.textContent = labels.empty;
+    }
+    renderSummary();
+  }
+
+  /**
    * Build the question sidebar (REQ-006): one numbered button per session question. Each
    * button carries its status as text in the aria-label and as a visible mark, never colour
    * alone (REQ-103, RVW-038).
@@ -209,17 +353,21 @@
    * header (S2-010), unless the jump came from the sidebar (RVW-061).
    * @param {object} [opts]
    * @param {boolean} [opts.focusSidebar] — keep focus on the sidebar button instead of the heading
+   * @param {boolean} [opts.keepSelection] — a language switch keeps an unsubmitted selection
    */
   function renderQuestion(opts) {
     opts = opts || {};
     var question = questions[index];
     var answered = Object.prototype.hasOwnProperty.call(results, index);
+    if (!opts.keepSelection) selectedIndex = null;
     selection = null;
     submitted = answered;
+    endedKind = null;
     feedbackEl.textContent = "";
     feedbackEl.className = "feedback";
     progressEl.textContent =
       labels.question_word + " " + (index + 1) + " " + labels.of_word + " " + questions.length;
+    renderSummary();
 
     questionEl.textContent = "";
     var heading = document.createElement("p");
@@ -287,6 +435,7 @@
       input.addEventListener("change", function () {
         if (submitted) return;
         selection = input;
+        selectedIndex = i;
         submitBtn.disabled = false;
       });
 
@@ -313,7 +462,15 @@
     if (answered) {
       paintResult(question, results[index].chosen);
     } else {
-      submitBtn.disabled = true;
+      // A language switch re-renders the same question: restore an unsubmitted selection.
+      if (selectedIndex !== null) {
+        var inputs = answersEl.querySelectorAll(".answer-row input");
+        if (selectedIndex >= 0 && selectedIndex < inputs.length) {
+          inputs[selectedIndex].checked = true;
+          selection = inputs[selectedIndex];
+          submitBtn.disabled = false;
+        }
+      }
       submitBtn.hidden = false;
       nextBtn.hidden = true;
     }
@@ -541,6 +698,7 @@
     var send = answersEl.querySelector(".match-form button");
     if (send) send.disabled = true;
     recordStatus(correct ? "correct" : "wrong");
+    recordProgress(question, rawAnswer, correct);
     nextBtn.hidden = false;
     nextBtn.focus();
   }
@@ -552,8 +710,8 @@
     var recorded = results[index] || {};
     recorded.answer = rawAnswer;
     results[index] = recorded;
-    var area = answersEl.querySelector("#open-input");
-    if (area) area.disabled = true;
+    var area_input = answersEl.querySelector("#open-input");
+    if (area_input) area_input.disabled = true;
     var send = answersEl.querySelector(".open-form button");
     if (send) send.disabled = true;
     revealOpen(question, recorded.assessment || null);
@@ -565,11 +723,14 @@
   /** Record an open-text self-assessment (REQ-007 AC3/AC4); re-selectable until "next" (RVW-125). */
   function assessOpen(question, choice) {
     var recorded = results[index] || {};
+    var status = session.assessmentStatus(choice);
+    var changed = recorded.assessment !== status;
     recorded.answer = recorded.answer || "";
-    recorded.assessment = session.assessmentStatus(choice);
+    recorded.assessment = status;
     results[index] = recorded;
-    recordStatus(recorded.assessment);
-    markAssessment(recorded.assessment);
+    recordStatus(status);
+    markAssessment(status);
+    if (changed) recordProgress(question, recorded.answer, status === "correct");
     nextBtn.hidden = false;
   }
 
@@ -642,12 +803,14 @@
 
     results[index] = { chosen: chosenIndex };
     recordStatus(result.isCorrect ? "correct" : "wrong");
+    recordProgress(question, chosenIndex, result.isCorrect);
 
     nextBtn.focus();
   }
 
   /** Show the end-of-session state in the live region so it is announced (S2-010). */
   function showFinished() {
+    endedKind = "finished";
     progressEl.textContent = "";
     answersEl.textContent = "";
     questionEl.textContent = "";
@@ -660,6 +823,7 @@
 
   /** Show an empty state distinct from "finished": the level has no questions (S2-011). */
   function showEmpty() {
+    endedKind = "empty";
     progressEl.textContent = "";
     answersEl.textContent = "";
     questionEl.textContent = "";
@@ -686,6 +850,42 @@
     statusEl.hidden = false;
     statusEl.textContent = labels.error;
     if (retryBtn) retryBtn.hidden = false;
+  }
+
+  // --- Reset control and its confirmation dialog (REQ-009 AC3, OQ-006, RVW-194/195/196) ---
+
+  /** Open the confirmation dialog; focus the safe (cancel) action (RVW-194). */
+  function openResetDialog() {
+    if (!dialogEl) return;
+    if (dialogBodyEl) dialogBodyEl.textContent = dialogText();
+    dialogEl.hidden = false;
+    if (resetCancelBtn) resetCancelBtn.focus();
+  }
+
+  /** Close the dialog without clearing, returning focus to the trigger (RVW-194). */
+  function closeResetDialog() {
+    if (!dialogEl) return;
+    dialogEl.hidden = true;
+    if (resetBtn) resetBtn.focus();
+  }
+
+  /**
+   * Clear the current exam area's progress (REQ-009 AC3): remove the area's key, reset the
+   * session view to a fresh state and recompute the summary. Other areas are never touched.
+   */
+  function confirmReset() {
+    if (progress) progress.reset(area);
+    statuses = session.createSession(questions).statuses;
+    results = {};
+    saveSession();
+    if (questions.length && !endedKind) {
+      renderQuestion();
+    } else {
+      updateSidebar();
+      renderSummary();
+    }
+    updateResetAvailability();
+    closeResetDialog();
   }
 
   /**
@@ -716,8 +916,10 @@
           showEmpty();
           return;
         }
+        seedStatusesFromProgress();
         renderSidebar();
         renderQuestion();
+        updateResetAvailability();
       })
       .catch(function (error) {
         showError();
@@ -728,5 +930,22 @@
   submitBtn.addEventListener("click", submit);
   nextBtn.addEventListener("click", next);
   if (retryBtn) retryBtn.addEventListener("click", load);
+  if (resetBtn) resetBtn.addEventListener("click", openResetDialog);
+  if (resetCancelBtn) resetCancelBtn.addEventListener("click", closeResetDialog);
+  if (resetConfirmBtn) resetConfirmBtn.addEventListener("click", confirmReset);
+  if (dialogEl) {
+    dialogEl.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeResetDialog();
+    });
+  }
+  if (langSwitchEl) {
+    langSwitchEl.querySelectorAll(".lang-btn").forEach(function (button) {
+      button.addEventListener("click", function () { setLanguage(button.dataset.lang); });
+    });
+  }
+
+  applyLanguage();
+  renderSummary();
+  updateResetAvailability();
   load();
 })();

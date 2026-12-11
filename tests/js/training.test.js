@@ -118,6 +118,10 @@ function makeDom(document, { level = "HAREC", lang = "de", categories = "" } = {
   ]) {
     document.register(document.createElement(tag), id);
   }
+  // Mirror the live-region attributes training.html renders (TST-040, RVW-200).
+  const summary = document.getElementById("progress-summary");
+  summary.setAttribute("role", "status");
+  summary.setAttribute("aria-live", "polite");
 
   // The in-place language switch: two buttons in a role="group" (REQ-010, RVW-190).
   const langSwitch = document.createElement("div");
@@ -323,10 +327,13 @@ test("TST-038 a revisit re-renders the recorded result read-only", async () => {
 // re-running the script against the same persisted localStorage, and switches language in place.
 // The Playwright E2E layer stays deferred (TASK-010, DEC-008).
 
-/** Answer the currently rendered mcsa question (correct answer index 1 in the fixtures). */
+/** Answer the currently rendered mcsa question, selecting the correct/wrong row by its text
+ *  (the answer order is shuffled, so positions are not stable). */
 function answerMcsa(el, correct = true) {
   const rows = el("answers").querySelectorAll(".answer-row");
-  rows[correct ? 1 : 0].querySelector("input").fire("change");
+  const row = rows.find((r) => r.textContent.includes(correct ? "a2" : "a1"));
+  assert.ok(row, `no ${correct ? "correct" : "wrong"} answer row found`);
+  row.querySelector("input").fire("change");
   el("submit-btn").fire("click");
 }
 
@@ -379,7 +386,7 @@ test("TST-040 the summary line is a polite live region that updates after each a
 test("TST-042 reset clears the current area's progress and leaves another area untouched", async () => {
   const { el, localStore } = await load(questionFixtures());
   // another exam area's progress, seeded directly.
-  localStore.set(
+  localStore.setItem(
     "progress:binnenfunk",
     JSON.stringify({ v: 1, questions: { "9": { attempts: 1, correct: 1, last_at: "2026-12-11T12:00:00.000Z", last_answer: 0 } } }),
   );
@@ -422,7 +429,11 @@ test("TST-046 switching to FR changes the labels, question and answers in the sa
 
   assert.strictEqual(heading(el), "Question FR", "the question text changed in place");
   assert.strictEqual(el("submit-btn").textContent, LABELS.fr.submit, "the UI labels changed");
-  assert.strictEqual(el("answers").querySelectorAll(".answer-row")[1].textContent, "a2 fr");
+  const answerTexts = el("answers")
+    .querySelectorAll(".answer-row")
+    .map((row) => row.textContent)
+    .sort();
+  assert.deepStrictEqual(answerTexts, ["a1 fr", "a2 fr"], "the answers changed language in place");
   assert.strictEqual(document.documentElement.lang, "fr", "the document language is updated (RVW-193)");
   assert.strictEqual(calls.length, 3, "the switch does not re-fetch (no reload)");
   assert.strictEqual(
@@ -472,7 +483,7 @@ test("TST-049 the chosen language is re-applied on reload", async () => {
 
 test("TST-049 an out-of-enum stored language falls back to the default (RVW-188)", async () => {
   const first = await load(questionFixtures(), { lang: "de" });
-  first.localStore.set("training-lang", "en");
+  first.localStore.setItem("training-lang", "en");
   const second = await load(questionFixtures(), { lang: "de", localStore: first.localStore });
   assert.strictEqual(second.document.documentElement.lang, "de");
 });

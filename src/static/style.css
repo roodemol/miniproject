@@ -10,6 +10,7 @@
   --line: #e2e2e2;
   --surface: #ffffff;
   --ring: #14304f;            /* focus ring — distinct from the page background (RVW-009) */
+  --danger: #a12622;          /* destructive action (reset) — one token for the trigger AND its dialog (RVW-196) */
 }
 
 * { box-sizing: border-box; }
@@ -66,6 +67,18 @@ body {
 }
 .lang-switch a:hover { color: var(--accent-ink); }
 .lang-switch a.active { background: var(--accent-ink); color: #ffffff; font-weight: 700; }
+/* The training page's in-place switch uses real buttons in the same pill (REQ-010, RVW-190/191).
+   The active language is marked by aria-pressed + weight + a ✓ mark — never colour alone. */
+.lang-switch button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 0 0.5rem;
+  border: 0; border-radius: 999px; background: transparent;
+  color: var(--muted-ink); font: inherit; cursor: pointer;
+}
+.lang-switch button:hover { color: var(--accent-ink); }
+.lang-switch button[aria-pressed="true"] { background: var(--accent-ink); color: #ffffff; font-weight: 700; }
+.lang-switch button:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.lang-switch .lang-mark { margin-left: 0.15rem; }
 
 .site-main {
   max-width: 720px;
@@ -155,9 +168,11 @@ body {
    the layout is reversed on wide screens to keep the sidebar on the left (RVW-041). */
 .training-layout { display: flex; flex-direction: row-reverse; gap: 1.25rem; align-items: flex-start; }
 .training-main { flex: 1 1 auto; min-width: 0; }
+/* The sidebar column holds the question grid and, below it, the (quieter) reset control
+   (REQ-009, RVW-195). */
+.training-sidebar-column { flex: 0 0 auto; max-width: 12rem; display: grid; gap: 0.75rem; }
 .question-sidebar {
   display: flex; flex-wrap: wrap; gap: 0.35rem;
-  flex: 0 0 auto; max-width: 12rem;
   padding: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
 }
 /* Comfortable hit areas (>= 44px) on every sidebar button, like the other controls (RVW-010, RVW-040). */
@@ -180,6 +195,46 @@ body {
 /* Keyboard focus must stay visible even on the current button, with a ring distinct from the
    current-question highlight (RVW-122). Placed after .is-current so it wins the tie. */
 .sidebar-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+/* Progress summary (REQ-009, DES-009, DEC-026, RVW-200): a plain, non-clickable status line
+   shown next to "Frage X von Y"; it is a live region, not a control. */
+.progress-summary { margin: 0.25rem 0 0.6rem; font-weight: 600; color: var(--muted-ink); }
+
+/* Reset control (REQ-009 AC3, OQ-006, RVW-195/196): a quiet secondary action below the sidebar,
+   in the one danger token; it is disabled when there is nothing to reset. */
+.progress-reset { margin: 0; }
+.reset-trigger {
+  width: 100%;
+  min-height: 44px; padding: 0 0.9rem; border-radius: 8px;   /* >= 44px target (RVW-199) */
+  border: 1px solid var(--danger); background: var(--surface); color: var(--danger);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.reset-trigger[disabled] { opacity: 0.6; cursor: default; }
+.reset-trigger:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+/* Confirmation dialog (RVW-194): modal semantics live on the panel (role=dialog aria-modal).
+   The overlay is not focusable; the script focuses the safe action and returns focus on close. */
+.reset-dialog {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem; background: rgba(0, 0, 0, 0.45);
+}
+.reset-dialog[hidden] { display: none; }
+.reset-dialog-panel {
+  max-width: 26rem; width: 100%;
+  padding: 1.25rem; border-radius: 10px; background: var(--surface);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+.reset-dialog-panel h2 { margin: 0 0 0.5rem; }
+.reset-dialog-actions { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1rem; }
+.reset-cancel, .reset-confirm {
+  min-height: 44px; padding: 0 1rem; border-radius: 8px;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.reset-cancel { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+/* The confirm action reuses the same danger token as the trigger (RVW-196). */
+.reset-confirm { border: 1px solid var(--danger); background: var(--danger); color: #ffffff; }
+.reset-cancel:focus-visible, .reset-confirm:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 
 /* Text answers — match-text and open-text (REQ-007, DES-008). */
 .match-form, .open-form { display: grid; gap: 0.4rem; margin: 0.5rem 0; }
@@ -220,7 +275,7 @@ body {
 /* On small screens the question comes first, the (possibly long) grid of buttons below it (RVW-041). */
 @media (max-width: 600px) {
   .training-layout { flex-direction: column; }
-  .question-sidebar { max-width: none; }
+  .training-sidebar-column { max-width: none; }
 }
 
 /* Topic selection (REQ-006). */

@@ -79,10 +79,10 @@ Luxembourgeois / RL). She revises in short sessions on phone or laptop, in **Fre
 |---|---|---|
 | Code (`src/`) | 18 | 3 145 |
 | Tests (`tests/`) | 32 | 3 234 |
-| Documentation (`docs/`) | 61 | 8 959 |
-| Project state (`.gse/`) | 9 | 2 773 |
+| Documentation (`docs/`) | 63 | 9 381 |
+| Project state (`.gse/`) | 9 | 2 808 |
 | Data (catalogue + images) | 952 | — |
-| **Tracked files, total** | **1 181** | — |
+| **Tracked files, total** | **1 184** | — |
 
 ### Test coverage
 
@@ -126,9 +126,9 @@ Everything above is measured, not estimated. Commands run from the repository ro
 ```bash
 git ls-files 'src/*'   | xargs wc -l   # 18 files, 3145 lines
 git ls-files 'tests/*' | xargs wc -l   # 32 files, 3234 lines
-git ls-files 'docs/*'  | xargs wc -l   # 61 files, 8959 lines
-git ls-files '.gse/*'  | xargs wc -l   #  9 files, 2773 lines
-git ls-files | wc -l                   # 1181 tracked files
+git ls-files 'docs/*'  | xargs wc -l   # 63 files, 9381 lines
+git ls-files '.gse/*'  | xargs wc -l   #  9 files, 2808 lines
+git ls-files | wc -l                   # 1184 tracked files
 ```
 
 ### Python coverage

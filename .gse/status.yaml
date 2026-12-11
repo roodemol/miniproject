@@ -7,8 +7,8 @@ current_sprint: 5                      # 0 = pre-first-sprint baseline (just aft
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: false                  # true between /gse:pause and /gse:resume
-pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: true                   # true between /gse:pause and /gse:resume
+pause_checkpoint: "checkpoint-2026-12-11-1442.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -816,6 +816,38 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     evidence: "RVW-168; workflow_observations ledger"
     severity: info
     timestamp: "2026-12-11T11:35:45Z"
+    sprint: 5
+    summarized: false
+    decision: skip
+  # --- Sprint 5 / pause (coach, moment /gse:pause) ---
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "Sprint 5 extends a marathon cadence across two consecutive calendar days (2026-12-10 → 2026-12-11, no rest day between them); sprint 5 alone packed 11 activities + a 41-finding review + fix + a post-delivery doc task into ~4h15 of one continuous session."
+    evidence: "activity_history sprint 5 10:28Z→14:12Z; TASK-029 to ~14:42Z; sprints 1-4 all closed 2026-12-10"
+    severity: medium
+    timestamp: "2026-12-11T14:42:04Z"
+    sprint: 5
+    summarized: false
+    decision: advise
+    recommended_action: "Consider a rest/consolidation boundary before sprint 6; factor the observed ~4h-per-3-pt session cost into sprint-6 sizing."
+    dismissible: true
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    observation: "Counter-confirmed: consecutive_acceptances reads 4 (beginner threshold 3) and the streak continued past the surfaced pushback; pushback_dismissed 0 — the human-in-the-loop stayed passive at Gates even when challenged."
+    evidence: "status.yaml consecutive_acceptances = 4; pushback_dismissed = 0; sprint-4 engagement advise 2026-12-10T22:05"
+    severity: low
+    timestamp: "2026-12-11T14:42:04Z"
+    sprint: 5
+    summarized: false
+    decision: advise
+    recommended_action: "At the next obvious Gate, take Discuss once — or run /gse:review --devil-only."
+    dismissible: true
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "skip — 3/3 at the cap (the advised correction); already advised twice. workflow_health, quality_trends, process_deviation and profile_calibration also skip (no new signal)."
+    evidence: "workflow_observations ledger; plan.yaml budget 3/3"
+    severity: info
+    timestamp: "2026-12-11T14:42:04Z"
     sprint: 5
     summarized: false
     decision: skip

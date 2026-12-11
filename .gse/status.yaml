@@ -867,7 +867,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-025: open
 
 # Review findings counter (used by hooks)
-review_findings_open: 11               # sprint 5: 11 MEDIUM open (RVW-202..332); HIGH: 0
+review_findings_open: 0                # sprint 5: all 41 fixed (RVW-202..332); HIGH: 0
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

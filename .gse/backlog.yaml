@@ -23,10 +23,11 @@ items:
     acceptance_criteria: >-
       Answering 2 questions (1 correct, 1 wrong) and reloading shows 2 answered, 1 correct (50%);
       switching to DE mid-question changes the question text in place.
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-11T14:07:01Z"
+    review_findings_fixed: 41
     origin: assess
     origin_ref: GAP-06
     git:
@@ -45,7 +46,7 @@ items:
       summary: "124 passed / 0 failed (pytest) + 66 passed / 0 failed (node --test); TST-040..051 implemented (REQ-009 x6, REQ-010 x4, 2 policy); ATDD (tests red first); no regression (was 114 + 41)"
     github_issue: null
     created: "2026-12-10T09:44:17Z"
-    updated: "2026-12-11T14:40:00Z"
+    updated: "2026-12-11T14:07:01Z"
 
   - id: TASK-007
     title: "Correct the requirements document image location"

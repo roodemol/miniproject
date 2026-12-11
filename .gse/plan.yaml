@@ -34,8 +34,11 @@ workflow:
     - activity: plan
       completed_at: "2026-12-11T10:32:08Z"
       notes: "Sprint 5 planned: TASK-006 (3 pts) = 3/3; DEC-023 resolves the RVW-116 tripwire (not tripped by browser-local progress)"
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-11T11:35:45Z"
+      notes: "REQ-009 (persist progress: answered/attempts/correct/last timestamp/last answer, per area, reset, graceful degradation) + REQ-010 (runtime FR⇄DE switch, mid-question, persisted preference, fallback) added; REQ-003 AC3 cross-referenced; OQ-005..008 opened for DESIGN; requirements-analyst pass RVW-168..182 (1 HIGH resolved)"
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:

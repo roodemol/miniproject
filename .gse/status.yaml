@@ -799,10 +799,14 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:plan"              # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T10:32:08Z"  # ISO 8601 timestamp
+last_activity: "/gse:reqs"              # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T11:35:45Z"  # ISO 8601 timestamp
 
-activity_history: []                 # list of { activity, completed_at, sprint, notes } — reset at PLAN promotion (sprint 4 history archived in docs/sprints/sprint-04/plan-summary.md)
+activity_history:                      # list of { activity, completed_at, sprint, notes }
+  - activity: /gse:reqs
+    completed_at: "2026-12-11T11:35:45Z"
+    sprint: 5
+    notes: "REQ-009 (progress persistence: answered/attempts/correct/last timestamp/last answer, per area, reset, graceful degradation) + REQ-010 (runtime FR⇄DE switch, mid-question, persisted preference, fallback) added; REQ-003 AC3 cross-referenced; OQ-005..008 opened for DESIGN; requirements-analyst pass RVW-168..182 (1 HIGH resolved)"
 
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume

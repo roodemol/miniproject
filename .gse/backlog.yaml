@@ -456,3 +456,38 @@ items:
     github_issue: null
     created: "2026-12-11T09:00:36Z"
     updated: "2026-12-11T09:00:36Z"
+
+  - id: TASK-029
+    title: "Write the final demo slides (docs/demo/slides.md)"
+    description: >-
+      Markdown demo slides for a 7-minute presentation: intro (domain, user, goals); delivered
+      (features / qualities / artefacts tables); numbers (lines of code, tests and docs via
+      git ls-files + wc -l, plus the test-coverage table); GSE-One strengths & weaknesses (the
+      presenter's own words); appendix with the commands run and their output.
+    artefact_type: doc
+    sprint: null
+    priority: should
+    complexity: 0
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: >-
+      docs/demo/slides.md exists with the four parts plus the appendix; every number is traced to a
+      command and its output in the appendix.
+    status: delivered
+    requires_review: false
+    delivered_at: "2026-12-11T15:30:00Z"
+    completed_at: "2026-12-11T15:30:00Z"
+    origin: ad-hoc
+    origin_ref: quick
+    git: {branch: "gse/quick/demo-slides", branch_status: merged, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    test_evidence:
+      status: pass
+      campaign_ref: null
+      timestamp: "2026-12-11T15:30:00Z"
+      pass_rate: 100
+      code_coverage: 97
+      summary: "doc-only change; full suite re-run green (126 pytest + 83 node); Python coverage 97%"
+    github_issue: null
+    created: "2026-12-11T15:30:00Z"
+    updated: "2026-12-11T15:30:00Z"

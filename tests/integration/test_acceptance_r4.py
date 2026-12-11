@@ -33,7 +33,8 @@ def test_tst_040_the_training_page_exposes_the_area_and_a_progress_summary_live_
     assert summary, "the progress summary element is missing"
     tag = summary.group(0)
     assert 'role="status"' in tag, "the summary must be a status live region"
-    assert 'aria-live="polite"' in tag, "the summary must announce politely (RVW-200)"
+    # RVW-216 — role="status" already implies aria-live=polite; the redundant attribute is gone.
+    assert 'aria-live' not in tag, "the redundant aria-live must be dropped"
 
 
 # --- TST-042 — the reset control and its confirmation dialog (REQ-009 AC3, RVW-194/195) ---
@@ -47,6 +48,8 @@ def test_tst_042_the_training_page_renders_the_reset_control_and_confirmation_di
     tag = dialog.group(0)
     assert 'aria-modal="true"' in tag, "the dialog must be modal (RVW-194)"
     assert 'aria-labelledby="reset-dialog-title"' in tag, "the dialog must be labelled (RVW-194)"
+    # RVW-304 — the dialog is associated with its consequence text.
+    assert 'aria-describedby="reset-dialog-body"' in tag, "the dialog must describe its consequence"
     assert 'id="reset-dialog-title"' in html, "the dialog title element is missing"
     assert 'id="reset-confirm"' in html and 'id="reset-cancel"' in html
 
@@ -68,10 +71,10 @@ def test_tst_046_the_training_page_renders_an_in_place_language_switch():
     assert "<a " not in switch.group(0), "the in-place switch must not be a reload link"
 
 
-# --- TST-049 — both language label sets are embedded for the in-place re-render (DES-010, RVW-189) ---
+# --- RVW-189 — both language label sets are embedded for the in-place re-render (DES-010) ---
 
 
-def test_tst_049_the_training_page_embeds_both_language_label_sets():
+def test_rvw_189_the_training_page_embeds_both_language_label_sets():
     html = unescape(_training())
     block = re.search(
         r'<script id="training-labels" type="application/json">(.*?)</script>', html, re.DOTALL
@@ -85,7 +88,7 @@ def test_tst_049_the_training_page_embeds_both_language_label_sets():
     assert data["de"]["reset_button"] != data["fr"]["reset_button"], "the two languages must differ"
 
 
-def test_tst_049_the_labels_block_stays_non_executable():
+def test_rvw_189_the_labels_block_stays_non_executable():
     # RVW-189 — both label sets stay in the type="application/json" block; no inline script, no
     # CSP relaxation is required to add the second language.
     html = _training()
@@ -93,12 +96,21 @@ def test_tst_049_the_labels_block_stays_non_executable():
     assert "application/json" in html
 
 
+def test_rvw_332_the_training_page_offers_a_practise_again_control():
+    # RVW-332 — a fresh-session affordance beside the reset, so re-practising does not cost the stats.
+    html = _training()
+    assert 'id="practice-again"' in html, "the practise-again control is missing"
+
+
 # --- i18n completeness — every new string exists in both languages (REQ-010) ---
 
 
 def test_the_new_interface_strings_exist_in_both_languages():
-    from src.i18n import t
+    # RVW-281/215 — assert resource membership directly: t() falls back to DE, so
+    # `t(key, lang) != key` would pass even for a missing FR key.
+    from src.i18n import _resources
 
+    resources = _resources()
     keys = [
         "training.progress_answered",
         "training.progress_correct",
@@ -110,7 +122,9 @@ def test_the_new_interface_strings_exist_in_both_languages():
         "training.lang_group",
         "training.lang_fr",
         "training.lang_de",
+        "training.lang_changed",
+        "training.practice_again",
     ]
     for key in keys:
         for lang in ("fr", "de"):
-            assert t(key, lang) != key, f"missing i18n key {key!r} for {lang}"
+            assert key in resources[lang], f"missing i18n key {key!r} for {lang}"

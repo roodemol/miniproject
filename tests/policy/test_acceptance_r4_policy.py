@@ -9,7 +9,17 @@ STATIC = ROOT / "src" / "static"
 # The client scripts that render catalogue- or label-derived values into the page.
 CLIENT_SCRIPTS = ("training.js", "progress.js", "session.js")
 
-FORBIDDEN_SINKS = ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write")
+# HTML sinks and dynamic-code sinks that would turn catalogue/label text into code (RVW-244/282/328).
+FORBIDDEN_SINKS = (
+    "innerHTML",
+    "outerHTML",
+    "insertAdjacentHTML",
+    "insertAdjacentElement",
+    "document.write",
+    "srcdoc",
+    "eval(",
+    "new Function",
+)
 
 
 def _read(name: str) -> str:
@@ -27,11 +37,23 @@ def test_tst_050_no_unsafe_html_sink_in_the_client_scripts():
 
 
 def test_tst_050_the_runtime_re_render_updates_the_document_language_safely():
-    # RVW-193 — the runtime switch sets <html lang> via the DOM property (no HTML sink), and the
-    # switch is wired. This guards the re-render path the feature adds.
+    # RVW-193 — the runtime switch assigns <html lang> via the DOM property (no HTML sink), and
+    # the re-render path is built from createElement + textContent (never an HTML string).
     training = _read("training.js")
-    assert "documentElement" in training, "the switch must update documentElement.lang (RVW-193)"
-    assert "createElement" in training and "textContent" in training
+    assert re.search(r"document\.documentElement\.lang\s*=\s*uiLang", training), (
+        "the switch must assign documentElement.lang = uiLang (RVW-193)"
+    )
+    assert re.search(r"createElement\(", training), "the re-render builds nodes with createElement"
+    assert re.search(r"\.textContent\s*=", training), "the re-render writes text with textContent"
+
+
+def test_tst_050_no_inline_event_handler_in_the_templates():
+    # RVW-244 — a static scan of the templates: no inline on*= handler, no javascript: URL.
+    templates = ROOT / "src" / "templates"
+    for path in templates.glob("*.html"):
+        text = path.read_text(encoding="utf-8")
+        assert not re.search(r"\son[a-z]+\s*=", text, re.IGNORECASE), f"{path.name} has an inline handler"
+        assert "javascript:" not in text, f"{path.name} has a javascript: URL"
 
 
 # --- TST-051 — one versioned key per exam area (DEC-024, DES-009) ---

@@ -33,7 +33,6 @@ const LABELS = (() => {
     for (const [key, value] of Object.entries(dict)) {
       if (key.startsWith("training.")) per[key.split(".").pop()] = value;
     }
-    per.lang_group = dict["nav.language"];
     per.area_label = dict["area.amateurfunk"];
     out[code] = per;
   }
@@ -89,7 +88,6 @@ function makeDom(document, { level = "HAREC", lang = "de", categories = "" } = {
   app.dataset.api = "/api/questions";
   app.dataset.categories = categories;
   app.dataset.area = "amateurfunk";
-  app.dataset.areaLabel = LABELS[lang].area_label;
   document.register(app, "training-app");
 
   const labelsScript = document.createElement("script");
@@ -109,6 +107,7 @@ function makeDom(document, { level = "HAREC", lang = "de", categories = "" } = {
     ["retry-btn", "button"],
     ["question-sidebar", "nav"],
     ["reset-progress", "button"],
+    ["practice-again", "button"],
     ["reset-dialog", "div"],
     ["reset-dialog-title", "h2"],
     ["reset-dialog-body", "p"],
@@ -118,10 +117,15 @@ function makeDom(document, { level = "HAREC", lang = "de", categories = "" } = {
   ]) {
     document.register(document.createElement(tag), id);
   }
-  // Mirror the live-region attributes training.html renders (TST-040, RVW-200).
+  // Mirror the live-region attributes training.html renders (TST-040, RVW-200): role="status"
+  // alone is the live region (RVW-216 dropped the redundant aria-live).
   const summary = document.getElementById("progress-summary");
   summary.setAttribute("role", "status");
-  summary.setAttribute("aria-live", "polite");
+
+  // The header navigation links the runtime switch must keep in step (RVW-205).
+  const aboutLink = document.createElement("a");
+  aboutLink.setAttribute("href", "/about?lang=" + lang);
+  document.register(aboutLink, "about-link");
 
   // The in-place language switch: two buttons in a role="group" (REQ-010, RVW-190).
   const langSwitch = document.createElement("div");
@@ -176,6 +180,7 @@ async function load(fixtures, opts = {}) {
   makeDom(document, opts);
   document.documentElement = { lang: opts.lang || "de" };
   const calls = [];
+  const historyCalls = [];
   const sessionStorage = opts.sessionStore || memoryStorage();
   const localStorage = opts.localStore || memoryStorage();
 
@@ -186,6 +191,8 @@ async function load(fixtures, opts = {}) {
     sessionStorage,
     localStorage,
     console,
+    location: { href: "http://localhost/amateurfunk/harec/training?lang=" + (opts.lang || "de") },
+    history: { replaceState: (_state, _title, url) => historyCalls.push(url) },
   };
   globalThis.fetch = fetchStub(fixtures, calls);
 
@@ -199,6 +206,7 @@ async function load(fixtures, opts = {}) {
     document,
     el: (id) => document.getElementById(id),
     calls,
+    historyCalls,
     localStore: localStorage,
     sessionStore: sessionStorage,
   };
@@ -373,12 +381,16 @@ test("TST-040 the summary line is a polite live region that updates after each a
   const { el } = await load(questionFixtures());
   const summary = el("progress-summary");
   assert.strictEqual(summary.getAttribute("role"), "status");
-  assert.strictEqual(summary.getAttribute("aria-live"), "polite");
+  // RVW-216 — role="status" already implies aria-live=polite; the redundant attribute is gone.
+  assert.strictEqual(summary.getAttribute("aria-live"), null, "no redundant aria-live");
   assert.ok(summary.textContent.includes("0 "), "the empty state shows 0 answered");
+  // RVW-218 — no "— %" placeholder when nothing has been answered yet.
+  assert.ok(!summary.textContent.includes("%"), "the empty summary omits the rate segment");
 
   assert.ok(gotoText(el, "Question DE"));
   answerMcsa(el, true);
   assert.ok(el("progress-summary").textContent.includes("1 "), "the line updates in place");
+  assert.ok(el("progress-summary").textContent.includes("100 %"), "the rate appears once answered");
 });
 
 // --- TST-042 — reset clears only the current area (REQ-009 AC3) ---
@@ -486,4 +498,185 @@ test("TST-049 an out-of-enum stored language falls back to the default (RVW-188)
   first.localStore.setItem("training-lang", "en");
   const second = await load(questionFixtures(), { lang: "de", localStore: first.localStore });
   assert.strictEqual(second.document.documentElement.lang, "de");
+});
+
+// --- Sprint 5 FIX — review findings (RVW-202…332) ---
+
+test("RVW-202 the persisted mcsa answer is the catalogue index, not the shuffled position", async () => {
+  const originalRandom = Math.random;
+  Math.random = () => 0; // forces the shuffle to swap, so the correct answer shows first
+  try {
+    const { el, localStore } = await load(questionFixtures());
+    assert.ok(gotoText(el, "Question DE"));
+    answerMcsa(el, true); // "a2" is catalogue index 1
+    const record = JSON.parse(localStore.getItem("progress:amateurfunk"));
+    assert.strictEqual(
+      record.questions["101"].last_answer,
+      1,
+      "the record must hold the catalogue index, not the display position",
+    );
+    assert.strictEqual(record.questions["101"].last_status, "correct");
+  } finally {
+    Math.random = originalRandom;
+  }
+});
+
+test("RVW-203 the reset dialog traps Tab and makes the background inert", async () => {
+  const { el, document } = await load(questionFixtures());
+  assert.ok(gotoText(el, "Question DE"));
+  answerMcsa(el, true);
+  el("reset-progress").fire("click");
+
+  assert.strictEqual(el("reset-dialog").hidden, false, "the dialog is shown");
+  assert.strictEqual(el("training-app").inert, true, "the background is inert while open");
+  assert.strictEqual(document.activeElement, el("reset-cancel"), "focus starts on the safe action");
+
+  el("reset-confirm").focus(); // the last focusable
+  el("reset-dialog").dispatchEvent({ type: "keydown", key: "Tab" });
+  assert.strictEqual(document.activeElement, el("reset-cancel"), "Tab wraps to the first control");
+
+  el("reset-cancel").focus(); // the first focusable
+  el("reset-dialog").dispatchEvent({ type: "keydown", key: "Tab", shiftKey: true });
+  assert.strictEqual(document.activeElement, el("reset-confirm"), "Shift+Tab wraps to the last");
+
+  el("reset-cancel").fire("click");
+  assert.strictEqual(el("training-app").inert, false, "the background is released on close");
+});
+
+test("RVW-204 a reload restores the last verdict (partial included) and renders read-only", async () => {
+  const first = await load(questionFixtures());
+  assert.ok(gotoText(first.el, "Open DE"));
+  first.el("answers").querySelector("#open-input").value = "une réponse";
+  first.el("answers").querySelector(".open-form").fire("submit");
+  first.el("answers").querySelectorAll(".assess-btn").find((b) => b.dataset.choice === "partial").fire("click");
+
+  const second = await load(questionFixtures(), { localStore: first.localStore });
+  const buttons = second.el("question-sidebar").querySelectorAll(".sidebar-item");
+  assert.ok(buttons[2].classList.contains("is-partial"), "the partial verdict is restored, not 'wrong'");
+
+  assert.ok(gotoText(second.el, "Open DE"));
+  const field = second.el("answers").querySelector("#open-input");
+  assert.strictEqual(field.disabled, true, "a seeded question renders read-only");
+  assert.strictEqual(field.value, "une réponse", "the recorded answer is restored");
+});
+
+test("RVW-206 open-text records one attempt at submit and only updates the outcome on re-assessment", async () => {
+  const { el, localStore } = await load(questionFixtures());
+  assert.ok(gotoText(el, "Open DE"));
+  el("answers").querySelector("#open-input").value = "une réponse";
+  el("answers").querySelector(".open-form").fire("submit");
+
+  const assess = el("answers").querySelectorAll(".assess-btn");
+  assess.find((b) => b.dataset.choice === "correct").fire("click");
+  assess.find((b) => b.dataset.choice === "partial").fire("click");
+  assess.find((b) => b.dataset.choice === "correct").fire("click");
+
+  const entry = JSON.parse(localStore.getItem("progress:amateurfunk")).questions["103"];
+  assert.strictEqual(entry.attempts, 1, "three assessments are still one attempt");
+  assert.strictEqual(entry.last_status, "correct", "the outcome follows the last assessment");
+});
+
+test("RVW-207 a language switch keeps an unsubmitted typed answer", async () => {
+  const { el } = await load(questionFixtures(), { lang: "de" });
+  assert.ok(gotoText(el, "Match DE"));
+  el("answers").querySelector("#match-input").value = "half typed";
+  switchTo(el, "fr");
+  assert.strictEqual(heading(el), "Match FR", "the question changed language");
+  assert.strictEqual(
+    el("answers").querySelector("#match-input").value,
+    "half typed",
+    "the unsubmitted text is preserved",
+  );
+});
+
+test("RVW-241 a revealed solution changes language on switch (REQ-010 AC1)", async () => {
+  const { el } = await load(questionFixtures(), { lang: "de" });
+  assert.ok(gotoText(el, "Open DE"));
+  el("answers").querySelector("#open-input").value = "eine Antwort";
+  el("answers").querySelector(".open-form").fire("submit");
+  assert.match(el("answers").querySelector(".solution-block").textContent, /eine Antwort/);
+
+  switchTo(el, "fr");
+  assert.match(
+    el("answers").querySelector(".solution-block").textContent,
+    /une réponse/,
+    "the revealed solution changed language in place (no re-fetch)",
+  );
+});
+
+test("RVW-205 switching language updates the navigation links and the URL", async () => {
+  const { el, historyCalls } = await load(questionFixtures(), { lang: "de" });
+  assert.strictEqual(el("about-link").getAttribute("href"), "/about?lang=de");
+
+  switchTo(el, "fr");
+
+  assert.strictEqual(el("about-link").getAttribute("href"), "/about?lang=fr", "the nav link follows the switch");
+  assert.ok(
+    historyCalls.some((url) => url.includes("lang=fr")),
+    "the URL is updated with history.replaceState",
+  );
+});
+
+test("RVW-212 the language switch keeps focus on the switch", async () => {
+  const { el, document } = await load(questionFixtures(), { lang: "de" });
+  assert.ok(gotoText(el, "Question DE"));
+  switchTo(el, "fr");
+  assert.strictEqual(
+    document.activeElement,
+    el("lang-switch").querySelectorAll(".lang-btn").find((b) => b.dataset.lang === "fr"),
+    "focus stays on the switch, not the heading",
+  );
+});
+
+test("RVW-219 reset after the last question clears the stale end-state", async () => {
+  const { el } = await load(questionFixtures());
+  assert.ok(gotoText(el, "Question DE"));
+  answerMcsa(el, true);
+  assert.ok(gotoText(el, "Match DE"));
+  el("answers").querySelector("#match-input").value = "x";
+  el("answers").querySelector(".match-form").fire("submit");
+  assert.ok(gotoText(el, "Open DE"));
+  el("answers").querySelector("#open-input").value = "x";
+  el("answers").querySelector(".open-form").fire("submit");
+  el("answers").querySelectorAll(".assess-btn")[0].fire("click");
+  el("next-btn").fire("click"); // finishes the session
+  assert.ok(el("feedback").textContent.includes(LABELS.de.finished));
+
+  el("reset-progress").fire("click");
+  el("reset-confirm").fire("click");
+
+  assert.notStrictEqual(el("feedback").textContent, LABELS.de.finished, "the stale end message is gone");
+  assert.ok(el("answers").querySelector(".answer-row"), "the session is shown again");
+});
+
+test("RVW-301 after reset focus lands on a still-focusable target", async () => {
+  const { el, document } = await load(questionFixtures());
+  assert.ok(gotoText(el, "Question DE"));
+  answerMcsa(el, true);
+  el("reset-progress").fire("click");
+  el("reset-confirm").fire("click");
+
+  assert.strictEqual(el("reset-progress").disabled, true, "the trigger is disabled after reset");
+  assert.notStrictEqual(document.activeElement, null, "focus is not lost to the body");
+  assert.strictEqual(document.activeElement, el("training-heading"));
+});
+
+test("RVW-332 practise again makes questions answerable while keeping the statistics", async () => {
+  const first = await load(questionFixtures());
+  assert.ok(gotoText(first.el, "Question DE"));
+  answerMcsa(first.el, true);
+
+  const second = await load(questionFixtures(), { localStore: first.localStore });
+  assert.ok(gotoText(second.el, "Question DE"));
+  assert.strictEqual(
+    second.el("answers").querySelectorAll(".answer-row input")[0].disabled,
+    true,
+    "on reload the answered question is seeded read-only",
+  );
+
+  second.el("practice-again").fire("click");
+
+  assert.ok(second.el("progress-summary").textContent.includes("1 "), "the statistics are kept");
+  const inputs = second.el("answers").querySelectorAll(".answer-row input");
+  assert.strictEqual(inputs.some((input) => input.disabled), false, "the question is answerable again");
 });

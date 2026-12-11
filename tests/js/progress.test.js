@@ -181,3 +181,88 @@ test("TST-051 reset removes only the current area's key", () => {
   assert.strictEqual(storage._map.has("progress:binnenfunk"), true);
   assert.strictEqual(progress.summary("amateurfunk").answered, 0);
 });
+
+// --- Sprint 5 FIX — review findings (RVW-204…330) ---
+
+test("RVW-204 the record keeps the last verdict (last_status), partial included", () => {
+  const progress = loadProgress(fakeStorage());
+  progress.record("amateurfunk", 3, { answer: "x", correct: false, status: "partial", at: ISO });
+  const entry = progress.load("amateurfunk").questions["3"];
+  assert.strictEqual(entry.last_status, "partial", "the last verdict is persisted, not derived from correct");
+});
+
+test("RVW-206 assess updates the outcome without counting a new attempt", () => {
+  const progress = loadProgress(fakeStorage());
+  progress.record("amateurfunk", 9, { answer: "x", correct: false, at: ISO }); // submit = one attempt
+  progress.assess("amateurfunk", 9, { answer: "x", status: "correct", at: ISO });
+  progress.assess("amateurfunk", 9, { answer: "x", status: "partial", at: ISO });
+
+  const entry = progress.load("amateurfunk").questions["9"];
+  assert.strictEqual(entry.attempts, 1, "re-assessment never adds an attempt");
+  assert.strictEqual(entry.last_status, "partial");
+  assert.strictEqual(entry.correct, 0, "a partial self-assessment is not a correct answer");
+});
+
+test("RVW-206 assess on an unknown question still counts one attempt", () => {
+  const progress = loadProgress(fakeStorage());
+  progress.assess("amateurfunk", 9, { answer: "x", status: "correct", at: ISO });
+  const entry = progress.load("amateurfunk").questions["9"];
+  assert.strictEqual(entry.attempts, 1);
+  assert.strictEqual(entry.correct, 1);
+});
+
+test("RVW-208 summarize derives the aggregate from a record without a storage read", () => {
+  const progress = loadProgress(fakeStorage());
+  const record = progress.record("amateurfunk", 1, { answer: 0, correct: true, at: ISO });
+  assert.deepStrictEqual(progress.summarize(record), { answered: 1, correct: 1, rate: 100 });
+  assert.deepStrictEqual(progress.summarize({ v: 1, questions: {} }), { answered: 0, correct: 0, rate: 0 });
+});
+
+test("RVW-220 a __proto__ key in the untrusted record cannot pollute the map's prototype", () => {
+  const storage = fakeStorage();
+  const progress = loadProgress(storage);
+  storage.setItem(
+    "progress:amateurfunk",
+    '{"v":1,"questions":{"__proto__":{"attempts":1,"correct":1},"5":{"attempts":1,"correct":0}}}',
+  );
+  const loaded = progress.load("amateurfunk");
+  assert.strictEqual({}.attempts, undefined, "the Object prototype is untouched");
+  assert.deepStrictEqual(Object.keys(loaded.questions), ["5"], "the reserved key is dropped");
+});
+
+test("RVW-285 malformed records of every shape degrade to the empty record", () => {
+  const storage = fakeStorage();
+  const progress = loadProgress(storage);
+  const cases = [
+    null,
+    [],
+    "a string",
+    42,
+    { questions: {} }, // no version
+    { v: 2, questions: {} },
+    { v: 1, questions: [] },
+    { v: 1, questions: { "1": null } },
+    { v: 1, questions: { "1": [] } },
+    { v: 1, questions: { "1": { attempts: 1 } } }, // correct missing
+  ];
+  for (const value of cases) {
+    storage.setItem("progress:amateurfunk", JSON.stringify(value));
+    assert.deepStrictEqual(
+      progress.summarize(progress.load("amateurfunk")).answered,
+      0,
+      `expected an empty record for ${JSON.stringify(value)}`,
+    );
+  }
+});
+
+test("TST-042 reset clears the whole area record (all its licence levels at once)", () => {
+  const progress = loadProgress(fakeStorage());
+  // two questions of different licence levels share the one per-area record.
+  progress.record("amateurfunk", 1, { answer: 0, correct: true, at: ISO });
+  progress.record("amateurfunk", 2, { answer: 1, correct: false, at: ISO });
+  assert.strictEqual(progress.summary("amateurfunk").answered, 2);
+
+  progress.reset("amateurfunk");
+
+  assert.strictEqual(progress.summary("amateurfunk").answered, 0, "every level's progress is cleared");
+});

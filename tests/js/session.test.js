@@ -266,18 +266,3 @@ test("TST-047 resolveLanguage accepts only fr/de and falls back otherwise (RVW-1
   assert.strictEqual(session.resolveLanguage("fr<script>", "de"), "de");
   assert.strictEqual(session.resolveLanguage(undefined, "fr"), "fr");
 });
-
-test("TST-047 switching language preserves the session (index, statuses, recorded answers)", () => {
-  let state = session.createSession([{ number: 1 }, { number: 2 }, { number: 3 }]);
-  state = session.recordAnswer(state, 1, true);
-  state = session.jumpTo(state, 2);
-
-  const switched = session.switchLanguage(state, "fr");
-
-  assert.strictEqual(switched.lang, "fr");
-  assert.strictEqual(switched.index, 2, "the current question index is preserved");
-  assert.deepStrictEqual(switched.statuses, state.statuses, "the recorded answers are preserved");
-  assert.strictEqual(switched.questions, state.questions);
-  // the switch is a pure re-render decision: the previous state is never mutated.
-  assert.strictEqual(state.lang, undefined);
-});

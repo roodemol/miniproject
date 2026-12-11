@@ -10,6 +10,11 @@
 
 const { EventEmitter } = require("node:events");
 
+// The element that currently holds focus (RVW-203/RVW-301/RVW-212): the stub does not lay out
+// or move focus itself, so training.js's focus handling is only observable if focus() records
+// the active element. Shared per process; tests inspect it right after the interaction.
+let activeElement = null;
+
 class TextNode {
   constructor(data) {
     this.nodeType = 3;
@@ -116,6 +121,7 @@ class Element {
   }
 
   focus() {
+    activeElement = this;
     this._focused = true;
   }
 
@@ -186,15 +192,25 @@ function queryAll(root, selector) {
 /** Create an empty document with getElementById / createElement / createTextNode. */
 function createDocument() {
   const byId = Object.create(null);
+  const all = []; // every element created via this document, for a flat querySelectorAll
   return {
+    get activeElement() {
+      return activeElement;
+    },
     getElementById(id) {
       return byId[id] || null;
     },
     createElement(tag) {
-      return new Element(tag);
+      const element = new Element(tag);
+      all.push(element);
+      return element;
     },
     createTextNode(data) {
       return new TextNode(data);
+    },
+    /** Flat scan of every created element (enough for the "a[href]" link query, RVW-205). */
+    querySelectorAll(selector) {
+      return all.filter((element) => matchesSimple(element, String(selector).trim()));
     },
     /** Register an element under an id (test setup helper — mirrors `id="…"` in the page). */
     register(element, id) {

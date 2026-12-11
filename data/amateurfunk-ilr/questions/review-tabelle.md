@@ -88,11 +88,11 @@ Alle Bilder wurden von Gilles geprüft; die Spalte **Antwort** listet die Antwor
 | 303 | a b c d | ✅ Fertig | P/f(kHz) am Pfeil. |
 | 337 | a b c d | ✅ Fertig |  |
 | 344 | stem a b c d | ✅ Fertig |  |
-| 349 | stem a b c d | 🔧 Umgesetzt | c: Keulen runder (in Arbeit); figure aus c. |
+| 349 | stem a b c d | 🔧 Umgesetzt | c: Keulen-Enden gerundet; in figure.svg übernommen. |
 | 401 | a b c | ✅ Fertig |  |
 | 402 | — | ✅ Fertig |  |
 | 403 | — | ✅ Fertig |  |
-| 405 | a b c d | 🔧 Umgesetzt | „U" weiter nach links (in Arbeit). |
+| 405 | a b c d | 🔧 Umgesetzt | „U" weiter nach links (Abstand zum Pfeil ~24 px). |
 | 406 | a b c d | ✅ Fertig | b: Koax-Anschluss korrigiert; c: Halbkreise. |
 | 421 | a b c d | 🔧 Umgesetzt | c/d: linke Linie weg; d: beide Spulen gedreht. |
 | 423 | a b c d | ✅ Fertig |  |

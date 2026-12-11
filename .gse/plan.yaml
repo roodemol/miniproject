@@ -43,8 +43,11 @@ workflow:
     - activity: preview
       completed_at: "2026-12-11T13:23:19Z"
       notes: "Static preview (preview/sprint-05/vorschau.html): progress line + reset with confirm + live FR⇄DE switch; UX pass RVW-190..201 (1 HIGH fixed in the mock-up, MEDIUM items for PRODUCE); approved by the user"
-  active: tests
-  pending: [produce, review, deliver]
+    - activity: tests
+      completed_at: "2026-12-11T13:24:50Z"
+      notes: "Test strategy updated: TST-040..051 (REQ-009 6 + REQ-010 4 + 2 policy) for the progress module and the runtime language switch; no strategy/spec review trigger fired"
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:

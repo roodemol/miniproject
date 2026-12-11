@@ -820,8 +820,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:preview"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T13:23:19Z"  # ISO 8601 timestamp
+last_activity: "/gse:tests"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T13:24:50Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:reqs
@@ -836,6 +836,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T13:23:19Z"
     sprint: 5
     notes: "Static preview preview/sprint-05/vorschau.html (progress line + reset with confirm + live FR⇄DE switch, 3 states); UX pass RVW-190..201 (1 HIGH — keyboard-operable language switch — fixed in the mock-up; MEDIUM items recorded for PRODUCE); approved by the user"
+  - activity: /gse:tests
+    completed_at: "2026-12-11T13:24:50Z"
+    sprint: 5
+    notes: "Test strategy updated: TST-040..051 (REQ-009 ×6, REQ-010 ×4, 2 policy — safe re-render RVW-184 + per-area key DEC-024) for the DOM-free progress.js module and the runtime language switch; no strategy/spec review auto-trigger fired"
 
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume

@@ -191,7 +191,7 @@ gse:
   3. Given progress exists for the amateur-radio area, when I reset it, then that area's progress — across all its licence levels — is cleared and any other area's progress is untouched.
   4. Given progress recorded in one exam area, when I practise in another area, then the first area's progress never appears in, or affects, the second.
   5. Given the browser cannot persist data (private mode, storage full), when I answer, then the app still works normally (no crash) and simply does not keep the progress.
-- **Traces:** derives_from (TASK-006) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-040, TST-041, TST-042, TST-043, TST-044, TST-045, TST-051) | supersedes (—) | superseded_by (—)
 
 ### REQ-010 — Switch the interface language at runtime
 
@@ -209,7 +209,7 @@ gse:
   2. Given I switch language in the middle of a question, then I stay on the same question (same question index in the session), with my recorded answers preserved.
   3. Given a text is missing in the chosen language, when it is displayed, then the other available language of the exam area is shown.
   4. Given I chose a language, when I reload the page, then the same language is shown again.
-- **Traces:** derives_from (TASK-006) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-046, TST-047, TST-048, TST-049, TST-050) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -277,8 +277,8 @@ _None yet._
 | REQ-006 | study-modes        | sprint 3 | DES-006           | TST-024, TST-025, TST-036, TST-038           | approved | —             |
 | REQ-007 | question-types     | sprint 4 | DES-008           | TST-028, TST-029, TST-030, TST-031, TST-039 | approved | —             |
 | REQ-008 | study-modes        | sprint 4 | DES-007           | TST-032, TST-033, TST-034, TST-035, TST-037 | approved | —             |
-| REQ-009 | progress-persistence | sprint 5 | —               | —                                            | approved | —             |
-| REQ-010 | i18n-runtime       | sprint 5 | —                 | —                                            | approved | —             |
+| REQ-009 | progress-persistence | sprint 5 | DES-009          | TST-040, TST-041, TST-042, TST-043, TST-044, TST-045, TST-051 | approved | —             |
+| REQ-010 | i18n-runtime       | sprint 5 | DES-010           | TST-046, TST-047, TST-048, TST-049, TST-050 | approved | —             |
 
 > The `Design` column references the DES- decisions that shape the REQ (sprint 4 for REQ-007/REQ-008);
 > the `Tests` column references the TSTs (`docs/sprints/sprint-01/..4/`).

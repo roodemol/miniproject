@@ -1,4 +1,6 @@
 .env
+.env.training
+env-training.txt
 # GSE-One worktrees
 .worktrees/
 # GSE-One local state

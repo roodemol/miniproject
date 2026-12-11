@@ -46,8 +46,11 @@ workflow:
     - activity: tests
       completed_at: "2026-12-11T13:24:50Z"
       notes: "Test strategy updated: TST-040..051 (REQ-009 6 + REQ-010 4 + 2 policy) for the progress module and the runtime language switch; no strategy/spec review trigger fired"
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-11T13:42:06Z"
+      notes: "TASK-006 produced (ATDD, TCP-011): progress.js + runtime FR⇄DE switch; 124 pytest + 66 node green; scope reconciliation aligned; TASK-006 → review"
+  active: review
+  pending: [deliver]
   skipped: []
 
 coherence:

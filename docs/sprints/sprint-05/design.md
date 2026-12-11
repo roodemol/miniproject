@@ -185,7 +185,7 @@ _This sprint's DES- decisions (per sprint — not carried to the next)._
 
 ### DES-009 — Progress persistence (client module + per-area record)
 
-- **Status:** draft
+- **Status:** accepted
 - **Traces:** implements (REQ-009) | decided_by (DEC-024, DEC-026) | derives_from (TASK-006)
 
 **Decision.** Persist progress in a dedicated **DOM-free client module** `src/static/progress.js` (the same pattern as `session.js`), so it is unit-testable with `node --test` and reused by the training page.
@@ -208,7 +208,7 @@ _This sprint's DES- decisions (per sprint — not carried to the next)._
 
 ### DES-010 — Runtime language switch (client-side re-render)
 
-- **Status:** draft
+- **Status:** accepted
 - **Traces:** implements (REQ-010) | decided_by (DEC-025) | derives_from (TASK-006)
 
 **Decision.** Switch FR ⇄ DE on the client without a reload (DEC-025). The training page embeds **both** languages' UI labels; the questions already carry FR and DE text; a switch re-renders the current question, the answers, the solution and the labels **in place**, preserving the session (question index, recorded answers, current selection).

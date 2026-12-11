@@ -37,8 +37,11 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-11T11:35:45Z"
       notes: "REQ-009 (persist progress: answered/attempts/correct/last timestamp/last answer, per area, reset, graceful degradation) + REQ-010 (runtime FR⇄DE switch, mid-question, persisted preference, fallback) added; REQ-003 AC3 cross-referenced; OQ-005..008 opened for DESIGN; requirements-analyst pass RVW-168..182 (1 HIGH resolved)"
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-12-11T13:17:13Z"
+      notes: "DES-009 (progress.js module, per-area localStorage record, reset with confirm, summary line) + DES-010 (client-side runtime FR⇄DE re-render); DEC-024/025/026; OQ-005..008 resolved; security pass RVW-184..189 (1 MEDIUM amended); architect checklist clean"
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:

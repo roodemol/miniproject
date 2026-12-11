@@ -577,3 +577,84 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-024 — Progress is stored per exam area in the browser (`localStorage`)
+
+- **Sprint:** 5
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-05/integration
+- **Decision:** Learning progress is persisted in the browser under **one `localStorage` key per exam area** (`progress:<area>`), holding a versioned object `{v:1, questions:{<qn>:{attempts, correct, last_at, last_answer}}}`. `last_answer` is the answer's **position** (language-neutral) for mcsa and the typed text for match-text/open-text; a question absent from `questions` counts as not answered.
+- **Context:** REQ-009 needs a concrete data shape and key scheme (OQ-005); the card requires progress to be exam-area-specific and to survive a reload.
+- **Options considered:** (1) one key per exam area with a versioned object (chosen); (2) one key per question; (3) a single key for all areas.
+- **Chosen:** Option 1.
+- **Excluded alternative:** Option 3 (one key for all areas) — excluded because it breaks the required per-area separation and the per-area reset (REQ-009 AC3/AC4), and makes later per-area migration harder (P8).
+- **Rationale:** a single key per area keeps areas isolated, resets atomically, and the version field allows later format changes without losing progress. The record holds exactly what the future statistics need (counts + last timestamp).
+- **Consequence horizon:**
+  - **Now:** one small key written on each answer; no server involvement.
+  - **3 months:** the statistics page reads the same record; adding fields needs a version bump.
+  - **1 year:** server accounts (R4 phase 2) can import the same record shape.
+- **Reversibility:** Low cost (a small migration on the version bump)
+- **Review trigger:** when the statistics page or server accounts are planned
+- **Traces:**
+  - derives_from: [OQ-005, REQ-009]
+  - impacts: [DES-009, TASK-006]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-025 — The runtime language switch is client-side (no reload)
+
+- **Sprint:** 5
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-05/integration
+- **Decision:** The in-place FR ⇄ DE switch re-renders the current question **on the client**, without a server round-trip or page reload. The page embeds **both languages'** UI labels and the questions already carry FR and DE text; the fallback is the other available language of the exam area.
+- **Context:** REQ-010 requires switching mid-question without reload while preserving the session (OQ-007). The current switch reloads the page via a `?lang=` link.
+- **Options considered:** (1) client-side re-render from data already on the page (chosen); (2) re-fetch the question from the server on switch; (3) full page reload with `?lang=` (status quo).
+- **Chosen:** Option 1.
+- **Excluded alternative:** Option 2 (server re-fetch) — excluded because the data is already on the client (the session holds every question of its scope), so a round-trip adds latency and a failure mode for no benefit; and it would complicate preserving the in-memory selection (P8).
+- **Rationale:** keeps the server stateless and the session intact, switches instantly, and needs no new endpoint. It matches the existing DOM-free client-decision pattern.
+- **Consequence horizon:**
+  - **Now:** the page carries both label sets; a small client re-render on switch.
+  - **3 months:** further languages reuse the same mechanism (the labels dict grows).
+  - **1 year:** the i18n labels embedded per page stay small (only the training/UI labels).
+- **Reversibility:** Low cost (fall back to the `?lang=` reload)
+- **Review trigger:** when a third language or a non-training page needs a live switch
+- **Traces:**
+  - derives_from: [OQ-007, REQ-010]
+  - impacts: [DES-010, TASK-006]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user
+
+## DEC-026 — A minimal progress summary line is shown on the training page
+
+- **Sprint:** 5
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-05/integration
+- **Decision:** This increment includes a **small progress summary line** on the training page (e.g. "2 answered · 1 correct (50 %)"), computed from the persisted progress plus the current session — in addition to the per-question sidebar status.
+- **Context:** REQ-009 AC1's example and the project card's demo show a visible summary after a reload (OQ-008); the full statistics page (§7) stays out of scope.
+- **Options considered:** (1) a minimal summary line now (chosen); (2) storage-only, visible only through the sidebar colours; (3) build the full statistics page now.
+- **Chosen:** Option 1.
+- **Excluded alternative:** Option 3 (full statistics page now) — excluded: it is explicitly out of the project card's scope for this increment and would exceed TASK-006's 3-point budget (P8). Option 2 was the runner-up and is a strict subset.
+- **Rationale:** makes the persistence visible and matches the card's demo, at the cost of one small computed line; the statistics page still comes later.
+- **Consequence horizon:**
+  - **Now:** one line on the training page; no new page.
+  - **3 months:** the statistics page supersedes/extends it.
+  - **1 year:** the summary is absorbed into the statistics view.
+- **Reversibility:** Low cost (remove the line)
+- **Review trigger:** when the statistics page (§7) is planned
+- **Traces:**
+  - derives_from: [OQ-008, REQ-009]
+  - impacts: [DES-009, TASK-006]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

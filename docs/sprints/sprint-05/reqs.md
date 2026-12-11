@@ -309,12 +309,12 @@ _Questions that need resolution before requirements are finalized. Structured en
 - **impact:** architectural
 - **raised_at:** sprint 5 (REQS, REQ-009)
 - **question:** What exactly is persisted per question (a compact record: answered, attempts, correct, last timestamp, last answer) and under which storage key(s) — one key per exam area?
-- **resolved_at:** ""
-- **resolved_in:** ""
-- **answer:** ""
-- **answered_by:** ""
-- **confidence:** ""
-- **traces:** []
+- **resolved_at:** "2026-12-11"
+- **resolved_in:** DESIGN
+- **answer:** "One `localStorage` key per exam area (`progress:<area>`) holding a versioned object `{v:1, questions:{<qn>:{attempts, correct, last_at, last_answer}}}`. `last_answer` is the answer's position (language-neutral) for mcsa and the typed text for match-text/open-text; a question absent from `questions` counts as not answered."
+- **answered_by:** user
+- **confidence:** High
+- **traces:** [DEC-024, DES-009]
 
 ### OQ-006 — How is "reset progress" exposed?
 
@@ -323,12 +323,12 @@ _Questions that need resolution before requirements are finalized. Structured en
 - **impact:** behavioral
 - **raised_at:** sprint 5 (REQS, REQ-009)
 - **question:** Where does the "reset progress" control live (training page? licence-level page?) and does it ask for confirmation before clearing the area's progress?
-- **resolved_at:** ""
-- **resolved_in:** ""
-- **answer:** ""
-- **answered_by:** ""
-- **confidence:** ""
-- **traces:** []
+- **resolved_at:** "2026-12-11"
+- **resolved_in:** DESIGN
+- **answer:** "A 'reset progress' control on the training page (under the question sidebar); it asks for confirmation before clearing the current exam area's stored progress (the operation cannot be undone)."
+- **answered_by:** user
+- **confidence:** High
+- **traces:** [DES-009]
 
 ### OQ-007 — How is the runtime language switch implemented?
 
@@ -337,12 +337,12 @@ _Questions that need resolution before requirements are finalized. Structured en
 - **impact:** architectural
 - **raised_at:** sprint 5 (REQS, REQ-010)
 - **question:** Does the in-place FR ⇄ DE switch re-render the current question from data already on the client, or re-fetch from the server? And where does the per-area fallback language come from?
-- **resolved_at:** ""
-- **resolved_in:** ""
-- **answer:** ""
-- **answered_by:** ""
-- **confidence:** ""
-- **traces:** []
+- **resolved_at:** "2026-12-11"
+- **resolved_in:** DESIGN
+- **answer:** "Client-side re-render, no server round-trip: the page embeds both languages' UI labels and the questions already carry FR and DE text, so the switch re-renders the current question in place and the session is preserved. The fallback is the other available language of the exam area (FR/DE for amateur radio)."
+- **answered_by:** user
+- **confidence:** High
+- **traces:** [DEC-025, DES-010]
 
 ### OQ-008 — Is a visible progress summary in scope?
 
@@ -351,12 +351,12 @@ _Questions that need resolution before requirements are finalized. Structured en
 - **impact:** scope-shaping
 - **raised_at:** sprint 5 (REQS, REQ-009)
 - **question:** The project card's example shows "2 answered, 1 correct (50 %)" after a reload. Does this increment include a visible progress summary, or is the restored question-sidebar status (green/red per question) enough to satisfy REQ-009 AC1?
-- **resolved_at:** ""
-- **resolved_in:** ""
-- **answer:** ""
-- **answered_by:** ""
-- **confidence:** ""
-- **traces:** []
+- **resolved_at:** "2026-12-11"
+- **resolved_in:** DESIGN
+- **answer:** "Yes — a minimal progress summary line is shown on the training page (e.g. '2 answered · 1 correct (50 %)'), computed from the persisted progress plus the current session; it is small and stays inside TASK-006's 3 points."
+- **answered_by:** user
+- **confidence:** High
+- **traces:** [DEC-026, DES-009]
 
 _Earlier questions: OQ-003 (match-text diacritics) and OQ-004 (mode-screen routing) were resolved in
 sprint 4; OQ-001 (visual identity) and OQ-002 (accessibility target) were resolved in sprint 1._

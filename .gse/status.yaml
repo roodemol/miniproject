@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
 current_sprint: 5                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 7.8                           # Composite score 0-10 (mean of the 8 dimensions; sprint-5 review snapshot)
+  score: 9.0                           # Composite score 0-10 (mean of the 8 dimensions; sprint-5 delivery snapshot)
   dimensions:
     requirements_coverage: 10          # 0-10: % of REQ with linked passing tests (REQ-009/010 covered)
-    test_pass_rate: 10                 # 0-10: % of tests passing (124 pytest + 66 node, all green)
-    design_debt: 7                     # 0-10: inverse of known shortcuts (wiring-layer issues found at review)
-    review_findings: 4                 # 0-10: ratio of resolved findings (0/11 MEDIUM resolved yet; fix pending)
+    test_pass_rate: 10                 # 0-10: % of tests passing (126 pytest + 83 node, all green)
+    design_debt: 9                     # 0-10: inverse of known shortcuts (wiring-layer issues fixed)
+    review_findings: 10                # 0-10: ratio of resolved findings (41/41 fixed)
     complexity_budget: 5               # 0-10: budget consumption ratio (3/3 — at the cap)
     traceability: 10                   # 0-10: % of artefacts with traces
-    git_hygiene: 8                     # 0-10: branch health (sprint branch + feature branch; parallel work uncommitted)
-    ai_integrity: 8                    # 0-10: unverified/over-claimed assertions caught by the devil's advocate
-  last_computed: "2026-12-11T14:05:00Z"  # ISO 8601 timestamp
+    git_hygiene: 9                     # 0-10: branch health (delivered, branches cleaned up)
+    ai_integrity: 9                    # 0-10: over-claimed assertions caught by the devil's advocate and fixed
+  last_computed: "2026-12-11T14:15:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -820,8 +820,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:fix"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T14:07:59Z"  # ISO 8601 timestamp
+last_activity: "/gse:deliver"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T14:15:00Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:reqs
@@ -852,6 +852,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T14:07:59Z"
     sprint: 5
     notes: "All 41 findings fixed (11 MEDIUM + 30 LOW; RVW-305 undo explicitly accepted as out of scope; RVW-331 info no-op); regression tests committed red first, then green; 126 pytest + 83 node green (was 124 + 66); TASK-006 → done (review_findings_fixed 41); review_findings_open 0; fix branch merged (ff) into the sprint integration branch"
+  - activity: /gse:deliver
+    completed_at: "2026-12-11T14:15:00Z"
+    sprint: 5
+    notes: "Sprint 5 delivered: main @ 3a5272a, tag v0.5.0; TASK-006 → delivered; feature + integration branches cleaned (backup tags kept); the illustrator's refreshed SVG images + work notes committed with the delivery (user decision); plan summary archived; LC02→LC03; health 9.0"
 
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume

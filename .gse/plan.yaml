@@ -7,7 +7,7 @@ version: 1
 id: "PLN-005"                             # PLN-NNN — artefact ID for traceability
 sprint: 5                                 # Sprint number (integer, 1+)
 mode: full                                # full | lightweight (micro has no plan.yaml)
-status: active                            # active | completed | abandoned (draft = awaiting approval)
+status: completed                         # active | completed | abandoned (draft = awaiting approval)
 goal: >-                                  # Short sprint goal (user-provided)
   R4 — persist the learning progress in the browser and switch FR/DE at runtime.
 
@@ -74,4 +74,4 @@ risks:
     mitigation: "DEC-023 records the boundary; the single client-side correctness-decision point is named so a later move to server-side scoring is a one-place change. Re-check the tripwire when accounts / cross-device sync / result sharing arrive."
 
 created: "2026-12-11T10:32:08Z"           # ISO 8601
-updated: "2026-12-11T10:32:08Z"           # ISO 8601
+updated: "2026-12-11T14:15:00Z"           # ISO 8601

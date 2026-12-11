@@ -38,6 +38,13 @@
   var labelsByLang = JSON.parse(document.getElementById("training-labels").textContent);
   var storageKey = "training-session:" + level;
   var LANG_KEY = "training-lang"; // the remembered language preference (its own key, never reset)
+  var FRESH_KEY = "training-fresh:" + level; // set by "practise again" to suppress re-seeding (RVW-332)
+  var OPEN_ANSWER_MAX = 2000; // an open-text answer is bounded like the match-text one (RVW-221)
+
+  /** The label set of a language, falling back to DE when one is missing (RVW-214). */
+  function labelsFor(lang) {
+    return labelsByLang[lang] || labelsByLang.de;
+  }
 
   // The chosen language: the remembered preference, validated to {fr, de}, else the server's
   // (REQ-010 AC4, RVW-188).
@@ -45,7 +52,7 @@
   var storedLang = null;
   try { storedLang = window.localStorage.getItem(LANG_KEY); } catch (error) { storedLang = null; }
   var uiLang = session.resolveLanguage(storedLang, serverLang);
-  var labels = labelsByLang[uiLang] || labelsByLang.de;
+  var labels = labelsFor(uiLang);
 
   var statusEl = document.getElementById("training-status");
   var headingEl = document.getElementById("training-heading");
@@ -59,7 +66,9 @@
   var retryBtn = document.getElementById("retry-btn");
   var sidebarEl = document.getElementById("question-sidebar");
   var resetBtn = document.getElementById("reset-progress");
+  var practiceBtn = document.getElementById("practice-again");
   var dialogEl = document.getElementById("reset-dialog");
+  var dialogTitleEl = document.getElementById("reset-dialog-title"); // cached once (RVW-213)
   var dialogBodyEl = document.getElementById("reset-dialog-body");
   var resetCancelBtn = document.getElementById("reset-cancel");
   var resetConfirmBtn = document.getElementById("reset-confirm");
@@ -81,6 +90,7 @@
   var index = 0;
   var selection = null;      // the selected radio input
   var selectedIndex = null;  // its position, so a language switch preserves an unsubmitted selection
+  var pendingText = null;    // an unsubmitted typed answer, preserved across a language switch (RVW-207)
   var submitted = false;
   var endedKind = null;      // null while a question is shown; "finished" | "empty" otherwise
 
@@ -172,8 +182,10 @@
 
   /**
    * Seed the sidebar statuses from the persisted per-area record (REQ-009, DES-009): a question
-   * answered before (in an earlier tab / after the in-tab session was lost) is shown as answered.
-   * The in-tab statuses (which also carry "partial") always win over the persisted record.
+   * answered before (in an earlier tab / after the in-tab session was lost) is shown with its
+   * **last verdict** (`last_status`, partial included) and rendered read-only with the recorded
+   * answer, so it cannot be re-answered and inflate `attempts` (RVW-204). The in-tab statuses
+   * (which also carry "partial") always win over the persisted record.
    */
   function seedStatusesFromProgress() {
     if (!progress) return;
@@ -181,34 +193,75 @@
     questions.forEach(function (question, i) {
       if (statuses[i] !== "neutral") return;
       var entry = persisted[String(question.number)];
-      if (entry && entry.attempts > 0) {
-        statuses[i] = entry.correct > 0 ? "correct" : "wrong";
-      }
+      if (!entry || !(entry.attempts > 0)) return;
+      var status = entry.last_status === "correct" || entry.last_status === "partial" ||
+        entry.last_status === "wrong"
+        ? entry.last_status
+        : (entry.correct > 0 ? "correct" : "wrong");
+      statuses[i] = status;
+      results[i] = seededResult(question, entry, status);
     });
   }
 
+  /**
+   * Rebuild a read-only session result for a question seeded from the persisted record
+   * (RVW-204): the mcsa catalogue index is mapped back to its display position, so the recorded
+   * choice is highlighted; the text types restore the typed answer and the verdict.
+   */
+  function seededResult(question, entry, status) {
+    var renderer = session.rendererFor(question.type);
+    if (renderer === "match-text") {
+      return { answer: entry.last_answer, correct: status === "correct" };
+    }
+    if (renderer === "open-text") {
+      return { answer: entry.last_answer, assessment: status };
+    }
+    var order = answerOrders[question.number] || [];
+    var displayIndex = order.indexOf(entry.last_answer);
+    return { chosen: displayIndex >= 0 ? displayIndex : 0 };
+  }
+
+  /**
+   * The catalogue index of an mcsa answer chosen at display position `displayIndex` (RVW-202):
+   * the persisted record must hold a stable identity, not the shuffled position. Falls back to
+   * the display index when no order is known.
+   */
+  function catalogueIndexOf(question, displayIndex) {
+    var order = answerOrders[question.number];
+    if (Array.isArray(order) && displayIndex >= 0 && displayIndex < order.length) {
+      return order[displayIndex];
+    }
+    return displayIndex;
+  }
+
   /** Record one answer in the persisted progress and refresh the summary (REQ-009). */
-  function recordProgress(question, answer, correct) {
+  function recordProgress(question, answer, correct, status) {
     if (!progress) return;
-    progress.record(area, question.number, { answer: answer, correct: correct, at: nowIso() });
-    renderSummary();
-    updateResetAvailability();
+    var updated = progress.record(area, question.number, {
+      answer: answer, correct: correct, status: status, at: nowIso(),
+    });
+    renderSummary(updated);
+    updateResetAvailability(updated);
   }
 
   /** Render the progress summary line from the persisted record (DEC-026). */
-  function renderSummary() {
+  function renderSummary(record) {
     if (!summaryEl) return;
-    var aggregate = progress ? progress.summary(area) : { answered: 0, correct: 0, rate: 0 };
-    var rate = aggregate.answered > 0 ? aggregate.rate + " %" : "\u2014 %";
-    summaryEl.textContent =
-      aggregate.answered + " " + labels.progress_answered + " \u00b7 " +
-      aggregate.correct + " " + labels.progress_correct + " (" + rate + ")";
+    var aggregate = progress
+      ? progress.summarize(record || progress.load(area))
+      : { answered: 0, correct: 0, rate: 0 };
+    var text = aggregate.answered + " " + labels.progress_answered + " \u00b7 " +
+      aggregate.correct + " " + labels.progress_correct;
+    // RVW-218 — no "— %" placeholder: the rate segment only appears once something is answered.
+    if (aggregate.answered > 0) text += " (" + aggregate.rate + " %)";
+    summaryEl.textContent = text;
   }
 
   /** The reset control is enabled only when there is progress to clear (RVW-195). */
-  function updateResetAvailability() {
+  function updateResetAvailability(record) {
     if (!resetBtn || !progress) return;
-    resetBtn.disabled = progress.summary(area).answered === 0;
+    var questions = (record || progress.load(area)).questions;
+    resetBtn.disabled = Object.keys(questions).length === 0;
   }
 
   /** The dialog body with the exam area named (RVW-201). */
@@ -222,14 +275,14 @@
    * every switch. Safe DOM APIs only (RVW-184).
    */
   function renderStaticLabels() {
-    labels = labelsByLang[uiLang] || labelsByLang.de;
+    labels = labelsFor(uiLang);
     if (headingEl) headingEl.textContent = labels.title + " \u00b7 " + level;
     if (submitBtn) submitBtn.textContent = labels.submit;
     if (nextBtn) nextBtn.textContent = labels.next;
     if (retryBtn) retryBtn.textContent = labels.retry;
     if (resetBtn) resetBtn.textContent = labels.reset_button;
+    if (practiceBtn) practiceBtn.textContent = labels.practice_again;
     if (dialogBodyEl) dialogBodyEl.textContent = dialogText();
-    var dialogTitleEl = document.getElementById("reset-dialog-title");
     if (dialogTitleEl) dialogTitleEl.textContent = labels.reset_dialog_title;
     if (resetCancelBtn) resetCancelBtn.textContent = labels.reset_cancel;
     if (resetConfirmBtn) resetConfirmBtn.textContent = labels.reset_confirm;
@@ -258,7 +311,9 @@
 
   /**
    * Switch the interface language at runtime (REQ-010): validate, remember, re-render in place,
-   * preserving the session (question index, recorded answers, current selection).
+   * preserving the session (question index, recorded answers, current selection, typed text).
+   * The navigation links and the URL are brought in step (RVW-205) and focus stays on the switch
+   * (RVW-212).
    */
   function setLanguage(code) {
     var next = session.resolveLanguage(code, uiLang);
@@ -266,18 +321,51 @@
     uiLang = next;
     try { window.localStorage.setItem(LANG_KEY, uiLang); } catch (error) { /* not remembered */ }
     applyLanguage();
+    propagateLanguage();
     if (langStatusEl) {
       langStatusEl.textContent = labels.lang_changed + " " +
         (uiLang === "fr" ? labels.lang_fr : labels.lang_de);
     }
     if (questions.length && !endedKind) {
-      renderQuestion({ keepSelection: true });
+      renderQuestion({ keepSelection: true, keepFocus: true });
     } else if (endedKind === "finished") {
       feedbackEl.textContent = labels.finished;
     } else if (endedKind === "empty") {
       feedbackEl.textContent = labels.empty;
     }
     renderSummary();
+    focusLanguageSwitch();
+  }
+
+  /** Keep focus on the active language button after an in-place switch (RVW-212). */
+  function focusLanguageSwitch() {
+    if (!langSwitchEl) return;
+    var active = langSwitchEl.querySelector('.lang-btn[data-lang="' + uiLang + '"]');
+    if (active) active.focus();
+  }
+
+  /**
+   * Bring the surrounding navigation in step with the runtime language (RVW-205): the
+   * server-rendered header/footer links carry `?lang=` and would revert on the next navigation,
+   * so their query string is rewritten and the current URL is updated in place. Safe DOM APIs
+   * only; a missing history API is not fatal.
+   */
+  function propagateLanguage() {
+    var anchors = document.querySelectorAll ? document.querySelectorAll("a[href]") : [];
+    anchors.forEach(function (anchor) {
+      var href = anchor.getAttribute("href");
+      if (!href || href.indexOf("lang=") === -1) return;
+      anchor.setAttribute("href", href.replace(/([?&]lang=)(fr|de)(?=&|$)/, "$1" + uiLang));
+    });
+    try {
+      if (window.history && window.history.replaceState && window.location) {
+        var url = new URL(window.location.href);
+        url.searchParams.set("lang", uiLang);
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    } catch (error) {
+      /* history unavailable — the links above are still updated */
+    }
   }
 
   /**
@@ -354,12 +442,22 @@
    * @param {object} [opts]
    * @param {boolean} [opts.focusSidebar] — keep focus on the sidebar button instead of the heading
    * @param {boolean} [opts.keepSelection] — a language switch keeps an unsubmitted selection
+   * @param {boolean} [opts.keepFocus] — a language switch keeps focus where it is (the switch)
    */
   function renderQuestion(opts) {
     opts = opts || {};
     var question = questions[index];
     var answered = Object.prototype.hasOwnProperty.call(results, index);
+    // A language switch must not discard an unsubmitted typed answer (RVW-207): capture it
+    // before the answers area is cleared, then hand it to the text form.
+    var preservedText = null;
+    if (opts.keepSelection) {
+      var previousField = answersEl.querySelector("#match-input") ||
+        answersEl.querySelector("#open-input");
+      if (previousField) preservedText = previousField.value;
+    }
     if (!opts.keepSelection) selectedIndex = null;
+    pendingText = preservedText;
     selection = null;
     submitted = answered;
     endedKind = null;
@@ -405,7 +503,9 @@
       renderMcsaAnswers(question, answered);
     }
 
-    if (opts.focusSidebar && sidebarEl) {
+    if (opts.keepFocus) {
+      // a language switch leaves focus on the switch (RVW-212)
+    } else if (opts.focusSidebar && sidebarEl) {
       var button = sidebarEl.querySelector('.sidebar-item[data-index="' + index + '"]');
       if (button) button.focus();
     } else {
@@ -510,6 +610,7 @@
     if (options.multiline) {
       field = document.createElement("textarea");
       field.rows = 3;
+      field.maxLength = OPEN_ANSWER_MAX; // bounded like the match-text input (RVW-221)
     } else {
       field = document.createElement("input");
       field.type = "text";
@@ -519,7 +620,11 @@
     field.id = options.inputId;
     field.className = "text-answer" + (options.multiline ? " open-input" : "");
     field.setAttribute("aria-describedby", options.hintId);
-    if (recorded.answer) field.value = recorded.answer;
+    if (answered) {
+      if (recorded.answer != null) field.value = recorded.answer;
+    } else if (pendingText != null) {
+      field.value = pendingText; // a language switch keeps the unsubmitted text (RVW-207)
+    }
     field.disabled = answered;
     form.appendChild(field);
 
@@ -698,24 +803,36 @@
     var send = answersEl.querySelector(".match-form button");
     if (send) send.disabled = true;
     recordStatus(correct ? "correct" : "wrong");
-    recordProgress(question, rawAnswer, correct);
+    recordProgress(question, rawAnswer, correct, correct ? "correct" : "wrong");
     nextBtn.hidden = false;
     nextBtn.focus();
   }
 
-  /** Submit an open-text answer (REQ-007 AC3): record it and reveal the solution + self-assessment. */
+  /** Submit an open-text answer (REQ-007 AC3): record one attempt and reveal the solution. */
   function submitOpen(question, rawAnswer) {
     if (submitted) return;
     submitted = true;
+    var answer = String(rawAnswer == null ? "" : rawAnswer).slice(0, OPEN_ANSWER_MAX); // RVW-221
     var recorded = results[index] || {};
-    recorded.answer = rawAnswer;
+    recorded.answer = answer;
     results[index] = recorded;
-    var area_input = answersEl.querySelector("#open-input");
-    if (area_input) area_input.disabled = true;
+    var openInput = answersEl.querySelector("#open-input");
+    if (openInput) {
+      openInput.value = answer;
+      openInput.disabled = true;
+    }
     var send = answersEl.querySelector(".open-form button");
     if (send) send.disabled = true;
     revealOpen(question, recorded.assessment || null);
     saveSession();
+    // The attempt is counted once, here at submit; re-assessment only updates the outcome (RVW-206).
+    if (progress) {
+      var updated = progress.record(area, question.number, {
+        answer: answer, correct: false, at: nowIso(),
+      });
+      renderSummary(updated);
+      updateResetAvailability(updated);
+    }
     var first = answersEl.querySelector(".assess-btn");
     if (first) first.focus();
   }
@@ -724,13 +841,19 @@
   function assessOpen(question, choice) {
     var recorded = results[index] || {};
     var status = session.assessmentStatus(choice);
-    var changed = recorded.assessment !== status;
     recorded.answer = recorded.answer || "";
     recorded.assessment = status;
     results[index] = recorded;
     recordStatus(status);
     markAssessment(status);
-    if (changed) recordProgress(question, recorded.answer, status === "correct");
+    // No new attempt — only the outcome changes on re-assessment (RVW-206).
+    if (progress) {
+      var updated = progress.assess(area, question.number, {
+        answer: recorded.answer, status: status, at: nowIso(),
+      });
+      renderSummary(updated);
+      updateResetAvailability(updated);
+    }
     nextBtn.hidden = false;
   }
 
@@ -796,14 +919,20 @@
     submitted = true;
 
     var question = questions[index];
-    var chosenIndex = Number(selection.value);
+    var chosenIndex = Number(selection.value); // the display position (for paint/evaluate)
     var result = session.evaluate(question.answers, chosenIndex);
 
     paintResult(question, chosenIndex);
 
     results[index] = { chosen: chosenIndex };
     recordStatus(result.isCorrect ? "correct" : "wrong");
-    recordProgress(question, chosenIndex, result.isCorrect);
+    // Persist the stable catalogue identity, not the shuffled display position (RVW-202).
+    recordProgress(
+      question,
+      catalogueIndexOf(question, chosenIndex),
+      result.isCorrect,
+      result.isCorrect ? "correct" : "wrong"
+    );
 
     nextBtn.focus();
   }
@@ -854,38 +983,90 @@
 
   // --- Reset control and its confirmation dialog (REQ-009 AC3, OQ-006, RVW-194/195/196) ---
 
-  /** Open the confirmation dialog; focus the safe (cancel) action (RVW-194). */
+  /** Open the confirmation dialog; focus the safe (cancel) action and make the page behind inert. */
   function openResetDialog() {
     if (!dialogEl) return;
     if (dialogBodyEl) dialogBodyEl.textContent = dialogText();
     dialogEl.hidden = false;
+    if (app) app.inert = true; // the background is not reachable while the dialog is open (RVW-203)
     if (resetCancelBtn) resetCancelBtn.focus();
   }
 
-  /** Close the dialog without clearing, returning focus to the trigger (RVW-194). */
+  /**
+   * Close the dialog without clearing. Focus returns to the trigger when it is still enabled,
+   * otherwise to a still-focusable target (the heading), so focus is never lost (RVW-301).
+   */
   function closeResetDialog() {
     if (!dialogEl) return;
     dialogEl.hidden = true;
-    if (resetBtn) resetBtn.focus();
+    if (app) app.inert = false;
+    if (resetBtn && !resetBtn.disabled) resetBtn.focus();
+    else if (headingEl) headingEl.focus();
+  }
+
+  /** Keep Tab inside the dialog panel: wrap from the last control to the first and back (RVW-203). */
+  function trapDialogTab(event) {
+    var focusables = [resetCancelBtn, resetConfirmBtn].filter(function (element) {
+      return element && !element.disabled;
+    });
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    var active = document.activeElement;
+    if (event.shiftKey && (active === first || !active)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   /**
    * Clear the current exam area's progress (REQ-009 AC3): remove the area's key, reset the
    * session view to a fresh state and recompute the summary. Other areas are never touched.
+   * The end-of-session message is cleared too, so a reset after the last question shows the
+   * session again (RVW-219).
    */
   function confirmReset() {
     if (progress) progress.reset(area);
     statuses = session.createSession(questions).statuses;
     results = {};
+    index = 0;
+    endedKind = null;
     saveSession();
-    if (questions.length && !endedKind) {
+    if (questions.length) {
       renderQuestion();
     } else {
-      updateSidebar();
-      renderSummary();
+      showEmpty();
     }
+    renderSummary();
     updateResetAvailability();
     closeResetDialog();
+  }
+
+  /**
+   * Start a fresh practice session without losing the statistics (RVW-332): clear only the
+   * in-tab session (sessionStorage), not the `progress:<area>` record, and mark the tab so a
+   * reload does not immediately re-seed the answered questions.
+   */
+  function practiceAgain() {
+    try {
+      window.sessionStorage.removeItem(storageKey);
+      window.sessionStorage.setItem(FRESH_KEY, "1");
+    } catch (error) {
+      /* sessionStorage unavailable — the in-memory state is still reset below */
+    }
+    statuses = session.createSession(questions).statuses;
+    results = {};
+    index = 0;
+    selectedIndex = null;
+    endedKind = null;
+    renderSidebar();
+    if (questions.length) renderQuestion();
+    else showEmpty();
+    renderSummary();
+    updateResetAvailability();
   }
 
   /**
@@ -916,7 +1097,11 @@
           showEmpty();
           return;
         }
-        seedStatusesFromProgress();
+        // After "practise again" the tab asked for a fresh session, so the persisted statuses
+        // are not re-seeded (the statistics still show) — RVW-332.
+        var fresh = false;
+        try { fresh = window.sessionStorage.getItem(FRESH_KEY) === "1"; } catch (error) { fresh = false; }
+        if (!fresh) seedStatusesFromProgress();
         renderSidebar();
         renderQuestion();
         updateResetAvailability();
@@ -931,11 +1116,16 @@
   nextBtn.addEventListener("click", next);
   if (retryBtn) retryBtn.addEventListener("click", load);
   if (resetBtn) resetBtn.addEventListener("click", openResetDialog);
+  if (practiceBtn) practiceBtn.addEventListener("click", practiceAgain);
   if (resetCancelBtn) resetCancelBtn.addEventListener("click", closeResetDialog);
   if (resetConfirmBtn) resetConfirmBtn.addEventListener("click", confirmReset);
   if (dialogEl) {
     dialogEl.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeResetDialog();
+      if (event.key === "Escape") {
+        closeResetDialog();
+      } else if (event.key === "Tab") {
+        trapDialogTab(event); // keep Tab inside the panel (RVW-203)
+      }
     });
   }
   if (langSwitchEl) {

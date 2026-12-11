@@ -14,20 +14,19 @@
      switch (REQ-010, DES-010). The client script fetches the level's questions of every type
      (optionally restricted to the chosen topic categories), keeps them in catalogue order, and
      drives one question at a time. The page keeps the existing shell (DEC-006). -->
-<h1 id="training-heading">{{ t('training.title', lang) }} · {{ level }}</h1>
+<h1 id="training-heading" tabindex="-1">{{ t('training.title', lang) }} · {{ level }}</h1>
 <p class="muted" id="training-status" role="status">{{ t('training.loading', lang) }}</p>
 
 <section id="training-app"
          data-level="{{ level }}"
          data-lang="{{ lang }}"
          data-area="{{ area }}"
-         data-area-label="{{ area_label }}"
          data-api="/api/questions"
          data-categories="{{ categories|join(',') }}">
   <div class="training-layout">
     <div class="training-main">
       <p id="progress" class="muted" aria-live="polite"></p>
-      <p id="progress-summary" class="progress-summary" role="status" aria-live="polite"></p>
+      <p id="progress-summary" class="progress-summary" role="status"></p>
       <div id="question-container"></div>
       <div id="answers" role="radiogroup" aria-label="{{ t('training.answers', lang) }}"></div>
       <p id="feedback" class="feedback" role="status"></p>
@@ -42,6 +41,7 @@
       <nav id="question-sidebar" class="question-sidebar" aria-label="{{ t('training.sidebar', lang) }}"></nav>
       <div class="progress-reset">
         <button id="reset-progress" type="button" class="reset-trigger">{{ t('training.reset_button', lang) }}</button>
+        <button id="practice-again" type="button" class="practice-again">{{ t('training.practice_again', lang) }}</button>
       </div>
     </div>
   </div>
@@ -50,7 +50,7 @@
 {# Confirmation dialog for the irreversible reset (REQ-009 AC3, RVW-194): modal semantics,
    labelled by its title, with the safe action first. Hidden until the reset control opens it. #}
 <div id="reset-dialog" class="reset-dialog" hidden>
-  <div class="reset-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title">
+  <div class="reset-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-body">
     <h2 id="reset-dialog-title">{{ t('training.reset_dialog_title', lang) }}</h2>
     <p id="reset-dialog-body">{{ t('training.reset_dialog_body', lang) }}</p>
     <div class="reset-dialog-actions">

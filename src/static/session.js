@@ -277,25 +277,7 @@
     return fallback === "fr" ? "fr" : "de";
   }
 
-  /**
-   * The session state after a language switch: a pure re-render decision that preserves the
-   * question index, the sidebar statuses and the recorded answers (REQ-010 AC2). The previous
-   * state is never mutated. DOM-free, so the "switch preserves the session" rule is unit-tested.
-   * @param {object} state — a session state (createSession / recordResult)
-   * @param {string} lang — "fr" | "de"
-   * @returns {object} the same session with the new language attached
-   */
-  function switchLanguage(state, lang) {
-    return {
-      questions: state.questions,
-      index: state.index,
-      statuses: state.statuses,
-      results: state.results,
-      lang: lang,
-    };
-  }
-
-  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, recordResult: recordResult, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark, normalizeText: normalizeText, matchTextCorrect: matchTextCorrect, assessmentStatus: assessmentStatus, solutionText: solutionText, matchVerdict: matchVerdict, assessmentFeedbackLabel: assessmentFeedbackLabel, mergeQuestions: mergeQuestions, rendererFor: rendererFor, pickText: pickText, resolveLanguage: resolveLanguage, switchLanguage: switchLanguage };
+  var api = { shuffle: shuffle, evaluate: evaluate, advance: advance, createSession: createSession, recordAnswer: recordAnswer, recordResult: recordResult, jumpTo: jumpTo, answerLetter: answerLetter, statusMark: statusMark, normalizeText: normalizeText, matchTextCorrect: matchTextCorrect, assessmentStatus: assessmentStatus, solutionText: solutionText, matchVerdict: matchVerdict, assessmentFeedbackLabel: assessmentFeedbackLabel, mergeQuestions: mergeQuestions, rendererFor: rendererFor, pickText: pickText, resolveLanguage: resolveLanguage };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api; // Node (unit tests)
   }

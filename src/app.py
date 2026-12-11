@@ -93,6 +93,7 @@ TRAINING_LABELS = (
     "training.lang_fr",
     "training.lang_de",
     "training.lang_changed",
+    "training.practice_again",
 )
 
 # Exam areas — amateur radio enabled, the others greyed out (REQ-001). The visible
@@ -102,6 +103,10 @@ EXAM_AREAS = [
     {"id": "binnenfunk", "enabled": False},
     {"id": "fuehrerschein", "enabled": False},
 ]
+
+# The single enabled area is the one the training flow lives in (RVW-217): derived from the list
+# above rather than a second hard-coded "amateurfunk" string.
+DEFAULT_AREA = next(area["id"] for area in EXAM_AREAS if area["enabled"])
 
 # Study modes listed on the mode-selection screen (REQ-008, DES-007). The first is active and
 # links to the existing topic flow; the other five are inert placeholders (no href) until their
@@ -232,7 +237,7 @@ async def training(
     # The training page is inside the amateur-radio area; its progress is scoped to that area
     # (REQ-009, DEC-024). Both languages' labels are embedded so the runtime switch re-renders
     # in place without a server round-trip (REQ-010, DES-010, RVW-189).
-    area = "amateurfunk"
+    area = DEFAULT_AREA
     labels = {
         code: {key.split(".")[-1]: t(key, code) for key in TRAINING_LABELS}
         for code in SUPPORTED_LANGS

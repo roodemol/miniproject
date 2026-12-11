@@ -145,9 +145,15 @@ function matchesSimple(el, part) {
   for (const [name, value] of attributes) {
     if (name.startsWith("data-")) {
       const key = name.slice(5).replace(/-([a-z])/g, (_m, ch) => ch.toUpperCase());
-      if (String(el.dataset[key] === undefined ? "" : el.dataset[key]) !== value) return false;
-    } else if (String(el.getAttribute(name) === null ? "" : el.getAttribute(name)) !== value) {
-      return false;
+      const actual = el.dataset[key] === undefined ? "" : el.dataset[key];
+      if (value === undefined ? el.dataset[key] === undefined : String(actual) !== value) return false;
+    } else {
+      const actual = el.getAttribute(name);
+      if (value === undefined) {
+        if (actual === null) return false; // presence selector, e.g. [href]
+      } else if (String(actual === null ? "" : actual) !== value) {
+        return false;
+      }
     }
   }
 
@@ -163,25 +169,32 @@ function matchesSimple(el, part) {
   return true;
 }
 
-function hasMatchingDescendant(el, parts) {
-  if (!parts.length) return true;
-  for (const child of el.childNodes) {
-    if (child.nodeType !== 1) continue;
-    if (matchesSimple(child, parts[0]) && hasMatchingDescendant(child, parts.slice(1))) return true;
-    if (hasMatchingDescendant(child, parts)) return true;
+/**
+ * Match an element against a full selector, including descendant combinators: the element must
+ * match the last part, with an ancestor chain matching the preceding parts (e.g. ".answer-row
+ * input" matches the input, not the row).
+ */
+function matchesSelector(el, selector) {
+  const parts = String(selector).trim().split(/\s+/);
+  // the element itself must match the last part; preceding parts must match strict ancestors.
+  if (!matchesSimple(el, parts[parts.length - 1])) return false;
+  let node = el;
+  for (let i = parts.length - 2; i >= 0; i--) {
+    node = node.parentNode;
+    while (node && !(node.nodeType === 1 && matchesSimple(node, parts[i]))) {
+      node = node.parentNode;
+    }
+    if (!node) return false;
   }
-  return false;
+  return true;
 }
 
 function queryAll(root, selector) {
-  const parts = String(selector).trim().split(/\s+/);
   const out = [];
   const walk = (el) => {
     for (const child of el.childNodes) {
       if (child.nodeType !== 1) continue;
-      if (matchesSimple(child, parts[0])) {
-        if (parts.length === 1 || hasMatchingDescendant(child, parts.slice(1))) out.push(child);
-      }
+      if (matchesSelector(child, selector)) out.push(child);
       walk(child);
     }
   };

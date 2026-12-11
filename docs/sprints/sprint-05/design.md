@@ -1,0 +1,171 @@
+---
+gse:
+  type: design
+  sprint: 5
+  branch: gse/sprint-05/integration
+  carried_from: 4
+  traces:
+    derives_from: []
+    implements: []
+    tested_by: []
+    decided_by: []
+  status: seeded
+  created: "2026-12-11"
+  updated: "2026-12-11"
+---
+
+# Design — Sprint 5
+
+> Two kinds of sections (deliberate split — Meta-2 note). The six **system overview**
+> sections (Architecture Overview, Component Diagram, Interface Contracts, Data Model,
+> Shared State, Technology Choices) are **carried over sprint to sprint**: they describe the
+> whole current system and are updated in place, so the latest design.md is always complete.
+> **DES- decisions** (and Inform-tier decisions) are **per sprint**: they stay in the sprint
+> where they were taken and are not carried. Only pending Open Questions are carried.
+>
+> **This file was seeded by `/gse:compound` Step 4.5 — Sprint Consolidation** (`status: seeded`,
+> `carried_from: 4`): only the six system-overview sections, carried from sprint 4. The first
+> activity that edits it sets `status: draft`.
+
+## Architecture Overview
+
+_Carried over sprint to sprint._
+
+Exam Navigator is a single **FastAPI** application. It renders **server-side Jinja2 pages**
+(home, licence levels, **study-mode selection**, topic selection, training, about) and exposes a
+small **JSON API** (catalogue counts, categories, questions) that serves the question data. UI
+text for **FR/DE** lives in separate resource files, kept apart from the application logic.
+Static assets (CSS, the RL logos), the ILR figures and the answer pictures are served from the
+data folder. The server is **stateless**: the selected exam area, licence level and topic
+categories travel in the URL, and the training session (order, position, statuses, answer order)
+lives in the browser.
+
+## Component Diagram
+
+_Carried over sprint to sprint._
+
+```
+Browser (HTML / CSS / small JS)
+   │  HTTP
+   ▼
+WebApp (FastAPI)
+   ├── PageRoutes          (Jinja2: home, licence levels, modes, topics, training, about)
+   ├── CatalogueAPI        (GET /api/catalogue)
+   ├── QuestionsAPI        (GET /api/questions?level=<code>&type=<type>&category=<catid> — type default mcsa, category repeatable)
+   ├── CategoriesAPI       (GET /api/categories?level=<code> — the level's topic categories)
+   ├── CatalogueReader  ──▶ data/amateurfunk-ilr/ilr-questions.data.json
+   ├── I18n             ──▶ src/i18n/fr.json, src/i18n/de.json
+   └── Static           ──▶ src/static (CSS),
+                            data/amateurfunk-ilr/questions/qNNN (figures, answer pictures),
+                            data/amateurfunk-ilr/rl/img (logos)
+```
+
+Component responsibilities:
+
+| Component | Responsibility | Dependencies |
+|---|---|---|
+| WebApp | route requests, render pages, expose the API | CatalogueReader, I18n |
+| PageRoutes | render home / levels / modes / topics / training / about from templates + data | CatalogueReader, I18n |
+| CatalogueAPI | serve the catalogue counts as JSON | CatalogueReader |
+| QuestionsAPI | serve a level's questions of a type as JSON for the client session (mcsa answers may carry a picture instead of text; match-text/open-text carry a `solution`) | CatalogueReader |
+| CatalogueReader | parse + validate the catalogue; derive counts; resolve figures and answer pictures | — (stable) |
+| I18n | load FR/DE resource files; lookup with fallback | — (stable) |
+
+## Interface Contracts
+
+_Carried over sprint to sprint._
+
+### Interface: CatalogueReader
+
+- **Provider:** CatalogueReader
+- **Consumer:** PageRoutes, CatalogueAPI
+- **Contract (public functions):**
+  - `load(path: Path | None = None) -> dict` — parsed, validated catalogue (`{version, source, categories}`); cached for the default path.
+  - `questions() -> list[dict]` — the catalogue flattened to a list of question entries.
+  - `counts() -> dict` — per-licence question counts, **derived** from each question's `L` map.
+  - `figure_path(question_number: int) -> str | None` — on-disk path of a question's figure (implementation detail), or `None`.
+  - `figure_url(question_number: int) -> str | None` — the serving URL (`/area/amateurfunk/questions/qNNN/<file>`), or `None`.
+  - `answer_image_url(question_number: int, image: str | None) -> str | None` — the serving URL of one answer's picture, or `None` when the answer has no picture, the file is missing, or `image` is not a plain file name.
+  - `questions_for(level: str, question_type: str, categories: list[str] | None = None) -> list[dict]` — a level's questions of one type, in catalogue order, optionally restricted to a set of `catid` values.
+  - `categories_for(level: str, question_type: str = "mcsa") -> list[dict]` — the level's topic categories that hold questions of that type, each with `catid`, `text_fr`, `text_de` and `count`.
+  - Errors: `CatalogueNotFound`, `CatalogueMalformed` (missing file, invalid JSON, schema violation including a question whose `cat` does not match its enclosing `catid`, duplicate number).
+  - Invariants: every question in the file is loaded; question numbers are unique; a question belongs to the category named by its `cat` field.
+  - Side effects: none (read-only).
+
+### Interface: PageRoutes — study-mode selection
+
+- **Provider:** PageRoutes (FastAPI route)
+- **Consumer:** the browser (the candidate), navigated from the licence-level page
+- **Contract:**
+  - Route: `GET /amateurfunk/{level}/modes` → HTML page.
+  - Input: path parameter `level`; the route validates `level.upper() in AMATEURFUNK_LEVELS` and raises `HTTPException(404)` otherwise (the same boundary as the `topics` and `training` routes — RVW-115). All tile `href`s are built from the validated upper-case code, never from the raw path segment.
+  - Output: a page with six mode tiles (Thementraining, Zufällige Fragen, Wiederholung falscher Fragen, Einzelne Frage per Nummer, Prüfungssimulation, Merkblätter). Thementraining links to `/amateurfunk/{level}/topics`; the other five render as **non-anchor** elements (`<div>`/`<span>`) with an i18n "coming soon" label and `aria-disabled="true"` (presentation cue only — no `href`, so they are genuinely inert; RVW-118).
+  - Errors: 404 for an unknown level.
+  - Invariants: no tile is derived from the request beyond the validated level; the six labels come from a fixed server-side list + i18n keys.
+  - Side effects: none (read-only).
+
+### Interface: I18n.t
+
+- **Provider:** I18n
+- **Consumer:** PageRoutes, templates
+- **Contract:**
+  - Input: key (str), language code (`fr`/`de`)
+  - Output: translated string; falls back to `de` when a key is missing
+  - Errors: `I18nError` when a resource file is missing or malformed
+  - Side effects: none (read-only)
+
+## Data Model
+
+_Carried over sprint to sprint._
+
+| Entity | Key Fields | Relationships |
+|---|---|---|
+| ExamArea | id, enabled, levels (visible label via i18n key `area.<id>`) | has many LicenceLevel |
+| LicenceLevel | code (BASE/NOVICE/HAREC), question_count | has many Question |
+| Question | number, topic_category, licence_levels, type (mcsa/match-text/open-text), text_fr, text_de, answers (text or picture), solution, folder (`data/amateurfunk-ilr/questions/qNNN/`) | belongs to a LicenceLevel, belongs to a topic_category (its `cat` field); its materials live in its folder |
+| Category | catid (e.g. `1.1`), text_fr, text_de, part | has many Question |
+| Answer (mcsa) | text_fr, text_de, image (picture answer), correct | belongs to a Question |
+| Progress (later) | question_number, answered, correct, last_answered_at | per exam area, stored in the browser |
+
+No new entity in sprint 4: match-text and open-text questions already exist in the catalogue (their `solution` is served by the QuestionsAPI).
+
+## Shared State
+
+_Carried over sprint to sprint._
+
+| Name | Scope (components) | Mechanism | Rationale | Traces |
+|------|-------------------|-----------|-----------|--------|
+| `selected_area` | PageRoutes, CatalogueAPI | URL path segment | every area page must know which exam is active | REQ-001 |
+| `selected_level` | PageRoutes, CatalogueAPI, QuestionsAPI (and the training client via `data-level`) | URL path segment (pages) / query parameter (API) | drives which questions are offered | REQ-002, REQ-005 |
+| `ui_language` | PageRoutes, templates | German (DE) by default; FR/DE switcher via `?lang=`, preserving the rest of the query string | FR/DE text selection | REQ-003 |
+| `session_questions` | training page, client JS | in-page JavaScript: the scope's questions (whatever their type), in catalogue order — the session is not shuffled; only the answer options are shuffled once (REQ-005 AC1/AC2, RVW-161) | the session order must be fixed once and stay stable | REQ-005, REQ-007 |
+| `session_index` | training page, client JS | in-page JavaScript: the current question index and the feedback state | the current question + its result drive what is displayed | REQ-005 |
+| `session_selection` | training page, client JS | in-page JavaScript: the answer the candidate selected/typed and whether it has been submitted | the submit step reveals the feedback before the next question | REQ-005, REQ-007 |
+| `session_categories` | home→training flow, client JS | the chosen topic categories, carried in the training-page URL (`?category=` repeated) and preserved by the language switch | the session is built from the chosen categories | REQ-006 |
+| `session_statuses` | training page, client JS + sidebar | per-question status (neutral / correct / **partial** / wrong), persisted in `sessionStorage` together with the question order and the answer order so a reload keeps them | the sidebar colours and marks must reflect each question's result, and must survive a reload / language switch | REQ-006, REQ-007 |
+
+No new shared state beyond the `session_statuses` extension. The mode screen is a server-rendered
+route (`/amateurfunk/{level}/modes`); the selected study mode itself is not carried in state — only
+Thementraining is active so far (REQ-008, DEC-020).
+
+## Technology Choices
+
+_Carried over sprint to sprint._
+
+| Area | Choice | Rationale | Alternatives Considered |
+|------|--------|-----------|------------------------|
+| Language | Python 3 | the course stack (requirements) | Node.js |
+| Web framework | FastAPI | the requirements (course stack) | Flask, Django |
+| Templating | Jinja2 | the requirements (HTML pages) | client-side SPA |
+| ASGI server | Uvicorn | standard FastAPI server | gunicorn + uvicorn workers |
+| Client | minimal vanilla JS + CSS | no build step, easy to read | React/Vue |
+| Tests | pytest | TDD per requirements section 20 | unittest |
+| i18n | JSON resource files (FR/DE) | text kept out of the logic | gettext |
+| Container | root Dockerfile, port 8000, ARM64, 512 MB | the requirements | — |
+| Lint/format | ruff + black | consistent style, fast | flake8 |
+
+## Open Questions
+
+_Open **design** questions needing resolution. Structured entries auto-consumed by the **activity-entry scan** (spec P6); resolution fields stay empty until the question is resolved. On carry-over to the next sprint, only `status: pending` questions are kept._
+
+_None pending — OQ-003 (match-text diacritics) and OQ-004 (mode-screen routing) were resolved in sprint 4 (see `docs/sprints/sprint-04/reqs.md`)._

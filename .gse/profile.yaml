@@ -12,7 +12,7 @@
 
 version: 1                                  # Schema version (for future migration)
 created: "2026-12-10"                        # ISO 8601 date — first /gse:hug completion
-updated: "2026-12-10"                        # ISO 8601 date — last /gse:hug --update
+updated: "2026-12-11"                        # ISO 8601 date — last /gse:hug --update
 
 user:
   name: "Gilles"                            # User-provided display name
@@ -49,15 +49,15 @@ expertise_domains:                          # Progressive expertise by domain �
 
 competency_map:                             # Progressive competency tracking — populated by /gse:learn and contextual tips
   topics:
-    ai-assisted-development:                # populated by /gse:compound Axe 3 (sprint 1; confirmed sprint 2)
+    ai-assisted-development:                # populated by /gse:compound Axe 3 (sprint 1; confirmed sprint 2; sprint 4: drove a full sprint, accepted over-budget DEC-019 and phased R3 DEC-020)
       level: practising
-      last_session: "2026-12-10"
-    testing:                                # promoted aware → practising (sprint 2: user test run found 3 defects; asked for JS tests)
+      last_session: "2026-12-11"
+    testing:                                # promoted aware → practising (sprint 2: user test run found 3 defects; asked for JS tests); sprint 4: engaged with the client-layer test-gap findings + DOM harness; E2E gap (TASK-010) is the next target
       level: practising
-      last_session: "2026-12-10"
-    git-version-control:                    # promoted aware → practising (sprint 3: chose delivery merge strategies, followed the merge reconcile + cleanup; LRN-001)
+      last_session: "2026-12-11"
+    git-version-control:                    # promoted aware → practising (sprint 3: chose delivery merge strategies, followed the merge reconcile + cleanup; LRN-001); sprint 4: delivery confirmed (main @ 1fdff96, tag v0.4.0)
       level: practising
-      last_session: "2026-12-10"
-    requirements-and-design:                # promoted aware → practising (sprint 2: scope steering DEC-010/011; overview review S2-014)
+      last_session: "2026-12-11"
+    requirements-and-design:                # promoted aware → practising (sprint 2: scope steering DEC-010/011; overview review S2-014); sprint 4: resolved OQ-003/OQ-004 + ordering DEC-022
       level: practising
-      last_session: "2026-12-10"
+      last_session: "2026-12-11"

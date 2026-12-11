@@ -670,6 +670,94 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 4
     summarized: false
     decision: skip
+  # --- Sprint 4 summaries (Step 2.7) — 21 raw entries across 7 axes condensed (raw kept above) ---
+  - axis: sprint_velocity
+    summary_text: >-
+      Sprint 4 consumed 6 pts against the 3-pt cap (DEC-019) — the second consecutive over-cap sprint
+      (9/7, 3/3, 8/3, 6/3). The coach did not re-advise (already raised twice at /gse:pause); the
+      budget Gate surfaced the overrun at PLAN.
+    key_observations: ["plan.yaml budget 6/3", "DEC-019"]
+    severity_trend: degrading
+    count_raw_entries: 2
+    sprint: 4
+    timestamp: "2026-12-11T00:00:00Z"
+    summarized: true
+    decision: summarize
+  - axis: workflow_health
+    summary_text: >-
+      Sprint 4 followed the Full-mode workflow end to end with no activity skipped
+      (collect → assess → plan → reqs → design → preview → tests → produce → review → fix → deliver);
+      `fix` was conditionally inserted after `review` (14 MEDIUM findings). No broken-sequence signal;
+      the only process friction was the REQ-003 scope rollback, reported under process_deviation.
+    key_observations: ["plan.yaml.workflow sprint 4", "activity_history sprint 4"]
+    severity_trend: stable
+    count_raw_entries: 5
+    sprint: 4
+    timestamp: "2026-12-11T00:00:00Z"
+    summarized: true
+    decision: summarize
+  - axis: quality_trends
+    summary_text: >-
+      Quality stayed high: review findings 36 → 30 → 25 → 37 (this sprint's count rose because the DA
+      class widened; 0 HIGH), all 14 MEDIUM fixed in one pass; the suite grew to 114 pytest + 41 node
+      green. NEW signal: the sprint's first HIGH was caught at REQS, before any code existed
+      (detection moving left).
+    key_observations: ["review.md sprint 4", "campaign-009/010", "RVW-101"]
+    severity_trend: improving
+    count_raw_entries: 5
+    sprint: 4
+    timestamp: "2026-12-11T00:00:00Z"
+    summarized: true
+    decision: summarize
+  - axis: process_deviation
+    summary_text: >-
+      Two process items logged: (1) REQ-003's About rework belongs to pool TASK-019 but was written at
+      REQS, caught one activity later by DESIGN and rolled back cleanly — no REQS-closure trace guard
+      exists; (2) the strategy declares E2E 25% while 0 E2E tests exist (TASK-010 deferred), which the
+      review auto-triggers did not surface.
+    key_observations: ["coach process_deviation @DESIGN", "coach quality_trends @TESTS", "TASK-010/DEC-008"]
+    severity_trend: stable
+    count_raw_entries: 4
+    sprint: 4
+    timestamp: "2026-12-11T00:00:00Z"
+    summarized: true
+    decision: summarize
+  - axis: engagement_pattern
+    summary_text: >-
+      The coach observed the user accept 4 Gates in a row (at the beginner threshold 3) while
+      status.yaml consecutive_acceptances read 0 — the P16 counter was not maintained, so the pushback
+      never fired; reconciled deterministically during FIX (RVW-160). Not a dismissal signal.
+    key_observations: ["RVW-160", "coach engagement_pattern @REQS"]
+    severity_trend: stable
+    count_raw_entries: 2
+    sprint: 4
+    timestamp: "2026-12-11T00:00:00Z"
+    summarized: true
+    decision: summarize
+  - axis: sustainability
+    summary_text: >-
+      No change — the project (profile → adopt → 4 sprints → deploy) still runs on a single calendar
+      day (2026-12-10/11); sprint 4 packed 11 activities + a 37-finding review into ~3 h. Already
+      advised at /gse:pause; nothing new to add.
+    key_observations: ["activity_history all 2026-12-10/11"]
+    severity_trend: stable
+    count_raw_entries: 2
+    sprint: 4
+    timestamp: "2026-12-11T00:00:00Z"
+    summarized: true
+    decision: summarize
+  - axis: profile_calibration
+    summary_text: >-
+      No declared-vs-observed mismatch; profile_drift_signals empty. The passive-at-Gates behaviour
+      noted under engagement_pattern is consistent with the declared collaborative beginner profile,
+      not drift.
+    key_observations: []
+    severity_trend: stable
+    count_raw_entries: 1
+    sprint: 4
+    timestamp: "2026-12-11T00:00:00Z"
+    summarized: true
+    decision: summarize
 
 last_activity: "/gse:deliver"           # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T00:00:00Z"  # ISO 8601 timestamp

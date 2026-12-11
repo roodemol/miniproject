@@ -10,9 +10,11 @@ items:
       Persist per-question and per-subject progress (answered, correct, last timestamp) in the
       browser (localStorage), scoped per exam area. Language switch FR ↔ DE at runtime without
       reload for UI texts, questions, answers and solutions, falling back to the area's first
-      language when a text is missing.
+      language when a text is missing. Future-proofing (DEC-023): name the single client-side
+      correctness-decision point and reference RVW-116 there, so a later move to server-side
+      scoring is a one-place change.
     artefact_type: code
-    sprint: null
+    sprint: 5
     priority: must
     complexity: 3
     traces:
@@ -21,22 +23,22 @@ items:
     acceptance_criteria: >-
       Answering 2 questions (1 correct, 1 wrong) and reloading shows 2 answered, 1 correct (50%);
       switching to DE mid-question changes the question text in place.
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: assess
     origin_ref: GAP-06
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-05/feat/progress-persistence"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
     created: "2026-12-10T09:44:17Z"
-    updated: "2026-12-10T09:44:17Z"
+    updated: "2026-12-11T10:32:08Z"
 
   - id: TASK-007
     title: "Correct the requirements document image location"
@@ -360,3 +362,89 @@ items:
     github_issue: null
     created: "2026-12-10T22:12:00Z"
     updated: "2026-12-10T22:12:00Z"
+
+  - id: TASK-026
+    title: "Client robustness & edge-case hardening"
+    description: >-
+      Harden the client session against the rare-input paths flagged LOW in the sprint-4 review:
+      RVW-150 (unbounded textarea + swallowed quota failure), RVW-151 (empty-solution match-text
+      unasserted), RVW-164 (maxlength = 512 magic number), RVW-165 (no session-reset affordance —
+      one-way ratchet), RVW-167 (an mcsa answer without a `correct` flag crashes paintResult).
+      Grouped from compound sprint 4, Axe 1 technical debt.
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [RVW-150, RVW-151, RVW-164, RVW-165, RVW-167]
+    acceptance_criteria: >-
+      Each listed LOW finding is either fixed with a regression test or explicitly accepted; the
+      session degrades safely on empty input, a storage-quota failure and a malformed answer.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: compound
+    origin_ref: compound.md
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-11T09:00:36Z"
+    updated: "2026-12-11T09:00:36Z"
+
+  - id: TASK-027
+    title: "Reconcile carried docs & acceptance criteria with the shipped code"
+    description: >-
+      Normalise the carried artefacts that drifted from the code (RVW-140 normalisation under-stated,
+      RVW-141/142 quality-matrix rows, RVW-143 Shared-State wording, RVW-144 DES-008 inventory) and
+      tighten the test-claim honesty items (RVW-153 weak picture assertion, RVW-154 TST-id convention,
+      RVW-166 stale `File:` line). Grouped from compound sprint 4, Axe 1 technical debt.
+    artefact_type: doc
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-140, RVW-141, RVW-142, RVW-143, RVW-144, RVW-153, RVW-154, RVW-166]
+    acceptance_criteria: >-
+      The carried design overview and the REQ acceptance-criteria text match the shipped behaviour;
+      each named test assertion actually fails if the behaviour it claims to verify regresses.
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: compound
+    origin_ref: compound.md
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-11T09:00:36Z"
+    updated: "2026-12-11T09:00:36Z"
+
+  - id: TASK-028
+    title: "Accessibility & UX residual cleanup"
+    description: >-
+      Group the sprint-4 accessibility/UX LOW findings into one cleanup: RVW-146 (the topics back-link
+      skips the mode-selection step), RVW-147 (recordResult enum unclamped), RVW-148 (dead
+      `.level-topics` CSS), RVW-152/162 (invalid `role="link"` on a `<div>`), RVW-155/156/157 (tile
+      subtitle / touch feedback / Next-button visibility). Grouped from compound sprint 4, Axe 1
+      technical debt.
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: 2
+    traces:
+      implements: [REQ-103]
+      derives_from: [RVW-146, RVW-147, RVW-148, RVW-152, RVW-155, RVW-156, RVW-157, RVW-162]
+    acceptance_criteria: >-
+      The listed items are fixed; the mode tiles expose valid ARIA roles (no `role="link"` on a
+      non-interactive element); the navigation no longer skips the mode-selection step.
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: compound
+    origin_ref: compound.md
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-12-11T09:00:36Z"
+    updated: "2026-12-11T09:00:36Z"

@@ -4,80 +4,49 @@
 # This is the AUTHORITATIVE schema — plan.md and spec reference this template.
 
 version: 1
-id: "PLN-004"                             # PLN-NNN — artefact ID for traceability
-sprint: 4                                 # Sprint number (integer, 1+)
+id: "PLN-005"                             # PLN-NNN — artefact ID for traceability
+sprint: 5                                 # Sprint number (integer, 1+)
 mode: full                                # full | lightweight (micro has no plan.yaml)
-status: completed                         # active | completed | abandoned (draft = awaiting approval)
+status: active                            # active | completed | abandoned (draft = awaiting approval)
 goal: >-                                  # Short sprint goal (user-provided)
-  Add the match-text and open-text question types, and introduce the study-mode selection
-  screen that becomes the entry point to the study modes.
+  R4 — persist the learning progress in the browser and switch FR/DE at runtime.
 
 tasks:
-  - id: TASK-004
+  - id: TASK-006
     order: 1
     complexity: 3
-    branch: "gse/sprint-04/feat/match-open-text"
-  - id: TASK-022
-    order: 2
-    complexity: 3
-    branch: "gse/sprint-04/feat/mode-selection"
+    branch: "gse/sprint-05/feat/progress-persistence"
 
 budget:
-  total: 6                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
-  consumed: 6                             # sum of completed task complexity (TASK-004 + TASK-022 produced)
-  remaining: 0                            # total - consumed
+  total: 3                                # sum of selected task complexity (cap: config complexity.budget_per_sprint = 3)
+  consumed: 0                             # sum of completed task complexity
+  remaining: 3                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
     - activity: collect
-      completed_at: "2026-12-10T21:16:00Z"
-      notes: "Sprint 4 opening — internal inventory: code/tests/data/docs complete; sprints 1-3 full, sprint 4 seeded"
+      completed_at: "2026-12-11T10:28:00Z"
+      notes: "Sprint 5 opening — inventory: code/tests/data/docs complete; sprints 1-4 delivered, sprint 5 seeded; pool 16 items"
     - activity: assess
-      completed_at: "2026-12-10T21:20:00Z"
-      notes: "Gap map: R2 partial (TASK-004), R3 partial (TASK-022/023/013), R4 partial (TASK-006); all gaps already in the pool"
+      completed_at: "2026-12-11T10:29:00Z"
+      notes: "Gap map: R1 done, R2 done (sprint 4), R3 partial (TASK-013/023), R4 not started (TASK-006); all gaps already pool tasks"
     - activity: plan
-      completed_at: "2026-12-10T21:50:38Z"
-      notes: "Sprint 4 planned: TASK-004 (3) + TASK-022 (3) = 6 pts; over budget accepted (DEC-019)"
-    - activity: reqs
-      completed_at: "2026-12-10T22:01:58Z"
-      notes: "REQ-007 (match-text/open-text) + REQ-008 (mode screen) added; REQ-006 extended (all types in a session); REQ-003 About rework deferred to TASK-019 (rolled back); DEC-020 (R3 phased); requirements-analyst pass RVW-101..113 resolved"
-    - activity: design
-      completed_at: "2026-12-10T22:07:39Z"
-      notes: "DES-007 (mode screen at /amateurfunk/{level}/modes) + DES-008 (match-text/open-text answering); DEC-021; OQ-003/OQ-004 resolved; security pass RVW-114..118"
-    - activity: preview
-      completed_at: "2026-12-10T22:21:11Z"
-      notes: "Static preview approved (mode screen + text/open question types); UX pass RVW-119..130 (1 HIGH + 6 MEDIUM + 5 LOW) folded into DES-007/008 and pool TASK-025"
-    - activity: tests
-      completed_at: "2026-12-10T22:22:48Z"
-      notes: "Test strategy updated: TST-028..037 (REQ-006/007/008 + REQ-103 policy); API shapes unchanged"
-    - activity: produce
-      completed_at: "2026-12-10T22:55:00Z"
-      notes: "TASK-004 (match-text/open-text, TCP-009) + TASK-022 (mode screen, TCP-010); 113 pytest + 26 node green; both TASKs → review"
-    - activity: review
-      completed_at: "2026-12-10T23:05:00Z"
-      notes: "7 perspectives (6 parallel + devil's advocate): 37 findings — 0 HIGH, 14 MEDIUM, 23 LOW; no regression; security clean; fix inserted"
-    - activity: fix
-      completed_at: "2026-12-10T23:15:00Z"
-      notes: "All 14 MEDIUM findings fixed (13 commits); 114 pytest + 41 node green; DEC-022 (catalogue order); TASK-004/022 → done"
-  active: deliver
-  pending: []
+      completed_at: "2026-12-11T10:32:08Z"
+      notes: "Sprint 5 planned: TASK-006 (3 pts) = 3/3; DEC-023 resolves the RVW-116 tripwire (not tripped by browser-local progress)"
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T23:15:00Z"
-  scope_changes:
-    - timestamp: "2026-12-10T23:05:00Z"
-      trigger: review
-      description: "37 review findings (0 HIGH, 14 MEDIUM, 23 LOW) → fix inserted before deliver"
-      budget_impact: "0 pts (fix work, no new scope)"
-  alerts:
-    - budget_pressure   # 6/3, accepted by the user (DEC-019)
+  last_evaluated: "2026-12-11T10:32:08Z"
+  scope_changes: []
+  alerts: []
 
 risks:
-  - description: "Sprint 4 exceeds the advised 3-point budget (6 pts) — second consecutive over-cap sprint (sprint 3 was 8/3)"
-    likelihood: medium
-    mitigation: "Keep each task showable; the review flags the over-budget effect; return to the 3-point shape in the next sprint"
+  - description: "R4 stores progress in the browser — the RVW-116 accepted-risk tripwire ('persistence' → server-side scoring) was assessed as NOT tripped for browser-local progress (DEC-023)"
+    likelihood: low
+    mitigation: "DEC-023 records the boundary; the single client-side correctness-decision point is named so a later move to server-side scoring is a one-place change. Re-check the tripwire when accounts / cross-device sync / result sharing arrive."
 
-created: "2026-12-10T21:50:38Z"           # ISO 8601
-updated: "2026-12-11T00:00:00Z"           # ISO 8601
+created: "2026-12-11T10:32:08Z"           # ISO 8601
+updated: "2026-12-11T10:32:08Z"           # ISO 8601

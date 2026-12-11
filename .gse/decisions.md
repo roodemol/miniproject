@@ -551,3 +551,29 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - supersedes: []
 - **Status:** accepted
 - **Decided by:** user
+
+## DEC-023 — The RVW-116 tripwire is not tripped by browser-local progress (R4 stays client-side)
+
+- **Sprint:** 5
+- **Type:** security
+- **Tier:** Gate
+- **Date:** 2026-12-11
+- **Activity:** /gse:plan
+- **Branch:** gse/sprint-05/integration
+- **Decision:** The RVW-116 accepted-risk tripwire is **not** tripped by sprint 5's R4 work. Persisting progress in the browser (`localStorage`) is local and per-device, with **no accounts, no personal data and no authoritative or shared result** — the original rationale for accepting the risk still holds. The answer key stays in the client payload and correctness stays client-decided, as today. Future-proofing: the single client-side correctness-decision point is named in the code with a reference to RVW-116, and the migration path is recorded.
+- **Context:** TASK-006 (R4) introduces progress persistence. RVW-116 (sprint 4) recorded a tripwire: *"if server-side scoring, persistence or result sharing is ever introduced, withhold the answer key until submit and compute correctness server-side (a new DEC- would be required)."* The word "persistence" made it ambiguous whether **browser-local** persistence trips it; the coach surfaced the untracked risk at sprint promotion (5).
+- **Options considered:** (1) tripwire not tripped — document and keep client-side (chosen); (2) tripwire tripped — build a second-step server check now.
+- **Chosen:** Option 1.
+- **Excluded alternative:** Option 2 (a server check endpoint now) — excluded because, with no accounts, it adds no real protection (the four options can simply be probed), costs a per-answer round-trip plus a new endpoint and tests, and would likely exceed the 3-point budget; its later benefit is moderate and is preserved by the named decision seam (P8).
+- **Rationale:** the tripwire exists to protect **authoritative or shared** results; local, non-authoritative practice progress does not create that condition. Documenting the reasoning keeps the tripwire armed and explicit rather than silently assumed away.
+- **Consequence horizon:**
+  - **Now:** no build change; TASK-006 proceeds with client-side correctness; the tripwire stays armed.
+  - **3 months:** statistics may build on the local progress — no security issue, because it is local and non-authoritative.
+  - **1 year:** the moment accounts / cross-device sync / result sharing arrive (R4 phase 2, requirements §3), the tripwire fires: move the correctness decision to the server (withhold the key until submit) — a one-seam change in the client.
+- **Reversibility:** Low cost (the server check is added later behind the same seam)
+- **Traces:**
+  - derives_from: [RVW-116]
+  - impacts: [TASK-006, REQ-004, DES-009 (to be written in DESIGN)]
+  - supersedes: []
+- **Status:** accepted
+- **Decided by:** user

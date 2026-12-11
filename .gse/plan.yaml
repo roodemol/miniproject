@@ -49,13 +49,20 @@ workflow:
     - activity: produce
       completed_at: "2026-12-11T13:42:06Z"
       notes: "TASK-006 produced (ATDD, TCP-011): progress.js + runtime FR⇄DE switch; 124 pytest + 66 node green; scope reconciliation aligned; TASK-006 → review"
-  active: review
+    - activity: review
+      completed_at: "2026-12-11T14:05:00Z"
+      notes: "7 perspectives (6 parallel + devil's advocate): 41 findings (0 HIGH, 11 MEDIUM, 30 LOW); regression clean; security posture holds (DEC-023 tripwire not tripped); fix inserted; TASK-006 → fixing"
+  active: fix
   pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-11T10:32:08Z"
-  scope_changes: []
+  last_evaluated: "2026-12-11T14:05:00Z"
+  scope_changes:
+    - timestamp: "2026-12-11T14:05:00Z"
+      trigger: review
+      description: "41 review findings (0 HIGH, 11 MEDIUM, 30 LOW) → fix inserted before deliver"
+      budget_impact: "0 pts (fix work, no new scope)"
   alerts: []
 
 risks:

@@ -67,3 +67,15 @@ language label sets).
 - `base.html` gained a `{% block lang_switch %}` (default = the existing reload links); the training
   page overrides it with in-place buttons. Other pages are unchanged.
 - Not yet run: `/gse:review` and `/gse:deliver` (out of this activity's scope).
+
+## Inform-tier Decisions
+
+_Autonomous production choices made during this activity (P7 / P16), accepted by the user as-is._
+
+- Seeded sidebar statuses use "correct if ever correct, else wrong" — the record keeps cumulative counts, not the last verdict.
+- Reset also clears the current in-tab session view (statuses + recorded results) so the view matches a reload; other exam areas are never touched.
+- The area-level summary stays visible at end-of-session and re-renders on a language switch.
+- The remembered language preference uses its own key (`training-lang`), separate from `progress:*`.
+- The training page's switch replaces the header reload links with in-place buttons via a new `base.html` `{% block lang_switch %}`; other pages keep the default links.
+- Page chrome outside the training app (header nav, back links) is not re-rendered in place on a switch; it updates on the next navigation.
+- CSS: one `--danger` token shared by the reset trigger and its dialog confirm (RVW-196); 44 px targets on all new controls (RVW-199).

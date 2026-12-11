@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 8.6                           # Composite score 0-10 (mean of the 8 dimensions; delivery snapshot)
+  score: 7.8                           # Composite score 0-10 (mean of the 8 dimensions; sprint-5 review snapshot)
   dimensions:
-    requirements_coverage: 10          # 0-10: % of REQ with linked passing tests
-    test_pass_rate: 10                 # 0-10: % of tests passing
-    design_debt: 9                     # 0-10: inverse of known shortcuts
-    review_findings: 9                 # 0-10: ratio of resolved findings (14 MEDIUM fixed; 23 LOW open, non-blocking)
-    complexity_budget: 4               # 0-10: budget consumption ratio (6/3 — over budget, DEC-019)
-    traceability: 10                   # 0-10: % of artefacts with traces (REQ matrix rebuilt in FIX)
-    git_hygiene: 9                     # 0-10: branch health (delivered, cleaned up)
-    ai_integrity: 8                    # 0-10: unverified assertions caught by the devil's advocate and corrected
-  last_computed: "2026-12-11T00:00:00Z"  # ISO 8601 timestamp
+    requirements_coverage: 10          # 0-10: % of REQ with linked passing tests (REQ-009/010 covered)
+    test_pass_rate: 10                 # 0-10: % of tests passing (124 pytest + 66 node, all green)
+    design_debt: 7                     # 0-10: inverse of known shortcuts (wiring-layer issues found at review)
+    review_findings: 4                 # 0-10: ratio of resolved findings (0/11 MEDIUM resolved yet; fix pending)
+    complexity_budget: 5               # 0-10: budget consumption ratio (3/3 — at the cap)
+    traceability: 10                   # 0-10: % of artefacts with traces
+    git_hygiene: 8                     # 0-10: branch health (sprint branch + feature branch; parallel work uncommitted)
+    ai_integrity: 8                    # 0-10: unverified/over-claimed assertions caught by the devil's advocate
+  last_computed: "2026-12-11T14:05:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -820,8 +820,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:produce"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T13:42:06Z"  # ISO 8601 timestamp
+last_activity: "/gse:review"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T14:05:00Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:reqs
@@ -844,6 +844,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T13:42:06Z"
     sprint: 5
     notes: "TASK-006 produced (ATDD: TST-040..051 red first, then code): new src/static/progress.js + runtime FR⇄DE switch; 124 pytest + 66 node green (was 114 + 41); TCP-011; scope reconciliation all aligned; TASK-006 → review; feature branch merged (ff) into the sprint integration branch"
+  - activity: /gse:review
+    completed_at: "2026-12-11T14:05:00Z"
+    sprint: 5
+    notes: "7 perspectives (6 parallel + devil's advocate, isolated): 41 findings — 0 HIGH, 11 MEDIUM, 30 LOW; regression clean (124/66 vs 114/41); security posture holds, DEC-023 tripwire not tripped; user-reported RVW-332 (re-answering needs the reset, which loses the stats); fix inserted before deliver; TASK-006 → fixing; review_findings_open 11; health 7.8"
 
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
@@ -863,7 +867,7 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-025: open
 
 # Review findings counter (used by hooks)
-review_findings_open: 0
+review_findings_open: 11               # sprint 5: 11 MEDIUM open (RVW-202..332); HIGH: 0
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

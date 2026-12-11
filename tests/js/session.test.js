@@ -240,3 +240,44 @@ test("RVW-136 rendererFor routes each type to its answering interaction", () => 
   assert.strictEqual(session.rendererFor("open-text"), "open-text");
   assert.strictEqual(session.rendererFor(undefined), "mcsa"); // an unknown type is not a blank screen
 });
+
+// --- Sprint 5 — DOM-free runtime language decisions (REQ-010, DES-010, TST-047/048) ---
+
+test("TST-048 pickText returns the chosen language, falling back to the other when one is missing", () => {
+  assert.strictEqual(session.pickText("FR", "DE", "fr"), "FR");
+  assert.strictEqual(session.pickText("FR", "DE", "de"), "DE");
+  // REQ-010 AC3 — a text missing in the chosen language shows the other available language.
+  assert.strictEqual(session.pickText("", "DE", "fr"), "DE");
+  assert.strictEqual(session.pickText("FR", "", "de"), "FR");
+  assert.strictEqual(session.pickText("FR", null, "de"), "FR");
+});
+
+test("TST-048 pickText never returns an empty string when one language has text", () => {
+  assert.strictEqual(session.pickText("", "", "de"), "");
+  assert.strictEqual(session.pickText(null, "DE", "fr"), "DE");
+});
+
+test("TST-047 resolveLanguage accepts only fr/de and falls back otherwise (RVW-188)", () => {
+  assert.strictEqual(session.resolveLanguage("fr", "de"), "fr");
+  assert.strictEqual(session.resolveLanguage("de", "fr"), "de");
+  // a stored value outside the enum is never trusted (RVW-188).
+  assert.strictEqual(session.resolveLanguage("en", "de"), "de");
+  assert.strictEqual(session.resolveLanguage(null, "de"), "de");
+  assert.strictEqual(session.resolveLanguage("fr<script>", "de"), "de");
+  assert.strictEqual(session.resolveLanguage(undefined, "fr"), "fr");
+});
+
+test("TST-047 switching language preserves the session (index, statuses, recorded answers)", () => {
+  let state = session.createSession([{ number: 1 }, { number: 2 }, { number: 3 }]);
+  state = session.recordAnswer(state, 1, true);
+  state = session.jumpTo(state, 2);
+
+  const switched = session.switchLanguage(state, "fr");
+
+  assert.strictEqual(switched.lang, "fr");
+  assert.strictEqual(switched.index, 2, "the current question index is preserved");
+  assert.deepStrictEqual(switched.statuses, state.statuses, "the recorded answers are preserved");
+  assert.strictEqual(switched.questions, state.questions);
+  // the switch is a pure re-render decision: the previous state is never mutated.
+  assert.strictEqual(state.lang, undefined);
+});

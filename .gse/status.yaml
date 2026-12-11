@@ -798,6 +798,27 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 5
     summarized: false
     decision: skip
+  # --- Sprint 5 / REQS closure (coach, moment activity_closure:/gse:reqs) ---
+  - axis: workflow_health
+    moment: "activity_closure:/gse:reqs"
+    observation: "Caught an artefact inconsistency: REQ-009/REQ-010 bodies read 'draft' while the file frontmatter and traceability matrix read 'approved'. Fixed immediately (bodies aligned to approved)."
+    evidence: "coach run at /gse:reqs; reqs.md REQ-009/REQ-010 body vs frontmatter/matrix"
+    severity: low
+    timestamp: "2026-12-11T11:35:45Z"
+    sprint: 5
+    summarized: false
+    decision: advise
+    recommended_action: "Align the REQ body status with the file/matrix — done."
+    dismissible: true
+  - axis: quality_trends
+    moment: "activity_closure:/gse:reqs"
+    observation: "skip — REQS caught its HIGH before any code (RVW-168), 2nd consecutive sprint (detection moving left); all other axes already advised/capitalized."
+    evidence: "RVW-168; workflow_observations ledger"
+    severity: info
+    timestamp: "2026-12-11T11:35:45Z"
+    sprint: 5
+    summarized: false
+    decision: skip
 
 last_activity: "/gse:reqs"              # e.g., /gse:produce
 last_activity_timestamp: "2026-12-11T11:35:45Z"  # ISO 8601 timestamp

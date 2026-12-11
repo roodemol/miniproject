@@ -177,7 +177,7 @@ gse:
 ### REQ-009 — Persist the learning progress
 
 - **Feature:** progress-persistence
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 5
 - **Changed:** —
 - **Type:** functional
@@ -196,7 +196,7 @@ gse:
 ### REQ-010 — Switch the interface language at runtime
 
 - **Feature:** i18n-runtime
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 5
 - **Changed:** —
 - **Type:** functional

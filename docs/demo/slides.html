@@ -139,10 +139,10 @@
       <tr><th>Area</th><th>Files</th><th>Lines</th></tr>
       <tr><td>Code (<code>src/</code>)</td><td>18</td><td><b>3 145</b></td></tr>
       <tr><td>Tests (<code>tests/</code>)</td><td>32</td><td><b>3 234</b></td></tr>
-      <tr><td>Documentation (<code>docs/</code>)</td><td>61</td><td><b>8 959</b></td></tr>
-      <tr><td>Project state (<code>.gse/</code>)</td><td>9</td><td><b>2 773</b></td></tr>
+      <tr><td>Documentation (<code>docs/</code>)</td><td>63</td><td><b>9 381</b></td></tr>
+      <tr><td>Project state (<code>.gse/</code>)</td><td>9</td><td><b>2 808</b></td></tr>
       <tr><td>Data (catalogue + images)</td><td>952</td><td>—</td></tr>
-      <tr><td><b>Tracked files, total</b></td><td><b>1 181</b></td><td>—</td></tr>
+      <tr><td><b>Tracked files, total</b></td><td><b>1 184</b></td><td>—</td></tr>
     </table>
     <h3>Test coverage</h3>
     <table>
@@ -187,9 +187,9 @@
     <h3>File and line counts</h3>
     <pre><code>git ls-files 'src/*'   | xargs wc -l   # 18 files, 3145 lines
 git ls-files 'tests/*' | xargs wc -l   # 32 files, 3234 lines
-git ls-files 'docs/*'  | xargs wc -l   # 61 files, 8959 lines
-git ls-files '.gse/*'  | xargs wc -l   #  9 files, 2773 lines
-git ls-files | wc -l                   # 1181 tracked files</code></pre>
+git ls-files 'docs/*'  | xargs wc -l   # 63 files, 9381 lines
+git ls-files '.gse/*'  | xargs wc -l   #  9 files, 2808 lines
+git ls-files | wc -l                   # 1184 tracked files</code></pre>
     <h3>Python coverage</h3>
     <pre><code>python3 -m pytest --cov=src --cov-report=term-missing
 

@@ -54,7 +54,15 @@ language label sets).
 `src/i18n/{fr,de}.json`; tests: `tests/js/progress.test.js` (new), `tests/js/{session,training}.test.js`,
 `tests/integration/test_acceptance_r4.py` (new), `tests/integration/test_review_fixes_s2.py` and
 `_s3.py` (contract updates), `tests/policy/test_acceptance_r4_policy.py` (new); state:
-`.gse/{backlog,status}.yaml`. No `data/`, no `.gitignore` change. **Aligned.**
+`.gse/{plan,backlog,status}.yaml`. The committed range adds no `data/` file and no `.gitignore`
+change.
+
+**Working-tree caveat (RVW-320).** The working tree carries the parallel illustrator's uncommitted
+work — a `.gitignore` edit (adds `preview/`), 40 `data/**/*.svg` edits and two untracked scratch
+notes (`data/amateurfunk-ilr/questions/review-tabelle.md`, `svg-konvertierung.md`). This is
+deliberate parallel work, **not part of this sprint's delivery**: a wholesale `git add -A` at
+DELIVER would sweep it into the release. DELIVER must stage only the files this task changed.
+**Aligned within the committed range; the parallel work stays out.**
 
 ## Notes
 

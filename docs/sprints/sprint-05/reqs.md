@@ -179,7 +179,7 @@ gse:
 - **Feature:** progress-persistence
 - **Status:** approved
 - **Since:** sprint 5
-- **Changed:** —
+- **Changed:** sprint 5 (FIX) — the record also keeps the last verdict (`last_status`); a "practise again" control starts a fresh session without clearing the record (RVW-204, RVW-332)
 - **Type:** functional
 - **Actor:** course participant (candidate)
 - **Capability:** as I practise, the application remembers my progress per question and per exam area in the browser (`localStorage`), so it survives a reload and can later feed the statistics (the exact record shape is OQ-005): per question it keeps whether it has been answered, how often, how often correctly, when it was last answered and what I answered. The recorded answer is identified in a **language-neutral** way (the answer's position, not its text), so it stays valid when the language changes (REQ-010). I can reset the current exam area's progress to start fresh. If the browser cannot persist data, the app keeps working and simply does not keep the progress.
@@ -198,14 +198,14 @@ gse:
 - **Feature:** i18n-runtime
 - **Status:** approved
 - **Since:** sprint 5
-- **Changed:** —
+- **Changed:** sprint 5 — AC1 scoped to the training page content; the switch also keeps the page's own navigation links and URL in step (RVW-245, RVW-205)
 - **Type:** functional
 - **Actor:** course participant (candidate)
 - **Capability:** switch the interface language FR ⇄ DE at any time — including in the middle of a question — without reloading the page; the UI labels, the question text, the answers and the solution change in place and the current session is preserved. The chosen language is remembered across a reload. When a text is missing in the chosen language, the other available language of the exam area is shown. The switch is a normal interactive control meeting the accessibility baseline (REQ-103): keyboard-reachable with a visible focus indicator, state never conveyed by colour alone. (This refines REQ-003 AC3, which stays as the baseline switch.)
 - **Rationale:** understand a question better in the other language (project card R4, requirements §4)
 - **Priority:** Must
 - **Acceptance Criteria:**
-  1. Given a question is displayed, when I switch FR ⇄ DE, then the UI labels, the question text, the answers and the solution change in the same rendered view, without a page reload.
+  1. Given the training page is displayed, when I switch FR ⇄ DE, then the training content — the UI labels, the question text, the answers and the solution — changes in the same rendered view, without a page reload; the page's own navigation links and URL follow the chosen language.
   2. Given I switch language in the middle of a question, then I stay on the same question (same question index in the session), with my recorded answers preserved.
   3. Given a text is missing in the chosen language, when it is displayed, then the other available language of the exam area is shown.
   4. Given I chose a language, when I reload the page, then the same language is shown again.

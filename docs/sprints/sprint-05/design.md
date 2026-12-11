@@ -58,6 +58,12 @@ WebApp (FastAPI)
    └── Static           ──▶ src/static (CSS),
                             data/amateurfunk-ilr/questions/qNNN (figures, answer pictures),
                             data/amateurfunk-ilr/rl/img (logos)
+
+Browser-side modules (src/static, no build step — RVW-265):
+   training.js   — page wiring: fetch the session, render a question, drive the reset dialog
+                   and the in-place language switch
+   session.js    — DOM-free session logic (order, statuses, match-text normalisation, i18n pick)
+   progress.js   — DOM-free per-area progress store (localStorage `progress:<area>`)
 ```
 
 Component responsibilities:
@@ -120,12 +126,26 @@ _Carried over sprint to sprint._
 - **Consumer:** the training page (`training.js`)
 - **Contract (public functions):**
   - `load(area: string) -> {v: number, questions: object}` — the area's record, or an empty record (`{v:1, questions:{}}`) when none exists or storage is unavailable.
-  - `record(area: string, qn: number, entry: {answer, correct, at}) -> record` — upsert the question's record: `attempts += 1`, `correct += 1` when `correct`, set `last_at` (ISO-8601 UTC) and `last_answer` (the answer's position for mcsa, the typed text otherwise); returns the updated record.
+  - `record(area: string, qn: number, entry: {answer, correct, status?, at}) -> record` — upsert the question's record: `attempts += 1`, `correct += 1` when `correct`, set `last_at` (ISO-8601 UTC), `last_answer` (the answer's **catalogue position** for mcsa, the typed text otherwise) and `last_status` (the verdict: `correct` | `partial` | `wrong`); returns the updated record.
+  - `assess(area: string, qn: number, entry: {answer, status, at}) -> record` — update the question's outcome **without** counting a new attempt (RVW-206): re-assessment only changes `last_status` and whether the question counts as correct.
   - `reset(area: string) -> void` — remove the area's key.
-  - `summary(area: string) -> {answered, correct, rate}` — the aggregate for the summary line.
+  - `summary(area: string) -> {answered, correct, rate}` — the aggregate for the summary line (reads the area's record).
+  - `summarize(record) -> {answered, correct, rate}` — the pure aggregate of an already-loaded record (avoids a second storage read; RVW-208).
   - Errors: none thrown — a storage failure degrades to an in-memory record for the session (REQ-009 AC5).
-  - Invariants: exactly one key per area (`progress:<area>`); the record is versioned (`v:1`); a question absent from `questions` counts as not answered; `last_answer` is language-neutral (a position, not a label).
-  - Side effects: writes `localStorage` (the one shared-state mutation of this increment — DES-009).
+  - Invariants: exactly one key per area (`progress:<area>`); the record is versioned (`v:1`); a question absent from `questions` counts as not answered; `last_answer` is language-neutral (a catalogue position for mcsa, not a label); keys `__proto__`/`constructor`/`prototype` in the untrusted record are dropped (RVW-220).
+  - Side effects: writes `localStorage` (`progress:<area>`). Concurrent tabs are out of scope — the record is read-modify-written within one tab (RVW-324).
+
+### Interface: Training page client contract (`src/static/training.js`)
+
+- **Provider:** the server-rendered training page (`src/templates/training.html`)
+- **Consumer:** the client script `training.js` (and the DOM test harness `tests/js/dom-stub.js`)
+- **Contract (page elements the script binds to):**
+  - `#training-app` carries `data-level`, `data-lang`, `data-area`, `data-api` and `data-categories` — the session's scope and the progress area key.
+  - `#training-labels` (type `application/json`) carries **both** language label sets (`{fr:…, de:…}`), read without a server round-trip (DES-010, RVW-189).
+  - `#progress-summary` is the `role="status"` live region for the summary line; `#reset-progress` opens `#reset-dialog` (`role="dialog"`, `aria-modal`, `aria-labelledby`, `aria-describedby`).
+  - `#practice-again` starts a fresh in-tab session without clearing `progress:<area>` (RVW-332).
+  - `#lang-switch` holds two `button.lang-btn[data-lang]` controls (in place, `aria-pressed`).
+  - Errors: none — a missing element simply disables its wiring (the script guards every `getElementById`).
 
 ## Data Model
 
@@ -138,7 +158,7 @@ _Carried over sprint to sprint._
 | Question | number, topic_category, licence_levels, type (mcsa/match-text/open-text), text_fr, text_de, answers (text or picture), solution, folder (`data/amateurfunk-ilr/questions/qNNN/`) | belongs to a LicenceLevel, belongs to a topic_category (its `cat` field); its materials live in its folder |
 | Category | catid (e.g. `1.1`), text_fr, text_de, part | has many Question |
 | Answer (mcsa) | text_fr, text_de, image (picture answer), correct | belongs to a Question |
-| Progress | per-question record `{attempts, correct, last_at, last_answer}` | per exam area, stored in the browser under `progress:<area>` (versioned, `v:1`) — DEC-024, DES-009 |
+| Progress | per-question record `{attempts, correct, last_at, last_answer, last_status}` | per exam area, stored in the browser under `progress:<area>` (versioned, `v:1`) — DEC-024, DES-009; `last_status` is the last verdict (correct/partial/wrong) so the restored sidebar matches the live one (RVW-204) |
 
 Sprint 4 added no new entity (match-text and open-text already exist in the catalogue). Sprint 5 makes the **Progress** entity concrete: a versioned per-area record in `localStorage` (DEC-024, DES-009).
 
@@ -157,6 +177,7 @@ _Carried over sprint to sprint._
 | `session_categories` | home→training flow, client JS | the chosen topic categories, carried in the training-page URL (`?category=` repeated) and preserved by the language switch | the session is built from the chosen categories | REQ-006 |
 | `session_statuses` | training page, client JS + sidebar | per-question status (neutral / correct / **partial** / wrong), persisted in `sessionStorage` together with the question order and the answer order so a reload keeps them | the sidebar colours and marks must reflect each question's result, and must survive a reload / language switch | REQ-006, REQ-007 |
 | `progress` | training page, client JS (`progress.js`) | `localStorage`, **one key per exam area** (`progress:<area>`, v1) — DEC-024, DES-009 | per-question progress must survive a reload and stay separated per exam area | REQ-009 |
+| `remembered_language` | training page, client JS | `localStorage` key `training-lang` (validated to `{fr, de}`) — DEC-025 | the chosen language must survive a reload, and reset must never touch it | REQ-010 |
 
 Sprint 5 adds the `progress` shared state (per-area, `localStorage`) and makes `ui_language`
 switchable in place on the training page. The mode screen stays a server-rendered route
@@ -192,19 +213,20 @@ _This sprint's DES- decisions (per sprint — not carried to the next)._
 
 **Interface (public functions).**
 - `load(area) -> {v, questions}` — the area's record, or an empty record when none exists / `localStorage` is unavailable.
-- `record(area, qn, {answer, correct, at}) -> record` — increment `attempts`, increment `correct` when correct, set `last_at` and `last_answer` (the answer's position for mcsa, the typed text otherwise).
+- `record(area, qn, {answer, correct, status, at}) -> record` — increment `attempts`, increment `correct` when correct, set `last_at`, `last_answer` (the answer's **catalogue position** for mcsa, the typed text otherwise) and `last_status` (the verdict).
+- `assess(area, qn, {answer, status, at}) -> record` — update the outcome without a new attempt (RVW-206).
 - `reset(area) -> void` — remove the area's key.
-- `summary(area) -> {answered, correct, rate}` — the aggregate for the summary line.
+- `summary(area) -> {answered, correct, rate}` / `summarize(record) -> {answered, correct, rate}` — the aggregate for the summary line (the pure form avoids a second read; RVW-208).
 
-**Storage.** Key `progress:<area>` (e.g. `progress:amateurfunk`); value `{v:1, questions:{<qn>:{attempts, correct, last_at, last_answer}}}` (DEC-024).
+**Storage.** Key `progress:<area>` (e.g. `progress:amateurfunk`); value `{v:1, questions:{<qn>:{attempts, correct, last_at, last_answer, last_status}}}` (DEC-024). `last_answer` is the answer's **catalogue position** (language- and shuffle-neutral — RVW-202) for mcsa, the typed text otherwise. Concurrent tabs are out of scope: the record is read-modify-written within one tab (RVW-324).
 
-**UI.** The training page reads the area from a `data-area` attribute; on each answer it calls `record`; it renders the summary line (DEC-026); a **reset** control under the sidebar asks for confirmation, then calls `reset` (OQ-006). The sidebar statuses are seeded from the persisted record on load, so a reload keeps them.
+**UI.** The training page reads the area from a `data-area` attribute; on each answer it calls `record` (open-text calls `assess` on re-assessment); it renders the summary line (DEC-026); a **reset** control under the sidebar asks for confirmation, then calls `reset` (OQ-006). On load the sidebar statuses are seeded from the persisted record **by last verdict** (`last_status`, partial included) and each seeded question is rendered **read-only** with its recorded answer, so a reload is faithful and cannot inflate `attempts` (RVW-204). A **"practise again"** control starts a fresh in-tab session without clearing the record, so the statistics are kept while the questions become answerable again (RVW-332).
 
-**Error handling & untrusted record (RVW-185, RVW-187).** Every `localStorage` access is wrapped. `load()` treats the stored value as **untrusted**: it parses inside `try/catch`, requires `v === 1` and a plain-object `questions`, ignores entries whose `attempts`/`correct` are not finite non-negative integers, and returns the empty record otherwise; `summary()` guards `rate` against a zero denominator. When storage is unavailable or a write fails, the module falls back to an **in-memory record keyed per area** (so areas never mix) and keeps the last successfully loaded record — the app keeps working (REQ-009 AC5).
+**Error handling & untrusted record (RVW-185, RVW-187, RVW-220).** Every `localStorage` access is wrapped. `load()` treats the stored value as **untrusted**: it parses inside `try/catch`, requires `v === 1` and a plain-object `questions`, ignores entries whose `attempts`/`correct` are not finite non-negative integers, drops the reserved keys `__proto__`/`constructor`/`prototype` (prototype-pollution guard, RVW-220), and returns the empty record otherwise; `summary()` guards `rate` against a zero denominator. When storage is unavailable or a write fails, the module falls back to an **in-memory record keyed per area** (so areas never mix) and keeps the last successfully loaded record — the app keeps working (REQ-009 AC5).
 
-**Reset scope (RVW-186).** `reset(area)` is a single `removeItem('progress:' + area)` — never a prefix scan; `area` comes from the server-validated `data-area` value. The remembered language preference lives under a **separate key** that reset never touches.
+**Reset scope (RVW-186).** `reset(area)` is a single `removeItem('progress:' + area)` — never a prefix scan; `area` comes from the server-validated `data-area` value. The remembered language preference lives under a **separate key** that reset never touches. The reset is irreversible by design (two-step confirmation); an undo window was assessed as optional and **accepted** as out of scope (RVW-305).
 
-**Files.** `src/static/progress.js` (new), `src/templates/training.html`, `src/static/training.js`.
+**Files.** `src/static/progress.js` (new), `src/static/session.js`, `src/static/training.js`, `src/templates/training.html`, `src/app.py` (the `TRAINING_LABELS` list + the derived `DEFAULT_AREA`), `src/i18n/fr.json`, `src/i18n/de.json`.
 
 ### DES-010 — Runtime language switch (client-side re-render)
 
@@ -219,7 +241,12 @@ _This sprint's DES- decisions (per sprint — not carried to the next)._
 
 **Rendering safety (RVW-184).** The re-render uses `textContent` / `createElement` / property assignment **only**; `innerHTML` / `outerHTML` / `insertAdjacentHTML` / `document.write` are forbidden for any catalogue- or label-derived value. Both label sets stay in the existing non-executable `type="application/json"` + `|tojson` block (RVW-189) — no inline executable script, no CSP relaxation. The remembered preference is constrained to `{fr, de}` (default `de`) before use, via DOM properties (RVW-188). A policy test enforces the safe-API rule.
 
-**Files.** `src/templates/training.html` (embed both label sets), `src/static/training.js`, `src/static/session.js` (the DOM-free `pick` helper).
+**Cross-page coherence (RVW-205).** The switch re-renders the training content in place; the
+server-rendered header/footer links carry `?lang=` and would revert on the next navigation, so the
+switch also rewrites their query string and updates the current URL via `history.replaceState`
+(no reload). Focus stays on the switch (RVW-212).
+
+**Files.** `src/templates/training.html` (embed both label sets), `src/static/training.js`, `src/static/session.js` (the DOM-free `pickText` + `resolveLanguage` helpers), `src/app.py` (embed both label sets via `TRAINING_LABELS`), `src/i18n/fr.json`, `src/i18n/de.json`.
 
 ## Security Notes
 

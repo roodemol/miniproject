@@ -820,8 +820,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     summarized: false
     decision: skip
 
-last_activity: "/gse:review"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T14:05:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:fix"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T14:07:59Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
   - activity: /gse:reqs
@@ -848,6 +848,10 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-11T14:05:00Z"
     sprint: 5
     notes: "7 perspectives (6 parallel + devil's advocate, isolated): 41 findings — 0 HIGH, 11 MEDIUM, 30 LOW; regression clean (124/66 vs 114/41); security posture holds, DEC-023 tripwire not tripped; user-reported RVW-332 (re-answering needs the reset, which loses the stats); fix inserted before deliver; TASK-006 → fixing; review_findings_open 11; health 7.8"
+  - activity: /gse:fix
+    completed_at: "2026-12-11T14:07:59Z"
+    sprint: 5
+    notes: "All 41 findings fixed (11 MEDIUM + 30 LOW; RVW-305 undo explicitly accepted as out of scope; RVW-331 info no-op); regression tests committed red first, then green; 126 pytest + 83 node green (was 124 + 66); TASK-006 → done (review_findings_fixed 41); review_findings_open 0; fix branch merged (ff) into the sprint integration branch"
 
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume

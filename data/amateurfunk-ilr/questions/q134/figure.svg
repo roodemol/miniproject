@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 231" width="254" height="231" role="img" aria-labelledby="q134-title">
+  <title id="q134-title">Kennlinie I über U einer Diode: Sperrbereich links, steiler Durchlassbereich rechts; Marken bei -300 und 1.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M22.0,129.0 L190.0,129.0"/><path class="arr" d="M190.0,129.0 L176.0,136.0 L176.0,122.0 Z"/><path class="arr" d="M22.0,129.0 L36.0,122.0 L36.0,136.0 Z"/>
+  <path class="wire" d="M100.0,36.0 L100.0,219.0"/><path class="arr" d="M100.0,219.0 L93.0,205.0 L107.0,205.0 Z"/><path class="arr" d="M100.0,36.0 L107.0,50.0 L93.0,50.0 Z"/>
+  <path class="wire" d="M51,124 V136 M149,124 V136"/>
+  <path style="fill:none;stroke:#000;stroke-width:2.4" d="M38.0,197.0 C38.3,194.2 39.0,187.5 40.0,180.0 C41.0,172.5 42.7,158.3 44.0,152.0 C45.3,145.7 46.0,145.2 48.0,142.0 C50.0,138.8 53.0,135.2 56.0,133.0 C59.0,130.8 62.0,129.8 66.0,129.0 C70.0,128.2 74.3,128.2 80.0,128.0 C85.7,127.8 94.7,128.2 100.0,128.0 C105.3,127.8 108.0,127.5 112.0,127.0 C116.0,126.5 120.7,126.0 124.0,125.0 C127.3,124.0 129.7,123.0 132.0,121.0 C134.3,119.0 136.2,117.3 138.0,113.0 C139.8,108.7 141.7,101.8 143.0,95.0 C144.3,88.2 145.2,78.2 146.0,72.0 C146.8,65.8 147.7,60.3 148.0,58.0"/>
+  <text class="lbl" x="110" y="24" text-anchor="middle">I (mA)</text>
+  <text class="lbl" x="222" y="136" text-anchor="middle">U (V)</text>
+  <text class="lbl" x="54" y="116" text-anchor="middle">-300</text>
+  <text class="lbl" x="146" y="152" text-anchor="middle">1</text>
+</svg>

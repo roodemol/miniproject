@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 179" width="94" height="179" role="img" aria-labelledby="t"><title id="t">Leuchtdiode mit Vorwiderstand R an der Spannung U; die Spannung an der Diode ist mit Ur bezeichnet.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- top rail and right branch -->
+  <path class="wire" d="M 24 13 H 67 V 55"/>
+  <!-- R -->
+  <rect class="res" x="63" y="55" width="9" height="29" rx="2"/>
+  <!-- LED -->
+  <path class="wire" d="M 67 84 V 113.5"/>
+  <polygon class="res" points="60 113.5 75 113.5 67 124"/>
+  <path class="wire" d="M 60 124.5 H 75"/>
+  <path class="wire" d="M 67 124.5 V 165"/>
+  <!-- LED emission arrows -->
+  <path class="wire" d="M 75 124 L 87 133"/>
+  <polygon class="arr" points="87 133 82.4 124.5 77.6 131"/>
+  <path class="wire" d="M 71 130 L 83 139"/>
+  <polygon class="arr" points="83 139 78.4 130.5 73.6 137"/>
+  <!-- bottom rail -->
+  <path class="wire" d="M 24 165 H 67"/>
+
+  <!-- U arrow -->
+  <path class="wire" d="M 24 23 V 140"/>
+  <polygon class="arr" points="19 140 29 140 24 154"/>
+  <!-- Ur arrow -->
+  <path class="wire" d="M 52 96 V 114"/>
+  <polygon class="arr" points="47 114 57 114 52 127"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="20" cy="13" r="7"/>
+  <circle class="term" cx="20" cy="165" r="7"/>
+
+  <!-- labels -->
+  <text class="lbl" style="font-size:10px" x="13" y="13" text-anchor="middle" dominant-baseline="central">+</text>
+  <text class="lbl" style="font-size:10px" x="13" y="165" text-anchor="middle" dominant-baseline="central">-</text>
+  <text class="lbl" style="font-size:10px" x="12" y="85" text-anchor="middle" dominant-baseline="central">U</text>
+  <text class="lbl" style="font-size:10px" x="82" y="70" text-anchor="middle" dominant-baseline="central">R</text>
+  <text class="lbl" style="font-size:10px" x="46" y="111" text-anchor="end">U<tspan style="font-size:7px" dy="5">r</tspan></text>
+</svg>

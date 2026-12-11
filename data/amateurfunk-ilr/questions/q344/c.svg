@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99 101" width="99" height="101" role="img" aria-labelledby="q344-c-title">
+  <title id="q344-c-title">Richtdiagramm c: vier Keulen mit Trennlinie.</title>
+  <style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+  <path class="wire" d="M50.5,50.5 Q36.5,22.6 8.9,7.9 Q13.5,45 50.5,50.5 Z"/>
+  <path class="wire" d="M50.5,50.5 Q60.5,21.5 88,7.7 Q82,40.3 50.5,50.5 Z"/>
+  <path class="wire" d="M50.5,50.5 Q17.6,58.8 12,92.2 Q39.2,78.7 50.5,50.5 Z"/>
+  <path class="wire" d="M50.5,50.5 Q60.2,78.8 87,92.3 Q82,59.8 50.5,50.5 Z"/>
+  <path class="wire" d="M50.5,18 V85"/>
+</svg>

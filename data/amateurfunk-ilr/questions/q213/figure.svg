@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 119" width="252" height="119" role="img" aria-labelledby="t"><title id="t">Zwei antiparallel geschaltete Dioden zwischen zwei Klemmen.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- outer connections -->
+  <path class="wire" d="M 18 59.5 H 58.5"/>
+  <path class="wire" d="M 192.5 59.5 H 233"/>
+  <!-- left and right verticals -->
+  <path class="wire" d="M 58.5 19.5 V 98.5"/>
+  <path class="wire" d="M 192.5 19.5 V 98.5"/>
+  <!-- top and bottom rails -->
+  <path class="wire" d="M 58.5 19.5 H 192.5"/>
+  <path class="wire" d="M 58.5 98.5 H 192.5"/>
+
+  <!-- top diode: pointing right -->
+  <polygon class="res" points="121 11 121 29 134 20"/>
+  <path class="wire" d="M 135.5 11 V 29"/>
+  <!-- bottom diode: pointing left -->
+  <polygon class="res" points="135.5 90 135.5 108 122 98.5"/>
+  <path class="wire" d="M 120.5 90 V 108"/>
+
+  <!-- junction dots -->
+  <circle class="dot" cx="58.5" cy="59.5" r="4.5"/>
+  <circle class="dot" cx="192.5" cy="59.5" r="4.5"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="14" cy="59.5" r="7"/>
+  <circle class="term" cx="240" cy="59.5" r="7"/>
+</svg>

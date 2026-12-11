@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 159 108" width="159" height="108" role="img" aria-labelledby="q293-a-title">
+  <title id="q293-a-title">Zwei nebeneinanderliegende Parallelschwingkreise: je eine Spule parallel zu einem Kondensator zwischen zwei Klemmenpaaren</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- Klemmen -->
+  <circle class="term" cx="11" cy="10" r="3.5"/>
+  <circle class="term" cx="147" cy="10" r="3.5"/>
+  <circle class="term" cx="11" cy="99.5" r="3.5"/>
+  <circle class="term" cx="147" cy="99.5" r="3.5"/>
+
+  <!-- obere und untere Leitungen -->
+  <path class="wire" d="M14,10 H71 M87,10 H144"/>
+  <path class="wire" d="M14,99.5 H71 M87,99.5 H144"/>
+
+  <!-- linker Kreis: Kondensator und Spule -->
+  <path class="wire" d="M42.5,10 V50.5 M42.5,55.5 V99.5"/>
+  <path class="wire" d="M31,50.5 H54 M31,55.5 H54"/>
+  <path class="wire" d="M71,10 V31 M71,78 V99.5"/>
+  <path class="wire" d="M71,31 A5.9,5.9 0 0 1 71,42.75 A5.9,5.9 0 0 1 71,54.5 A5.9,5.9 0 0 1 71,66.25 A5.9,5.9 0 0 1 71,78"/>
+
+  <!-- rechter Kreis: Kondensator und Spule -->
+  <path class="wire" d="M116.5,10 V50.5 M116.5,55.5 V99.5"/>
+  <path class="wire" d="M105,50.5 H128 M105,55.5 H128"/>
+  <path class="wire" d="M86.5,10 V31 M86.5,78 V99.5"/>
+  <path class="wire" d="M86.5,31 A5.9,5.9 0 0 0 86.5,42.75 A5.9,5.9 0 0 0 86.5,54.5 A5.9,5.9 0 0 0 86.5,66.25 A5.9,5.9 0 0 0 86.5,78"/>
+
+  <!-- Knotenpunkte -->
+  <circle class="dot" cx="42.5" cy="10" r="2.5"/>
+  <circle class="dot" cx="42.5" cy="99.5" r="2.5"/>
+  <circle class="dot" cx="116.5" cy="10" r="2.5"/>
+  <circle class="dot" cx="116.5" cy="99.5" r="2.5"/>
+</svg>

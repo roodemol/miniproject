@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 386 288" width="386" height="288" role="img" aria-labelledby="t"><title id="t">Emitterschaltung mit Basisspannungsteiler (zwei Widerstände), Kollektorwiderstand Rc, Koppelkondensatoren und der Versorgungsspannung U.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- top rail -->
+  <path class="wire" d="M 121 17 H 350"/>
+  <!-- left divider branch -->
+  <path class="wire" d="M 121 17 V 30 M 121 88 V 177 M 121 233 V 269"/>
+  <rect class="res" x="113" y="30" width="17" height="58" rx="2"/>
+  <rect class="res" x="113" y="177" width="17" height="56" rx="2"/>
+  <!-- Rc branch -->
+  <path class="wire" d="M 224.5 17 V 31"/>
+  <rect class="res" x="217" y="31" width="16" height="59" rx="2"/>
+  <!-- input coupling capacitor -->
+  <path class="wire" d="M 23 142.5 H 63 M 69 142.5 H 189"/>
+  <path class="wire" d="M 63 125 V 160"/>
+  <path class="wire" d="M 69 125 V 160"/>
+  <!-- transistor (NPN) -->
+  <circle class="wire" cx="197" cy="142.5" r="29"/>
+  <path class="wire" d="M 189 127 V 158"/>
+  <path class="wire" d="M 189 134 L 224.5 115 V 90"/>
+  <path class="wire" d="M 189 155 L 224.5 172"/>
+  <polygon class="arr" points="219,169.5 204.7,169.3 209.9,158.5"/>
+  <!-- collector output to capacitor -->
+  <path class="wire" d="M 224.5 101 H 273 M 281 101 H 310"/>
+  <path class="wire" d="M 273 85 V 120"/>
+  <path class="wire" d="M 281 85 V 120"/>
+  <!-- emitter down to bottom rail -->
+  <path class="wire" d="M 224.5 172 V 269"/>
+  <!-- bottom rail -->
+  <path class="wire" d="M 23 269 H 349"/>
+
+  <!-- U arrow -->
+  <path class="wire" d="M 348 22 V 255"/>
+  <polygon class="arr" points="341 255 355 255 348 272"/>
+
+  <!-- junction dots -->
+  <circle class="dot" cx="224.5" cy="17" r="4.5"/>
+  <circle class="dot" cx="121" cy="142.5" r="4.5"/>
+  <circle class="dot" cx="224.5" cy="101" r="4.5"/>
+  <circle class="dot" cx="224.5" cy="269" r="4.5"/>
+  <circle class="dot" cx="121" cy="269" r="4.5"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="18" cy="142.5" r="7"/>
+  <circle class="term" cx="18" cy="269" r="7"/>
+  <circle class="term" cx="355" cy="17" r="7"/>
+  <circle class="term" cx="355" cy="269" r="7"/>
+  <circle class="term" cx="316" cy="101" r="7"/>
+
+  <!-- labels -->
+  <text class="lbl" style="font-size:18px" x="10" y="269" text-anchor="middle" dominant-baseline="central">-</text>
+  <text class="lbl" style="font-size:18px" x="250" y="58">R<tspan style="font-size:12px" dy="5">c</tspan></text>
+  <text class="lbl" style="font-size:18px" x="365" y="140" text-anchor="middle" dominant-baseline="central">U</text>
+</svg>

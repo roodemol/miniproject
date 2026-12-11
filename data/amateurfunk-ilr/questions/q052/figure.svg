@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 293 91" width="293" height="91" role="img" aria-labelledby="q052-title">
+  <title id="q052-title">Doppelt gewickelte Spule: zwei parallel geführte Drähte (bifilar) um einen Stab gewickelt, zwei Anschlüsse unten links.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <g class="wire">
+    <!-- rod (core) -->
+    <path d="M11,14 H280"/>
+    <path d="M11,57 H280"/>
+    <path d="M11,14 V36"/>
+    <ellipse cx="12" cy="46.5" rx="2.5" ry="10.5"/>
+    <ellipse cx="279.5" cy="25.5" rx="2.5" ry="11.5"/>
+    <path d="M280,37 V57"/>
+    <!-- leads down to the terminals -->
+    <path d="M21,78 L48,14"/>
+    <path d="M37.5,78 L65,14"/>
+    <!-- front face of the winding: diagonal strands -->
+    <path d="M96.5,57 L115.5,14"/>
+    <path d="M114.5,57 L133.5,14"/>
+    <path d="M165,57 L183.5,14"/>
+    <path d="M182,57 L201.5,14"/>
+    <!-- wire passing over the top edge -->
+    <path d="M48,14 A5,5 0 0 1 58,14"/>
+    <path d="M64.5,14 A5,5 0 0 1 74.5,14"/>
+    <path d="M115,14 A4.75,4.75 0 0 1 124.5,14"/>
+    <path d="M132.5,14 A4.5,4.5 0 0 1 141.5,14"/>
+    <path d="M182.5,14 A5.25,5.25 0 0 1 193,14"/>
+    <path d="M200,14 A5,5 0 0 1 210,14"/>
+    <!-- wire passing under the bottom edge -->
+    <path d="M88,57 A4.5,4.5 0 0 0 97,57"/>
+    <path d="M106,57 A4.5,4.5 0 0 0 115,57"/>
+    <path d="M156,57 A4.5,4.5 0 0 0 165,57"/>
+    <path d="M173,57 A4.5,4.5 0 0 0 182,57"/>
+    <path d="M219,57 A4.5,4.5 0 0 0 228,57"/>
+    <path d="M235,57 A4.5,4.5 0 0 0 244,57"/>
+    <!-- last turn: narrow loop of wire rising in front of the core -->
+    <path d="M228,57 C230.5,44 236,27 245.5,23 C250,27 256,37 244,57"/>
+  </g>
+  <circle class="term" cx="21" cy="78" r="2.6" stroke-width="2"/>
+  <circle class="term" cx="37.5" cy="78" r="2.6" stroke-width="2"/>
+</svg>

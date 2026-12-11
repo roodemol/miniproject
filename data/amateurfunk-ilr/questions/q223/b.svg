@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 273" width="294" height="273" role="img" aria-labelledby="q223-b-title">
+<title id="q223-b-title">Transistor-Verstärkerstufe b): Spannungsteiler aus zwei Widerständen, NPN-Transistor mit Kollektorwiderstand an +UB, Eingangs- und Ausgangskoppelkondensator.</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+
+<!-- obere Leitung +UB -->
+<path class="wire" d="M73,10 H233"/>
+<circle class="term" cx="233" cy="10" r="7"/>
+<text class="lbl" style="font-size:15px" x="245" y="15">+U<tspan style="font-size:10px" dy="5">B</tspan></text>
+
+<!-- linker Spannungsteiler-Widerstand -->
+<path class="wire" d="M73,10 V30"/>
+<rect class="res" x="64" y="30" width="21" height="61" rx="2"/>
+<path class="wire" d="M75,91 V131"/>
+<circle class="dot" cx="75" cy="131" r="4.5"/>
+
+<!-- Kollektorwiderstand -->
+<circle class="dot" cx="162" cy="10" r="4.5"/>
+<path class="wire" d="M162,10 V30"/>
+<rect class="res" x="152" y="30" width="20" height="61" rx="2"/>
+<path class="wire" d="M162,91 V103"/>
+<circle class="dot" cx="162" cy="103" r="4.5"/>
+<path class="wire" d="M162,103 H204"/>
+<path class="wire" d="M204,91 V114"/>
+
+<!-- Eingang -->
+<circle class="term" cx="8" cy="131" r="7"/>
+<path class="wire" d="M15,131 H37"/>
+<path class="wire" d="M37,120 V142 M42,120 V142"/>
+<path class="wire" d="M42,131 H143"/>
+
+<!-- Transistor -->
+<path class="wire" d="M143,114 V146"/>
+<path class="wire" d="M143,120 L162,103"/>
+<path class="wire" d="M143,141 L162,151"/>
+<path class="arr" d="M164,152 149,145 156,140 Z"/>
+<path class="wire" d="M162,151 V243"/>
+
+<!-- unterer Spannungsteiler-Widerstand -->
+<path class="wire" d="M75,131 V161"/>
+<rect class="res" x="64" y="161" width="21" height="61" rx="2"/>
+<path class="wire" d="M75,222 V243"/>
+
+<!-- Masseleitung -->
+<path class="wire" d="M8,243 H235"/>
+<circle class="term" cx="8" cy="243" r="7"/>
+<circle class="term" cx="235" cy="243" r="7"/>
+<circle class="dot" cx="75" cy="243" r="4.5"/>
+<circle class="dot" cx="162" cy="243" r="4.5"/>
+<path class="wire" d="M162,243 V262 M152,262 H180"/>
+<text class="lbl" style="font-size:15px" x="160" y="273" text-anchor="middle">b)</text>
+
+<!-- freie Ausgangsklemmen -->
+<circle class="term" cx="272" cy="134" r="7"/>
+<path class="wire" d="M279,134 H290"/>
+<circle class="term" cx="272" cy="243" r="7"/>
+<path class="wire" d="M279,243 H290"/>
+</svg>

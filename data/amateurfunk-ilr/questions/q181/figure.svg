@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 748 1079" width="748" height="1079" role="img" aria-labelledby="t"><title id="t">Vierpol mit Kondensator in Reihe und Widerstand parallel, dazu vier Diagramme des Ausgangsspannungsverlaufs Uout über der Frequenz f</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <!-- table frame -->
+  <path class="wire" d="M18.5,0 V1069"/>
+  <path class="wire" d="M0,209 H748 M0,426 H748 M0,639 H748 M0,848 H748 M0,1068 H748"/>
+
+  <!-- circuit (row 1) -->
+  <path class="wire" d="M517,56 H563 M569,56 H672"/>
+  <path class="wire" d="M563,44 V68"/>
+  <path class="wire" d="M569,44 V68"/>
+  <path class="wire" d="M617.5,56 V88 M617.5,152 V188"/>
+  <rect class="res" x="605" y="88" width="25" height="64" rx="2"/>
+  <path class="wire" d="M517,188 H672"/>
+  <circle class="term" cx="514" cy="56" r="5"/>
+  <circle class="term" cx="675" cy="56" r="5"/>
+  <circle class="term" cx="514" cy="188" r="5"/>
+  <circle class="term" cx="675" cy="188" r="5"/>
+  <circle class="dot" cx="617.5" cy="56" r="4.5"/>
+  <circle class="dot" cx="617.5" cy="188" r="4.5"/>
+  <text class="lbl" x="510" y="128" style="font-size:22px">U</text>
+  <text class="lbl" x="527" y="132" style="font-size:16px">in</text>
+  <text class="lbl" x="653" y="127" style="font-size:22px">U</text>
+  <text class="lbl" x="670" y="132" style="font-size:16px">out</text>
+
+  <!-- graph 1 -->
+  <path class="wire" d="M77,404 V252"/>
+  <path class="arr" d="M77,250 67,275 87,275"/>
+  <path class="wire" d="M77,402 H240"/>
+  <path class="arr" d="M265,402 240,391 240,413"/>
+  <path class="wire" d="M77,313 C79.1667,313.333 86.1667,314.333 90,315 C93.8333,315.667 96.6667,316.333 100,317 C103.333,317.667 106.667,318.333 110,319 C113.333,319.667 116.667,320.167 120,321 C123.333,321.833 126.667,323.167 130,324 C133.333,324.833 136.667,325.333 140,326 C143.333,326.667 146.667,327.333 150,328 C153.333,328.667 156.667,329 160,330 C163.333,331 166.667,332.5 170,334 C173.333,335.5 176.667,337.167 180,339 C183.333,340.833 186.667,342.333 190,345 C193.333,347.667 196.667,351.5 200,355 C203.333,358.5 206.667,362.167 210,366 C213.333,369.833 216.667,374 220,378 C223.333,382 226.667,387 230,390 C233.333,393 237,394.667 240,396 C243,397.333 246.667,397.667 248,398"/>
+  <text class="lbl" x="92" y="250" style="font-size:34px">U</text>
+  <text class="lbl" x="116" y="255" style="font-size:24px">out</text>
+  <text class="lbl" x="272" y="414" style="font-size:34px">f</text>
+
+  <!-- graph 2 -->
+  <path class="wire" d="M61,614 V464"/>
+  <path class="arr" d="M61,462 51,487 71,487"/>
+  <path class="wire" d="M61,612 H225"/>
+  <path class="arr" d="M250,612 225,601 225,623"/>
+  <path class="wire" d="M61,612 C62.5,610 66.8333,604 70,600 C73.1667,596 76.6667,592 80,588 C83.3333,584 86.6667,579.667 90,576 C93.3333,572.333 96.6667,569 100,566 C103.333,563 106.667,560.333 110,558 C113.333,555.667 116.667,553.833 120,552 C123.333,550.167 126.667,548.5 130,547 C133.333,545.5 136.667,544 140,543 C143.333,542 146.667,541.667 150,541 C153.333,540.333 156.667,539.833 160,539 C163.333,538.167 166.667,536.833 170,536 C173.333,535.167 176.667,534.667 180,534 C183.333,533.333 186.667,532.667 190,532 C193.333,531.333 196.667,530.667 200,530 C203.333,529.333 207.333,528.5 210,528 C212.667,527.5 215,527.167 216,527"/>
+  <text class="lbl" x="80" y="465" style="font-size:34px">U</text>
+  <text class="lbl" x="104" y="470" style="font-size:24px">out</text>
+  <text class="lbl" x="257" y="624" style="font-size:34px">f</text>
+
+  <!-- graph 3 -->
+  <path class="wire" d="M57,825 V675"/>
+  <path class="arr" d="M57,673 47,698 67,698"/>
+  <path class="wire" d="M57,823 H220"/>
+  <path class="arr" d="M245,823 220,812 220,834"/>
+  <path class="wire" d="M58,822 C60,821.333 66.3333,819.667 70,818 C73.6667,816.333 76.6667,815 80,812 C83.3333,809 86.6667,805 90,800 C93.3333,795 96.6667,788.333 100,782 C103.333,775.667 106.667,768.333 110,762 C113.333,755.667 116.667,748.833 120,744 C123.333,739.167 127,733.667 130,733 C133,732.333 135,735.833 138,740 C141,744.167 144.667,751.333 148,758 C151.333,764.667 154.667,773 158,780 C161.333,787 164.667,794.667 168,800 C171.333,805.333 175.167,809 178,812 C180.833,815 183,816.5 185,818 C187,819.5 189.167,820.5 190,821"/>
+  <text class="lbl" x="71" y="676" style="font-size:34px">U</text>
+  <text class="lbl" x="95" y="681" style="font-size:24px">out</text>
+  <text class="lbl" x="252" y="835" style="font-size:34px">f</text>
+
+  <!-- graph 4 -->
+  <path class="wire" d="M57,1048 V899"/>
+  <path class="arr" d="M57,897 47,922 67,922"/>
+  <path class="wire" d="M57,1046 H220"/>
+  <path class="arr" d="M245,1046 220,1035 220,1057"/>
+  <path class="wire" d="M58,953 C59.8333,953.667 65.5,955.667 69,957 C72.5,958.333 75.6667,958.667 79,961 C82.3333,963.333 85.6667,966.5 89,971 C92.3333,975.5 95.6667,981.5 99,988 C102.333,994.5 105.667,1002.833 109,1010 C112.333,1017.167 116.167,1025.833 119,1031 C121.833,1036.167 123.167,1039.333 126,1041 C128.833,1042.667 132.667,1043.667 136,1041 C139.333,1038.333 142.667,1031 146,1025 C149.333,1019 152.667,1012.167 156,1005 C159.333,997.833 162.667,988.167 166,982 C169.333,975.833 172.667,971.833 176,968 C179.333,964.167 182.667,961.167 186,959 C189.333,956.833 192.833,956 196,955 C199.167,954 203.5,953.333 205,953"/>
+  <text class="lbl" x="71" y="901" style="font-size:34px">U</text>
+  <text class="lbl" x="95" y="906" style="font-size:24px">out</text>
+  <text class="lbl" x="252" y="1058" style="font-size:34px">f</text>
+</svg>

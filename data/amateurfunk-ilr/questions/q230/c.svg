@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 178" width="620" height="178" role="img" aria-labelledby="q230-c-title">
+<title id="q230-c-title">Bandfilter mit Transformator: Diode, drei Kondensatoren, zwei Widerstände, Ein-/Ausgangsklemmen RF und AF</title>
+<style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+
+<!-- Eingangsklemmen und Primärwicklung -->
+<path class="wire" d="M18.5,19 H55 V33"/>
+<path class="wire" d="M18.5,162 H55 V147"/>
+<path class="wire" d="M55,33 A14.25,14.25 0 0 1 55,61.5 A14.25,14.25 0 0 1 55,90 A14.25,14.25 0 0 1 55,118.5 A14.25,14.25 0 0 1 55,147"/>
+
+<!-- Sekundärwicklung -->
+<path class="wire" d="M99,33 A14.25,14.25 0 0 0 99,61.5 A14.25,14.25 0 0 0 99,90 A14.25,14.25 0 0 0 99,118.5 A14.25,14.25 0 0 0 99,147"/>
+
+<!-- obere und untere Sammelschiene -->
+<path class="wire" d="M99,33 V19.5 H596"/>
+<path class="wire" d="M99,147 V163 H594"/>
+
+<!-- Diode auf der oberen Schiene -->
+<path class="wire" d="M188.5,11 L206,20 L188.5,30 Z"/>
+<path class="wire" d="M206.5,11 V30"/>
+
+<!-- horizontaler Widerstand auf der oberen Schiene -->
+<rect class="res" x="343.5" y="12" width="47.5" height="15"/>
+
+<!-- Kondensator C1 -->
+<path class="wire" d="M166.5,19.5 V90.5"/>
+<path class="wire" d="M152,90.5 H181"/>
+<path class="wire" d="M152,96.5 H181"/>
+<path class="wire" d="M166.5,96.5 V163"/>
+
+<!-- Kondensator C2 -->
+<path class="wire" d="M233.5,19.5 V90.5"/>
+<path class="wire" d="M219,90.5 H248"/>
+<path class="wire" d="M219,96.5 H248"/>
+<path class="wire" d="M233.5,96.5 V163"/>
+
+<!-- senkrechter Widerstand -->
+<path class="wire" d="M300.5,19.5 V70"/>
+<rect class="res" x="293" y="70" width="15" height="48"/>
+<path class="wire" d="M300.5,118 V163"/>
+
+<!-- Kondensator C3 -->
+<path class="wire" d="M435,19.5 V90.5"/>
+<path class="wire" d="M421,90.5 H449"/>
+<path class="wire" d="M421,96.5 H449"/>
+<path class="wire" d="M435,96.5 V163"/>
+
+<!-- Klemmen -->
+<circle class="term" cx="13.5" cy="19" r="5"/>
+<circle class="term" cx="13.5" cy="162" r="5"/>
+<circle class="term" cx="601" cy="19.5" r="5"/>
+<circle class="term" cx="599" cy="163" r="5"/>
+
+<!-- Knotenpunkte -->
+<circle class="dot" cx="166.5" cy="19.5" r="4.5"/>
+<circle class="dot" cx="233.5" cy="19.5" r="4.5"/>
+<circle class="dot" cx="300.5" cy="19.5" r="4.5"/>
+<circle class="dot" cx="435" cy="19.5" r="4.5"/>
+<circle class="dot" cx="166.5" cy="163" r="4.5"/>
+<circle class="dot" cx="233.5" cy="163" r="4.5"/>
+<circle class="dot" cx="300.5" cy="163" r="4.5"/>
+<circle class="dot" cx="435" cy="163" r="4.5"/>
+
+<!-- Beschriftungen -->
+<text class="lbl" x="17" y="94" style="font-size:14px" text-anchor="middle">RF</text>
+<text class="lbl" x="601.5" y="95" style="font-size:14px" text-anchor="middle">AF</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 217" width="497" height="217" role="img" aria-labelledby="q233-a-title">
+<title id="q233-a-title">Produktdetektor a: IF-Eingangstransformator, Diodenring-Brücke, BFO-Einspeisung und RC-Tiefpass zum AF-Ausgang</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+<!-- Anschlussklemmen -->
+<circle class="term" cx="15" cy="26" r="5"/>
+<circle class="term" cx="14" cy="140" r="5"/>
+<circle class="term" cx="486" cy="84" r="5"/>
+<circle class="term" cx="485" cy="176" r="5"/>
+<!-- IF-Eingangstransformator -->
+<path class="wire" d="M20,26 H50 V36"/>
+<path class="wire" d="M50,36 A10,11.5 0 0 1 50,59 A10,11.5 0 0 1 50,82 A10,11.5 0 0 1 50,105 A10,11.5 0 0 1 50,128"/>
+<path class="wire" d="M50,128 V140 H19"/>
+<path class="wire" d="M86,8 V36"/>
+<path class="wire" d="M86,36 A12,11.5 0 0 0 86,59 A12,11.5 0 0 0 86,82 A12,11.5 0 0 0 86,105 A12,11.5 0 0 0 86,128"/>
+<path class="wire" d="M86,128 V158"/>
+<!-- obere Sammelleitung -->
+<path class="wire" d="M86,8 H228"/>
+<!-- untere Sammelleitung links -->
+<path class="wire" d="M86,158 H228"/>
+<!-- Kondensator parallel -->
+<path class="wire" d="M120,8 V80"/>
+<path class="wire" d="M108,80 H132"/>
+<path class="wire" d="M108,84 H132"/>
+<path class="wire" d="M120,84 V158"/>
+<!-- Widerstand 1 + 2 mit BFO-Abgriff -->
+<path class="wire" d="M159,8 V24"/>
+<rect class="res" x="154" y="24" width="10" height="38"/>
+<path class="wire" d="M159,62 V84"/>
+<path class="wire" d="M159,84 V100"/>
+<rect class="res" x="154" y="100" width="10" height="36"/>
+<path class="wire" d="M159,136 V158"/>
+<path class="wire" d="M159,84 H138 V179"/>
+<circle class="dot" cx="159" cy="84" r="4.5"/>
+<!-- BFO-Quelle (Koaxialanschluss: Punkt im Kreis) -->
+<circle class="term" cx="138" cy="187.5" r="8.5"/>
+<circle class="dot" cx="138" cy="187.5" r="3"/>
+<path class="wire" d="M138,196 V209"/>
+<path class="wire" d="M125,209 H151"/>
+<!-- Diodenring -->
+<path class="wire" d="M231,8 V32"/>
+<path class="wire" d="M232,32 L184,84 L231,133 L281,84 Z"/>
+<g transform="translate(208.0,58.0) rotate(132.7)"><path class="wire" d="M-9,-7 V7 L9,0 Z"/><path class="wire" d="M9,-7 V7"/></g><g transform="translate(256.5,58.0) rotate(46.7)"><path class="wire" d="M-9,-7 V7 L9,0 Z"/><path class="wire" d="M9,-7 V7"/></g><g transform="translate(207.5,108.5) rotate(46.2)"><path class="wire" d="M-9,-7 V7 L9,0 Z"/><path class="wire" d="M9,-7 V7"/></g><g transform="translate(256.0,108.5) rotate(135.6)"><path class="wire" d="M-9,-7 V7 L9,0 Z"/><path class="wire" d="M9,-7 V7"/></g>
+<path class="wire" d="M182,84 V176"/>
+<path class="wire" d="M231,133 V176"/>
+<circle class="dot" cx="184" cy="84" r="4.5"/>
+<!-- Ausgang -->
+<path class="wire" d="M281,84 H459"/>
+<path class="wire" d="M459.5,73 V96"/>
+<path class="wire" d="M464.5,73 V96"/>
+<path class="wire" d="M465,84 H481"/>
+<!-- Knoten + Siebkondensator -->
+<circle class="dot" cx="348" cy="84" r="4.5"/>
+<path class="wire" d="M348,84 V121"/>
+<path class="wire" d="M335,121 H359"/>
+<path class="wire" d="M335,126 H359"/>
+<path class="wire" d="M348,126 V207"/>
+<path class="wire" d="M338,209 H358"/>
+<!-- Knoten + Lastwiderstand -->
+<circle class="dot" cx="425" cy="84" r="4.5"/>
+<path class="wire" d="M425,84 V105"/>
+<rect class="res" x="420" y="105" width="10" height="36"/>
+<path class="wire" d="M425,141 V176"/>
+<!-- untere Sammelleitung rechts -->
+<path class="wire" d="M182,176 H481"/>
+<!-- Beschriftungen -->
+<text class="lbl" x="8" y="81" style="font-size:11px">IF</text>
+<text class="lbl" x="150" y="194" style="font-size:12px">BFO</text>
+<text class="lbl" x="469" y="132" style="font-size:11px">AF</text>
+</svg>

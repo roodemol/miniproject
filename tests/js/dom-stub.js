@@ -10,6 +10,11 @@
 
 const { EventEmitter } = require("node:events");
 
+// The element that currently holds focus (RVW-203/RVW-301/RVW-212): the stub does not lay out
+// or move focus itself, so training.js's focus handling is only observable if focus() records
+// the active element. Shared per process; tests inspect it right after the interaction.
+let activeElement = null;
+
 class TextNode {
   constructor(data) {
     this.nodeType = 3;
@@ -116,6 +121,7 @@ class Element {
   }
 
   focus() {
+    activeElement = this;
     this._focused = true;
   }
 
@@ -139,9 +145,15 @@ function matchesSimple(el, part) {
   for (const [name, value] of attributes) {
     if (name.startsWith("data-")) {
       const key = name.slice(5).replace(/-([a-z])/g, (_m, ch) => ch.toUpperCase());
-      if (String(el.dataset[key] === undefined ? "" : el.dataset[key]) !== value) return false;
-    } else if (String(el.getAttribute(name) === null ? "" : el.getAttribute(name)) !== value) {
-      return false;
+      const actual = el.dataset[key] === undefined ? "" : el.dataset[key];
+      if (value === undefined ? el.dataset[key] === undefined : String(actual) !== value) return false;
+    } else {
+      const actual = el.getAttribute(name);
+      if (value === undefined) {
+        if (actual === null) return false; // presence selector, e.g. [href]
+      } else if (String(actual === null ? "" : actual) !== value) {
+        return false;
+      }
     }
   }
 
@@ -157,25 +169,32 @@ function matchesSimple(el, part) {
   return true;
 }
 
-function hasMatchingDescendant(el, parts) {
-  if (!parts.length) return true;
-  for (const child of el.childNodes) {
-    if (child.nodeType !== 1) continue;
-    if (matchesSimple(child, parts[0]) && hasMatchingDescendant(child, parts.slice(1))) return true;
-    if (hasMatchingDescendant(child, parts)) return true;
+/**
+ * Match an element against a full selector, including descendant combinators: the element must
+ * match the last part, with an ancestor chain matching the preceding parts (e.g. ".answer-row
+ * input" matches the input, not the row).
+ */
+function matchesSelector(el, selector) {
+  const parts = String(selector).trim().split(/\s+/);
+  // the element itself must match the last part; preceding parts must match strict ancestors.
+  if (!matchesSimple(el, parts[parts.length - 1])) return false;
+  let node = el;
+  for (let i = parts.length - 2; i >= 0; i--) {
+    node = node.parentNode;
+    while (node && !(node.nodeType === 1 && matchesSimple(node, parts[i]))) {
+      node = node.parentNode;
+    }
+    if (!node) return false;
   }
-  return false;
+  return true;
 }
 
 function queryAll(root, selector) {
-  const parts = String(selector).trim().split(/\s+/);
   const out = [];
   const walk = (el) => {
     for (const child of el.childNodes) {
       if (child.nodeType !== 1) continue;
-      if (matchesSimple(child, parts[0])) {
-        if (parts.length === 1 || hasMatchingDescendant(child, parts.slice(1))) out.push(child);
-      }
+      if (matchesSelector(child, selector)) out.push(child);
       walk(child);
     }
   };
@@ -186,15 +205,25 @@ function queryAll(root, selector) {
 /** Create an empty document with getElementById / createElement / createTextNode. */
 function createDocument() {
   const byId = Object.create(null);
+  const all = []; // every element created via this document, for a flat querySelectorAll
   return {
+    get activeElement() {
+      return activeElement;
+    },
     getElementById(id) {
       return byId[id] || null;
     },
     createElement(tag) {
-      return new Element(tag);
+      const element = new Element(tag);
+      all.push(element);
+      return element;
     },
     createTextNode(data) {
       return new TextNode(data);
+    },
+    /** Flat scan of every created element (enough for the "a[href]" link query, RVW-205). */
+    querySelectorAll(selector) {
+      return all.filter((element) => matchesSimple(element, String(selector).trim()));
     },
     /** Register an element under an id (test setup helper — mirrors `id="…"` in the page). */
     register(element, id) {

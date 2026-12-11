@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 61" width="182" height="61" role="img" aria-labelledby="q423-d-title">
+  <title id="q423-d-title">Schaltbild d: Schalter mit Widerstand und Kondensator.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M8,15.5 H84"/>
+  <path class="wire" d="M84,15.5 L96,8"/>
+  <path class="wire" d="M94,15.5 H172"/>
+  <circle class="dot" cx="46.5" cy="15.5" r="3"/>
+  <circle class="dot" cx="142.5" cy="15.5" r="3"/>
+  <path class="wire" d="M46.5,15.5 V45.5"/>
+  <path class="wire" d="M142.5,15.5 V45.5"/>
+  <path class="wire" d="M46.5,45.5 H58"/>
+  <rect class="res" x="57" y="38" width="47" height="15" rx="1"/>
+  <path class="wire" d="M104,45.5 H123.5"/>
+  <path class="wire" d="M123.5,31 V59"/>
+  <path class="wire" d="M128.5,31 V59"/>
+  <path class="wire" d="M128.5,45.5 H142.5"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 1093" width="448" height="1093" role="img" aria-labelledby="q303-title">
+  <title id="q303-title">Vier spektrale Darstellungen (Amplitudenspektrum P über der Frequenz f in kHz): a) 3699 kHz, b) 3699 und 3700 kHz, c) 3701 kHz, d) 3699 und 3700 kHz.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M22,27 V1082 M0,27 H448 M0,300 H448 M0,807 H448 M0,542 H37 M399,542 H448 M0,1082 H37"/>
+  <path class="wire" d="M72,234 V64"/>
+  <path class="arr" d="M72,45 L67.5,64 L76.5,64 Z"/>
+  <path class="wire" d="M71,234 H306"/>
+  <path class="arr" d="M327,234 L306,229.5 L306,238.5 Z"/>
+  <path class="wire" d="M144,79 V234"/>
+  <text class="lbl" x="54.0" y="58.0" text-anchor="middle" style="font-size:21px">P</text>
+  <text class="lbl" x="52.0" y="150.0" text-anchor="middle" style="font-size:20px">a)</text>
+  <text class="lbl" x="140.0" y="70.0" text-anchor="middle" style="font-size:22px">3699</text>
+  <text class="lbl" x="329" y="219" text-anchor="middle" style="font-size:21px">f <tspan font-size="16" dy="4">(kHz)</tspan></text>
+  <path class="wire" d="M77,522 V334"/>
+  <path class="arr" d="M77,315 L72.5,334 L81.5,334 Z"/>
+  <path class="wire" d="M76,522 H335"/>
+  <path class="arr" d="M356,522 L335,517.5 L335,526.5 Z"/>
+  <path class="wire" d="M155,488 V522"/>
+  <path class="wire" d="M235,352 V522"/>
+  <text class="lbl" x="61.5" y="325.0" text-anchor="middle" style="font-size:21px">P</text>
+  <text class="lbl" x="58.0" y="430.0" text-anchor="middle" style="font-size:20px">b)</text>
+  <text class="lbl" x="153.0" y="478.0" text-anchor="middle" style="font-size:22px">3699</text>
+  <text class="lbl" x="239.0" y="342.0" text-anchor="middle" style="font-size:22px">3700</text>
+  <text class="lbl" x="359" y="505" text-anchor="middle" style="font-size:21px">f <tspan font-size="16" dy="4">(kHz)</tspan></text>
+  <path class="wire" d="M74.5,768 V573"/>
+  <path class="arr" d="M74.5,554 L70.0,573 L79.0,573 Z"/>
+  <path class="wire" d="M73.5,768 H343"/>
+  <path class="arr" d="M364,768 L343,763.5 L343,772.5 Z"/>
+  <path class="wire" d="M240,592 V768"/>
+  <text class="lbl" x="58.0" y="563.0" text-anchor="middle" style="font-size:21px">P</text>
+  <text class="lbl" x="58.0" y="669.0" text-anchor="middle" style="font-size:20px">c)</text>
+  <text class="lbl" x="240.0" y="584.0" text-anchor="middle" style="font-size:22px">3701</text>
+  <text class="lbl" x="351.5" y="751" text-anchor="middle" style="font-size:21px">f <tspan font-size="16" dy="4">(kHz)</tspan></text>
+  <path class="wire" d="M78.5,1045 V843"/>
+  <path class="arr" d="M78.5,824 L74.0,843 L83.0,843 Z"/>
+  <path class="wire" d="M77.5,1045 H355"/>
+  <path class="arr" d="M376,1045 L355,1040.5 L355,1049.5 Z"/>
+  <path class="wire" d="M162,864 V1045"/>
+  <path class="wire" d="M247,865 V1045"/>
+  <text class="lbl" x="57.0" y="835.0" text-anchor="middle" style="font-size:21px">P</text>
+  <text class="lbl" x="53.0" y="940.0" text-anchor="middle" style="font-size:20px">d)</text>
+  <text class="lbl" x="159.0" y="858.0" text-anchor="middle" style="font-size:22px">3699</text>
+  <text class="lbl" x="244.0" y="860.0" text-anchor="middle" style="font-size:22px">3700</text>
+  <text class="lbl" x="375.5" y="1027" text-anchor="middle" style="font-size:21px">f <tspan font-size="16" dy="4">(kHz)</tspan></text>
+</svg>

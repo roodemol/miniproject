@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 174" width="225" height="174" role="img" aria-labelledby="q421-c-title">
+  <title id="q421-c-title">Schaltbild c: Widerstände in den Leitungen, zwei Kondensatoren und Erdung in der Mitte.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M28.5,12 V173"/>
+  <path class="wire" d="M54.5,12 V173"/>
+  <path class="wire" d="M54.5,34 H133"/>
+  <rect class="res" x="133" y="25.5" width="41" height="16" rx="1"/>
+  <path class="wire" d="M174,34 H211"/>
+  <path class="wire" d="M28.5,156 H133"/>
+  <rect class="res" x="133" y="148" width="41" height="16" rx="1"/>
+  <path class="wire" d="M174,156 H211"/>
+  <path class="wire" d="M93.5,34 V156"/>
+  <path class="wire" d="M83,64 H104"/>
+  <path class="wire" d="M83,69 H104"/>
+  <path class="wire" d="M83,123 H104"/>
+  <path class="wire" d="M83,128 H104"/>
+  <path class="wire" d="M93.5,95 H106.5"/>
+  <path class="wire" d="M106.5,84 V106"/>
+  <path class="wire" d="M112,90 V100"/>
+  <path class="wire" d="M117,92 V98"/>
+  <circle class="dot" cx="54.5" cy="34" r="3"/>
+  <circle class="dot" cx="28.5" cy="156" r="3"/>
+  <circle class="dot" cx="93.5" cy="34" r="3"/>
+  <circle class="dot" cx="93.5" cy="156" r="3"/>
+  <circle class="dot" cx="93.5" cy="95" r="3"/>
+  <circle class="term" cx="213.5" cy="34" r="3.5"/>
+  <circle class="term" cx="213.5" cy="156" r="3.5"/>
+</svg>

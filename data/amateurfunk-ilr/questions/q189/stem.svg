@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100" role="img" aria-labelledby="q189-stem-title">
+  <title id="q189-stem-title">Reihenschaltung aus Spule L und Kondensator C zwischen zwei Anschlussklemmen (Bandpass).</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <!-- linke Klemme -->
+  <circle class="term" cx="15" cy="50" r="7"/>
+  <path class="wire" d="M22,50 H40"/>
+  <!-- Spule -->
+  <path class="wire" d="M40.0,50.0 A11.3,15.3 0 0 1 62.5,50.0 A11.3,15.3 0 0 1 85.0,50.0 A11.3,15.3 0 0 1 107.5,50.0 A11.3,15.3 0 0 1 130.0,50.0"/>
+  <ellipse class="wire" cx="62.5" cy="50.0" rx="7.4" ry="14.6"/>
+  <ellipse class="wire" cx="85.0" cy="50.0" rx="7.4" ry="14.6"/>
+  <ellipse class="wire" cx="107.5" cy="50.0" rx="7.4" ry="14.6"/>
+  <!-- Kondensator -->
+  <path class="wire" d="M130,50 H155"/>
+  <path class="wire" d="M155,35 V65 M162,35 V65"/>
+  <path class="wire" d="M162,50 H225"/>
+  <!-- rechte Klemme -->
+  <circle class="term" cx="232" cy="50" r="7"/>
+</svg>

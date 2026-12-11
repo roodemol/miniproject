@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 677 135" width="677" height="135" role="img" aria-labelledby="q428-title">
+  <title id="q428-title">Zeichen der Schutzklasse II (doppelte oder verstärkte Isolierung): Quadrat mit innenliegendem Quadrat.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M0,38 H677 M0,133.5 H677"/>
+  <rect class="res" x="601" y="42" width="35" height="33"/>
+  <rect class="res" x="609" y="49" width="19" height="18.5"/>
+  <rect class="res" x="44" y="89" width="33.5" height="33.5"/>
+  <rect class="res" x="52" y="96" width="17" height="18"/>
+</svg>

@@ -68,5 +68,17 @@
   "modes.label.merkblaetter": "Merkblätter",
   "modes.subtitle.thementraining": "Themen wählen",
   "modes.open": "Öffnen",
-  "modes.coming_soon": "bald verfügbar"
+  "modes.coming_soon": "bald verfügbar",
+  "training.progress_answered": "beantwortet",
+  "training.progress_correct": "richtig",
+  "training.reset_button": "Fortschritt zurücksetzen",
+  "training.reset_dialog_title": "Fortschritt löschen?",
+  "training.reset_dialog_body": "Der gesamte Fortschritt für {area} wird gelöscht (alle Lizenzstufen). Das kann nicht rückgängig gemacht werden.",
+  "training.reset_confirm": "Löschen",
+  "training.reset_cancel": "Abbrechen",
+  "training.practice_again": "Neue Sitzung",
+  "training.lang_group": "Sprache",
+  "training.lang_fr": "Französisch",
+  "training.lang_de": "Deutsch",
+  "training.lang_changed": "Sprache geändert:"
 }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 357 127" width="357" height="127" role="img" aria-labelledby="t">
+  <title id="t">Formel für den Signal-Rausch-Abstand: (Signal + Noise + Distortion) geteilt durch (Noise + Distortion) gleich 12 dB.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <text class="lbl" x="132" y="52" text-anchor="middle" dominant-baseline="central" style="font-size:16px">Signal + Noise + Distortion</text>
+  <path class="wire" d="M28,64 H236" stroke-width="2"/>
+  <text class="lbl" x="132" y="77" text-anchor="middle" dominant-baseline="central" style="font-size:16px">Noise + Distortion</text>
+  <text class="lbl" x="246" y="61" dominant-baseline="central" style="font-size:20px">= 12dB</text>
+</svg>

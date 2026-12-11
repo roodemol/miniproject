@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 279 358" width="279" height="358" role="img" aria-labelledby="q423-title">
+  <title id="q423-title">Vier Schaltbilder mit Schalter und RC-/Dioden-Beschaltung: a) Widerstand und Kondensator, b) Kondensator und Widerstand parallel, c) Widerstand mit Diode, d) Widerstand mit Kondensator.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M28.5,21 V347 M0,21 H279 M0,116 H279 M0,209 H279 M0,270 H279 M0,347 H279"/>
+  <path class="wire" d="M67,51.5 H86 M132,51.5 H145 M173,51.5 H229"/>
+  <rect class="res" x="86.0" y="44.0" width="46.0" height="15.0" rx="2"/>
+  <path class="wire" d="M145,51.5 L174,44.5"/>
+  <circle class="dot" cx="145" cy="51.5" r="4.5"/>
+  <circle class="dot" cx="201" cy="51.5" r="4.5"/>
+  <path class="wire" d="M145,51.5 V80.5 H170 M176,80.5 H202 M202,80.5 V51.5"/>
+  <path class="wire" d="M170,67 V95 M176,67 V95"/>
+  <path class="wire" d="M56,133.5 H114 M164,133.5 H235"/>
+  <path class="wire" d="M114,133.5 L166,124"/>
+  <circle class="dot" cx="114" cy="133.5" r="4.5"/>
+  <circle class="dot" cx="203" cy="133.5" r="4.5"/>
+  <path class="wire" d="M114,133.5 V165 H157 M164,165 H203 M203,165 V133.5"/>
+  <path class="wire" d="M157,150 V180 M164,150 V180"/>
+  <circle class="dot" cx="114" cy="165" r="4.5"/>
+  <circle class="dot" cx="203" cy="165" r="4.5"/>
+  <path class="wire" d="M114,165 V196 H134 M185,196 H204 M204,196 V165"/>
+  <rect class="res" x="134.0" y="188.0" width="51.0" height="16.0" rx="2"/>
+  <path class="wire" d="M56.7,227.5 H101.7 M153,227.5 H235"/>
+  <path class="wire" d="M101.7,227.5 L155,219"/>
+  <circle class="dot" cx="101.7" cy="227.5" r="4.5"/>
+  <circle class="dot" cx="206.7" cy="227.5" r="4.5"/>
+  <path class="wire" d="M101.7,227.5 V260 H112 M160,260 H176.7 M195,260 H206.7 M206.7,260 V227.5"/>
+  <rect class="res" x="112.0" y="251.5" width="48.0" height="16.0" rx="2"/>
+  <path class="wire" d="M195,248 L195,267 L176.7,259.5 Z"/>
+  <path class="wire" d="M176.7,248 V267"/>
+  <path class="wire" d="M69,300.5 H106.7 M156,300.5 H235"/>
+  <path class="wire" d="M106.7,300.5 L158,293"/>
+  <circle class="dot" cx="106.7" cy="300.5" r="4.5"/>
+  <circle class="dot" cx="204" cy="300.5" r="4.5"/>
+  <path class="wire" d="M106.7,300.5 V330 H118 M167,330 H184 M190,330 H204 M204,330 V300.5"/>
+  <rect class="res" x="118.0" y="322.0" width="49.0" height="16.0" rx="2"/>
+  <path class="wire" d="M184,316 V346 M190,316 V346"/>
+</svg>

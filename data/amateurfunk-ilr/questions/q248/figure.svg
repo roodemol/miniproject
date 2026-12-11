@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 423 224" width="423" height="224" role="img" aria-labelledby="t">
+  <title id="t">Blockschaltbild eines Empfängers: Antenne, Verstärker, Mischer mit VFO, unbekannter Baustein, Verstärker und Lautsprecher.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <path class="wire" d="M16.5,77 V13 M16.5,13 L7,3 M16.5,13 L26,3"/>
+  <path class="wire" d="M16.5,76.5 H42 M96,76.5 H124 M177,76.5 H205 M258,76.5 H286 M339,76.5 H366"/>
+  <path class="wire" d="M150.5,105 V133"/>
+
+  <rect class="res" x="42" y="47" width="55" height="58" rx="0"/>
+  <path class="wire" d="M56,61 V91 L88,76 Z"/>
+  <rect class="res" x="123" y="47" width="55" height="58" rx="0"/>
+  <path class="wire" d="M125,49 L176,103 M125,103 L176,49"/>
+  <rect class="res" x="204" y="47" width="55" height="58" rx="0"/>
+  <text class="lbl" x="231" y="78" text-anchor="middle" dominant-baseline="central" style="font-size:44px">?</text>
+  <rect class="res" x="285" y="47" width="55" height="58" rx="0"/>
+  <path class="wire" d="M299,61 V91 L331,76 Z"/>
+  <rect class="res" x="366" y="58" width="35" height="36" rx="0"/>
+  <path class="wire" d="M401,58 L410.5,47 V105 L401,94"/>
+
+  <rect class="res" x="123" y="133" width="55" height="58" rx="0"/>
+  <path class="wire" d="M127,146 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M127,162 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M127,178 c2.2,-5.5 6.5,-5.5 8.67,0 c2.2,5.5 6.5,5.5 8.67,0 c2.2,-5.5 6.5,-5.5 8.67,0"/>
+  <path class="wire" d="M132,180 L168,140 M168,140 l-13,2 M168,140 l-2,13"/>
+  <text class="lbl" x="150" y="211" text-anchor="middle" dominant-baseline="central" style="font-size:19px">VFO</text>
+</svg>

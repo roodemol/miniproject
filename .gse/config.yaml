@@ -161,3 +161,7 @@ review:
   custom_checks:
     - "All sprint writes (code AND state/record commits) go on the sprint integration branch — nothing lands on main during an active sprint (compound sprint 3, theme: branch/record hygiene)"
     - "Any task added after PLAN while the sprint is over its complexity cap carries a short budget Gate (compound sprint 3, theme: budget/Gate discipline)"
+    - "Claim provenance — any 'verified by the tests' statement names the test that fails if the behaviour regresses (compound sprint 4, theme: report/artefact claim integrity)"
+    - "At each activity closure, re-read the carried design overview and the REQ acceptance-criteria text against the shipped code (compound sprint 4, theme: carried-artefact drift)"
+    - "Every REQ created or modified in a sprint traces to an in-sprint TASK, or is explicitly parked on its pool item (compound sprint 4, theme: sprint governance)"
+    - "A test campaign is labelled by the layers it actually exercises; no coverage headline claims a layer (e.g. E2E) it does not cover (compound sprint 4, theme: client-layer verification)"

@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594 499" width="594" height="499" role="img" aria-labelledby="t"><title id="t">Vier Netzgerät-Schaltungen zur Versorgung eines 12-V-Funkgeräts aus dem 220-V-Netz: Einweggleichrichter, Brückengleichrichter, Brückengleichrichter mit Transistor-Zener-Regelung und Zweiweggleichrichter mit Mittelanzapfung.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <!-- Tabellenrahmen -->
+  <path class="wire" d="M0,37 H594 M0,148 H594 M0,256 H594 M0,364 H594 M0,488 H594"/>
+  <path class="wire" d="M25,0 V499"/>
+  <!-- ===== Panel A (verschoben um 38,37) ===== -->
+<circle class="term" cx="51" cy="47" r="7"/>
+  <circle class="term" cx="51" cy="132" r="7"/>
+  <path class="wire" d="M58,47 H132.5 M58,132 H132.5"/>
+  <path class="wire" d="M132.5,47 V67 M132.5,132 V116"/>
+  <path class="wire" d="M132.5,67 H139 M132.5,116 H139"/>
+  
+  <path class="wire" d="M139,67 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25"/>
+  <path class="wire" d="M148,67 V116 M150.5,67 V116"/>
+  <path class="wire" d="M158.5,67 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25"/>
+  <path class="wire" d="M158.5,67 H166.5 M158.5,116 H166.5"/>
+  <path class="wire" d="M166.5,67 V47 M166.5,116 V132"/>
+  
+  <path class="wire" d="M166.5,47 H221"/>
+  <polygon class="res" points="221,38 221,56 236,47"/>
+  <path class="wire" d="M236,38 V56"/>
+  <path class="wire" d="M236,47 H362"/>
+  
+  <rect class="res" x="362" y="40" width="42" height="14" rx="2"/>
+  <path class="wire" d="M404,47 H497"/>
+  
+  <path class="wire" d="M311.5,47 V82.5 M299,82.5 H324 M299,88.5 H324 M311.5,88.5 V132"/>
+  <path class="wire" d="M453.5,47 V82.5 M441,82.5 H466 M441,88.5 H466 M453.5,88.5 V132"/>
+  
+  <path class="wire" d="M166.5,132 H497"/>
+  
+  <circle class="term" cx="501" cy="47" r="7"/>
+  <circle class="term" cx="501" cy="132" r="7"/>
+  
+  <circle class="dot" cx="311.5" cy="47" r="4.5"/><circle class="dot" cx="311.5" cy="132" r="4.5"/>
+  <circle class="dot" cx="453.5" cy="47" r="4.5"/><circle class="dot" cx="453.5" cy="132" r="4.5"/>
+  <!-- ===== Panel B (verschoben um 36,148) ===== -->
+<circle class="term" cx="49" cy="159.5" r="7"/>
+  <circle class="term" cx="49" cy="238.5" r="7"/>
+  <path class="wire" d="M56,159.5 H131.5 M56,238.5 H131.5"/>
+  <path class="wire" d="M131.5,159.5 V173.5 M131.5,238.5 V222.5"/>
+  <path class="wire" d="M131.5,173.5 H137.5 M131.5,222.5 H137.5"/>
+  
+  <path class="wire" d="M137.5,173.5 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25"/>
+  <path class="wire" d="M146.5,173.5 V222.5 M149,173.5 V222.5"/>
+  <path class="wire" d="M157,173.5 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25"/>
+  <path class="wire" d="M157,173.5 H164.5 M157,222.5 H164.5"/>
+  <path class="wire" d="M164.5,173.5 V159.5 M164.5,222.5 V238.5"/>
+  
+  <path class="wire" d="M164.5,159.5 H240"/>
+  <path class="wire" d="M164.5,238.5 H240"/>
+  
+  <path class="wire" d="M240,159.5 L203,199 L240,238.5 L277,199 Z"/>
+  
+  <polygon class="res" points="221.5,188.8 212,179.9 225.6,174.9"/>
+  <path class="wire" d="M220.9,170.4 L230.4,179.3"/>
+  <polygon class="res" points="249,178.6 258.5,169.7 262.6,183.6"/>
+  <path class="wire" d="M267.4,179.2 L257.9,188.1"/>
+  <polygon class="res" points="231,219.4 221.5,228.3 217.4,214.4"/>
+  <path class="wire" d="M222.2,209.9 L212.7,218.8"/>
+  <polygon class="res" points="258.5,228.3 249,219.4 262.6,214.4"/>
+  <path class="wire" d="M257.9,209.9 L267.4,218.8"/>
+  
+  <path class="wire" d="M277,199 V159.5"/>
+  <path class="wire" d="M277,159.5 H362"/>
+  <rect class="res" x="362" y="152.5" width="42" height="14" rx="2"/>
+  <path class="wire" d="M404,159.5 H497"/>
+  
+  <path class="wire" d="M310.5,159.5 V196.5 M297,196.5 H324 M297,201.5 H324 M310.5,201.5 V245.5"/>
+  <path class="wire" d="M453.5,159.5 V196.5 M440,196.5 H467 M440,201.5 H467 M453.5,201.5 V245.5"/>
+  
+  <path class="wire" d="M203,199 V245.5"/>
+  <path class="wire" d="M203,245.5 H497"/>
+  
+  <circle class="term" cx="501" cy="159.5" r="7"/>
+  <circle class="term" cx="501" cy="245.5" r="7"/>
+  
+  <circle class="dot" cx="240" cy="159.5" r="4.5"/><circle class="dot" cx="203" cy="199" r="4.5"/>
+  <circle class="dot" cx="277" cy="199" r="4.5"/><circle class="dot" cx="240" cy="238.5" r="4.5"/>
+  <circle class="dot" cx="310.5" cy="159.5" r="4.5"/><circle class="dot" cx="310.5" cy="245.5" r="4.5"/>
+  <circle class="dot" cx="453.5" cy="159.5" r="4.5"/><circle class="dot" cx="453.5" cy="245.5" r="4.5"/>
+  <!-- ===== Panel C (verschoben um 37,256) ===== -->
+<circle class="term" cx="50" cy="264.5" r="7"/>
+  <circle class="term" cx="50" cy="343.5" r="7"/>
+  <path class="wire" d="M57,264.5 H132.5 M57,343.5 H132.5"/>
+  <path class="wire" d="M132.5,264.5 V278.5 M132.5,343.5 V327.5"/>
+  <path class="wire" d="M132.5,278.5 H138.5 M132.5,327.5 H138.5"/>
+  
+  <path class="wire" d="M138.5,278.5 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25 a5,6.125 0 0 1 0,12.25"/>
+  <path class="wire" d="M147.5,278.5 V327.5 M150,278.5 V327.5"/>
+  <path class="wire" d="M158,278.5 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25 a5,6.125 0 0 0 0,12.25"/>
+  <path class="wire" d="M158,278.5 H166 M158,327.5 H166"/>
+  <path class="wire" d="M166,278.5 V264.5 M166,327.5 V343.5"/>
+  
+  <path class="wire" d="M166,264.5 H242"/>
+  <path class="wire" d="M166,343.5 H242"/>
+  
+  <path class="wire" d="M242,264.5 L204,304 L242,343 L278,304 Z"/>
+  
+  <polygon class="res" points="222.8,293.8 213.5,284.8 227.2,279.9"/>
+  <path class="wire" d="M222.5,275.4 L231.9,284.4"/>
+  <polygon class="res" points="250.5,283.5 260.1,274.7 264.1,288.7"/>
+  <path class="wire" d="M268.9,284.3 L259.2,293.1"/>
+  <polygon class="res" points="232.6,324 223.2,333.1 218.8,319.2"/>
+  <path class="wire" d="M223.5,314.7 L214.2,323.7"/>
+  <polygon class="res" points="260,333.1 250.5,324.2 264.1,319.1"/>
+  <path class="wire" d="M259.3,314.7 L268.8,323.5"/>
+  
+  <path class="wire" d="M278,304 V264.5"/>
+  <path class="wire" d="M278,264.5 H396.5"/>
+  
+  <path class="wire" d="M313.5,264.5 V300.5 M300,300.5 H326 M300,306.5 H326 M313.5,306.5 V350.5"/>
+  
+  <path class="wire" d="M363.5,264.5 V270"/>
+  <rect class="res" x="359" y="270" width="10" height="31" rx="2"/>
+  <path class="wire" d="M363.5,301 V308.5"/>
+  <path class="wire" d="M363.5,308.5 H410.5"/>
+  <polygon class="res" points="363.5,321.5 354,337 373,337"/>
+  <path class="wire" d="M363.5,308.5 V350.5"/>
+  <path class="wire" d="M354,321.5 H373 M373,321.5 V326.5"/>
+  
+  <circle class="wire" cx="411" cy="280" r="15"/>
+  <path class="wire" d="M404,283.5 H418"/>
+  <path class="wire" d="M396.5,265 L407,283.5"/>
+  <path class="wire" d="M415,283.5 L427,265"/>
+  <polygon class="arr" points="422.4,272 421.6,280.7 414.9,276.3"/>
+  <path class="wire" d="M410.5,283.5 V308.5"/>
+  <path class="wire" d="M427,265 H505"/>
+  
+  <path class="wire" d="M457.5,264.5 V301.5 M444,301.5 H470 M444,306.5 H470 M457.5,306.5 V350.5"/>
+  
+  <path class="wire" d="M204,304 V350.5"/>
+  <path class="wire" d="M204,350.5 H501"/>
+  
+  <circle class="term" cx="505" cy="264.5" r="7"/>
+  <circle class="term" cx="505" cy="350.5" r="7"/>
+  
+  <circle class="dot" cx="242" cy="264.5" r="4.5"/><circle class="dot" cx="204" cy="304" r="4.5"/>
+  <circle class="dot" cx="278" cy="304" r="4.5"/><circle class="dot" cx="242" cy="343" r="4.5"/>
+  <circle class="dot" cx="313.5" cy="264.5" r="4.5"/><circle class="dot" cx="313.5" cy="350.5" r="4.5"/>
+  <circle class="dot" cx="457.5" cy="264.5" r="4.5"/><circle class="dot" cx="457.5" cy="350.5" r="4.5"/>
+  <circle class="dot" cx="363.5" cy="264.5" r="4.5"/><circle class="dot" cx="363.5" cy="350.5" r="4.5"/>
+  <circle class="dot" cx="363.5" cy="308.5" r="4.5"/>
+  <!-- ===== Panel D (verschoben um 21,363) ===== -->
+<circle class="term" cx="50" cy="372.5" r="7"/>
+  <circle class="term" cx="50" cy="465.5" r="7"/>
+  <path class="wire" d="M57,372.5 H139.5 M57,465.5 H139.5"/>
+  <path class="wire" d="M139.5,372.5 V389.5 M139.5,465.5 V442.5"/>
+  <path class="wire" d="M139.5,389.5 H147 M139.5,442.5 H147"/>
+  
+  <path class="wire" d="M147,389.5 a5,6.625 0 0 1 0,13.25 a5,6.625 0 0 1 0,13.25 a5,6.625 0 0 1 0,13.25 a5,6.625 0 0 1 0,13.25"/>
+  <path class="wire" d="M155.5,389.5 V442.5 M158.5,389.5 V442.5"/>
+  <path class="wire" d="M166.5,389.5 a5,6.625 0 0 0 0,13.25 a5,6.625 0 0 0 0,13.25 a5,6.625 0 0 0 0,13.25 a5,6.625 0 0 0 0,13.25"/>
+  <path class="wire" d="M166.5,389.5 H176.5 M166.5,442.5 H176.5"/>
+  <path class="wire" d="M176.5,389.5 V372.5 M176.5,442.5 V465.5"/>
+  
+  <path class="wire" d="M164,415.5 H195.5"/>
+  <path class="wire" d="M195.5,406 V426 M198.5,409 V423 M202,413.5 V418.5"/>
+  
+  <path class="wire" d="M176.5,372.5 H227.5"/>
+  <polygon class="res" points="227.5,363.5 227.5,381.5 245.5,372.5"/>
+  <path class="wire" d="M246.5,363.5 V381.5"/>
+  <path class="wire" d="M246.5,372.5 H372"/>
+  <rect class="res" x="372" y="365" width="47" height="15" rx="2"/>
+  <path class="wire" d="M419,372.5 H542"/>
+  
+  <path class="wire" d="M176.5,465.5 H226.5"/>
+  <polygon class="res" points="226.5,456.5 226.5,474.5 244,465.5"/>
+  <path class="wire" d="M245,456.5 V474.5"/>
+  <path class="wire" d="M245,465.5 H300.5"/>
+  <path class="wire" d="M300.5,465.5 V372.5"/>
+  
+  <polygon class="res" points="324,407.5 345,407.5 334.5,424"/>
+  <path class="wire" d="M334.5,372.5 V471.5"/>
+  <path class="wire" d="M324,425.5 H345 M324,425.5 V420.5"/>
+  
+  <path class="wire" d="M325,471.5 H344 M328,475.5 H341 M331,478.5 H338"/>
+  
+  <path class="wire" d="M493.5,372.5 V412 M480,412 H507 M480,417.5 H507 M493.5,417.5 V465.5"/>
+  
+  <path class="wire" d="M332,465.5 H542"/>
+  
+  <circle class="term" cx="547" cy="372.5" r="7"/>
+  <circle class="term" cx="547" cy="465.5" r="7"/>
+  
+  <circle class="dot" cx="164" cy="415.5" r="4.5"/>
+  <circle class="dot" cx="300.5" cy="372.5" r="4.5"/>
+  <circle class="dot" cx="334.5" cy="372.5" r="4.5"/>
+  <circle class="dot" cx="334.5" cy="465.5" r="4.5"/>
+  <circle class="dot" cx="493.5" cy="372.5" r="4.5"/>
+  <circle class="dot" cx="493.5" cy="465.5" r="4.5"/>
+</svg>

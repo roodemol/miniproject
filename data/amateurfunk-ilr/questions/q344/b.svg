@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 77" width="126" height="77" role="img" aria-labelledby="q344-b-title">
+  <title id="q344-b-title">Richtdiagramm b: zwei Kreise (Acht) mit Trennlinie.</title>
+  <style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+  <ellipse class="res" cx="36.25" cy="38.5" rx="26.75" ry="28"/>
+  <ellipse class="res" cx="89.75" cy="38.5" rx="26.75" ry="28"/>
+  <path class="wire" d="M63,10 V67"/>
+</svg>

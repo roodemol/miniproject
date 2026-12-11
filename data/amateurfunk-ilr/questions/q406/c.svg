@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317 119" width="317" height="119" role="img" aria-labelledby="q406-c-title">
+  <title id="q406-c-title">Schwingkreismessung: Spule, Kondensator, Diode, veränderbarer Kondensator und Messwerk</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M16,18.5 H53.5 M57.5,18.5 H286.5"/>
+  <path class="wire" d="M16,104.5 H53.5 M57.5,104.5 H286.5"/>
+  <path class="wire" d="M52.5,13 A6,5.5 0 0 1 52.5,24"/>
+  <path class="wire" d="M53.5,99.5 A6,5.5 0 0 1 53.5,109.5"/>
+  <path class="wire" d="M17,18.5 V27 A8.5,8.5 0 0 0 17,44 A8.5,8.5 0 0 0 17,61 A8.5,8.5 0 0 0 17,78 A8.5,8.5 0 0 0 17,95 V104.5"/>
+  <path class="wire" d="M85.5,18.5 V55.5 M85.5,61.5 V104.5"/>
+  <path class="wire" d="M71,55.5 H99 M71,61.5 H99"/>
+  <path class="wire" d="M133,9.5 V27.5 L152,18.5 Z"/>
+  <path class="wire" d="M151.5,9.5 V28"/>
+  <path class="wire" d="M206.5,18.5 V55.5 M206.5,61.5 V104.5"/>
+  <path class="wire" d="M192,55.5 H220 M192,61.5 H220"/>
+  <path class="wire" d="M185,76 L214,47"/>
+  <path class="arr" d="M222,40 L218.1,51.7 L210.3,43.9 Z"/>
+  <path class="wire" d="M286.5,18.5 V40 M286.5,82 V104.5"/>
+  <circle class="term" cx="287.5" cy="62" r="20.5"/>
+  <path class="wire" d="M277.5,71 L294,54.5"/>
+  <path class="arr" d="M299.5,49 L291,54 L295.5,58.5 Z"/>
+  <circle class="dot" cx="85.5" cy="18.5" r="4.5"/>
+  <circle class="dot" cx="85.5" cy="104.5" r="4.5"/>
+  <circle class="dot" cx="206.5" cy="18.5" r="4.5"/>
+  <circle class="dot" cx="206.5" cy="104.5" r="4.5"/>
+</svg>

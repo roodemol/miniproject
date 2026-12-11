@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 212" width="326" height="212" role="img" aria-labelledby="q303-a-title">
+  <title id="q303-a-title">Leistungsspektrum P über der Frequenz f in kHz (Antwort a).</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M35.9,21.2 V184.4"/>
+  <path class="arr" d="M35.9,21.2 L29.9,34.2 L41.9,34.2 Z"/>
+  <path class="wire" d="M35.9,184.4 H293.4"/>
+  <path class="arr" d="M299.4,184.4 L286.4,178.4 L286.4,190.4 Z"/>
+  <text class="lbl" x="32.9" y="29.2" text-anchor="end">P</text>
+  <text class="lbl" x="309.4" y="206.4" text-anchor="end">f  (kHz)</text>
+  <text class="lbl" x="29.9" y="95.4" text-anchor="end">a)</text>
+  <path class="wire" d="M146.7,46.6 V184.4"/>
+  <text class="lbl" x="146.7" y="40.6" text-anchor="middle">3699</text>
+</svg>

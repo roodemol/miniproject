@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 216" width="296" height="216" role="img" aria-labelledby="t"><title id="t">Vierpol: Spule L in Reihe, Widerstand R parallel; Eingang Uin, Ausgang Uout</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <!-- top wire with coil -->
+  <path class="wire" d="M38,31.5 H57"/>
+  <path class="wire" d="M57,31.5 C62,20 66,10 76.5,10 C83,10 85,14.5 88.75,14.5 C92.5,14.5 94,10 101.5,10 C108,10 110,14.5 113.75,14.5 C117.5,14.5 119,10 126.5,10 C133,10 135,14.5 138.75,14.5 C142.5,14.5 145,10 151,10 C160,10 165,20 172,31.5"/>
+  <ellipse class="wire" cx="88.75" cy="31.5" rx="6.25" ry="17.5"/>
+  <ellipse class="wire" cx="113.75" cy="31.5" rx="6.25" ry="17.5"/>
+  <ellipse class="wire" cx="138.75" cy="31.5" rx="6.25" ry="17.5"/>
+  <path class="wire" d="M172,31.5 H259"/>
+  <!-- vertical branch with R -->
+  <path class="wire" d="M188,31.5 V78 M188,153 V198"/>
+  <rect class="res" x="176" y="78" width="24" height="75" rx="2"/>
+  <!-- bottom wire -->
+  <path class="wire" d="M32,198 H258"/>
+  <!-- terminals -->
+  <circle class="term" cx="32.5" cy="31.5" r="5.5"/>
+  <circle class="term" cx="262" cy="31.5" r="5.5"/>
+  <circle class="term" cx="29.5" cy="198" r="5.5"/>
+  <circle class="term" cx="260.5" cy="198" r="5.5"/>
+  <!-- junctions -->
+  <circle class="dot" cx="188" cy="31.5" r="4.5"/>
+  <circle class="dot" cx="188" cy="198" r="4.5"/>
+  <!-- labels -->
+  <text class="lbl" x="10" y="117" style="font-size:20px">U</text>
+  <text class="lbl" x="27" y="121" style="font-size:14px">in</text>
+  <text class="lbl" x="242" y="117" style="font-size:20px">U</text>
+  <text class="lbl" x="259" y="121" style="font-size:14px">out</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 117" width="155" height="117" role="img" aria-labelledby="q188-d-title">
+  <title id="q188-d-title">Amplitudengang: Bandsperre, Uout bricht bei einer Mittenfrequenz ein.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M16,101 V6"/>
+  <path class="wire" d="M15,100.5 H133"/>
+  <path class="arr" d="M16,6 L8,27 L23,27 Z"/>
+  <path class="arr" d="M133,100.5 L113,93 L113,108 Z"/>
+  <path d="M16.0,42.5 C17.2,42.8 21.0,43.4 23.0,44.0 C25.0,44.6 26.3,45.1 28.0,46.0 C29.7,46.9 31.3,47.8 33.0,49.5 C34.7,51.2 36.3,53.2 38.0,56.0 C39.7,58.8 41.3,62.5 43.0,66.0 C44.7,69.5 46.3,73.5 48.0,77.0 C49.7,80.5 51.3,83.8 53.0,87.0 C54.7,90.2 55.5,95.1 58.0,96.5 C60.5,97.9 65.5,97.2 68.0,95.5 C70.5,93.8 71.3,89.4 73.0,86.0 C74.7,82.6 76.3,78.7 78.0,75.0 C79.7,71.3 81.3,67.4 83.0,64.0 C84.7,60.6 86.3,56.9 88.0,54.5 C89.7,52.1 91.3,51.0 93.0,49.5 C94.7,48.0 96.3,46.6 98.0,45.5 C99.7,44.4 101.2,43.5 103.0,43.0 C104.8,42.5 108.0,42.6 109.0,42.5" style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round"/>
+  <text class="lbl" x="24" y="21" style="font-size:21px">U<tspan style="font-size:15px" dy="6">out</tspan></text>
+  <text class="lbl" x="140" y="106" style="font-size:21px">f</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 291 290" width="291" height="290" role="img" aria-labelledby="q223-c-title">
+<title id="q223-c-title">Transistor-Verstärkerstufe c): Spannungsteiler, NPN-Transistor, Kollektor direkt an +UB, Emitterwiderstand mit Ausgangskoppelkondensator.</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+
+<!-- obere Leitung +UB -->
+<path class="wire" d="M73,10 H238"/>
+<circle class="term" cx="233" cy="10" r="7"/>
+<text class="lbl" style="font-size:15px" x="246" y="15">+U<tspan style="font-size:10px" dy="5">B</tspan></text>
+
+<!-- oberer Spannungsteiler-Widerstand -->
+<path class="wire" d="M73,10 V30"/>
+<rect class="res" x="63" y="30" width="22" height="50" rx="2"/>
+<path class="wire" d="M73,80 V126"/>
+<circle class="dot" cx="73" cy="126" r="4.5"/>
+
+<!-- Kollektorleitung -->
+<circle class="dot" cx="162" cy="10" r="4.5"/>
+<path class="wire" d="M162,10 V104"/>
+
+<!-- Eingang -->
+<circle class="term" cx="11" cy="126" r="7"/>
+<path class="wire" d="M18,126 H38"/>
+<path class="wire" d="M38,115 V137 M42,115 V137"/>
+<path class="wire" d="M42,126 H143"/>
+
+<!-- Transistor -->
+<path class="wire" d="M143,109 V147"/>
+<path class="wire" d="M143,116 L162,104"/>
+<path class="wire" d="M143,140 L162,152"/>
+<path class="arr" d="M161,151 149.0,149.3 154.4,140.9 Z"/>
+<path class="wire" d="M162,152 V165"/>
+
+<!-- Emitterwiderstand -->
+<rect class="res" x="152" y="165" width="20" height="57" rx="2"/>
+<path class="wire" d="M162,222 V243"/>
+
+<!-- Ausgangskoppelkondensator + Klemme -->
+<path class="wire" d="M162,152 H200"/>
+<circle class="dot" cx="162" cy="152" r="4.5"/>
+<path class="wire" d="M200,141 V163 M206,141 V163"/>
+<path class="wire" d="M206,152 H226"/>
+<circle class="term" cx="233" cy="152" r="7"/>
+
+<!-- unterer Spannungsteiler-Widerstand -->
+<path class="wire" d="M73,126 V160"/>
+<rect class="res" x="63" y="160" width="22" height="62" rx="2"/>
+<path class="wire" d="M73,222 V243"/>
+
+<!-- Masseleitung -->
+<path class="wire" d="M11,243 H233"/>
+<circle class="term" cx="11" cy="243" r="7"/>
+<circle class="term" cx="233" cy="243" r="7"/>
+<circle class="dot" cx="73" cy="243" r="4.5"/>
+<circle class="dot" cx="162" cy="243" r="4.5"/>
+<path class="wire" d="M162,243 V250 M150,250 H180"/>
+<text class="lbl" style="font-size:15px" x="163" y="275" text-anchor="middle">c)</text>
+</svg>

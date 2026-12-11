@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 225" width="724" height="225" role="img" aria-labelledby="q286-c-title">
+  <title id="q286-c-title">Blockschaltbild c: Mikrofon, Filter, Modulator MOD, Filter, zwei Mischer, Treiber DRIVER, PA und Ausgangsfilter; AF-Verstärker, VFO, OSC mit Quarz, ALC-Rückkopplung.</title>
+<style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+  <path class="wire" d="M9.0,54.0 L9.0,72.0"/>
+  <path class="wire" d="M9.0,63.0 L36.0,63.0"/>
+  <path class="wire" d="M36.0,46.0 L36.0,81.0"/>
+  <rect x="40.0" y="52.0" width="7.0" height="22.0" fill="#000"/>
+  <path class="wire" d="M48.0,46.0 L48.0,81.0"/>
+  <path class="wire" d="M48.0,63.0 L74.0,63.0"/>
+  <rect class="res" x="74.0" y="36.0" width="52.0" height="56.0"/>
+  <path class="wire" d="M79.7,49.4 q6.8,-14.6 13.5,0 q6.8,14.6 13.5,0 q6.8,-14.6 13.5,0"/>
+  <path class="wire" d="M79.7,64.0 q6.8,-14.6 13.5,0 q6.8,14.6 13.5,0 q6.8,-14.6 13.5,0"/>
+  <path class="wire" d="M79.7,78.6 q6.8,-14.6 13.5,0 q6.8,14.6 13.5,0 q6.8,-14.6 13.5,0"/>
+  <rect class="res" x="154.0" y="34.0" width="52.0" height="58.0"/>
+  <path class="wire" d="M160.2,41.0 L199.8,85.0"/>
+  <path class="wire" d="M199.8,41.0 L160.2,85.0"/>
+  <rect class="res" x="234.0" y="34.0" width="52.0" height="58.0"/>
+  <path class="wire" d="M239.7,47.9 q6.8,-15.1 13.5,0 q6.8,15.1 13.5,0 q6.8,-15.1 13.5,0"/>
+  <path class="wire" d="M239.7,63.0 q6.8,-15.1 13.5,0 q6.8,15.1 13.5,0 q6.8,-15.1 13.5,0"/>
+  <path class="wire" d="M239.7,78.1 q6.8,-15.1 13.5,0 q6.8,15.1 13.5,0 q6.8,-15.1 13.5,0"/>
+  <path class="wire" d="M255,54 L265,42 M255,84 L265,72"/>
+  <rect class="res" x="312.0" y="34.0" width="54.0" height="58.0"/>
+  <path class="wire" d="M318.5,41.0 L359.5,85.0"/>
+  <path class="wire" d="M359.5,41.0 L318.5,85.0"/>
+  <rect class="res" x="392.0" y="34.0" width="52.0" height="58.0"/>
+  <path class="wire" d="M398.2,41.0 L437.8,85.0"/>
+  <path class="wire" d="M437.8,41.0 L398.2,85.0"/>
+  <rect class="res" x="471.0" y="34.0" width="53.0" height="58.0"/>
+  <path class="wire" d="M485.8,50.2 L485.8,75.8 L510.8,63.0 L485.8,50.2"/>
+  <rect class="res" x="550.0" y="34.0" width="53.0" height="58.0"/>
+  <path class="wire" d="M564.8,50.2 L564.8,75.8 L589.8,63.0 L564.8,50.2"/>
+  <rect class="res" x="629.0" y="34.0" width="53.0" height="58.0"/>
+  <path class="wire" d="M634.8,47.9 q6.9,-15.1 13.8,0 q6.9,15.1 13.8,0 q6.9,-15.1 13.8,0"/>
+  <path class="wire" d="M634.8,63.0 q6.9,-15.1 13.8,0 q6.9,15.1 13.8,0 q6.9,-15.1 13.8,0"/>
+  <path class="wire" d="M650,54 L661,42"/>
+  <rect class="res" x="153.0" y="118.0" width="53.0" height="57.0"/>
+  <path class="wire" d="M167.8,134.0 L167.8,159.0 L192.8,146.5 L167.8,134.0"/>
+  <rect class="res" x="313.0" y="118.0" width="53.0" height="57.0"/>
+  <path class="wire" d="M318.8,131.7 q6.9,-14.8 13.8,0 q6.9,14.8 13.8,0 q6.9,-14.8 13.8,0"/>
+  <path class="wire" d="M318.8,146.5 q6.9,-14.8 13.8,0 q6.9,14.8 13.8,0 q6.9,-14.8 13.8,0"/>
+  <path class="wire" d="M318.8,161.3 q6.9,-14.8 13.8,0 q6.9,14.8 13.8,0 q6.9,-14.8 13.8,0"/>
+  <path class="wire" d="M318.3,169.3 L352.2,130.5"/>
+  <polygon class="arr" points="356.0,126.3 354.1,136.7 345.8,129.5"/>
+  <rect class="res" x="392.0" y="118.0" width="52.0" height="57.0"/>
+  <path class="wire" d="M397.7,131.7 q6.8,-14.8 13.5,0 q6.8,14.8 13.5,0 q6.8,-14.8 13.5,0"/>
+  <path class="wire" d="M397.7,146.5 q6.8,-14.8 13.5,0 q6.8,14.8 13.5,0 q6.8,-14.8 13.5,0"/>
+  <path class="wire" d="M397.7,161.3 q6.8,-14.8 13.5,0 q6.8,14.8 13.5,0 q6.8,-14.8 13.5,0"/>
+  <rect class="res" x="550.0" y="118.0" width="53.0" height="57.0"/>
+  <text class="lbl" x="577.0" y="154.0" text-anchor="middle" style="font-size:19.0px">ALC</text>
+  <path class="wire" d="M126.0,63.0 L154.0,63.0"/>
+  <path class="wire" d="M206.0,63.0 L234.0,63.0"/>
+  <path class="wire" d="M286.0,63.0 L312.0,63.0"/>
+  <path class="wire" d="M366.0,63.0 L392.0,63.0"/>
+  <path class="wire" d="M444.0,63.0 L471.0,63.0"/>
+  <path class="wire" d="M524.0,63.0 L550.0,63.0"/>
+  <path class="wire" d="M603.0,63.0 L629.0,63.0"/>
+  <path class="wire" d="M180.0,92.0 L180.0,118.0"/>
+  <path class="wire" d="M340.0,92.0 L340.0,118.0"/>
+  <path class="wire" d="M418.0,92.0 L418.0,118.0"/>
+  <path class="wire" d="M497.0,92.0 L497.0,148.0 L550.0,148.0"/>
+  <polygon class="arr" points="503.0,148.0 519.0,141.0 519.0,155.0"/>
+  <path class="wire" d="M576.0,92.0 L576.0,118.0"/>
+  <polygon class="arr" points="576.0,112.0 569.0,97.0 583.0,97.0"/>
+  <path class="wire" d="M418.0,175.0 L418.0,191.0"/>
+  <path class="wire" d="M401.0,192.0 L435.0,192.0"/>
+  <rect x="410.0" y="195.0" width="16.0" height="9.0" fill="#000"/>
+  <path class="wire" d="M401.0,206.0 L435.0,206.0"/>
+  <path class="wire" d="M418.0,206.0 L418.0,219.0"/>
+  <path class="wire" d="M404.0,221.0 L432.0,221.0"/>
+  <path class="wire" d="M93.0,129.6 L93.0,166.4"/>
+  <circle class="term" cx="114.0" cy="148.0" r="16.0"/>
+  <path class="wire" d="M130.0,148.0 L153.0,148.0"/>
+  <path class="wire" d="M682.0,62.0 L707.0,62.0"/>
+  <path class="wire" d="M707.0,17.0 L707.0,62.0"/>
+  <path class="wire" d="M696.0,9.0 L707.0,17.0"/>
+  <path class="wire" d="M718.0,9.0 L707.0,17.0"/>
+  <path class="wire" d="M707.0,9.0 L707.0,17.0"/>
+  <text class="lbl" x="181.0" y="23.0" text-anchor="middle" style="font-size:19.0px">MOD</text>
+  <text class="lbl" x="495.0" y="23.0" text-anchor="middle" style="font-size:19.0px">DRIVER</text>
+  <text class="lbl" x="576.0" y="23.0" text-anchor="middle" style="font-size:19.0px">PA</text>
+  <text class="lbl" x="176.0" y="195.0" text-anchor="middle" style="font-size:19.0px">AF</text>
+  <text class="lbl" x="339.0" y="196.0" text-anchor="middle" style="font-size:19.0px">VFO</text>
+  <text class="lbl" x="469.0" y="196.0" text-anchor="middle" style="font-size:19.0px">OSC</text>
+</svg>

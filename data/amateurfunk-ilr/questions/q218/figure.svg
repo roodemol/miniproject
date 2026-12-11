@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 139" width="285" height="139" role="img" aria-labelledby="t"><title id="t">Spannungsstabilisierung mit Vorwiderstand und einer Zenerdiode; die Eingangsspannung Uin liegt an, die Ausgangsspannung Uout wird an der Zenerdiode abgenommen.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- top rail -->
+  <path class="wire" d="M 43 19 H 265"/>
+  <rect class="res" x="82" y="11" width="52" height="17" rx="2"/>
+  <!-- zener branch -->
+  <path class="wire" d="M 166 19 V 58"/>
+  <path class="wire" d="M 153 58 H 180"/>
+  <polygon class="res" points="153 58 180 58 166 77.5"/>
+  <path class="wire" d="M 152 72 V 79 H 181"/>
+  <path class="wire" d="M 166 79 V 122"/>
+  <!-- bottom rail -->
+  <path class="wire" d="M 43 122 H 265"/>
+
+  <!-- Uin arrow -->
+  <path class="wire" d="M 40 27 V 90"/>
+  <polygon class="arr" points="34 90 46 90 40 104"/>
+  <!-- Uout arrow -->
+  <path class="wire" d="M 265 27 V 90"/>
+  <polygon class="arr" points="259 90 271 90 265 104"/>
+
+  <!-- junction dot -->
+  <circle class="dot" cx="166" cy="19" r="4.5"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="36" cy="19" r="7"/>
+  <circle class="term" cx="36" cy="122" r="7"/>
+  <circle class="term" cx="272" cy="19" r="7"/>
+  <circle class="term" cx="272" cy="122" r="7"/>
+
+  <!-- labels -->
+  <text class="lbl" x="20" y="19" text-anchor="middle" dominant-baseline="central">+</text>
+  <text class="lbl" x="20" y="122" text-anchor="middle" dominant-baseline="central">-</text>
+  <text class="lbl" x="10" y="80">U<tspan style="font-size:14px" dy="5">in</tspan></text>
+  <text class="lbl" x="262" y="80" text-anchor="end">U<tspan style="font-size:14px" dy="5">out</tspan></text>
+</svg>

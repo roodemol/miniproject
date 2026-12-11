@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 538 125" width="538" height="125" role="img" aria-labelledby="q227-d-title">
+  <title id="q227-d-title">Zweiweggleichrichter mit Mittelanzapfung: zwei Dioden, Zenerdiode, Kondensator und Widerstand (Antwort d)</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <!-- linke Klemmen -->
+  <circle class="term" cx="29" cy="9.5" r="7"/>
+  <circle class="term" cx="29" cy="102.5" r="7"/>
+  <path class="wire" d="M36,9.5 H118.5 M36,102.5 H118.5"/>
+  <path class="wire" d="M118.5,9.5 V26.5 M118.5,102.5 V79.5"/>
+  <path class="wire" d="M118.5,26.5 H126 M118.5,79.5 H126"/>
+  <!-- Transformator mit Mittelanzapfung: Wicklungen zeigen zur Kernmitte -->
+  <path class="wire" d="M126,26.5 a5,6.625 0 0 1 0,13.25 a5,6.625 0 0 1 0,13.25 a5,6.625 0 0 1 0,13.25 a5,6.625 0 0 1 0,13.25"/>
+  <path class="wire" d="M134.5,26.5 V79.5 M137.5,26.5 V79.5"/>
+  <path class="wire" d="M145.5,26.5 a5,6.625 0 0 0 0,13.25 a5,6.625 0 0 0 0,13.25 a5,6.625 0 0 0 0,13.25 a5,6.625 0 0 0 0,13.25"/>
+  <path class="wire" d="M145.5,26.5 H155.5 M145.5,79.5 H155.5"/>
+  <path class="wire" d="M155.5,26.5 V9.5 M155.5,79.5 V102.5"/>
+  <!-- Mittelanzapfung mit Masse -->
+  <path class="wire" d="M143,52.5 H174.5"/>
+  <path class="wire" d="M174.5,43 V63 M177.5,46 V60 M181,50.5 V55.5"/>
+  <!-- obere Leitung -->
+  <path class="wire" d="M155.5,9.5 H206.5"/>
+  <polygon class="res" points="206.5,0.5 206.5,18.5 224.5,9.5"/>
+  <path class="wire" d="M225.5,0.5 V18.5"/>
+  <path class="wire" d="M225.5,9.5 H351"/>
+  <rect class="res" x="351" y="2" width="47" height="15" rx="2"/>
+  <path class="wire" d="M398,9.5 H521"/>
+  <!-- untere Leitung und zweite Diode -->
+  <path class="wire" d="M155.5,102.5 H205.5"/>
+  <polygon class="res" points="205.5,93.5 205.5,111.5 223,102.5"/>
+  <path class="wire" d="M224,93.5 V111.5"/>
+  <path class="wire" d="M224,102.5 H279.5"/>
+  <path class="wire" d="M279.5,102.5 V9.5"/>
+  <!-- Zenerdiode -->
+  <polygon class="res" points="303,44.5 324,44.5 313.5,61"/>
+  <path class="wire" d="M313.5,9.5 V108.5"/>
+  <path class="wire" d="M303,62.5 H324 M303,62.5 V57.5"/>
+  <!-- Masse am Zener -->
+  <path class="wire" d="M304,108.5 H323 M307,112.5 H320 M310,115.5 H317"/>
+  <!-- Kondensator -->
+  <path class="wire" d="M472.5,9.5 V49 M459,49 H486 M459,54.5 H486 M472.5,54.5 V102.5"/>
+  <!-- Masseleitung -->
+  <path class="wire" d="M311,102.5 H521"/>
+  <!-- rechte Klemmen -->
+  <circle class="term" cx="526" cy="9.5" r="7"/>
+  <circle class="term" cx="526" cy="102.5" r="7"/>
+  <!-- Knotenpunkte -->
+  <circle class="dot" cx="143" cy="52.5" r="4.5"/>
+  <circle class="dot" cx="279.5" cy="9.5" r="4.5"/>
+  <circle class="dot" cx="313.5" cy="9.5" r="4.5"/>
+  <circle class="dot" cx="313.5" cy="102.5" r="4.5"/>
+  <circle class="dot" cx="472.5" cy="9.5" r="4.5"/>
+  <circle class="dot" cx="472.5" cy="102.5" r="4.5"/>
+</svg>

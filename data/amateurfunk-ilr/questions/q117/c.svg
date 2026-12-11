@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 156" width="186" height="156" role="img" aria-labelledby="q117-c-title">
+  <title id="q117-c-title">X_C über der Frequenz f: progressiv ansteigende Kurve (Antwort c).</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M24.2,20.3 V134.2"/>
+  <path class="arr" d="M24.2,20.3 L18.2,33.3 L30.2,33.3 Z"/>
+  <path class="wire" d="M24.2,134.2 H167.4"/>
+  <path class="arr" d="M173.4,134.2 L160.4,128.2 L160.4,140.2 Z"/>
+  <text class="lbl" x="16.2" y="18.3" text-anchor="start">X<tspan font-size="14" dy="6">c</tspan></text>
+  <text class="lbl" x="175.4" y="154.2" text-anchor="start">f</text>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M24.2,134.2 C74.4,133.4 133.9,103.0 160.0,28.1"/>
+</svg>

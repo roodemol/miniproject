@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 189" width="514" height="189" role="img" aria-labelledby="t"><title id="t">Spannungsstabilisierung mit Serietransistor: Vorwiderstand R1 und Zenerdiode (Uz) an der Basis, Lastwiderstand RL am Ausgang; Uin und Uout sind eingezeichnet.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- top rail -->
+  <path class="wire" d="M 44 16 H 222 M 269 16 H 466"/>
+  <!-- R1 branch -->
+  <path class="wire" d="M 79 16 V 80 H 136"/>
+  <rect class="res" x="136" y="72" width="49" height="15" rx="2"/>
+  <path class="wire" d="M 185 80 H 246"/>
+  <!-- transistor (NPN) -->
+  <circle class="wire" cx="245" cy="42" r="26"/>
+  <path class="wire" d="M 222 16 L 232 48 M 259 48 L 269 16"/>
+  <path class="wire" d="M 232 48 H 259"/>
+  <path class="wire" d="M 245.5 48 V 80"/>
+  <polygon class="arr" points="267 24 269 37 258 34"/>
+  <!-- base node down through zener -->
+  <path class="wire" d="M 246 80 V 114"/>
+  <path class="wire" d="M 233 114 H 259"/>
+  <polygon class="res" points="234 135 258 135 246 115"/>
+  <path class="wire" d="M 259 114 V 122"/>
+  <path class="wire" d="M 246 135 V 171"/>
+  <!-- right branch with RL -->
+  <path class="wire" d="M 466 16 V 65 M 466 113 V 171"/>
+  <rect class="res" x="458" y="65" width="16" height="48" rx="2"/>
+  <!-- bottom rail -->
+  <path class="wire" d="M 44 171 H 467"/>
+
+  <!-- Uin arrow -->
+  <path class="wire" d="M 39 25 V 143"/>
+  <polygon class="arr" points="34 143 45 143 39 162"/>
+  <!-- Uout arrow -->
+  <path class="wire" d="M 368 25 V 143"/>
+  <polygon class="arr" points="362 143 374 143 368 157"/>
+  <!-- Uz arrow -->
+  <path class="wire" d="M 221 111 V 146"/>
+  <polygon class="arr" points="215 146 227 146 221 162"/>
+
+  <!-- junction dots -->
+  <circle class="dot" cx="79" cy="16" r="4.5"/>
+  <circle class="dot" cx="246" cy="80" r="4.5"/>
+  <circle class="dot" cx="246" cy="171" r="4.5"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="39" cy="16" r="7"/>
+  <circle class="term" cx="39" cy="171" r="7"/>
+  <circle class="term" cx="368" cy="17" r="7"/>
+  <circle class="term" cx="368" cy="171" r="7"/>
+
+  <!-- labels -->
+  <text class="lbl" x="28" y="16" text-anchor="middle" dominant-baseline="central">+</text>
+  <text class="lbl" x="28" y="171" text-anchor="middle" dominant-baseline="central">-</text>
+  <text class="lbl" x="28" y="85" text-anchor="end">U<tspan style="font-size:14px" dy="5">in</tspan></text>
+  <text class="lbl" x="357" y="90" text-anchor="end">U<tspan style="font-size:14px" dy="5">out</tspan></text>
+  <text class="lbl" x="217" y="135" text-anchor="end">U<tspan style="font-size:14px" dy="5">z</tspan></text>
+  <text class="lbl" x="482" y="92">R<tspan style="font-size:14px" dy="5">L</tspan></text>
+  <text class="lbl" x="140" y="65">R<tspan style="font-size:14px" dy="5">1</tspan></text>
+</svg>

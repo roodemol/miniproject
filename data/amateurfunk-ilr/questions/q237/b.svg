@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 241" width="265" height="241" role="img" aria-labelledby="q237-b-title">
+<title id="q237-b-title">Oszillatorschaltung b): Transistor mit abstimmbarem LC-Schwingkreis, Koppelspule, Quarz im Basiskreis und zwei Widerständen.</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+
+<!-- obere Leitung -->
+<path class="wire" d="M38,8 H255"/>
+
+<!-- linker Zweig zum Schwingkreis -->
+<path class="wire" d="M38,8 V71"/>
+
+<!-- abstimmbarer Schwingkreis (Drehkondensator + Spule) -->
+<path class="wire" d="M21,71 H55 M21,138 H55"/>
+<path class="wire" d="M21,71 V102 M21,106 V138"/>
+<path class="wire" d="M8,102 H33 M8,106 H33"/>
+<path class="wire" d="M12,116 L35,94"/>
+<path class="arr" d="M37,92 30,101 26,95 Z"/>
+<path class="wire" d="M55,71 V79 a7,6.5 0 0 1 0,13 a7,6.5 0 0 1 0,13 a7,6.5 0 0 1 0,13 a7,6.5 0 0 1 0,13 V138"/>
+<circle class="dot" cx="38" cy="71" r="4.5"/>
+<circle class="dot" cx="38" cy="138" r="4.5"/>
+<path class="wire" d="M38,138 V175"/>
+
+<!-- Koppelspule -->
+<path class="wire" d="M77,48 V71"/>
+<path class="wire" d="M77,71 V79 a7,6.5 0 0 0 0,13 a7,6.5 0 0 0 0,13 a7,6.5 0 0 0 0,13 a7,6.5 0 0 0 0,13 V138"/>
+<path class="wire" d="M77,138 V175"/>
+
+<!-- Basisleitung mit Quarz, Koppelkondensator und Widerständen -->
+<path class="wire" d="M77,48 H101 M115,48 H187 M200,48 H240"/>
+<path class="wire" d="M101,32 V65 M115,32 V65"/>
+<rect x="105" y="41" width="7" height="15" fill="#000" stroke="none"/>
+<circle class="dot" cx="166" cy="48" r="4.5"/>
+<path class="wire" d="M191,35 V62 M197,35 V62"/>
+<circle class="dot" cx="224" cy="48" r="4.5"/>
+
+<!-- linker Widerstand -->
+<path class="wire" d="M166,48 V81"/>
+<rect class="res" x="157" y="81" width="19" height="53" rx="2"/>
+<path class="wire" d="M166,134 V175"/>
+
+<!-- rechter Widerstand -->
+<path class="wire" d="M224,48 V81"/>
+<rect class="res" x="214" y="81" width="19" height="53" rx="2"/>
+<path class="wire" d="M224,134 V208"/>
+
+<!-- Transistor -->
+<path class="wire" d="M240,35 V62"/>
+<path class="wire" d="M240,43 L254,33 V8"/>
+<path class="wire" d="M240,54 L255,65 V175"/>
+<path class="arr" d="M257,66 243,62 248,55 Z"/>
+
+<!-- Rückkopplungsleitung mit Koppelkondensator -->
+<path class="wire" d="M38,175 H52 M62,175 H255"/>
+<path class="wire" d="M54,162 V188 M60,162 V188"/>
+<circle class="dot" cx="38" cy="175" r="4.5"/>
+<circle class="dot" cx="77" cy="175" r="4.5"/>
+<circle class="dot" cx="166" cy="175" r="4.5"/>
+<circle class="dot" cx="255" cy="175" r="4.5"/>
+
+<!-- untere Leitung -->
+<path class="wire" d="M38,208 H224"/>
+<circle class="dot" cx="38" cy="208" r="4.5"/>
+<path class="wire" d="M38,175 V208 M38,208 V221 M77,175 V221"/>
+<circle class="term" cx="38" cy="228" r="7"/>
+<circle class="term" cx="77" cy="228" r="7"/>
+</svg>

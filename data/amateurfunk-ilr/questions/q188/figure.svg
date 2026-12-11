@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 743 675" width="743" height="675" role="img" aria-labelledby="t"><title id="t">Vierpol mit Spule in Reihe und Widerstand parallel, dazu vier Diagramme des Ausgangsspannungsverlaufs Uout über der Frequenz f</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <!-- table frame -->
+  <path class="wire" d="M27.5,0 V665"/>
+  <path class="wire" d="M0,176.5 H743 M0,308 H743 M0,427.5 H743 M0,543 H743 M0,664 H743"/>
+
+  <!-- circuit (row 1) -->
+  <path class="wire" d="M535,56 H549"/>
+  <path class="wire" d="M549,56 C552,49 555,43 559.5,43 C563,43 564.5,47.5 567.5,47.5 C570.5,47.5 572,43 575.5,43 C579,43 580.5,47.5 583.5,47.5 C586.5,47.5 588,43 591.5,43 C595,43 596.5,47.5 599.5,47.5 C602.5,47.5 604,43 607.5,43 C612,43 615,49 618,56"/>
+  <ellipse class="wire" cx="567.5" cy="57.5" rx="4" ry="10.5"/>
+  <ellipse class="wire" cx="583.5" cy="57.5" rx="4" ry="10.5"/>
+  <ellipse class="wire" cx="599.5" cy="57.5" rx="4" ry="10.5"/>
+  <path class="wire" d="M618,56 H676"/>
+  <path class="wire" d="M631,56 V84 M631,136 V160"/>
+  <rect class="res" x="622" y="84" width="19" height="52" rx="2"/>
+  <path class="wire" d="M532,160 H676"/>
+  <circle class="term" cx="532" cy="56" r="5"/>
+  <circle class="term" cx="679" cy="56" r="5"/>
+  <circle class="term" cx="530" cy="160" r="5"/>
+  <circle class="term" cx="679" cy="160" r="5"/>
+  <circle class="dot" cx="631" cy="56" r="4.5"/>
+  <circle class="dot" cx="631" cy="160" r="4.5"/>
+  <text class="lbl" x="534" y="114" style="font-size:20px">U</text>
+  <text class="lbl" x="549" y="118" style="font-size:14px">in</text>
+  <text class="lbl" x="659" y="114" style="font-size:20px">U</text>
+  <text class="lbl" x="674" y="118" style="font-size:14px">out</text>
+
+  <!-- graph 1 -->
+  <path class="wire" d="M52,294 V198"/>
+  <path class="arr" d="M52,196 44,217 60,217"/>
+  <path class="wire" d="M52,293 H170"/>
+  <path class="arr" d="M175,293 163,287 163,299"/>
+  <path class="wire" d="M52,240 C53.1667,239.333 56.5,236.5 59,236 C61.5,235.5 64.3333,236.5 67,237 C69.6667,237.5 72.3333,238.333 75,239 C77.6667,239.667 80.3333,240.333 83,241 C85.6667,241.667 88.3333,242.333 91,243 C93.6667,243.667 96.3333,244.333 99,245 C101.667,245.667 104.333,246.167 107,247 C109.667,247.833 112.333,248.667 115,250 C117.667,251.333 120.333,253 123,255 C125.667,257 128.333,259.333 131,262 C133.667,264.667 136.333,267.833 139,271 C141.667,274.167 144.333,278.333 147,281 C149.667,283.667 152.333,285.5 155,287 C157.667,288.5 160.833,289.167 163,290 C165.167,290.833 167.167,291.667 168,292"/>
+  <text class="lbl" x="62" y="215" style="font-size:26px">U</text>
+  <text class="lbl" x="81" y="219" style="font-size:18px">out</text>
+  <text class="lbl" x="180" y="303" style="font-size:26px">f</text>
+
+  <!-- graph 2 -->
+  <path class="wire" d="M58,413 V321"/>
+  <path class="arr" d="M58,319 50,340 66,340"/>
+  <path class="wire" d="M58,412 H170"/>
+  <path class="arr" d="M175,412 163,406 163,418"/>
+  <path class="wire" d="M58,412 C59.1667,410.5 62.5,406 65,403 C67.5,400 70.3333,397 73,394 C75.6667,391 78.3333,387.667 81,385 C83.6667,382.333 86.3333,380 89,378 C91.6667,376 94.3333,374.5 97,373 C99.6667,371.5 102.333,369.833 105,369 C107.667,368.167 110.333,368.5 113,368 C115.667,367.5 118.333,366.667 121,366 C123.667,365.333 126.333,364.667 129,364 C131.667,363.333 134.333,362.667 137,362 C139.667,361.333 142.333,360.5 145,360 C147.667,359.5 150.5,359.333 153,359 C155.5,358.667 158.833,358.167 160,358"/>
+  <text class="lbl" x="68" y="338" style="font-size:26px">U</text>
+  <text class="lbl" x="87" y="342" style="font-size:18px">out</text>
+  <text class="lbl" x="180" y="422" style="font-size:26px">f</text>
+
+  <!-- graph 3 -->
+  <path class="wire" d="M57,531 V438"/>
+  <path class="arr" d="M57,436 49,457 65,457"/>
+  <path class="wire" d="M57,529 H170"/>
+  <path class="arr" d="M175,529 163,523 163,535"/>
+  <path class="wire" d="M58,530 C59.3333,528.333 63.3333,524.167 66,520 C68.6667,515.833 71.3333,510 74,505 C76.6667,500 79.3333,494.667 82,490 C84.6667,485.333 87.3333,480.167 90,477 C92.6667,473.833 95.6667,472.167 98,471 C100.333,469.833 102,468.667 104,470 C106,471.333 107.667,474.5 110,479 C112.333,483.5 115.333,491.167 118,497 C120.667,502.833 123.333,509.5 126,514 C128.667,518.5 131.333,521.5 134,524 C136.667,526.5 140.667,528.167 142,529"/>
+  <text class="lbl" x="62" y="455" style="font-size:26px">U</text>
+  <text class="lbl" x="81" y="459" style="font-size:18px">out</text>
+  <text class="lbl" x="180" y="539" style="font-size:26px">f</text>
+
+  <!-- graph 4 -->
+  <path class="wire" d="M54,646 V553"/>
+  <path class="arr" d="M54,551 46,572 62,572"/>
+  <path class="wire" d="M54,645 H168"/>
+  <path class="arr" d="M173,645 161,639 161,651"/>
+  <path class="wire" d="M54,584 C55.3333,584.833 59.3333,587.167 62,589 C64.6667,590.833 67.3333,592.333 70,595 C72.6667,597.667 75.3333,600.5 78,605 C80.6667,609.5 83.3333,616.667 86,622 C88.6667,627.333 91.6667,634 94,637 C96.3333,640 97.6667,640.333 100,640 C102.333,639.667 105.333,638.5 108,635 C110.667,631.5 113.333,624.5 116,619 C118.667,613.5 121.333,606.333 124,602 C126.667,597.667 129.333,595.333 132,593 C134.667,590.667 137.333,589.167 140,588 C142.667,586.833 146.667,586.333 148,586"/>
+  <text class="lbl" x="60" y="570" style="font-size:26px">U</text>
+  <text class="lbl" x="79" y="574" style="font-size:18px">out</text>
+  <text class="lbl" x="178" y="655" style="font-size:26px">f</text>
+</svg>

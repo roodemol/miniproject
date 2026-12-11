@@ -26,10 +26,13 @@ CLIENT_LABEL_KEYS = (
 )
 
 
-def _labels(html: str) -> dict:
+def _labels(html: str, lang: str = "de") -> dict:
     match = re.search(r'<script id="training-labels"[^>]*>(.*?)</script>', html, re.S)
     assert match, "the training page must expose a training-labels block"
-    return json.loads(match.group(1))
+    data = json.loads(match.group(1))
+    # Sprint 5 (DES-010): both language label sets are embedded; the client picks one at runtime.
+    assert set(data) == {"fr", "de"}, "the labels block must carry both language sets"
+    return data[lang]
 
 
 def _training_html() -> str:

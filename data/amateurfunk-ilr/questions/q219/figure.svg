@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 198" width="337" height="198" role="img" aria-labelledby="t"><title id="t">Spannungsstabilisierung mit Vorwiderstand und zwei in Reihe geschalteten Zenerdioden Z1 und Z2; Uin liegt am Eingang, Uout wird an den Dioden abgenommen.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- top rail -->
+  <path class="wire" d="M 44 19 H 296"/>
+  <rect class="res" x="93" y="11" width="52" height="17" rx="2"/>
+  <!-- zener chain -->
+  <path class="wire" d="M 187.5 19 V 60"/>
+  <path class="wire" d="M 175 60 H 200"/>
+  <polygon class="res" points="176 84 199 84 187.5 62"/>
+  <path class="wire" d="M 200 60 V 68"/>
+  <path class="wire" d="M 187.5 84 V 107"/>
+  <path class="wire" d="M 175 108 H 200"/>
+  <polygon class="res" points="176 131 199 131 187.5 109"/>
+  <path class="wire" d="M 200 108 V 116"/>
+  <path class="wire" d="M 187.5 131 V 181"/>
+  <!-- bottom rail -->
+  <path class="wire" d="M 44 181 H 296"/>
+
+  <!-- Uin arrow -->
+  <path class="wire" d="M 37.5 26 V 152"/>
+  <polygon class="arr" points="31 152 44 152 37.5 167"/>
+  <!-- Uout arrow (ergänzt) -->
+  <path class="wire" d="M 288 26 V 152"/>
+  <polygon class="arr" points="281.5 152 294.5 152 288 167"/>
+
+  <!-- junction dot -->
+  <circle class="dot" cx="187.5" cy="19" r="4.5"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="37.5" cy="19" r="7"/>
+  <circle class="term" cx="37.5" cy="181" r="7"/>
+  <circle class="term" cx="303" cy="19" r="7"/>
+  <circle class="term" cx="303" cy="181" r="7"/>
+
+  <!-- labels -->
+  <text class="lbl" x="22" y="19" text-anchor="middle" dominant-baseline="central">+</text>
+  <text class="lbl" x="22" y="181" text-anchor="middle" dominant-baseline="central">-</text>
+  <text class="lbl" x="10" y="82">U<tspan style="font-size:14px" dy="5">in</tspan></text>
+  <text class="lbl" x="300" y="89" style="font-size:18px">U<tspan style="font-size:12px" dy="5">out</tspan></text>
+  <text class="lbl" x="170" y="79" text-anchor="end">Z<tspan style="font-size:14px" dy="5">1</tspan></text>
+  <text class="lbl" x="170" y="127" text-anchor="end">Z<tspan style="font-size:14px" dy="5">2</tspan></text>
+</svg>

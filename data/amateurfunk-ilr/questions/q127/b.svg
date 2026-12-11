@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 69" width="356" height="69" role="img" aria-labelledby="q127-b-title">
+  <title id="q127-b-title">Antworttext b: Inversement proportionnelle. / Umgekehrt proportional.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <text x="10.7" y="33.1" font-family="Georgia,Times New Roman,serif" font-size="29.0" fill="#000">Inversement proportionnelle.</text>
+  <text x="10.7" y="62.1" font-family="Georgia,Times New Roman,serif" font-style="italic" font-size="24.8" fill="#888">Umgekehrt proportional</text>
+</svg>

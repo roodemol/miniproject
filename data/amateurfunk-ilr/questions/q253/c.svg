@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 39" width="202" height="39" role="img" aria-labelledby="q253-c-title">
+  <title id="q253-c-title">Formelzeile: f1, f2, f1·f2, f1−f2 (Antwort c).</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <text class="lbl" x="8.1" y="30.4" style="font-size:23.4px"><tspan>f</tspan><tspan font-size="16" dy="8.4">1</tspan><tspan dy="-8.4">, f</tspan><tspan font-size="16" dy="8.4">2</tspan><tspan dy="-8.4">, f</tspan><tspan font-size="16" dy="8.4">1</tspan><tspan dy="-8.4">·f</tspan><tspan font-size="16" dy="8.4">2</tspan><tspan dy="-8.4">, f</tspan><tspan font-size="16" dy="8.4">1</tspan><tspan dy="-8.4">−f</tspan><tspan font-size="16" dy="8.4">2</tspan></text>
+</svg>

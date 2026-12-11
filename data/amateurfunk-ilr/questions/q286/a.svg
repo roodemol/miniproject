@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441 202" width="441" height="202" role="img" aria-labelledby="q286-a-title">
+  <title id="q286-a-title">Blockschaltbild a: Mikrofon, Oszillator OSC, Mischer, Filter, Treiber DRIVER und Endstufe PA mit Antenne; VFO unter dem Mischer.</title>
+<style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+  <path class="wire" d="M8.0,68.0 L8.0,86.0"/>
+  <path class="wire" d="M8.0,77.0 L34.0,77.0"/>
+  <path class="wire" d="M34.0,63.0 L34.0,90.0"/>
+  <rect x="38.0" y="66.0" width="6.0" height="22.0" fill="#000"/>
+  <path class="wire" d="M46.0,63.0 L46.0,90.0"/>
+  <path class="wire" d="M46.0,77.0 L67.0,77.0"/>
+  <rect class="res" x="67.0" y="54.0" width="43.0" height="46.0"/>
+  <path class="wire" d="M71.7,65.0 q5.6,-12.0 11.2,0 q5.6,12.0 11.2,0 q5.6,-12.0 11.2,0"/>
+  <path class="wire" d="M71.7,77.0 q5.6,-12.0 11.2,0 q5.6,12.0 11.2,0 q5.6,-12.0 11.2,0"/>
+  <path class="wire" d="M71.7,89.0 q5.6,-12.0 11.2,0 q5.6,12.0 11.2,0 q5.6,-12.0 11.2,0"/>
+  <rect class="res" x="139.0" y="54.0" width="44.0" height="46.0"/>
+  <path class="wire" d="M144.3,59.5 L177.7,94.5"/>
+  <path class="wire" d="M177.7,59.5 L144.3,94.5"/>
+  <rect class="res" x="211.0" y="54.0" width="44.0" height="46.0"/>
+  <path class="wire" d="M215.8,65.0 q5.7,-12.0 11.4,0 q5.7,12.0 11.4,0 q5.7,-12.0 11.4,0"/>
+  <path class="wire" d="M215.8,77.0 q5.7,-12.0 11.4,0 q5.7,12.0 11.4,0 q5.7,-12.0 11.4,0"/>
+  <path class="wire" d="M215.8,89.0 q5.7,-12.0 11.4,0 q5.7,12.0 11.4,0 q5.7,-12.0 11.4,0"/>
+  <path class="wire" d="M228,71 L238,59 M228,95 L238,83"/>
+  <rect class="res" x="283.0" y="54.0" width="44.0" height="46.0"/>
+  <path class="wire" d="M295.3,66.9 L295.3,87.1 L316.0,77.0 L295.3,66.9"/>
+  <rect class="res" x="354.0" y="54.0" width="44.0" height="46.0"/>
+  <path class="wire" d="M366.3,66.9 L366.3,87.1 L387.0,77.0 L366.3,66.9"/>
+  <rect class="res" x="140.0" y="129.0" width="43.0" height="46.0"/>
+  <path class="wire" d="M144.7,140.0 q5.6,-12.0 11.2,0 q5.6,12.0 11.2,0 q5.6,-12.0 11.2,0"/>
+  <path class="wire" d="M144.7,152.0 q5.6,-12.0 11.2,0 q5.6,12.0 11.2,0 q5.6,-12.0 11.2,0"/>
+  <path class="wire" d="M144.7,164.0 q5.6,-12.0 11.2,0 q5.6,12.0 11.2,0 q5.6,-12.0 11.2,0"/>
+  <path class="wire" d="M144.3,170.4 L171.8,139.1"/>
+  <polygon class="arr" points="174.9,135.7 173.3,144.1 166.7,138.3"/>
+  <path class="wire" d="M110.0,77.0 L139.0,77.0"/>
+  <path class="wire" d="M183.0,77.0 L211.0,77.0"/>
+  <path class="wire" d="M255.0,77.0 L283.0,77.0"/>
+  <path class="wire" d="M327.0,77.0 L354.0,77.0"/>
+  <path class="wire" d="M161.0,100.0 L161.0,129.0"/>
+  <path class="wire" d="M398.0,77.0 L421.0,77.0"/>
+  <path class="wire" d="M421.0,19.0 L421.0,77.0"/>
+  <path class="wire" d="M410.0,11.0 L421.0,19.0"/>
+  <path class="wire" d="M432.0,11.0 L421.0,19.0"/>
+  <path class="wire" d="M421.0,11.0 L421.0,19.0"/>
+  <circle class="term" cx="416.0" cy="77.0" r="5.0"/>
+  <path class="wire" d="M416.0,82.0 L416.0,88.0"/>
+  <path class="wire" d="M401.0,89.0 L431.0,89.0"/>
+  <text class="lbl" x="88.5" y="49.5" text-anchor="middle" style="font-size:17.0px">OSC</text>
+  <text class="lbl" x="303.5" y="47.0" text-anchor="middle" style="font-size:17.0px">DRIVER</text>
+  <text class="lbl" x="376.5" y="46.0" text-anchor="middle" style="font-size:17.0px">PA</text>
+  <text class="lbl" x="161.5" y="196.0" text-anchor="middle" style="font-size:17.0px">VFO</text>
+</svg>

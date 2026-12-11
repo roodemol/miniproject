@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 196" width="305" height="196" role="img" aria-labelledby="q231-c-title">
+<title id="q231-c-title">Gegentakt-Mischerschaltung c: RF-mod-Quelle, Eingangstransformator mit Mittelanzapfung, zwei Dioden, Ausgangstransformator und OSC-Einspeisung</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+<!-- Anschlussklemmen -->
+<circle class="term" cx="59" cy="13" r="5"/>
+<circle class="term" cx="60" cy="116" r="5"/>
+<circle class="term" cx="283" cy="12" r="5"/>
+<circle class="term" cx="283" cy="113" r="5"/>
+<!-- RF-mod-Quelle (drei gestapelte Sinuswellen) -->
+<path class="wire" d="M59,18 V50"/>
+<circle class="term" cx="62" cy="67" r="16.5"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M52,61 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M52,67 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M52,73 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path class="wire" d="M60,84 V111"/>
+<path class="wire" d="M64,12 H87"/>
+<path class="wire" d="M64,116 H87"/>
+<!-- Eingangstransformator -->
+<path class="wire" d="M87,12 V22"/>
+<path class="wire" d="M87,22 A13,10.2 0 0 1 87,42.5 A13,10.2 0 0 1 87,63 A13,10.2 0 0 1 87,83.5 A13,10.2 0 0 1 87,104"/>
+<path class="wire" d="M87,104 V116"/>
+<path style="fill:none;stroke:#000;stroke-width:1.8" d="M102.3,18 V106"/>
+<path style="fill:none;stroke:#000;stroke-width:1.8" d="M105.7,18 V106"/>
+<path class="wire" d="M120,12 V22"/>
+<path class="wire" d="M120,22 A11,10.2 0 0 0 120,42.5 A11,10.2 0 0 0 120,63 A11,10.2 0 0 0 120,83.5 A11,10.2 0 0 0 120,104"/>
+<path class="wire" d="M120,104 V116"/>
+<!-- oberer Zweig: Sekundaer -> obere Diode -> Ausgangstransformator -->
+<path class="wire" d="M120,12 H157"/>
+<path class="wire" d="M157,3 V21 L173,12 Z"/>
+<path class="wire" d="M173,3 V21"/>
+<path class="wire" d="M173,12 H222"/>
+<!-- unterer Zweig -->
+<path class="wire" d="M120,115 H157"/>
+<path class="wire" d="M157,106 V124 L173,115 Z"/>
+<path class="wire" d="M173,106 V124"/>
+<path class="wire" d="M173,115 H222"/>
+<!-- Ausgangstransformator -->
+<path class="wire" d="M222,12 V24"/>
+<path class="wire" d="M222,24 A8,10.1 0 0 1 222,44.2 A8,10.1 0 0 1 222,64.4 A8,10.1 0 0 1 222,84.6 A8,10.1 0 0 1 222,104.8"/>
+<path class="wire" d="M222,104.8 V115"/>
+<path style="fill:none;stroke:#000;stroke-width:2" d="M234,20 V106"/>
+<path style="fill:none;stroke:#000;stroke-width:2" d="M237,20 V106"/>
+<path class="wire" d="M248,12 V24"/>
+<path class="wire" d="M248,24 A8,10.1 0 0 0 248,44.2 A8,10.1 0 0 0 248,64.4 A8,10.1 0 0 0 248,84.6 A8,10.1 0 0 0 248,104.8"/>
+<path class="wire" d="M248,104.8 V115"/>
+<path class="wire" d="M248,12 H278"/>
+<path class="wire" d="M248,113 H278"/>
+<!-- Mittelanzapfung Sekundaer -> OSC unten -->
+<path class="wire" d="M120,63 H135 V156 H154"/>
+<circle class="dot" cx="120" cy="63" r="4.5"/>
+<!-- OSC unten (drei gestapelte Sinuswellen) -->
+<circle class="term" cx="171" cy="156" r="17"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M161,150 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M161,156 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path style="fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" d="M161,162 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0 q2.1,6 4.2,0 q2.1,-6 4.2,0"/>
+<path class="wire" d="M188,156 H201"/>
+<!-- Rueckleitung zur Mittelanzapfung des Ausgangstransformators -->
+<path class="wire" d="M201,156 V63 H222"/>
+<circle class="dot" cx="222" cy="63" r="4.5"/>
+<!-- Beschriftungen -->
+<text class="lbl" x="10" y="66" style="font-size:14px">RF</text>
+<text class="lbl" x="9" y="78" style="font-size:14px">mod</text>
+<text class="lbl" x="279" y="66" style="font-size:13px">AF</text>
+<text class="lbl" x="159" y="190" style="font-size:13px">OSC</text>
+</svg>

@@ -3,27 +3,27 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 4                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
+current_sprint: 5                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-10-2311.yaml"   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 8.6                           # Composite score 0-10 (mean of the 8 dimensions; delivery snapshot)
+  score: 7.8                           # Composite score 0-10 (mean of the 8 dimensions; sprint-5 review snapshot)
   dimensions:
-    requirements_coverage: 10          # 0-10: % of REQ with linked passing tests
-    test_pass_rate: 10                 # 0-10: % of tests passing
-    design_debt: 9                     # 0-10: inverse of known shortcuts
-    review_findings: 9                 # 0-10: ratio of resolved findings (14 MEDIUM fixed; 23 LOW open, non-blocking)
-    complexity_budget: 4               # 0-10: budget consumption ratio (6/3 — over budget, DEC-019)
-    traceability: 10                   # 0-10: % of artefacts with traces (REQ matrix rebuilt in FIX)
-    git_hygiene: 9                     # 0-10: branch health (delivered, cleaned up)
-    ai_integrity: 8                    # 0-10: unverified assertions caught by the devil's advocate and corrected
-  last_computed: "2026-12-11T00:00:00Z"  # ISO 8601 timestamp
+    requirements_coverage: 10          # 0-10: % of REQ with linked passing tests (REQ-009/010 covered)
+    test_pass_rate: 10                 # 0-10: % of tests passing (124 pytest + 66 node, all green)
+    design_debt: 7                     # 0-10: inverse of known shortcuts (wiring-layer issues found at review)
+    review_findings: 4                 # 0-10: ratio of resolved findings (0/11 MEDIUM resolved yet; fix pending)
+    complexity_budget: 5               # 0-10: budget consumption ratio (3/3 — at the cap)
+    traceability: 10                   # 0-10: % of artefacts with traces
+    git_hygiene: 8                     # 0-10: branch health (sprint branch + feature branch; parallel work uncommitted)
+    ai_integrity: 8                    # 0-10: unverified/over-claimed assertions caught by the devil's advocate
+  last_computed: "2026-12-11T14:05:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -33,7 +33,7 @@ health:
 # Incremented: Gate decision accepted without modification, single-word confirmation of artefact
 # Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
 # Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
-consecutive_acceptances: 0             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+consecutive_acceptances: 4             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
 pushback_dismissed: 0                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
 
 # P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
@@ -45,12 +45,12 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: "2026-12-10T22:57:18.331723Z"                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-11T13:21:15.742013Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: ""                 # HEAD SHA at the start of the current creator activity — cleared after reconciliation (TASK-022 reconciled)
+activity_start_sha: ""                 # HEAD SHA at the start of the current creator activity — cleared after reconciliation (TASK-006 reconciled)
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -758,60 +758,104 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-11T00:00:00Z"
     summarized: true
     decision: summarize
+  # --- Sprint 4 / integrate closure (coach, moment activity_closure:/gse:integrate) ---
+  - axis: pedagogy
+    moment: "activity_closure:/gse:integrate"
+    observation: "Proposed the P14 preamble for the pending compound Axe 3 topic 'claim provenance' (RVW-158/159); the second topic ('one source of truth for a comparison rule', RVW-163) is queued to avoid two concepts in one beginner preamble."
+    evidence: "compound.md Axe 3; RVW-158/159; learning_preambles empty; preamble cap 3/3 unused"
+    severity: info
+    timestamp: "2026-12-11T09:00:36Z"
+    sprint: 4
+    summarized: false
+    decision: propose
+  - axis: workflow_health
+    moment: "activity_closure:/gse:integrate"
+    observation: "All 7 workflow axes returned skip — each signal is already advised this sprint or capitalized as review.custom_checks[0..5]; re-advising would saturate."
+    evidence: "coach run at /gse:integrate; config review.custom_checks[0..5]"
+    severity: info
+    timestamp: "2026-12-11T09:00:36Z"
+    sprint: 4
+    summarized: false
+    decision: skip
+  # --- Sprint 5 promotion (coach, moment /gse:plan --strategic) ---
+  - axis: quality_trends
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "NEW signal: TASK-006 (R4 browser-localStorage persistence) may trip the RVW-116 accepted-risk tripwire (persistence → withhold the answer key until submit + server-side scoring); nothing tracked it. Advised to resolve at REQS/DESIGN before PRODUCE."
+    evidence: "sprint-4 design.md RVW-116; compound.md; TASK-006 scope; sprint-05 seeded files silent"
+    severity: medium
+    timestamp: "2026-12-11T09:06:00Z"
+    sprint: 5
+    summarized: false
+    decision: advise
+    recommended_action: "Confirm at REQS/DESIGN which side of the RVW-116 tripwire R4 falls on; a new DEC- if tripped."
+    dismissible: true
+  - axis: sprint_velocity
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "skip — over-cap trend (9/7, 3/3, 8/3, 6/3) already advised twice; sprint 5 at 3/3 is the advised correction, not a new problem. workflow_health and sustainability also skip (already capitalized/advised)."
+    evidence: "workflow_observations ledger; plan-summary 04"
+    severity: info
+    timestamp: "2026-12-11T09:06:00Z"
+    sprint: 5
+    summarized: false
+    decision: skip
+  # --- Sprint 5 / REQS closure (coach, moment activity_closure:/gse:reqs) ---
+  - axis: workflow_health
+    moment: "activity_closure:/gse:reqs"
+    observation: "Caught an artefact inconsistency: REQ-009/REQ-010 bodies read 'draft' while the file frontmatter and traceability matrix read 'approved'. Fixed immediately (bodies aligned to approved)."
+    evidence: "coach run at /gse:reqs; reqs.md REQ-009/REQ-010 body vs frontmatter/matrix"
+    severity: low
+    timestamp: "2026-12-11T11:35:45Z"
+    sprint: 5
+    summarized: false
+    decision: advise
+    recommended_action: "Align the REQ body status with the file/matrix — done."
+    dismissible: true
+  - axis: quality_trends
+    moment: "activity_closure:/gse:reqs"
+    observation: "skip — REQS caught its HIGH before any code (RVW-168), 2nd consecutive sprint (detection moving left); all other axes already advised/capitalized."
+    evidence: "RVW-168; workflow_observations ledger"
+    severity: info
+    timestamp: "2026-12-11T11:35:45Z"
+    sprint: 5
+    summarized: false
+    decision: skip
 
-last_activity: "/gse:deliver"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-11T00:00:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:fix"               # e.g., /gse:produce
+last_activity_timestamp: "2026-12-11T14:07:59Z"  # ISO 8601 timestamp
 
 activity_history:                      # list of { activity, completed_at, sprint, notes }
-  # Sprint 4 history — reset at PLAN promotion (sprint 3's history is archived in docs/sprints/sprint-03/plan-summary.md).
-  - activity: /gse:collect
-    completed_at: "2026-12-10T21:16:00Z"
-    sprint: 4
-    notes: "Sprint 4 opening inventory — code/tests/data/docs complete; sprints 1-3 full, sprint 4 seeded"
-  - activity: /gse:assess
-    completed_at: "2026-12-10T21:20:00Z"
-    sprint: 4
-    notes: "R2 partial (TASK-004), R3 partial (TASK-022/023/013), R4 partial (TASK-006); all gaps already in the pool"
-  - activity: /gse:plan
-    completed_at: "2026-12-10T21:50:38Z"
-    sprint: 4
-    notes: "Sprint 4 planned: TASK-004 (3) + TASK-022 (3) = 6 pts; over budget accepted (DEC-019)"
   - activity: /gse:reqs
-    completed_at: "2026-12-10T22:01:58Z"
-    sprint: 4
-    notes: "REQ-003 reworked (About: heading, merged intro, EUPL link, AI note removed); REQ-007 (match-text/open-text) + REQ-008 (mode screen) added; REQ-006 extended (all types in a session); DEC-020 (R3 phased); requirements-analyst pass RVW-101..113 resolved"
+    completed_at: "2026-12-11T11:35:45Z"
+    sprint: 5
+    notes: "REQ-009 (progress persistence: answered/attempts/correct/last timestamp/last answer, per area, reset, graceful degradation) + REQ-010 (runtime FR⇄DE switch, mid-question, persisted preference, fallback) added; REQ-003 AC3 cross-referenced; OQ-005..008 opened for DESIGN; requirements-analyst pass RVW-168..182 (1 HIGH resolved)"
   - activity: /gse:design
-    completed_at: "2026-12-10T22:07:39Z"
-    sprint: 4
-    notes: "DES-007 (mode screen, own page /amateurfunk/{level}/modes) + DES-008 (match-text/open-text answering); DEC-021; REQ-003 About change rolled back (belongs to TASK-019); OQ-003/OQ-004 resolved; security pass RVW-114..118"
+    completed_at: "2026-12-11T13:17:13Z"
+    sprint: 5
+    notes: "DES-009 (progress.js DOM-free module, per-area localStorage record v1, reset with confirmation, summary line, graceful degradation) + DES-010 (client-side runtime FR⇄DE re-render, safe DOM APIs); DEC-024/025/026; OQ-005..008 resolved; security pass RVW-184..189 (1 MEDIUM amended); architect checklist clean; 6 inform-tier decisions accepted"
   - activity: /gse:preview
-    completed_at: "2026-12-10T22:21:11Z"
-    sprint: 4
-    notes: "Static preview approved (mode screen + text/open question types); UX pass RVW-119..130 (1 HIGH + 6 MEDIUM + 5 LOW) folded into DES-007/008 and pool TASK-025"
+    completed_at: "2026-12-11T13:23:19Z"
+    sprint: 5
+    notes: "Static preview preview/sprint-05/vorschau.html (progress line + reset with confirm + live FR⇄DE switch, 3 states); UX pass RVW-190..201 (1 HIGH — keyboard-operable language switch — fixed in the mock-up; MEDIUM items recorded for PRODUCE); approved by the user"
   - activity: /gse:tests
-    completed_at: "2026-12-10T22:22:48Z"
-    sprint: 4
-    notes: "Test strategy updated: TST-028..037 (REQ-006/007/008 + REQ-103 policy TST); API shapes unchanged (DES-008)"
+    completed_at: "2026-12-11T13:24:50Z"
+    sprint: 5
+    notes: "Test strategy updated: TST-040..051 (REQ-009 ×6, REQ-010 ×4, 2 policy — safe re-render RVW-184 + per-area key DEC-024) for the DOM-free progress.js module and the runtime language switch; no strategy/spec review auto-trigger fired"
   - activity: /gse:produce
-    completed_at: "2026-12-10T22:55:00Z"
-    sprint: 4
-    notes: "TASK-004 (match-text/open-text, TCP-009: 102 pytest + 26 node) and TASK-022 (mode screen, TCP-010: 113 pytest + 26 node); both TASKs → review"
+    completed_at: "2026-12-11T13:42:06Z"
+    sprint: 5
+    notes: "TASK-006 produced (ATDD: TST-040..051 red first, then code): new src/static/progress.js + runtime FR⇄DE switch; 124 pytest + 66 node green (was 114 + 41); TCP-011; scope reconciliation all aligned; TASK-006 → review; feature branch merged (ff) into the sprint integration branch"
   - activity: /gse:review
-    completed_at: "2026-12-10T23:05:00Z"
-    sprint: 4
-    notes: "7 perspectives (6 parallel + devil's advocate): 37 findings (0 HIGH, 14 MEDIUM, 23 LOW); no regression; security clean; fix inserted; TASK-004/022 → fixing"
+    completed_at: "2026-12-11T14:05:00Z"
+    sprint: 5
+    notes: "7 perspectives (6 parallel + devil's advocate, isolated): 41 findings — 0 HIGH, 11 MEDIUM, 30 LOW; regression clean (124/66 vs 114/41); security posture holds, DEC-023 tripwire not tripped; user-reported RVW-332 (re-answering needs the reset, which loses the stats); fix inserted before deliver; TASK-006 → fixing; review_findings_open 11; health 7.8"
   - activity: /gse:fix
-    completed_at: "2026-12-10T23:15:00Z"
-    sprint: 4
-    notes: "All 14 MEDIUM findings fixed (13 commits, branch gse/sprint-04/fix/rvw-medium merged back); 114 pytest + 41 node green; DEC-022 (catalogue order); RVW-160 counter reconciled; TASK-004/022 → done"
-  - activity: /gse:deliver
-    completed_at: "2026-12-11T00:00:00Z"
-    sprint: 4
-    notes: "Sprint 4 delivered: main @ 1fdff96, tag v0.4.0; TASK-004/022 delivered; branches cleaned; LC02→LC03"
+    completed_at: "2026-12-11T14:07:59Z"
+    sprint: 5
+    notes: "All 41 findings fixed (11 MEDIUM + 30 LOW; RVW-305 undo explicitly accepted as out of scope; RVW-331 info no-op); regression tests committed red first, then green; 126 pytest + 83 node green (was 124 + 66); TASK-006 → done (review_findings_fixed 41); review_findings_open 0; fix branch merged (ff) into the sprint integration branch"
+
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume
-  TASK-004: done
-  TASK-005: delivered
+  # Sprint 4 delivered: TASK-004, TASK-005, TASK-015..018, TASK-022 archived to backlog-archive.yaml.
   TASK-006: open
   TASK-007: open
   TASK-008: open
@@ -819,20 +863,15 @@ task_status_snapshot:                  # map TASK-id → status at the end of th
   TASK-010: open
   TASK-011: open
   TASK-013: open
-  TASK-015: delivered
-  TASK-016: delivered
-  TASK-017: delivered
-  TASK-018: delivered
   TASK-019: open
   TASK-020: open
   TASK-021: open
-  TASK-022: done
   TASK-023: open
   TASK-024: open
   TASK-025: open
 
 # Review findings counter (used by hooks)
-review_findings_open: 0
+review_findings_open: 0                # sprint 5: all 41 fixed (RVW-202..332); HIGH: 0
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.

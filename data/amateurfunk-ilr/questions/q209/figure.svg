@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 280" width="402" height="280" role="img" aria-labelledby="t"><title id="t">Spannungsstabilisierung mit Vorwiderstand R_1, Zenerdiode z und Lastwiderstand R_2; Ein- und Ausgangsspannung.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- input rail -->
+  <text class="lbl" x="16" y="45" style="font-size:18px">+</text>
+  <circle class="term" cx="41" cy="38" r="5"/>
+  <path class="wire" d="M41,38 H92 M143,38 H358"/>
+  <rect class="res" x="92" y="30" width="51" height="16" rx="2"/>
+  <circle class="term" cx="358" cy="38" r="5"/>
+  <!-- U_in arrow -->
+  <path class="wire" d="M40.5,30 V230"/>
+  <path class="arr" d="M40.5,257 L34,234 L47,234 Z"/>
+  <text class="lbl" x="10" y="148" style="font-size:18px">U<tspan font-size="12" dy="5">in</tspan></text>
+  <text class="lbl" x="18" y="266" style="font-size:18px">&#8722;</text>
+  <circle class="term" cx="40" cy="262" r="5"/>
+  <path class="wire" d="M40,262 H358"/>
+  <circle class="term" cx="358" cy="262" r="5"/>
+  <!-- zener Z -->
+  <path class="wire" d="M179,38 V131 M179,151 V262"/>
+  <polygon class="wire" points="167,151 191,151 179,131"/>
+  <path class="wire" d="M165,131 H193"/>
+  <text class="lbl" x="151" y="149" style="font-size:18px">z</text>
+  <!-- load resistor R_2 -->
+  <path class="wire" d="M280,38 V121 M280,171 V262"/>
+  <rect class="res" x="272" y="121" width="16" height="50" rx="2"/>
+  <text class="lbl" x="245" y="152" style="font-size:18px">R<tspan font-size="12" dy="5">2</tspan></text>
+  <!-- U_out arrow -->
+  <path class="wire" d="M358,38 V234"/>
+  <path class="arr" d="M358,258 L351,237 L365,237 Z"/>
+  <text class="lbl" x="360" y="155" style="font-size:18px">U<tspan font-size="12" dy="5">out</tspan></text>
+  <text class="lbl" x="110" y="22" style="font-size:18px">R<tspan font-size="12" dy="5">1</tspan></text>
+</svg>

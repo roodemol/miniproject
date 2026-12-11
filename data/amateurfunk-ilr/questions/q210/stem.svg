@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 181" width="248" height="181" role="img" aria-labelledby="q210-stem-title">
+<title id="q210-stem-title">Transformator mit Mittelanzapfung und zwei Dioden (Zweiweggleichrichter) mit Ausgangsspannung U_out</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M22,19 H62"/>
+  <path class="wire" d="M20,160 H62"/>
+  <path class="wire" d="M62,19 V32"/>
+  <path class="wire" d="M62,32 A16,14.0 0 0 1 62,60"/>
+  <path class="wire" d="M62,60 A16,14.5 0 0 1 62,89"/>
+  <path class="wire" d="M62,89 A16,14.0 0 0 1 62,117"/>
+  <path class="wire" d="M62,117 A16,14.5 0 0 1 62,146"/>
+  <path class="wire" d="M62,146 V160"/>
+  <path class="wire" d="M81,31 V146"/>
+  <path class="wire" d="M86,31 V146"/>
+  <path class="wire" d="M107,19 V32"/>
+  <path class="wire" d="M107,32 A15,14.0 0 0 0 107,60"/>
+  <path class="wire" d="M107,60 A15,14.5 0 0 0 107,89"/>
+  <path class="wire" d="M107,89 A15,14.5 0 0 0 107,118"/>
+  <path class="wire" d="M107,118 A15,15.0 0 0 0 107,148"/>
+  <path class="wire" d="M107,148 V160"/>
+  <path class="wire" d="M107,19 H220"/>
+  <polygon class="wire" points="148,19 130,8 130,30"/>
+  <path class="wire" d="M148,8 V30"/>
+  <path class="wire" d="M107,160.5 H176"/>
+  <polygon class="wire" points="147,160.5 129,150 129,171"/>
+  <path class="wire" d="M147,150 V171"/>
+  <path class="wire" d="M176,19 V160.5"/>
+  <path class="wire" d="M107,89 H220"/>
+  <path class="wire" d="M8,89 C12,81 17,81 21,89 C25,97 30,97 34,89"/>
+  <circle class="term" cx="22" cy="19" r="5"/>
+  <circle class="term" cx="20" cy="160" r="5"/>
+  <circle class="term" cx="220" cy="19" r="5"/>
+  <circle class="term" cx="220" cy="89" r="5"/>
+  <circle class="dot" cx="176" cy="19" r="4.5"/>
+  <text class="lbl" x="213" y="54" style="font-size:14px">U<tspan font-size="11" dy="4">out</tspan></text>
+</svg>

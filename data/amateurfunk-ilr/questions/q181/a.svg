@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 237 206" width="237" height="206" role="img" aria-labelledby="q181-a-title">
+  <title id="q181-a-title">Amplitudengang: Tiefpass, Uout sinkt mit steigender Frequenz.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M20,186 V36"/>
+  <path class="wire" d="M19,186 H208"/>
+  <path class="arr" d="M20,36 L8.5,69.5 L31.5,69.5 Z"/>
+  <path class="arr" d="M208,186 L175,174.5 L175,197.5 Z"/>
+  <path d="M23.0,98.5 C23.8,98.5 26.3,98.3 28.0,98.5 C29.7,98.7 31.3,99.2 33.0,99.5 C34.7,99.8 36.3,100.3 38.0,100.5 C39.7,100.7 41.3,100.2 43.0,100.5 C44.7,100.8 46.3,102.2 48.0,102.5 C49.7,102.8 51.3,102.2 53.0,102.5 C54.7,102.8 56.3,104.1 58.0,104.5 C59.7,104.9 61.3,104.7 63.0,105.0 C64.7,105.3 66.3,106.0 68.0,106.5 C69.7,107.0 71.3,107.7 73.0,108.0 C74.7,108.3 76.3,108.1 78.0,108.5 C79.7,108.9 81.3,110.0 83.0,110.5 C84.7,111.0 86.3,111.2 88.0,111.5 C89.7,111.8 91.3,112.1 93.0,112.5 C94.7,112.9 96.3,113.7 98.0,114.0 C99.7,114.3 101.3,114.1 103.0,114.5 C104.7,114.9 106.3,115.8 108.0,116.5 C109.7,117.2 111.3,117.8 113.0,118.5 C114.7,119.2 116.3,119.8 118.0,120.5 C119.7,121.2 121.3,122.1 123.0,123.0 C124.7,123.9 126.3,124.8 128.0,126.0 C129.7,127.2 131.3,128.5 133.0,130.0 C134.7,131.5 136.3,133.4 138.0,135.0 C139.7,136.6 141.3,137.8 143.0,139.5 C144.7,141.2 146.3,143.2 148.0,145.0 C149.7,146.8 151.3,148.2 153.0,150.0 C154.7,151.8 156.3,154.0 158.0,156.0 C159.7,158.0 161.3,160.0 163.0,162.0 C164.7,164.0 165.7,164.2 168.0,168.0 C170.3,171.8 175.5,182.2 177.0,185.0" style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round"/>
+  <text class="lbl" x="34" y="32" style="font-size:30px">U<tspan style="font-size:22px" dy="8">out</tspan></text>
+  <text class="lbl" x="217" y="196" style="font-size:32px">f</text>
+</svg>

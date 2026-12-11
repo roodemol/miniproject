@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571 240" width="571" height="240" role="img" aria-labelledby="q047-title">
+  <title id="q047-title">Zwei Skizzen: zwei parallele Leiter an einer Batterie U=1V; links Feldstärke E=1V/m über 1m, rechts gesucht E über 2m.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M77,61 H253 M77,174 H253"/>
+  <path class="wire" d="M77,61 V115 M77,121 V174"/>
+  <path class="wire" d="M58,115 H97 M67,121 H88"/>
+  <path class="wire" d="M248.0,61.0 L248.0,174.0"/><path class="arr" d="M248.0,174.0 L241.0,160.0 L255.0,160.0 Z"/><path class="arr" d="M248.0,61.0 L255.0,75.0 L241.0,75.0 Z"/>
+  <path class="wire" d="M388,11 H546 M388,227 H544"/>
+  <path class="wire" d="M388,11 V116 M388,121 V227"/>
+  <path class="wire" d="M369,116 H408 M378,121 H399"/>
+  <path class="wire" d="M534.0,11.0 L534.0,227.0"/><path class="arr" d="M534.0,227.0 L527.0,213.0 L541.0,213.0 Z"/><path class="arr" d="M534.0,11.0 L541.0,25.0 L527.0,25.0 Z"/>
+  <text class="lbl" x="47" y="106" text-anchor="middle">U=1V</text>
+  <text class="lbl" x="226" y="118" text-anchor="middle" transform="rotate(-90 226 118)">E=1V/m</text>
+  <text class="lbl" x="266" y="108" text-anchor="middle" transform="rotate(-90 266 108)">1m</text>
+  <text class="lbl" x="358" y="106" text-anchor="middle">U=1V</text>
+  <text class="lbl" x="514" y="112" text-anchor="middle" transform="rotate(-90 514 112)">E=?</text>
+  <text class="lbl" x="551" y="113" text-anchor="middle" transform="rotate(-90 551 113)">2m</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 236" width="414" height="236" role="img" aria-labelledby="q081-title">
+  <title id="q081-title">Oszillogramm: 10 Spalten, 8 Zeilen; in der Mittenlinie ein dichtes Signal; Maßstab 20mV/DIV und 2us/DIV.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path d="M56,16 H273 M56,16 V198 M56,198 H273 M273,16 V198 M77.7,16 V198 M99.4,16 V198 M121.1,16 V198 M142.8,16 V198 M164.5,16 V198 M186.2,16 V198 M207.9,16 V198 M229.6,16 V198 M251.3,16 V198 M56,38.8 H273 M56,61.5 H273 M56,84.2 H273 M56,107.0 H273 M56,129.8 H273 M56,152.5 H273 M56,175.2 H273" style="fill:none;stroke:#000;stroke-width:1.8;stroke-linejoin:round"/>
+  <path d="M56,107 H273" style="fill:none;stroke:#000;stroke-width:2"/>
+  <path d="M57.0,103 V111 M61.4,103 V111 M65.7,103 V111 M70.0,103 V111 M74.4,103 V111 M78.7,103 V111 M83.1,103 V111 M87.4,103 V111 M91.8,103 V111 M96.1,103 V111 M100.5,103 V111 M104.8,103 V111 M109.2,103 V111 M113.5,103 V111 M117.9,103 V111 M122.2,103 V111 M126.6,103 V111 M130.9,103 V111 M135.3,103 V111 M139.6,103 V111 M144.0,103 V111 M148.3,103 V111 M152.7,103 V111 M157.0,103 V111 M161.4,103 V111 M165.7,103 V111 M170.1,103 V111 M174.4,103 V111 M178.8,103 V111 M183.1,103 V111 M187.5,103 V111 M191.8,103 V111 M196.2,103 V111 M200.5,103 V111 M204.9,103 V111 M209.2,103 V111 M213.6,103 V111 M217.9,103 V111 M222.3,103 V111 M226.6,103 V111 M231.0,103 V111 M235.3,103 V111 M239.7,103 V111 M244.0,103 V111 M248.4,103 V111 M252.7,103 V111 M257.1,103 V111 M261.4,103 V111 M265.8,103 V111 M270.1,103 V111" style="fill:none;stroke:#000;stroke-width:2"/>
+  <text class="lbl" x="22" y="42" text-anchor="middle">+U</text>
+  <text class="lbl" x="36" y="113" text-anchor="middle">0</text>
+  <text class="lbl" x="27" y="185" text-anchor="middle">-U</text>
+  <text class="lbl" x="348" y="114" text-anchor="middle">20mV/DIV</text>
+  <text class="lbl" x="167" y="226" text-anchor="middle">2us/DIV</text>
+  <text class="lbl" x="286" y="202" text-anchor="middle">t</text>
+</svg>

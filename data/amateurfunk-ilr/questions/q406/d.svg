@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 159" width="344" height="159" role="img" aria-labelledby="q406-d-title">
+  <title id="q406-d-title">Antennenstrommessung: zwei antiparallele Dioden mit &#181;A-Messwerk, Ausgang ANT</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M34,18.5 H298"/>
+  <path class="wire" d="M109.5,18.5 V99.5"/>
+  <path class="wire" d="M222.5,18.5 V99.5"/>
+  <path class="wire" d="M109.5,58.5 H222.5"/>
+  <path class="wire" d="M109.5,99.5 H146"/>
+  <path class="wire" d="M183,99.5 H222.5"/>
+  <path class="wire" d="M157.5,8.5 V28.5 L173.5,18.5 Z"/>
+  <path class="wire" d="M173.5,8.5 V28.5"/>
+  <path class="wire" d="M172.5,49 V68 L156.5,58.5 Z"/>
+  <path class="wire" d="M156.5,49 V68"/>
+  <circle class="term" cx="164.5" cy="99.5" r="19"/>
+  <path class="wire" d="M155,109 L167,97"/>
+  <path class="arr" d="M176,88 L167.5,93.5 L172,98 Z"/>
+  <circle class="dot" cx="109.5" cy="18.5" r="4.5"/>
+  <circle class="dot" cx="222.5" cy="18.5" r="4.5"/>
+  <circle class="dot" cx="109.5" cy="58.5" r="4.5"/>
+  <circle class="dot" cx="222.5" cy="58.5" r="4.5"/>
+  <text class="lbl" x="306" y="24" style="font-size:14px">ANT</text>
+  <text class="lbl" x="167.5" y="135.5" text-anchor="middle" style="font-size:16px">&#181;A</text>
+</svg>

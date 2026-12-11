@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 221 132" width="221" height="132" role="img" aria-labelledby="t"><title id="t">Reihendiode mit parallel liegendem Kondensator; Eingangsspannung U_in, Ausgangsspannung U_out.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- series diode -->
+  <path class="wire" d="M21,20 H192"/>
+  <polygon class="wire" points="64,11 64,31 81,20"/>
+  <path class="wire" d="M81,11 V31"/>
+  <!-- shunt capacitor -->
+  <path class="wire" d="M136.5,20 V66 M136.5,72 V117"/>
+  <path class="wire" d="M123,66 H150 M123,72 H150"/>
+  <circle class="dot" cx="136.5" cy="20" r="4.5"/>
+  <circle class="dot" cx="136.5" cy="117" r="4.5"/>
+  <path class="wire" d="M21,117 H192"/>
+  <circle class="term" cx="21" cy="20" r="5"/>
+  <circle class="term" cx="192" cy="20" r="5"/>
+  <circle class="term" cx="21" cy="117" r="5"/>
+  <circle class="term" cx="192" cy="117" r="5"/>
+  <path class="wire" d="M0,131 H221"/>
+  <text class="lbl" x="10" y="72" style="font-size:14px">U<tspan font-size="10" dy="4">in</tspan></text>
+  <text class="lbl" x="183" y="72" style="font-size:14px">U<tspan font-size="10" dy="4">out</tspan></text>
+</svg>

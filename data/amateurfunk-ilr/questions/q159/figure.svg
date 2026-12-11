@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 115" width="150" height="115" role="img" aria-labelledby="t"><title id="t">Schaltzeichen eines Feldeffekt-Transistors (N-Kanal) mit den Anschlüssen G, D und S</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <path class="wire" d="M93,23 V51 H65"/>
+  <path class="wire" d="M65,47 V77"/>
+  <path class="wire" d="M36,71 H93 V100"/>
+  <path class="arr" d="M64,71 58,67 58,75"/>
+  <text class="lbl" x="93" y="17" style="font-size:11px" text-anchor="middle">D</text>
+  <text class="lbl" x="93" y="115" style="font-size:11px" text-anchor="middle">S</text>
+  <text class="lbl" x="30.5" y="75" style="font-size:11px" text-anchor="middle">G</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 881" width="285" height="881" role="img" aria-labelledby="q421-title">
+  <title id="q421-title">Vier Anpassnetzwerke an einer Doppelleitung: a) Widerstände mit Spule/Kondensator, b) Kondensatoren mit Spule/Kondensator, c) Widerstände mit Kondensatoren, d) Spulen mit Kondensatoren.</title>
+  <style>
+    .wire { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .res  { fill: #fff; stroke: #000; stroke-width: 3; }
+    .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; fill: #000; }
+    .dot  { fill: #000; }
+    .term { fill: #fff; stroke: #000; stroke-width: 3; }
+    .arr  { fill: #000; stroke: none; }
+  </style>
+  <path class="wire" d="M25.5,36 V880 M0,36 H285 M0,210 H285 M0,434 H285 M0,632 H41 M260,632 H285"/>
+  <path class="wire" d="M52,45 V208 M76,45 V208"/>
+  <path class="wire" d="M76,64.5 H114 M154,64.5 H228"/>
+  <rect class="res" x="114.0" y="56.5" width="40.0" height="16.0" rx="2"/>
+  <path class="wire" d="M52,177 H114 M154,177 H228"/>
+  <rect class="res" x="114.0" y="169.0" width="40.0" height="16.0" rx="2"/>
+  <circle class="term" cx="233" cy="64.5" r="4.5"/>
+  <circle class="term" cx="233" cy="177" r="4.5"/>
+  <circle class="dot" cx="76" cy="64.5" r="4.5"/>
+  <circle class="dot" cx="52" cy="177" r="4.5"/>
+  <circle class="dot" cx="188" cy="64.5" r="4.5"/>
+  <circle class="dot" cx="188" cy="177" r="4.5"/>
+  <path class="wire" d="M188,71.0 A5.3,5.3 0 0 1 188,79.5 A5.3,5.3 0 0 1 188,88.0 A5.3,5.3 0 0 1 188,96.5 A5.3,5.3 0 0 1 188,105.0"/>
+  <path class="wire" d="M188,135.0 A5.3,5.3 0 0 1 188,143.5 A5.3,5.3 0 0 1 188,152.0 A5.3,5.3 0 0 1 188,160.5 A5.3,5.3 0 0 1 188,169.0"/>
+  <path class="wire" d="M188,105 V120 M188,127 V135"/>
+  <path class="wire" d="M174.5,111.5 V135.5 M181.5,111.5 V135.5"/>
+  <path class="wire" d="M166,123.5 H178"/>
+  <path class="wire" d="M154,112.5 V134.5 M161,116.5 V130.5 M166,119.5 V127.5"/>
+  <path class="wire" d="M55,220 V410 M86,220 V410"/>
+  <path class="wire" d="M86,243 H181.5 M188.5,243 H234"/>
+  <path class="wire" d="M181.5,229 V257 M188.5,229 V257"/>
+  <path class="wire" d="M53,387.5 H181.5 M188.5,387.5 H234"/>
+  <path class="wire" d="M181.5,373.5 V401.5 M188.5,373.5 V401.5"/>
+  <circle class="term" cx="239" cy="243" r="4.5"/>
+  <circle class="term" cx="239" cy="387.5" r="4.5"/>
+  <circle class="dot" cx="86" cy="243" r="4.5"/>
+  <circle class="dot" cx="53" cy="387.5" r="4.5"/>
+  <circle class="dot" cx="137" cy="243" r="4.5"/>
+  <circle class="dot" cx="137" cy="387.5" r="4.5"/>
+  <path class="wire" d="M137,253.0 A7.3,7.3 0 0 1 137,264.8 A7.3,7.3 0 0 1 137,276.5 A7.3,7.3 0 0 1 137,288.2 A7.3,7.3 0 0 1 137,300.0"/>
+  <path class="wire" d="M137,330.0 A7.8,7.8 0 0 1 137,342.5 A7.8,7.8 0 0 1 137,355.0 A7.8,7.8 0 0 1 137,367.5 A7.8,7.8 0 0 1 137,380.0"/>
+  <path class="wire" d="M137,300 V311 M137,320 V330"/>
+  <path class="wire" d="M144.5,303.5 V327.5 M151.5,303.5 V327.5"/>
+  <path class="wire" d="M136,315.5 H148"/>
+  <path class="wire" d="M160,304.5 V326.5 M167,308.5 V322.5 M172,311.5 V319.5"/>
+  <path class="wire" d="M52,445 V600 M76,445 V600"/>
+  <path class="wire" d="M76,467.5 H155 M197.5,467.5 H236"/>
+  <rect class="res" x="155.0" y="459.5" width="42.5" height="16.0" rx="2"/>
+  <path class="wire" d="M52,590.5 H155 M197.5,590.5 H236"/>
+  <rect class="res" x="155.0" y="582.5" width="42.5" height="16.0" rx="2"/>
+  <circle class="term" cx="241" cy="467.5" r="4.5"/>
+  <circle class="term" cx="241" cy="590.5" r="4.5"/>
+  <circle class="dot" cx="76" cy="467.5" r="4.5"/>
+  <circle class="dot" cx="52" cy="590.5" r="4.5"/>
+  <circle class="dot" cx="115.5" cy="467.5" r="4.5"/>
+  <circle class="dot" cx="115.5" cy="590.5" r="4.5"/>
+  <path class="wire" d="M115.5,467.5 V498 M115.5,504 V555.5 M115.5,560.5 V590.5"/>
+  <path class="wire" d="M102.5,498.0 H128.5 M102.5,504.0 H128.5"/>
+  <path class="wire" d="M102.5,555.0 H128.5 M102.5,561.0 H128.5"/>
+  <circle class="dot" cx="115.5" cy="528.5" r="4.5"/>
+  <path class="wire" d="M128,517.5 V539.5 M135,521.5 V535.5 M140,524.5 V532.5"/>
+  <path class="wire" d="M115.5,528.5 H128"/>
+  <path class="wire" d="M52,640 V845 M76,640 V845"/>
+  <path class="wire" d="M76,672.5 H117 M167,672.5 H186 M186,672.5 H236"/>
+  <path class="wire" d="M117.0,672.5 A7.8,7.8 0 0 1 129.5,672.5 A7.8,7.8 0 0 1 142.0,672.5 A7.8,7.8 0 0 1 154.5,672.5 A7.8,7.8 0 0 1 167.0,672.5"/>
+  <path class="wire" d="M52,827 H117 M167,827 H186 M186,827 H236"/>
+  <path class="wire" d="M117.0,827 A7.8,7.8 0 0 0 129.5,827 A7.8,7.8 0 0 0 142.0,827 A7.8,7.8 0 0 0 154.5,827 A7.8,7.8 0 0 0 167.0,827"/>
+  <circle class="term" cx="241" cy="672.5" r="4.5"/>
+  <circle class="term" cx="241" cy="827" r="4.5"/>
+  <circle class="dot" cx="76" cy="672.5" r="4.5"/>
+  <circle class="dot" cx="52" cy="827" r="4.5"/>
+  <circle class="dot" cx="186" cy="672.5" r="4.5"/>
+  <circle class="dot" cx="186" cy="827" r="4.5"/>
+  <path class="wire" d="M186,672.5 V711 M186,717 V750 M186,750 V785 M186,791 V827"/>
+  <path class="wire" d="M173,711.0 H199 M173,717.0 H199"/>
+  <path class="wire" d="M173,785.0 H199 M173,791.0 H199"/>
+  <path class="wire" d="M198,739 V761 M205,743 V757 M210,746 V754"/>
+  <path class="wire" d="M186,750 H198"/>
+</svg>

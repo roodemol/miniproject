@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 279 297" width="279" height="297" role="img" aria-labelledby="t">
+  <title id="t">Vier Antwortmöglichkeiten mit Frequenzangaben: f1, f2, f1+f2, f1−f2; f1+f2, f1, f2, f1/f2; f1, f2, f1·f2, f1−f2; f1−f2, f1, f2.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <path class="wire" d="M0,28 H279 M0,80 H279 M0,165.5 H279 M0,233.5 H279 M0,286 H279"/>
+
+  <text class="lbl" x="54" y="66" style="font-size:22px">f<tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5">, f</tspan><tspan style="font-size:14px" dy="5">2</tspan><tspan style="font-size:22px" dy="-5">, f</tspan><tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5"> + f</tspan><tspan style="font-size:14px" dy="5">2</tspan><tspan style="font-size:22px" dy="-5">, f</tspan><tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5"> − f</tspan><tspan style="font-size:14px" dy="5">2</tspan></text>
+
+  <text class="lbl" x="45" y="126" style="font-size:22px">f<tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5"> + f</tspan><tspan style="font-size:14px" dy="5">2</tspan><tspan style="font-size:22px" dy="-5">,  f</tspan><tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5">,  f</tspan><tspan style="font-size:14px" dy="5">2</tspan><tspan style="font-size:22px" dy="-5">,</tspan></text>
+  <text class="lbl" x="211" y="108" style="font-size:22px">f<tspan style="font-size:14px" dy="5">1</tspan></text>
+  <path class="wire" d="M210,120 H232"/>
+  <text class="lbl" x="211" y="145" style="font-size:22px">f<tspan style="font-size:14px" dy="5">2</tspan></text>
+
+  <text class="lbl" x="45" y="216" style="font-size:22px">f<tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5">, f</tspan><tspan style="font-size:14px" dy="5">2</tspan><tspan style="font-size:22px" dy="-5">, f</tspan><tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5"> · f</tspan><tspan style="font-size:14px" dy="5">2</tspan><tspan style="font-size:22px" dy="-5">, f</tspan><tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5"> − f</tspan><tspan style="font-size:14px" dy="5">2</tspan></text>
+
+  <text class="lbl" x="45" y="266" style="font-size:22px">f<tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5"> − f</tspan><tspan style="font-size:14px" dy="5">2</tspan><tspan style="font-size:22px" dy="-5">,  f</tspan><tspan style="font-size:14px" dy="5">1</tspan><tspan style="font-size:22px" dy="-5">,  f</tspan><tspan style="font-size:14px" dy="5">2</tspan></text>
+</svg>

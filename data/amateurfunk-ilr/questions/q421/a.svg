@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 191 170" width="191" height="170" role="img" aria-labelledby="q421-a-title">
+  <title id="q421-a-title">Schaltbild a: Widerstand in Reihe, Spule zwischen den Ausgangsklemmen mit Erdung.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M9.5,8 V161"/>
+  <path class="wire" d="M33.5,8 V161"/>
+  <path class="wire" d="M33.5,29 H72"/>
+  <rect class="res" x="72" y="21.5" width="38" height="15" rx="1"/>
+  <path class="wire" d="M110,29 H177"/>
+  <path class="wire" d="M9.5,141 H72"/>
+  <rect class="res" x="72" y="133.5" width="38" height="15" rx="1"/>
+  <path class="wire" d="M110,141 H177"/>
+  <path class="wire" d="M143.5,29 L143.5,34 A5,5 0 0 1 143.5,44 A5,5 0 0 1 143.5,54 A5,5 0 0 1 143.5,64 A5,5 0 0 1 143.5,74 A5,5 0 0 1 143.5,84 A5,5 0 0 1 143.5,94 A5,5 0 0 1 143.5,104 A5,5 0 0 1 143.5,114 A5,5 0 0 1 143.5,124 A5,5 0 0 1 143.5,134 L143.5,141"/>
+  <path class="wire" d="M143.5,85 H132"/>
+  <path class="wire" d="M132,75 V95"/>
+  <path class="wire" d="M127,79.5 V90.5"/>
+  <path class="wire" d="M122,82.5 V87.5"/>
+  <circle class="dot" cx="33.5" cy="29" r="3"/>
+  <circle class="dot" cx="9.5" cy="141" r="3"/>
+  <circle class="dot" cx="143.5" cy="85" r="3"/>
+  <circle class="term" cx="180.5" cy="29" r="3.5"/>
+  <circle class="term" cx="180.5" cy="141" r="3.5"/>
+</svg>

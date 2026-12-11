@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 145" width="514" height="145" role="img" aria-labelledby="q233-c-title">
+<title id="q233-c-title">Demodulatorschaltung c: Eingangstransformator, Diode, zwei Siebkondensatoren, Lastwiderstand und RC-Tiefpass zum AF-Ausgang</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+<!-- Anschlussklemmen -->
+<circle class="term" cx="16" cy="26" r="5"/>
+<circle class="term" cx="16" cy="128" r="5"/>
+<circle class="term" cx="500" cy="12" r="5"/>
+<circle class="term" cx="500" cy="132" r="5"/>
+<!-- Eingangstransformator -->
+<path class="wire" d="M21,26 H58 V36"/>
+<path class="wire" d="M58,36 A12,11.5 0 0 1 58,59 A12,11.5 0 0 1 58,82 A12,11.5 0 0 1 58,105 A12,11.5 0 0 1 58,118"/>
+<path class="wire" d="M58,118 V128 H21"/>
+<path class="wire" d="M90,12 V36"/>
+<path class="wire" d="M90,36 A12,11.5 0 0 0 90,59 A12,11.5 0 0 0 90,82 A12,11.5 0 0 0 90,105 A12,11.5 0 0 0 90,118"/>
+<path class="wire" d="M90,118 V132"/>
+<!-- Sammelleitungen -->
+<path class="wire" d="M90,12 H500"/>
+<path class="wire" d="M90,132 H500"/>
+<!-- Diode -->
+<path class="wire" d="M164,3 V21 L180,12 Z"/>
+<path class="wire" d="M180,3 V21"/>
+<!-- Kondensator 1 -->
+<path class="wire" d="M151,12 V72"/>
+<path class="wire" d="M140,72 H162"/>
+<path class="wire" d="M140,77 H162"/>
+<path class="wire" d="M151,77 V132"/>
+<!-- Kondensator 2 -->
+<path class="wire" d="M198,12 V72"/>
+<path class="wire" d="M188,72 H209"/>
+<path class="wire" d="M188,77 H209"/>
+<path class="wire" d="M198,77 V132"/>
+<!-- Laengswiderstand -->
+<path class="wire" d="M246,12 V54"/>
+<rect class="res" x="241" y="54" width="10" height="39"/>
+<path class="wire" d="M246,93 V132"/>
+<!-- Querwiderstand -->
+<rect class="res" x="324" y="6" width="42" height="12"/>
+<path class="wire" d="M366,12 H465"/>
+<!-- Kondensator 3 -->
+<path class="wire" d="M465,12 V72"/>
+<path class="wire" d="M454,72 H476"/>
+<path class="wire" d="M454,77 H476"/>
+<path class="wire" d="M465,77 V132"/>
+<!-- Knotenpunkte -->
+<circle class="dot" cx="151" cy="12" r="4.5"/>
+<circle class="dot" cx="198" cy="12" r="4.5"/>
+<circle class="dot" cx="246" cy="12" r="4.5"/>
+<circle class="dot" cx="465" cy="12" r="4.5"/>
+<circle class="dot" cx="151" cy="132" r="4.5"/>
+<circle class="dot" cx="198" cy="132" r="4.5"/>
+<circle class="dot" cx="246" cy="132" r="4.5"/>
+<circle class="dot" cx="465" cy="132" r="4.5"/>
+<!-- Beschriftungen -->
+<text class="lbl" x="12" y="74" style="font-size:11px">RF</text>
+<text class="lbl" x="487" y="74" style="font-size:11px">AF</text>
+</svg>

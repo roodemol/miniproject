@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 437 257" width="437" height="257" role="img" aria-labelledby="q230-d-title">
+<title id="q230-d-title">Mischer: Eingangstransformator mit Kondensator, zwei Sekundärkreise mit Drehkondensatoren, zwei Dioden, zwei Widerstände und zwei Kondensatoren, Ausgang zu AF</title>
+<style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+
+<!-- Eingangsklemmen IF und Primärkreis -->
+<path class="wire" d="M36,50.5 H114.5 V63"/>
+<path class="wire" d="M36,188.5 H114.5 V175"/>
+<path class="wire" d="M114.5,63 A11.5,14 0 0 1 114.5,91 A11.5,14 0 0 1 114.5,119 A11.5,14 0 0 1 114.5,147 A11.5,14 0 0 1 114.5,175"/>
+
+<!-- Kondensator am Primärkreis -->
+<path class="wire" d="M81,50.5 V116.5"/>
+<path class="wire" d="M68,116.5 H95"/>
+<path class="wire" d="M68,121.5 H95"/>
+<path class="wire" d="M81,121.5 V188.5"/>
+
+<!-- oberer Sekundärkreis (Spule mit Drehkondensator) -->
+<path class="wire" d="M147,34 H183 V104 H147"/>
+<path class="wire" d="M147,34 V41 A7,7 0 0 0 147,55 A7,7 0 0 0 147,69 A7,7 0 0 0 147,83 A7,7 0 0 0 147,97 V104"/>
+<path class="wire" d="M168,65 H197"/>
+<path class="wire" d="M168,72 H197"/>
+<path class="wire" d="M168,80 L195,48"/>
+<path class="wire" d="M195,48 L190,47"/>
+<path class="wire" d="M195,48 L200,56"/>
+
+<!-- unterer Sekundärkreis -->
+<path class="wire" d="M147,139 H183 V207 H147"/>
+<path class="wire" d="M147,139 V145 A7,7 0 0 0 147,159 A7,7 0 0 0 147,173 A7,7 0 0 0 147,187 A7,7 0 0 0 147,201 V207"/>
+<path class="wire" d="M168,169.5 H197"/>
+<path class="wire" d="M168,176.5 H197"/>
+<path class="wire" d="M168,184 L195,152"/>
+<path class="wire" d="M195,152 L190,151"/>
+<path class="wire" d="M195,152 L200,160"/>
+
+<!-- obere und untere Schiene, Mittelabgriff -->
+<path class="wire" d="M164,34 V16.5 H415"/>
+<path class="wire" d="M164,207 V225.5 H415"/>
+<path class="wire" d="M164,104 V139"/>
+<path class="wire" d="M164,121.5 H353"/>
+
+<!-- Dioden -->
+<path class="wire" d="M212.5,6 L230,16.5 L212.5,27 Z"/>
+<path class="wire" d="M230.5,6 V27"/>
+<path class="wire" d="M212.5,215 L230,225.5 L212.5,236 Z"/>
+<path class="wire" d="M230.5,215 V236"/>
+
+<!-- Widerstände -->
+<path class="wire" d="M274,16.5 V46"/>
+<rect class="res" x="267" y="46" width="14" height="46"/>
+<path class="wire" d="M274,92 V150"/>
+<rect class="res" x="267" y="150" width="14" height="44"/>
+<path class="wire" d="M274,194 V225.5"/>
+
+<!-- Kondensatoren -->
+<path class="wire" d="M350,16.5 V65.5"/>
+<path class="wire" d="M336,65.5 H364"/>
+<path class="wire" d="M336,71.5 H364"/>
+<path class="wire" d="M350,71.5 V170.5"/>
+<path class="wire" d="M336,170.5 H364"/>
+<path class="wire" d="M336,176.5 H364"/>
+<path class="wire" d="M350,176.5 V225.5"/>
+
+<!-- Klemmen -->
+<circle class="term" cx="31" cy="50.5" r="5"/>
+<circle class="term" cx="31" cy="188.5" r="5"/>
+<circle class="term" cx="420" cy="17" r="5"/>
+<circle class="term" cx="420" cy="226" r="5"/>
+
+<!-- Knotenpunkte -->
+<circle class="dot" cx="81" cy="50.5" r="4.5"/>
+<circle class="dot" cx="81" cy="188.5" r="4.5"/>
+<circle class="dot" cx="164" cy="121.5" r="4.5"/>
+<circle class="dot" cx="274" cy="16.5" r="4.5"/>
+<circle class="dot" cx="274" cy="121.5" r="4.5"/>
+<circle class="dot" cx="274" cy="225.5" r="4.5"/>
+<circle class="dot" cx="350" cy="16.5" r="4.5"/>
+<circle class="dot" cx="350" cy="121.5" r="4.5"/>
+<circle class="dot" cx="350" cy="225.5" r="4.5"/>
+
+<!-- Beschriftungen -->
+<text class="lbl" x="31" y="125" style="font-size:14px" text-anchor="middle">IF</text>
+<text class="lbl" x="418.5" y="126" style="font-size:14px" text-anchor="middle">AF</text>
+</svg>

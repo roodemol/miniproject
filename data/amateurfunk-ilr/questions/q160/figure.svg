@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 115" width="150" height="115" role="img" aria-labelledby="t"><title id="t">Schaltzeichen eines Feldeffekt-Transistors (P-Kanal) mit den Anschlüssen G, D und S</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <path class="wire" d="M81,23 V49 H61"/>
+  <path class="wire" d="M61,44 V76"/>
+  <path class="wire" d="M40,72 H81 V101"/>
+  <path class="arr" d="M44,72 50,68 50,76"/>
+  <text class="lbl" x="82.5" y="19" style="font-size:11px" text-anchor="middle">D</text>
+  <text class="lbl" x="81.5" y="111" style="font-size:11px" text-anchor="middle">S</text>
+  <text class="lbl" x="29.5" y="75" style="font-size:11px" text-anchor="middle">G</text>
+</svg>

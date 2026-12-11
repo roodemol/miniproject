@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 107" width="252" height="107" role="img" aria-labelledby="q210-d-title">
+<title id="q210-d-title">Ausgangsspannung U_out(t) als konstante, glatte Gleichspannung</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M12,92 V4"/>
+  <path class="wire" d="M12,92 H232"/>
+  <path class="arr" d="M12.0,4.0 L19.0,22.0 L5.0,22.0 Z"/>
+  <path class="arr" d="M232.0,92.0 L214.0,99.0 L214.0,85.0 Z"/>
+  <path style="fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" d="M12,49 H221"/>
+  <text class="lbl" x="26" y="23" style="font-size:20px">U<tspan font-size="15" dy="5">out</tspan></text>
+  <text class="lbl" x="243" y="95" style="font-size:17px">t</text>
+</svg>

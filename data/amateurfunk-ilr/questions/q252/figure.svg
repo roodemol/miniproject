@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 194" width="500" height="194" role="img" aria-labelledby="t">
+  <title id="t">Blockschaltbild eines Überlagerungsempfängers: Antenne, Verstärker, zwei Mischer mit Oszillator, Verstärker, Demodulator, Verstärker, Lautsprecher und Netzteil (POWER SUPPLY).</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <path class="wire" d="M10,55 V8 M10,8 L2,-1 M10,8 L18,-1"/>
+  <path class="wire" d="M10,55 H28 M69,57 H90 M129,57 H150 M190,57 H210 M250,57 H271 M310,57 H392 M432,57 H452"/>
+  <path class="wire" d="M109.5,79 V100"/>
+
+  <rect class="res" x="28" y="36" width="41" height="43" rx="0"/>
+  <path class="wire" d="M39,46 V68 L62,57 Z"/>
+  <rect class="res" x="89" y="36" width="41" height="43" rx="0"/>
+  <path class="wire" d="M91,38 L128,77 M91,77 L128,38"/>
+  <rect class="res" x="150" y="36" width="41" height="43" rx="0"/>
+  <path class="wire" d="M160,46 V68 L183,57 Z"/>
+  <rect class="res" x="209" y="36" width="41" height="43" rx="0"/>
+  <path class="wire" d="M211,38 L248,77 M211,77 L248,38"/>
+  <rect class="res" x="270" y="36" width="41" height="43" rx="0"/>
+  <path class="wire" d="M280,46 V68 L303,57 Z"/>
+  <rect class="res" x="331" y="36" width="41" height="43" rx="0"/>
+  <path class="wire" d="M343,42 V71 L359,56.5 Z M359,42 V71"/>
+  <text class="lbl" x="352" y="91" text-anchor="middle" dominant-baseline="central" style="font-size:16px">DEMOD</text>
+  <rect class="res" x="391" y="36" width="41" height="43" rx="0"/>
+  <path class="wire" d="M402,46 V68 L425,57 Z"/>
+  <rect class="res" x="452" y="43" width="26" height="29" rx="0"/>
+  <path class="wire" d="M478,43 L485,36 V79 L478,72"/>
+
+  <rect class="res" x="90" y="100" width="40" height="43" rx="0"/>
+  <path class="wire" d="M94,110.5 Q100.25,95.5 106.5,110.5 Q112.75,125.5 119,110.5 Q122.25,95.5 125.5,110.5"/>
+  <path class="wire" d="M94,121 Q100.25,106 106.5,121 Q112.75,136 119,121 Q122.25,106 125.5,121"/>
+  <path class="wire" d="M94,131.5 Q100.25,116.5 106.5,131.5 Q112.75,146.5 119,131.5 Q122.25,116.5 125.5,131.5"/>
+  <text class="lbl" x="109" y="155" text-anchor="middle" dominant-baseline="central" style="font-size:19px">OSC</text>
+
+  <rect class="res" x="392" y="113" width="40" height="43" rx="0"/>
+  <text class="lbl" x="412" y="169" text-anchor="middle" dominant-baseline="central" style="font-size:16px">POWER</text>
+  <text class="lbl" x="412" y="186" text-anchor="middle" dominant-baseline="central" style="font-size:16px">SUPPLY</text>
+</svg>

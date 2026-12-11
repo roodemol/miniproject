@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143 397" width="143" height="397" role="img" aria-labelledby="t"><title id="t">Vier Schaltzeichen zur Auswahl: NPN-Transistor, PNP-Transistor, ein Symbol im Kreis und ein Feldeffekt-Transistor</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <!-- table frame -->
+  <path class="wire" d="M18.5,0 V397"/>
+  <path class="wire" d="M0,34.5 H143 M0,122 H143 M0,209.5 H143 M0,302 H143 M0,385.5 H143"/>
+
+  <!-- row 1: NPN -->
+  <path class="wire" d="M49,75.5 H70"/>
+  <path class="wire" d="M70,58 V93"/>
+  <path class="wire" d="M70,68 L90,48.5 V44"/>
+  <path class="wire" d="M70,78 L88,93 V105"/>
+  <path class="arr" d="M86,92 70,86.3 77.5,77"/>
+
+  <!-- row 2: PNP -->
+  <path class="wire" d="M45,164.5 H67.5"/>
+  <path class="wire" d="M67.5,145 V184"/>
+  <path class="wire" d="M67.5,157 L90,141 V130"/>
+  <path class="wire" d="M67.5,170 L90,189 V198"/>
+  <path class="arr" d="M72,173 80,188 88,179"/>
+
+  <!-- row 3: symbol in a circle -->
+  <circle class="wire" cx="71" cy="255.5" r="27"/>
+  <path class="wire" d="M77.5,237 V275"/>
+  <path class="wire" d="M77.5,242.5 H95.5 V270.5 H49"/>
+  <path class="arr" d="M60,270.5 71,264 71,277"/>
+
+  <!-- row 4: field-effect transistor -->
+  <path class="wire" d="M79,319 V360"/>
+  <path class="wire" d="M79,323.5 H97 V319"/>
+  <path class="wire" d="M50,353.5 H97 V360"/>
+  <path class="arr" d="M72,353.5 62,347.5 62,359.5"/>
+</svg>

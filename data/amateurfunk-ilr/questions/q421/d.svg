@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 223" width="228" height="223" role="img" aria-labelledby="q421-d-title">
+  <title id="q421-d-title">Schaltbild d: Spulen in den Leitungen, zwei Kondensatoren und Erdung in der Mitte.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M24.5,0 V199"/>
+  <path class="wire" d="M57,0 V199"/>
+  <path class="wire" d="M57,16.5 L93,16.5 A6.6,6.6 0 0 1 106.2,16.5 A6.6,6.6 0 0 1 119.5,16.5 A6.6,6.6 0 0 1 132.8,16.5 A6.6,6.6 0 0 1 146,16.5 L212,16.5"/>
+  <path class="wire" d="M24.5,171.5 L93,171.5 A6.6,6.6 0 0 0 106.2,171.5 A6.6,6.6 0 0 0 119.5,171.5 A6.6,6.6 0 0 0 132.8,171.5 A6.6,6.6 0 0 0 146,171.5 L212,171.5"/>
+  <path class="wire" d="M165.5,16.5 V171.5"/>
+  <path class="wire" d="M152,55 H179"/>
+  <path class="wire" d="M152,60 H179"/>
+  <path class="wire" d="M152,128 H179"/>
+  <path class="wire" d="M152,133 H179"/>
+  <path class="wire" d="M165.5,94 H182.5"/>
+  <path class="wire" d="M182.5,80 V108"/>
+  <path class="wire" d="M188.5,87 V101"/>
+  <path class="wire" d="M194,90.5 V97.5"/>
+  <circle class="dot" cx="57" cy="16.5" r="3"/>
+  <circle class="dot" cx="24.5" cy="171.5" r="3"/>
+  <circle class="dot" cx="165.5" cy="16.5" r="3"/>
+  <circle class="dot" cx="165.5" cy="171.5" r="3"/>
+  <circle class="dot" cx="165.5" cy="94" r="3"/>
+  <circle class="term" cx="215" cy="16.5" r="3.5"/>
+  <circle class="term" cx="215" cy="171.5" r="3.5"/>
+</svg>

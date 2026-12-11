@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 216" width="500" height="216" role="img" aria-labelledby="t"><title id="t">Schaltkreis mit Batterie UB, den Widerständen R1, R2, R3 und Kondensator C; gesucht ist die Spannung UC</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <!-- outer wiring -->
+  <path class="wire" d="M112,57.5 H147 M213,57.5 H292 M358,57.5 H392"/>
+  <path class="wire" d="M112.5,57.5 V125 M112.5,133.5 V200"/>
+  <path class="wire" d="M112,200 H392"/>
+  <path class="wire" d="M391.5,57.5 V124 M391.5,131 V200"/>
+  <path class="wire" d="M252,57.5 V95 M252,161 V200"/>
+
+  <!-- R1 / R2 -->
+  <rect class="res" x="147" y="44" width="66" height="28" rx="2"/>
+  <rect class="res" x="292" y="44" width="66" height="28" rx="2"/>
+  <!-- R3 -->
+  <rect class="res" x="240" y="95" width="26" height="66" rx="2"/>
+
+  <!-- battery UB -->
+  <path class="wire" d="M96,125 H129"/>
+  <path class="wire" d="M104,133.5 H121"/>
+
+  <!-- capacitor C -->
+  <path class="wire" d="M380,124 H405"/>
+  <path class="wire" d="M380,131 H405"/>
+
+  <!-- junction dots -->
+  <circle class="dot" cx="252" cy="57.5" r="4.5"/>
+  <circle class="dot" cx="252" cy="200" r="4.5"/>
+
+  <!-- UB arrow -->
+  <path class="wire" d="M75,75 V180"/>
+  <path class="arr" d="M75,188 65,166 85,166"/>
+  <!-- UC arrow -->
+  <path class="wire" d="M421,78 V153"/>
+  <path class="arr" d="M421,161 411,139 431,139"/>
+
+  <!-- labels -->
+  <text class="lbl" x="11" y="141" style="font-size:24px">U</text>
+  <text class="lbl" x="28" y="147" style="font-size:16px">B</text>
+  <text class="lbl" x="168" y="34" style="font-size:24px">R</text>
+  <text class="lbl" x="183" y="41" style="font-size:16px">1</text>
+  <text class="lbl" x="313" y="34" style="font-size:24px">R</text>
+  <text class="lbl" x="328" y="41" style="font-size:16px">2</text>
+  <text class="lbl" x="193" y="141" style="font-size:24px">R</text>
+  <text class="lbl" x="209" y="147" style="font-size:16px">3</text>
+  <text class="lbl" x="349" y="141" style="font-size:24px">C</text>
+  <text class="lbl" x="461" y="141" style="font-size:24px">U</text>
+  <text class="lbl" x="478" y="147" style="font-size:16px">C</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 158" width="520" height="158" role="img" aria-labelledby="q251-a-title">
+  <title id="q251-a-title">Empfänger-Blockschaltbild: Antenne, Filter, Verstärker, Mischer (mit VFO), Filter, Verstärker, Mischer (mit BFO), Filter, Verstärker und Lautsprecher</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- Antenne -->
+  <path class="wire" d="M12,54 V13 M12,13 L8,8 M12,13 L17,8"/>
+
+  <!-- Verbindungslinie -->
+  <path class="wire" d="M12,54 H30 M67,54 H86 M123,54 H142 M179,54 H198 M235,54 H254 M292,54 H311 M349,54 H367 M404,54 H423 M461,54 H480"/>
+
+  <!-- Abzweige zu VFO und BFO -->
+  <path class="wire" d="M161,74 V94 M330,74 V94"/>
+
+  <!-- Kästen -->
+  <rect class="res" x="30" y="34" width="37" height="40"/>
+  <rect class="res" x="86" y="34" width="37" height="40"/>
+  <rect class="res" x="142" y="34" width="37" height="40"/>
+  <rect class="res" x="198" y="34" width="37" height="40"/>
+  <rect class="res" x="254" y="34" width="38" height="40"/>
+  <rect class="res" x="311" y="34" width="38" height="40"/>
+  <rect class="res" x="367" y="34" width="37" height="40"/>
+  <rect class="res" x="423" y="34" width="38" height="40"/>
+
+  <!-- Filter 1 (Bandpass: obere und untere Welle durchgestrichen) -->
+  <path class="wire" d="M33.70,44.00 Q41.10,35.00 48.50,44.00 Q55.90,53.00 63.30,44.00"/>
+  <path class="wire" d="M48.50,37.00 L48.50,51.00"/>
+  <path class="wire" d="M33.70,54.00 Q41.10,45.00 48.50,54.00 Q55.90,63.00 63.30,54.00"/>
+  <path class="wire" d="M33.70,64.00 Q41.10,55.00 48.50,64.00 Q55.90,73.00 63.30,64.00"/>
+  <path class="wire" d="M48.50,57.00 L48.50,71.00"/>
+
+  <!-- Verstärker 1 -->
+  <path class="wire" d="M95,43.5 V64 L115,54 Z"/>
+
+  <!-- Mischer 1 -->
+  <path class="wire" d="M144,36 L177,72 M144,72 L177,36"/>
+
+  <!-- Filter 2 (Bandpass: obere und untere Welle durchgestrichen) -->
+  <path class="wire" d="M201.70,44.00 Q209.10,35.00 216.50,44.00 Q223.90,53.00 231.30,44.00"/>
+  <path class="wire" d="M216.50,37.00 L216.50,51.00"/>
+  <path class="wire" d="M201.70,54.00 Q209.10,45.00 216.50,54.00 Q223.90,63.00 231.30,54.00"/>
+  <path class="wire" d="M201.70,64.00 Q209.10,55.00 216.50,64.00 Q223.90,73.00 231.30,64.00"/>
+  <path class="wire" d="M216.50,57.00 L216.50,71.00"/>
+
+  <!-- Verstärker 2 -->
+  <path class="wire" d="M263,43.5 V64 L283,54 Z"/>
+
+  <!-- Mischer 2 -->
+  <path class="wire" d="M313,36 L347,72 M313,72 L347,36"/>
+
+  <!-- Filter 3 (Tiefpass: nur obere Welle durchgestrichen) -->
+  <path class="wire" d="M370.70,48.50 Q378.10,37.50 385.50,48.50 Q392.90,59.50 400.30,48.50"/>
+  <path class="wire" d="M385.50,40.50 L385.50,56.50"/>
+  <path class="wire" d="M370.70,59.50 Q378.10,48.50 385.50,59.50 Q392.90,70.50 400.30,59.50"/>
+
+  <!-- Verstärker 3 -->
+  <path class="wire" d="M432,43.5 V64 L452,54 Z"/>
+
+  <!-- Lautsprecher -->
+  <rect class="res" x="480" y="41" width="23" height="25"/>
+  <path class="wire" d="M503,41 L511,33 V74 L503,66"/>
+
+  <!-- VFO -->
+  <rect class="res" x="142" y="94" width="37" height="39"/>
+  <path class="wire" d="M146,104 Q154,90 161,104 Q168,118 175,104"/>
+  <path class="wire" d="M146,114 Q154,100 161,114 Q168,128 175,114"/>
+  <path class="wire" d="M146,124 Q154,110 161,124 Q168,138 175,124"/>
+  <path class="wire" d="M147,128 L169,106"/>
+  <path class="arr" d="M173,101 L169.8,109.1 L164.9,104.2 Z"/>
+  <text class="lbl" x="160.5" y="144" text-anchor="middle" dominant-baseline="central" style="font-size:16px">VFO</text>
+
+  <!-- BFO -->
+  <rect class="res" x="311" y="94" width="38" height="39"/>
+  <path class="wire" d="M315,104 Q323,90 330,104 Q337,118 344,104"/>
+  <path class="wire" d="M315,114 Q323,100 330,114 Q337,128 344,114"/>
+  <path class="wire" d="M315,124 Q323,110 330,124 Q337,138 344,124"/>
+  <path class="wire" d="M316,128 L338,106"/>
+  <path class="arr" d="M342,101 L338.8,109.1 L333.9,104.2 Z"/>
+  <text class="lbl" x="330" y="144" text-anchor="middle" dominant-baseline="central" style="font-size:16px">BFO</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 719 190" width="719" height="190" role="img" aria-labelledby="q286-b-title">
+  <title id="q286-b-title">Blockschaltbild b: Mikrofon mit 8,056 MHz, Filter, Modulator MOD, Frequenzvervielfacher 1/2 und 1/3, Treiber DRIVER und PA; AF-Verstärker, Hinweise DEV:55,6 Hz und 435 MHz DEV:3 kHz.</title>
+<style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+  <path class="wire" d="M8.0,57.0 L8.0,75.0"/>
+  <path class="wire" d="M8.0,66.0 L34.0,66.0"/>
+  <path class="wire" d="M34.0,50.0 L34.0,83.0"/>
+  <rect x="37.0" y="56.0" width="7.0" height="20.0" fill="#000"/>
+  <path class="wire" d="M47.0,50.0 L47.0,83.0"/>
+  <path class="wire" d="M47.0,66.0 L73.0,66.0"/>
+  <rect class="res" x="73.0" y="38.0" width="52.0" height="56.0"/>
+  <path class="wire" d="M78.7,51.4 q6.8,-14.6 13.5,0 q6.8,14.6 13.5,0 q6.8,-14.6 13.5,0"/>
+  <path class="wire" d="M78.7,66.0 q6.8,-14.6 13.5,0 q6.8,14.6 13.5,0 q6.8,-14.6 13.5,0"/>
+  <path class="wire" d="M78.7,80.6 q6.8,-14.6 13.5,0 q6.8,14.6 13.5,0 q6.8,-14.6 13.5,0"/>
+  <rect class="res" x="154.0" y="38.0" width="51.0" height="56.0"/>
+  <path class="wire" d="M160.1,44.7 L198.9,87.3"/>
+  <path class="wire" d="M198.9,44.7 L160.1,87.3"/>
+  <rect class="res" x="231.0" y="38.0" width="53.0" height="56.0"/>
+  <path class="wire" d="M233.1,91.8 L281.9,40.2"/>
+  <text class="lbl" x="244.2" y="66.0" text-anchor="middle" style="font-size:20.2px">1</text>
+  <text class="lbl" x="267.0" y="86.2" text-anchor="middle" style="font-size:20.2px">2</text>
+  <rect class="res" x="310.0" y="38.0" width="52.0" height="56.0"/>
+  <path class="wire" d="M312.1,91.8 L359.9,40.2"/>
+  <text class="lbl" x="323.0" y="66.0" text-anchor="middle" style="font-size:20.2px">1</text>
+  <text class="lbl" x="345.4" y="86.2" text-anchor="middle" style="font-size:20.2px">3</text>
+  <rect class="res" x="388.0" y="38.0" width="53.0" height="56.0"/>
+  <path class="wire" d="M390.1,91.8 L438.9,40.2"/>
+  <text class="lbl" x="401.2" y="66.0" text-anchor="middle" style="font-size:20.2px">1</text>
+  <text class="lbl" x="424.0" y="86.2" text-anchor="middle" style="font-size:20.2px">3</text>
+  <rect class="res" x="468.0" y="38.0" width="52.0" height="56.0"/>
+  <path class="wire" d="M470.1,91.8 L517.9,40.2"/>
+  <text class="lbl" x="481.0" y="66.0" text-anchor="middle" style="font-size:20.2px">1</text>
+  <text class="lbl" x="503.4" y="86.2" text-anchor="middle" style="font-size:20.2px">3</text>
+  <rect class="res" x="546.0" y="38.0" width="53.0" height="56.0"/>
+  <path class="wire" d="M560.8,53.7 L560.8,78.3 L585.8,66.0 L560.8,53.7"/>
+  <rect class="res" x="625.0" y="38.0" width="52.0" height="56.0"/>
+  <path class="wire" d="M639.6,53.7 L639.6,78.3 L664.0,66.0 L639.6,53.7"/>
+  <rect class="res" x="153.0" y="121.0" width="52.0" height="56.0"/>
+  <path class="wire" d="M167.6,136.7 L167.6,161.3 L192.0,149.0 L167.6,136.7"/>
+  <path class="wire" d="M125.0,66.0 L154.0,66.0"/>
+  <path class="wire" d="M205.0,66.0 L231.0,66.0"/>
+  <path class="wire" d="M284.0,66.0 L310.0,66.0"/>
+  <path class="wire" d="M362.0,66.0 L388.0,66.0"/>
+  <path class="wire" d="M441.0,66.0 L468.0,66.0"/>
+  <path class="wire" d="M520.0,66.0 L546.0,66.0"/>
+  <path class="wire" d="M599.0,66.0 L625.0,66.0"/>
+  <path class="wire" d="M179.0,94.0 L179.0,121.0"/>
+  <path class="wire" d="M93.0,129.6 L93.0,166.4"/>
+  <circle class="term" cx="114.0" cy="148.0" r="16.0"/>
+  <path class="wire" d="M130.0,148.0 L153.0,148.0"/>
+  <path class="wire" d="M677.0,66.0 L690.0,66.0"/>
+  <path class="wire" d="M690.0,17.0 L690.0,66.0"/>
+  <path class="wire" d="M679.0,9.0 L690.0,17.0"/>
+  <path class="wire" d="M701.0,9.0 L690.0,17.0"/>
+  <path class="wire" d="M690.0,9.0 L690.0,17.0"/>
+  <path class="wire" d="M662.0,134.0 L690.0,100.0"/>
+  <polygon class="arr" points="697.0,88.0 683.0,99.0 693.0,105.0"/>
+  <path class="wire" d="M251.0,129.0 L232.0,120.0 L219.0,91.0"/>
+  <polygon class="arr" points="212.0,73.0 206.0,92.0 226.0,86.0"/>
+  <text class="lbl" x="180.0" y="26.0" text-anchor="middle" style="font-size:20.0px">MOD</text>
+  <text class="lbl" x="569.0" y="27.0" text-anchor="middle" style="font-size:20.0px">DRIVER</text>
+  <text class="lbl" x="651.0" y="26.0" text-anchor="middle" style="font-size:20.0px">PA</text>
+  <text class="lbl" x="214.0" y="156.0" style="font-size:20.0px">AF</text>
+  <text class="lbl" x="19.0" y="123.0" style="font-size:20.0px">8.056 MHz</text>
+  <text class="lbl" x="259.0" y="135.0" style="font-size:20.0px">DEV:55.6 Hz</text>
+  <text class="lbl" x="647.0" y="160.0" text-anchor="middle" style="font-size:20.0px">435 MHz</text>
+  <text class="lbl" x="648.0" y="180.0" text-anchor="middle" style="font-size:20.0px">DEV:3 kHz</text>
+</svg>

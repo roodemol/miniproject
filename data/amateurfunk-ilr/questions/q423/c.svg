@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 197 58" width="197" height="58" role="img" aria-labelledby="q423-c-title">
+  <title id="q423-c-title">Schaltbild c: Schalter mit Widerstand und Diode.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M8,16.5 H93"/>
+  <path class="wire" d="M93,16.5 L105,8"/>
+  <path class="wire" d="M105,16.5 H188"/>
+  <circle class="dot" cx="53.5" cy="16.5" r="3"/>
+  <circle class="dot" cx="157.5" cy="16.5" r="3"/>
+  <path class="wire" d="M53.5,16.5 V48.5"/>
+  <path class="wire" d="M157.5,16.5 V48.5"/>
+  <path class="wire" d="M53.5,48.5 H62"/>
+  <rect class="res" x="62" y="40.5" width="51" height="16.5" rx="1"/>
+  <path class="wire" d="M113,48.5 H127.5"/>
+  <path class="wire" d="M127.5,37 V60"/>
+  <path class="wire" d="M127.5,48.5 L146.5,37 L146.5,60 Z"/>
+  <path class="wire" d="M146.5,48.5 H157.5"/>
+</svg>

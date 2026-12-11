@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 151" width="277" height="151" role="img" aria-labelledby="q405-a-title">
+  <title id="q405-a-title">Messschaltung: Spannungsmesser V parallel und Strommesser A in Reihe zum Widerstand</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+  <path class="wire" d="M23,27 H260 M22,142.5 H260 M80.5,27 V142.5 M259.5,27 V142.5"/>
+  <rect class="res" x="252" y="59.5" width="16" height="52.5"/>
+  <circle class="term" cx="144.5" cy="26.5" r="19"/>
+  <circle class="term" cx="80.5" cy="85" r="18.5"/>
+  <circle class="dot" cx="80.5" cy="27" r="4.5"/>
+  <circle class="dot" cx="80.5" cy="142.5" r="4.5"/>
+  <path class="wire" style="stroke-width:2" d="M31,39 V111"/>
+  <path class="arr" d="M31,134 L25.5,112 L36.5,112 Z"/>
+  <text class="lbl" x="13" y="33" text-anchor="middle" style="font-size:18px">+</text>
+  <text class="lbl" x="15" y="148.5" text-anchor="middle" style="font-size:18px">&#8722;</text>
+  <text class="lbl" x="25.5" y="87.5" text-anchor="middle" style="font-size:19px">U</text>
+  <text class="lbl" x="144.5" y="33" text-anchor="middle" style="font-size:18px">V</text>
+  <text class="lbl" x="80.5" y="91.5" text-anchor="middle" style="font-size:18px">A</text>
+</svg>

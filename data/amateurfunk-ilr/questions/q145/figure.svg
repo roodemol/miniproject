@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 183" width="206" height="183" role="img" aria-labelledby="t"><title id="t">Darlington-Schaltung aus zwei Transistoren T1 und T2 mit Ein- und Ausgangsklemmen</title>
+<style>
+.wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res{fill:#fff;stroke:#000;stroke-width:3}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+.dot{fill:#000}
+.term{fill:#fff;stroke:#000;stroke-width:3}
+.arr{fill:#000;stroke:none}
+</style>
+  <!-- T2 (right) -->
+  <path class="wire" d="M189,23 V60 L163,80"/>
+  <path class="wire" d="M163,62 V112"/>
+  <path class="wire" d="M163,90 L189,112 V140 M189,140 V160.5"/>
+  <path class="arr" d="M167,78 L183.2,74.4 L174.6,63.3 Z"/>
+
+  <!-- T1 (left) -->
+  <path class="wire" d="M19,112 H66.5"/>
+  <path class="wire" d="M66.5,92 V137"/>
+  <path class="wire" d="M66.5,92 L90,87 H163"/>
+  <path class="wire" d="M66.5,118 L90,138 H189"/>
+  <path class="arr" d="M84,133 71.3,129.4 78.5,121.0 Z"/>
+
+  <!-- terminals -->
+  <circle class="term" cx="189" cy="16.5" r="6.5"/>
+  <circle class="term" cx="189" cy="167" r="6.5"/>
+  <circle class="term" cx="16" cy="113" r="5.5"/>
+
+  <!-- junction -->
+  <circle class="dot" cx="189" cy="140" r="4.5"/>
+
+  <!-- labels -->
+  <text class="lbl" x="60" y="80" style="font-size:28px" text-anchor="middle">T</text>
+  <text class="lbl" x="74" y="91" style="font-size:18px" text-anchor="middle">1</text>
+  <text class="lbl" x="151" y="48" style="font-size:28px" text-anchor="middle">T</text>
+  <text class="lbl" x="165" y="59" style="font-size:18px" text-anchor="middle">2</text>
+</svg>

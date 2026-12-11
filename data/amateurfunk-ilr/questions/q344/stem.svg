@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 185" width="110" height="185" role="img" aria-labelledby="q344-stem-title">
+  <title id="q344-stem-title">Antennensymbol: vertikale Antenne mit Strahler, Mast und vier Radials.</title>
+  <style>
+  .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .res{fill:#fff;stroke:#000;stroke-width:3}
+  .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+  .dot{fill:#000}
+  .term{fill:#fff;stroke:#000;stroke-width:3}
+  .arr{fill:#000;stroke:none}
+</style>
+  <path class="wire" d="M55.5,9 V74"/>
+  <path class="wire" d="M41,80 L9.5,100"/>
+  <path class="wire" d="M46.5,80 L27.5,110"/>
+  <path class="wire" d="M64,80 L82.5,110"/>
+  <path class="wire" d="M68.5,80 L100,100"/>
+  <rect class="dot" x="50" y="74" width="11" height="103"/>
+  <path class="dot" d="M49,74 L61,74 L69,79 L41,79 Z"/>
+</svg>

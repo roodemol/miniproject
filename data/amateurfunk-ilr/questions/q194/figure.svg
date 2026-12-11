@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 407 140" width="407" height="140" role="img" aria-labelledby="t"><title id="t">Vierpol mit L&#228;ngswiderstand R1 und den parallelen Zweigen Kondensator C, Widerstand R2 und Spule L; Spannungen U1 und U2.</title>
+  <style>
+    .wire{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .res{fill:#fff;stroke:#000;stroke-width:3}
+    .lbl{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px;fill:#000}
+    .dot{fill:#000}
+    .term{fill:#fff;stroke:#000;stroke-width:3}
+    .arr{fill:#000;stroke:none}
+  </style>
+
+  <!-- top rail -->
+  <path class="wire" d="M36,37.5 H55 M98,37.5 H363"/>
+  <rect class="res" x="55" y="30" width="43" height="18" rx="2"/>
+  <!-- bottom rail -->
+  <path class="wire" d="M36,126 H363"/>
+  <!-- input/output voltage arrows -->
+  <path class="wire" d="M36,37.5 V126 M363,37.5 V126"/>
+  <path class="arr" d="M36,121 L32,109 L40,109 Z"/>
+  <path class="arr" d="M363,121 L359,109 L367,109 Z"/>
+  <!-- shunt capacitor C -->
+  <path class="wire" d="M123.5,37.5 V80 M123.5,85 V126"/>
+  <path class="wire" d="M112,80 H134 M112,85 H134"/>
+  <!-- shunt resistor R2 -->
+  <path class="wire" d="M202.5,37.5 V59 M202.5,104 V126"/>
+  <rect class="res" x="195" y="59" width="17" height="45" rx="2"/>
+  <!-- shunt inductor L -->
+  <path class="wire" d="M282,37.5 V54.5 M282,108.5 V126"/>
+  <path class="wire" d="M282.0,54.5 A9.2,6.8 0 0 0 282.0,68.0 A9.2,6.8 0 0 0 282.0,81.5 A9.2,6.8 0 0 0 282.0,95.0 A9.2,6.8 0 0 0 282.0,108.5"/>
+  <ellipse class="wire" cx="282.0" cy="68.0" rx="8.8" ry="4.5"/>
+  <ellipse class="wire" cx="282.0" cy="81.5" rx="8.8" ry="4.5"/>
+  <ellipse class="wire" cx="282.0" cy="95.0" rx="8.8" ry="4.5"/>
+  <!-- junction dots -->
+  <circle class="dot" cx="123.5" cy="37.5" r="4.5"/>
+  <circle class="dot" cx="123.5" cy="126" r="4.5"/>
+  <circle class="dot" cx="202.5" cy="37.5" r="4.5"/>
+  <circle class="dot" cx="202.5" cy="126" r="4.5"/>
+  <circle class="dot" cx="282.0" cy="37.5" r="4.5"/>
+  <circle class="dot" cx="282.0" cy="126" r="4.5"/>
+  <!-- terminals -->
+  <circle class="term" cx="36.0" cy="37.5" r="5"/>
+  <circle class="term" cx="363.0" cy="37.5" r="5"/>
+  <circle class="term" cx="36.0" cy="126.0" r="5"/>
+  <circle class="term" cx="363.0" cy="126.0" r="5"/>
+  <!-- labels -->
+  <text class="lbl" x="72" y="22">R<tspan font-size="14" dy="5">1</tspan></text>
+  <text class="lbl" x="141" y="88">C</text>
+  <text class="lbl" x="222" y="87">R<tspan font-size="14" dy="5">2</tspan></text>
+  <text class="lbl" x="307" y="86">L</text>
+  <text class="lbl" x="10" y="83">U<tspan font-size="14" dy="5">1</tspan></text>
+  <text class="lbl" x="380" y="83">U<tspan font-size="14" dy="5">2</tspan></text>
+</svg>
